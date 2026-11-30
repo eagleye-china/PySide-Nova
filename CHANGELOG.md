@@ -3,6 +3,14 @@
 All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+> **🆕 11-30 19:xx T50-C · 坑位 49 系统收口（门禁工程 · 非版本变更 · 零 QML / 零 `api/` / 零重签 / 零发布；现行；下方 `[1.14.0]` 及更早为史料，逐字不回改）**：
+> CSA「彻底解决坑位 49」。系统复现 + 反证 + 最小探针后**如实定量**：坑位 49 = **Qt 6.12 / PySide6 在 Windows offscreen 下的上游概率性堆损坏 `0xC0000374` / SIGSEGV，代码层无法彻底消除**；本轮交付**工程闭环**而非上游补丁，不宣称「根治」。
+> **工程闭环**：`scripts/check_perf.py` 改为无 Qt 分进程调度（每用例 / 每分片独立子进程 + `_run_with_retry()` 崩溃自动重试，与 `rc=1` 断言失败严格区分）；`tests/test_perf.py` 收窄为 2 个各 1 次 `create()` 用例 + `_dispose()` 即时释放；`tests/conftest.py` 报告输出后 `os._exit()` 跳过 Qt 析构链（覆盖全库 QML 会话），并修掉 `pytest_sessionfinish` 主动 `processEvents()` 触发析构链、自我绕过闭环的最后一处矛盾；`tests/perf_shard.py` 分片载体；新增 `scripts/check_pytest_sharded.py` **两级分片**（26 文件各独立进程，重文件按 `NOVA_SHARD="i/k"` 切 8 片，切片由 `conftest::pytest_collection_modifyitems` 实现、默认零影响）。
+> **实测**：静态 `check_all --tier static` 3/3 全绿、冻结面 `1.14.0`/155/`35c0bf7d49e5929a` 零漂移；`check_perf` 多数采样确定性 `EXIT=1`（维度 1+3 PASS、维度 2 `NovaDataGrid`/`NovaTable`/`NovaEditor` 首建超 5ms 真实 FAIL），存在概率性集中爆发（系统状态差时 5/5 全崩 `EXIT=139`）；全库分片 26 文件 **19 PASS / 5 存量 FAIL / 2 上游硬边界 CRASH**（`test_a11y`/`test_smoke` 含单用例加载全画廊，连按用例分片仍崩）。本轮 5 个改动文件 ruff 全净、`test_visual.py` 8 条存量按 CSA 挂账不修、零新增；临时探针与诊断 print 全删。
+> **独立议题（须 CSA 明示）**：perf 维度 2 超 5ms 预算（未改预算 / 未加白名单 / 未圆场）· 5 个存量旧测试历史锚是否校准 · 两硬边界文件是否重构 / 升级 Qt · 分片调度器是否纳入 `check_all.py` 动态档。**口径**：不把 `EXIT=1` 说成全绿、不把 `nova-book` `PermissionError` 根治冒充坑位 49。**发布归 CSA**。明细 `docs/SESSION_HANDOFF.md` T50-C 段 + `.workbuddy/memory/2026-11-30.md` T50-C 段。
+>
+> **投影指纹 `f76b49c6163c`**（源 T50-C 段；旧 `f78476459c5e` 为史料）。
+
 ## [1.14.0] - 2026-11-30 — T49 · 8 个 `NEW_COMPONENT` 批落地（147 → 155 类型 · +129 props · 本地完成，待 CSA 发布）⭐ 当前状态
 
 > **版本说明**：**1.13.0 及更早为已发布基线**，史料正文逐字保留、不回改；本段接替「⭐ 当前状态」。

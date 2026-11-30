@@ -6,6 +6,18 @@
 
 以下快照即全部必要上下文（按「最后更新」时间由上至下，现行段在最上、下方均为史料），读完按第二步汇报；**未汇报前不得动手写代码**。
 
+### 🆕 T50-C · 坑位 49 系统收口（2026-11-30 19:xx · CSA「彻底解决坑位 49」· 本段为现行；下方 T49-A 及更早全部为史料，逐字不回改）
+
+- **令与边界**：CSA 同批三项之②「彻底解决坑位 49」。经系统复现、反证、最小探针与工程闭环后，**结论必须如实定量**：坑位 49 = **Qt 6.12 / PySide6 在 Windows offscreen 下的上游概率性堆损坏 `0xC0000374` / SIGSEGV，代码层无法彻底消除**。本轮交付的是**工程闭环**（可诊断 / 可绕过 / 可确定性判定 / 边界公示），**不是上游补丁**；不宣称「根治」、不把 `EXIT=1` 说成全绿、不把 `nova-book` 的 `directives.py` `PermissionError` 根治冒充坑位 49 根治。
+- **实证链（替代原「环境级遗留」模糊结论）**：五组 `QT_QUICK_BACKEND` / `QSG_RHI_BACKEND` / `QSG_RENDER_LOOP` / `QT_QPA_PLATFORM` 配置、三策略释放（drop / keep / dispose）、六模式最小探针（single / twice / twice_pump / twice_keep / twice_reuse）全证伪；决定性证据 = **单进程累计 `QQmlComponent.create()` 越多概率越高**（117 次 5/5 绿、234 次必崩），且与具体组件 / `deleteLater` 策略 / URL 复用 / 渲染后端 / 平台插件全部无关；即使仅 1 个用例的 pytest 进程仍间歇崩 → 上游缺陷。临时探针 `.workbuddy/tmp_p49_probe.py` 已删除，退场不留残影。
+- **工程闭环四层（预算 / 断言 / 用例 / 计时口径零改动）**：① `scripts/check_perf.py` 改为**无 Qt 的分进程调度**：每个 QML 用例 / 每个类型分片各占独立子进程，父进程零 Qt，`_run_with_retry()` 对进程级崩溃码（`rc<0` 或 `>=0x80000000`）自动重试、与确定性断言失败 `rc=1` 严格区分；② `tests/test_perf.py` 收窄为 2 个各 1 次 `create()` 的用例 + `_dispose()` 即时 `deleteLater` + `sendPostedEvents(DeferredDelete)`；③ `tests/conftest.py` 报告输出后 `os._exit(code)` 跳过 Qt 析构链，**覆盖全库 QML 会话**（原仅 visual/soak 打标记，漏 perf/a11y，是长期挂账直接原因）；④ `tests/perf_shard.py` 为 4 分片载体（文件名不以 `test_` 开头，不被 pytest 收集）。
+- **T50-C 补充校准（本轮实测发现的最后一处自相矛盾）**：`pytest_sessionfinish` 原调用 `close_alive()` + `app.processEvents()` **主动触发 DeferredDelete / Qt 析构链**，而 `pytest_unconfigure` 的 `os._exit` 排在其后 → 等于自己绕过「跳过 Qt 析构链」闭环，是收尾期 `0xC0000374` / access violation 的残留触发点（实测连续 3 次 `check_perf` 5/5 重试全崩）。现对跑过 QML 的会话在 `sessionfinish` 直接返回，内存一律交 `pytest_unconfigure` 由 OS 回收；纯 Python 会话保持原有正常收尾，不干扰 coverage 等插件。
+- **新增全库分片调度器 `scripts/check_pytest_sharded.py`（两级分片）**：历史上「全库 690 用例 / `test_a11y.py` 单跑 SIGSEGV」长期挂账、验收口径被迫退为「静态 + 子集」。本调度器：① **文件级**——26 个测试文件各占独立子进程（排除 `test_perf.py` / `test_visual.py` / `test_soak.py` 三个由专门 CLI 承载的重型模块，禁 24h 长跑误触发）；② **用例级**——文件级仍必崩的重文件自动按 `NOVA_SHARD="i/k"` 切 8 片，切片由 `tests/conftest.py::pytest_collection_modifyitems` 实现（`items[:] = items[i::k]`，**默认零影响**，仅显式设置环境变量时生效；实测 `322 → 41` 生效，pytest `--collect-only` 显示的 322 是收集阶段原始计数、不反映 modifyitems 裁减，非钩子失效）。
+- **实测（如实、禁止单列漂亮数字）**：静态门禁 `check_all.py --tier static` **3/3 全绿**（a11y / API 冻结 / qmllint），冻结面 `1.14.0` / 155 / `35c0bf7d49e5929a` **零漂移**；`check_perf.py` 多次采样中多数为**确定性 `EXIT=1`**（维度 1+3 PASS、维度 2 `NovaDataGrid` / `NovaTable` / `NovaEditor` 首建超 5ms 真实 FAIL、零崩溃零重试），但存在**概率性集中爆发**（系统状态差时 5/5 重试全崩、`EXIT=139`）——这本身就是上游缺陷的证据，不圆场成「已消除」。全库分片实测 **26 文件 · 19 PASS / 5 FAIL / 2 CRASH**：5 个 FAIL 文件（`test_api_freeze` / `test_i18n` / `test_nova_table` / `test_parity_breadth` / `test_parity_matrix`）均为**存量旧测试硬编码历史锚**、非本轮引入、不改写凑绿；`test_t49_new_components.py` 文件级概率崩、二次分片 **8/8 全绿**，证明按用例隔离确实有效。
+- **硬边界（上游缺陷，非本轮引入）**：`test_a11y.py` / `test_smoke.py` 含「单用例即加载全画廊」的重用例（`test_gallery_a11y_page_instantiates` / `test_gallery_loads`，一次 `create()` 内数百 QQuickItem 常驻），连按用例切 8 片仍崩；此二文件及全库单进程 `pytest tests/` **仍 `EXIT=139`**。按「零虚报」如实登记为上游缺陷边界，不再深挖（再拆即需改测试内容，超出调度层授权）。
+- **ruff 与残影**：本轮改动 `tests/conftest.py` / `tests/test_perf.py` / `tests/perf_shard.py` / `scripts/check_perf.py` / `scripts/check_pytest_sharded.py` **All checks passed**；`tests/test_visual.py` 8 条（F401 `QTimer` / RUF059）为**存量**、按 CSA 拍板挂账不修，零新增；临时诊断 `[SHARD-DIAG]` print 两处已删除，`.workbuddy/` 临时脚本清零。
+- **独立议题（须 CSA 明示）**：① **perf 维度 2 组件首建超 5ms 预算**（`NovaDataGrid` ~29ms / `NovaTable` ~23ms / `NovaEditor` ~6ms，分进程后暴露的固有初始化开销）——本轮**未改预算、未加白名单、未圆场**；② 5 个存量 pytest FAIL 是否校准旧测试历史锚；③ `test_a11y.py` / `test_smoke.py` 两个硬边界文件是否重构重用例 / 是否升级 Qt 版本；④ 是否把 `check_pytest_sharded.py` 纳入 `check_all.py` 动态档。**发布归 CSA**（本轮零 commit / push / tag / PyPI / 站点上线）。事实源明细见 `.workbuddy/memory/2026-11-30.md` T50-C 段 + `CHANGELOG.md` 现行段。
+
 ### 🆕 T49-A · 8 个 `NEW_COMPONENT` 批落地（147 → 155 类型 · +129 props · 1.14.0 本地重签）（2026-11-30 17:xx · CSA「8 项都按小诺建议来，进 A 阶段」+「重锚并逐项公示」· 本段为现行；下方 T47-A/R 及更早全部为史料，逐字不回改）
 
 - **令与阶段**：CSA 明示「**8 项都按小诺建议来，进 A 阶段**」→ C 阶段 8 个拍板点全部按建议执行（`1.14.0` / 全进 Controls / `route`·`exact` 保留为匹配字段 + `replace` 落 PLATFORM / SlideTransition 薄壳照做 / Rating 用 `Slider` 角色 / 8 类型纳入 Usage 域 / 8 项 PLATFORM 沿用 T38 三档 / 不搭车其余 11 项 `deferred`）。验收期 CSA 追加明示「**重锚并逐项公示**」，据此切新归档基线。**发布仍归 CSA**：本轮零 commit / push / tag / PyPI / 站点上线。
@@ -1050,7 +1062,7 @@ pyside-nova：面向 PySide6 的企业级 QML 组件库，QML 元素 Quasar 生�
 ## 快照指纹
 
 - 快照版本：unknown（2026-11-30）
-- 内容指纹：`f78476459c5e`
-- git HEAD：10d7568
-- 生成时间：2026-11-30 17:17（星期一）
+- 内容指纹：`f76b49c6163c`
+- git HEAD：baee263
+- 生成时间：2026-11-30 19:50（星期一）
 - 生成器：`scripts/gen_prompt.py`（PROMPT.md 勿手改，改快照后重新生成）

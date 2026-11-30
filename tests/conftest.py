@@ -87,6 +87,26 @@ def close_alive() -> None:
     ALIVE.clear()
 
 
+def pytest_collection_modifyitems(config, items):
+    """T50-C：按 `NOVA_SHARD="i/k"` 环境变量把用例切成 k 片、取第 i 片。
+
+    仅当显式设置时生效（全库分片调度器对重文件二次分片使用），默认零影响。
+    目的：把单进程累计 `QQmlComponent.create()` 压到 Qt 上游堆损坏阈值下
+    （探针：117 次稳、234 次必崩）。`test_a11y.py` / `test_smoke.py` 单文件
+    累计越阈，文件级分进程仍必崩，需再按用例切片。
+    """
+    spec = os.environ.get("NOVA_SHARD", "").strip()
+    if not spec:
+        return
+    try:
+        i, k = (int(x) for x in spec.split("/"))
+        if k < 1 or not 0 <= i < k:
+            return
+    except ValueError:
+        return
+    items[:] = items[i::k]
+
+
 def pytest_sessionfinish(session, exitstatus):
     """进程收尾：记录退出码；**跑过 QML 的会话不做任何 Qt 析构动作**。
 
