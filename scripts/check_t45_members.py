@@ -4,7 +4,8 @@
 """纯静态门禁（挂 ``check_all.py --tier dynamic``，static 恒 3/3 不动）。
 
 校验 T45 法源链闭环、逐项守恒与零悬空、口径校准、视图零节选、注入计划未执行、
-史料快照自洽，以及签名锚/冻结面 exact 对齐 T47 calibration 基线。
+史料快照自洽，以及签名锚/冻结面 exact 对齐现行归档基线
+（指针取自 governance_rules.json::ratchet_policy.baseline_body，T44/T47 基线降为史料）。
 
 T47-A additive 重签后现盘 d1/behavior/冻结面已前移：史料快照类校验锚定生成物
 自身记录（禁圆场），现行签名锚类校验对齐 T47 归档基线（calibration）。
@@ -55,6 +56,18 @@ def run_generator_check() -> bool:
     return r.returncode == 0
 
 
+def current_baseline() -> dict:
+    """现行归档基线（随 ``ratchet_policy.baseline_body`` 前移）。
+
+    T49 calibration（2026-11-30）：原实现硬编码 ``governance-baseline-t47.json``，
+    每次重签都会把本门禁判红——而门禁语义是「签名锚 / 冻结面 exact 锚 ≡ 现行基线」。
+    T44 / T47 基线降为史料不回改，指针由 governance_rules 单一维护。
+    """
+    gov = jread(ROOT / "parity" / "governance_rules.json")
+    rel = gov["ratchet_policy"]["baseline_body"].split("（")[0].strip()
+    return jread(ROOT / rel)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="T45 静态门禁")
     ap.add_argument("--quiet", action="store_true", help="只输出结论行")
@@ -75,7 +88,7 @@ def main(argv: list[str] | None = None) -> int:
     rules, doc = jread(RULES), jread(OUT)
     view = VIEW.read_text(encoding="utf-8")
     baseline = jread(BASELINE)
-    t47 = jread(ARCHIVE_T47)
+    cur_base = current_baseline()
     d1 = jread(D1)
     freeze_path, freeze = latest_freeze()
 
@@ -157,23 +170,22 @@ def main(argv: list[str] | None = None) -> int:
        and len(doc["resign_chain"]["handwritten_version_chain"]) > 0)
     ck("注入目标与 WIRABLE 一致", len(plan["wirable_targets"]) == s["wirable_additive"])
 
-    # ── 签名锚 / 冻结面 exact 对齐 T47 calibration（T44 基线仅留存史料）──
-    t47_sigs = t47["signatures"]
+    # ── 签名锚 / 冻结面 exact 对齐现行归档基线（T44 / T47 仅留存史料）──
     governance = jread(ROOT / "parity" / "governance_rules.json")
     anchor_map = {a["id"]: a["source"] for a in governance["signature_anchors"]}
     sig_ok = True
     for aid, rel in anchor_map.items():
         now = jread(ROOT / rel).get("signature", "")
-        if now != t47_sigs.get(aid):
+        if now != cur_base["signatures"].get(aid):
             sig_ok = False
-    ck("6 份生成物签名对齐 T47 calibration", sig_ok)
-    fz = t47["freeze"]
-    ck("冻结面 exact 锚对齐 T47 calibration",
+    ck("6 份生成物签名对齐现行基线", sig_ok)
+    fz = cur_base["freeze"]
+    ck("冻结面 exact 锚对齐现行基线",
        freeze["apiVersion"] == fz["version"] and len(freeze["types"]) == fz["types"]
        and freeze["fingerprint"] == fz["fingerprint"])
     ver = re.search(r'__version__\s*=\s*"([^"]+)"', ABOUT.read_text(encoding="utf-8")).group(1)
-    ck("包版本与 T47 冻结面一致", ver == freeze["apiVersion"])
-    ck("api/ 最高冻结面与 T47 锚一致",
+    ck("包版本与现行冻结面一致", ver == freeze["apiVersion"])
+    ck("api/ 最高冻结面与现行锚一致",
        freeze_path.name == "nova-api-" + freeze["apiVersion"] + ".json")
     ck("T43 scope_patch 保持 proposed_not_applied",
        d1.get("scope_patch_proposal", {}).get("status") == "proposed_not_applied")
@@ -210,7 +222,7 @@ def report(checks: list[tuple[str, bool, str]], quiet: bool) -> int:
     if not quiet:
         for n, _, _ in checks:
             print(f"  ✓ {n}")
-    print(f"[t45-gate] PASS · {passed}/{len(checks)} 项 · 史料快照自洽 + 签名锚对齐 T47 calibration（零 QML/零 api/零升版为 T45 时点史料事实）")
+    print(f"[t45-gate] PASS · {passed}/{len(checks)} 项 · 史料快照自洽 + 签名锚对齐现行归档基线（零 QML/零 api/零升版为 T45 时点史料事实）")
     return 0
 
 

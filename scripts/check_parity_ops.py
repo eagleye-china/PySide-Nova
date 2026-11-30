@@ -166,12 +166,15 @@ def evaluate() -> dict:
            breadth["sources"]["matrix_signature"] == matrix["signature"],
            "breadth 记录的矩阵签名与现盘不一致")
     record("breadth_matches_matrix_counts",
-           bs["expanded_member_items"] == ms["expanded_member_items"] == 1932
+           # T49 校准：1932 是 T31 时点展开项数，T49 新增 8 类型后合法前移至 2041。
+           #   本项语义是「breadth 与 matrix 逐项对齐」，故只做双源相等 + 与批次求和守恒交叉校验。
+           bs["expanded_member_items"] == ms["expanded_member_items"]
            and bs["member_gap_items"] == ms["by_state"]["GAP"]
            and bs["component_gap_entries"]
            == sum(1 for r in rows if r["reason_code"] == "NO_NOVA_COUNTERPART")
            and bs["unexpanded_member_items"] == ms["unexpanded_member_items"],
-           "156 / 1932 / GAP / 组件级缺口 / 未展开项与矩阵不一致（数值由矩阵现读，禁硬编码）")
+           f"156 / 展开项 {bs['expanded_member_items']} / GAP / 组件级缺口 / 未展开项与矩阵不一致"
+           f"（数值由矩阵现读，禁硬编码）")
     record("breadth_batch_sum_conserved",
            sum(b["member_gap_items"] for b in breadth["batches"]) == ms["by_state"]["GAP"]
            and sum(b["component_gap_entries"] for b in breadth["batches"])
@@ -199,12 +202,20 @@ def evaluate() -> dict:
     canon = json.dumps({"modules": freeze.get("modules"), "types": freeze.get("types")},
                        ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     actual_fp = hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
-    record("freeze_147_zero_drift",
-           len(freeze.get("types", {})) == 147
+    # T49 校准：类型数不再硬编码 147（每次 add minor 必然前移），改三方自洽 + governance 唯一锚
+    _gov = ROOT / "parity" / "governance_rules.json"
+    _anchor = json.loads(_gov.read_text(encoding="utf-8"))["frozen_anchors"] if _gov.is_file() else {}
+    n_types = len(freeze.get("types", {}))
+    record("freeze_types_zero_drift",
+           n_types == freeze.get("counts", {}).get("total")
+           == sum(freeze.get("counts", {}).get("modules", {}).values())
+           == _anchor.get("types")
            and freeze.get("fingerprint") == actual_fp
+           and _anchor.get("fingerprint") == actual_fp
            and freeze.get("baseline") == f"Quasar {pin['pinned_version']}",
-           f"冻结面 147 类型 / 内容指纹 / baseline 不自洽"
-           f"（记录 {freeze.get('fingerprint')} / 实算 {actual_fp}）")
+           f"冻结面类型数 / 内容指纹 / baseline / governance 锚不自洽"
+           f"（types={n_types} 锚={_anchor.get('types')}；"
+           f"记录 {freeze.get('fingerprint')} / 实算 {actual_fp} / 锚 {_anchor.get('fingerprint')}）")
 
     return {
         "status": "PASS" if not problems else "FAIL",

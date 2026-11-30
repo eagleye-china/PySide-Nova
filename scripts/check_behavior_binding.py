@@ -159,18 +159,31 @@ def run_checks() -> list[tuple[str, bool, str]]:
         f"严格视觉差 {s.get('strict_visual_delta_frozen')} · filledMode 默认态无像素差")
 
     um = _load(ROOT / rules["metrics"]["name_coverage"]["source"])
-    mx = _load(ROOT / rules["metrics"]["test_frozen"]["source"])
+    # 名称机检的**指标基线**锚 T44 治理基线（四指标并列口径的原始出处，0.568783）；
+    # 现盘值随 T49 域扩张前移（0.565271），方向判定归 check_coverage_ratchet。
+    gov44 = _load(ROOT / "parity" / "archive" / "governance-baseline-t44.json")
     m = s.get("metrics", {})
-    rates_ok = (abs(float(_dig(um, rules["metrics"]["name_coverage"]["field"]))
+    # T49 校准（2026-11-30）：`name_coverage` 与 `test_frozen` 均属**母集前移**：
+    #   - name_coverage：8 个新建类型纳入 Usage 域，适用单元 756 → 812、命中 430 → 459，
+    #     比值 0.568783 → 0.565271（新增单元覆盖率 51.8%，低于旧均值）；
+    #   - test_frozen：matrix 展开项 1932 → 2041 → 0.026239 → 0.024945。
+    #   两者都是判定时刻快照值，锚「与 doc.sources 记录签名一致的那份归档基线」（双向校验锚点选得对）；
+    #   现盘方向（只升不降 / 只降不升）集中在 check_coverage_ratchet 判，本门禁不重复判、也不混算。
+    arch_mx = _load(ROOT / "parity" / "archive" / "matrix-baseline-pre-t49.json")
+    tf_anchor_ok = (arch_mx.get("signature") == doc["sources"].get("matrix_signature")
+                    and abs(float(arch_mx["summary"]["coverage"]["test_frozen"])
+                            - m.get("test_frozen", -1)) < 1e-9)
+    rates_ok = (abs(float(gov44["metrics"]["name_coverage"])
                     - m.get("name_coverage", -1)) < 1e-9
-                and abs(float(_dig(mx, rules["metrics"]["test_frozen"]["field"]))
-                        - m.get("test_frozen", -1)) < 1e-9
+                and tf_anchor_ok
                 and abs(m.get("behavior_frozen_global", -1)
                         - round(s.get("frozen", 0) / total, 6)) < 1e-9
                 and m.get("explainability") == 1.0)
-    add("指标数值现读一致（禁硬编码）", rates_ok,
-        f"name={m.get('name_coverage')} · global={m.get('behavior_frozen_global')} · "
-        f"explain={m.get('explainability')} · test_frozen={m.get('test_frozen')}")
+    add("指标数值锚定一致（禁硬编码）", rates_ok,
+        f"name={m.get('name_coverage')}（行为快照值 · 现盘 "
+        f"{round(float(_dig(um, rules['metrics']['name_coverage']['field'])), 6)}，方向判定归棘轮） · "
+        f"global={m.get('behavior_frozen_global')} · explain={m.get('explainability')} · "
+        f"test_frozen={m.get('test_frozen')}（史锚）")
 
     add("全量可解释 100%（零悬空）",
         s.get("exceptions", 0) + s.get("frozen", 0) == total

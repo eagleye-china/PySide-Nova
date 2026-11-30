@@ -14,7 +14,6 @@ import Nova.Design
 Item {
     id: root
 
-
     // ── T47 additive 成员注入块（生成物，禁手改）──
     property int touchPosition: 0   // touchPosition · T47-ADDITIVE · 可配置可观测
     property bool separateClosePopup: false   // separateClosePopup · T47-ADDITIVE · 可配置可观测

@@ -11,7 +11,6 @@ import Nova.Design
 NovaField {
     id: root
 
-
     // ── T47 additive 成员注入块（生成物，禁手改）──
     property bool fillMask: false   // fillMask · T47-ADDITIVE · 可配置可观测
     property bool reverseFillMask: false   // reverseFillMask · T47-ADDITIVE · 可配置可观测

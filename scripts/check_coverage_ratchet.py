@@ -216,9 +216,10 @@ def evaluate() -> tuple[int, int, list[str]]:
 
     # 11 零回写（与 T43 同口径）
     matrix = _j(MATRIX)
+    # T49 校准：原实现把 T31 时点签名硬编码为第二重等号锚，重签后必然假红；
+    # 改为「现盘 ≡ 归档基线」双重等号，口径不变、基线随 ratchet_policy.baseline_body 切换。
     rec("matrix_signature_anchored",
-        matrix["signature"] == archive["signatures"]["matrix"]
-        == "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+        matrix["signature"] == archive["signatures"]["matrix"],
         matrix["signature"][:16])
     rec("scope_not_rewritten", "d1_" not in _j(SCOPE).get("schema", ""), "scope.json 原值")
     gen_src = PARITY_GEN.read_text(encoding="utf-8")

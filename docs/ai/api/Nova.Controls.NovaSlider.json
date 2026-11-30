@@ -5,12 +5,84 @@
  "description": "NovaSlider 滑杆：拖拽/键盘取值、step 量化、snap 刻点、markers、label 气泡、垂直模式 对标 Quasar QSlider（use-slider 33 props；Nova 收口 26 项，img 类留痕见 PARITY） 契约统一：label（气泡沫）/ hint / error / readonly / disable",
  "properties": [
   {
+   "name": "trackImg",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "trackImg · T47-ADDITIVE · 可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "innerTrackColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": \"transparent\"",
+   "doc": "innerTrackColor · T47-ADDITIVE · 可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "innerTrackImg",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "innerTrackImg · T47-ADDITIVE · 可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "selectionImg",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "selectionImg · T47-ADDITIVE · 可配置可观测",
+   "line": 17
+  },
+  {
+   "name": "labelTextColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": \"transparent\"",
+   "doc": "labelTextColor · T47-ADDITIVE · 可配置可观测",
+   "line": 18
+  },
+  {
+   "name": "switchLabelSide",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "switchLabelSide · T47-ADDITIVE · 可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "switchMarkerLabelsSide",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "switchMarkerLabelsSide · T47-ADDITIVE · 可配置可观测",
+   "line": 20
+  },
+  {
+   "name": "thumbPath",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "thumbPath · T47-ADDITIVE · 可配置可观测",
+   "line": 21
+  },
+  {
+   "name": "t47CapsNovaSlider",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 23
+  },
+  {
    "name": "lazy",
    "type": "bool",
    "readonly": false,
    "default": ": false",
    "doc": "Lazy input · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 14
+   "line": 36
   },
   {
    "name": "t38CapsNovaSlider",
@@ -18,7 +90,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 16
+   "line": 38
   },
   {
    "name": "a11yLabel",
@@ -26,7 +98,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 21
+   "line": 44
   },
   {
    "name": "modelValue",
@@ -34,7 +106,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 31
+   "line": 54
   },
   {
    "name": "min",
@@ -42,7 +114,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 32
+   "line": 55
   },
   {
    "name": "max",
@@ -50,7 +122,7 @@
    "readonly": false,
    "default": ": 100",
    "doc": null,
-   "line": 33
+   "line": 56
   },
   {
    "name": "innerMin",
@@ -58,7 +130,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "对标 inner-min",
-   "line": 34
+   "line": 57
   },
   {
    "name": "innerMax",
@@ -66,7 +138,7 @@
    "readonly": false,
    "default": ": 100",
    "doc": "对标 inner-max",
-   "line": 35
+   "line": 58
   },
   {
    "name": "step",
@@ -74,7 +146,7 @@
    "readonly": false,
    "default": ": 1",
    "doc": null,
-   "line": 36
+   "line": 59
   },
   {
    "name": "snap",
@@ -82,7 +154,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 snap（刻点吸附显示）",
-   "line": 37
+   "line": 60
   },
   {
    "name": "reverse",
@@ -90,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 38
+   "line": 61
   },
   {
    "name": "vertical",
@@ -98,7 +170,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 39
+   "line": 62
   },
   {
    "name": "tint",
@@ -106,7 +178,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 color",
-   "line": 42
+   "line": 65
   },
   {
    "name": "trackColor",
@@ -114,7 +186,7 @@
    "readonly": false,
    "default": ": NovaTheme.outline",
    "doc": null,
-   "line": 43
+   "line": 66
   },
   {
    "name": "selectionColor",
@@ -122,7 +194,7 @@
    "readonly": false,
    "default": ": tint",
    "doc": "对标 selection-color",
-   "line": 44
+   "line": 67
   },
   {
    "name": "thumbColor",
@@ -130,7 +202,7 @@
    "readonly": false,
    "default": ": tint",
    "doc": "对标 thumb-color",
-   "line": 45
+   "line": 68
   },
   {
    "name": "trackSize",
@@ -138,7 +210,7 @@
    "readonly": false,
    "default": ": dense ? 2 : 4",
    "doc": "对标 track-size",
-   "line": 46
+   "line": 69
   },
   {
    "name": "thumbSize",
@@ -146,7 +218,7 @@
    "readonly": false,
    "default": ": dense ? 14 : 20",
    "doc": "对标 thumb-size",
-   "line": 47
+   "line": 70
   },
   {
    "name": "_dim",
@@ -154,7 +226,7 @@
    "readonly": true,
    "default": ": Math.min(root.width, root.height)",
    "doc": null,
-   "line": 49
+   "line": 72
   },
   {
    "name": "_thumbSize",
@@ -162,7 +234,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.thumbSize, root._dim))",
    "doc": null,
-   "line": 50
+   "line": 73
   },
   {
    "name": "_trackSize",
@@ -170,7 +242,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.trackSize, root._dim))",
    "doc": null,
-   "line": 51
+   "line": 74
   },
   {
    "name": "dense",
@@ -178,7 +250,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 52
+   "line": 75
   },
   {
    "name": "dark",
@@ -186,7 +258,7 @@
    "readonly": false,
    "default": ": NovaTheme.isDark",
    "doc": null,
-   "line": 53
+   "line": 76
   },
   {
    "name": "label",
@@ -194,7 +266,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "拖拽/键盘时显示气泡",
-   "line": 56
+   "line": 79
   },
   {
    "name": "labelAlways",
@@ -202,7 +274,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 57
+   "line": 80
   },
   {
    "name": "labelValue",
@@ -210,7 +282,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "自定义气泡文案",
-   "line": 58
+   "line": 81
   },
   {
    "name": "markers",
@@ -218,7 +290,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true=每 step 一个刻点；数字=间隔",
-   "line": 61
+   "line": 84
   },
   {
    "name": "markerLabels",
@@ -226,7 +298,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "true=数值标签；数组=自定义标签",
-   "line": 62
+   "line": 85
   },
   {
    "name": "disable",
@@ -234,7 +306,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 65
+   "line": 88
   },
   {
    "name": "readonly",
@@ -242,7 +314,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 66
+   "line": 89
   },
   {
    "name": "activeTab",
@@ -250,7 +322,7 @@
    "readonly": false,
    "default": ": !disable",
    "doc": null,
-   "line": 67
+   "line": 90
   },
   {
    "name": "hint",
@@ -258,7 +330,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 68
+   "line": 91
   },
   {
    "name": "error",
@@ -266,7 +338,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 69
+   "line": 92
   },
   {
    "name": "errorMessage",
@@ -274,7 +346,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 70
+   "line": 93
   },
   {
    "name": "hasError",
@@ -282,7 +354,7 @@
    "readonly": true,
    "default": ": error || errorMessage !== \"\"",
    "doc": null,
-   "line": 72
+   "line": 95
   },
   {
    "name": "_focused",
@@ -290,7 +362,7 @@
    "readonly": true,
    "default": ": dragArea.drag.active || keyboardFocus",
    "doc": null,
-   "line": 73
+   "line": 96
   },
   {
    "name": "_lo",
@@ -298,7 +370,7 @@
    "readonly": true,
    "default": ": Math.max(min, innerMin)",
    "doc": null,
-   "line": 79
+   "line": 102
   },
   {
    "name": "_hi",
@@ -306,7 +378,7 @@
    "readonly": true,
    "default": ": Math.min(max, innerMax)",
    "doc": null,
-   "line": 80
+   "line": 103
   },
   {
    "name": "_pct",
@@ -314,7 +386,7 @@
    "readonly": true,
    "default": ": (Number(modelValue) - _lo) / Math.max(_hi - _lo, 1e-9)",
    "doc": null,
-   "line": 81
+   "line": 104
   },
   {
    "name": "_labelText",
@@ -322,7 +394,7 @@
    "readonly": true,
    "default": ": labelValue !== \"\" ? labelValue : String(modelValue)",
    "doc": null,
-   "line": 82
+   "line": 105
   },
   {
    "name": "keyboardFocus",
@@ -330,7 +402,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 83
+   "line": 106
   },
   {
    "name": "updatingFromDrag",
@@ -338,7 +410,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 119
+   "line": 142
   },
   {
    "name": "_trackLen",
@@ -346,7 +418,7 @@
    "readonly": true,
    "default": ": (vertical ? height : width) - _thumbSize",
    "doc": null,
-   "line": 127
+   "line": 150
   },
   {
    "name": "_thumbPos",
@@ -354,7 +426,7 @@
    "readonly": true,
    "default": ": _thumbSize / 2 + (reverse ? 1 - Math.max(0, Math.min(1, _pct)) : Math.max(0, Math.min(1, _pct))) * _trackLen",
    "doc": null,
-   "line": 128
+   "line": 151
   },
   {
    "name": "_selLen",
@@ -362,7 +434,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(1, _pct)) * _trackLen",
    "doc": null,
-   "line": 129
+   "line": 152
   },
   {
    "name": "_markerCount",
@@ -370,7 +442,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 158
+   "line": 181
   },
   {
    "name": "_markerEvery",
@@ -378,7 +450,7 @@
    "readonly": true,
    "default": ": typeof markers === \"number\" && markers > 1",
    "doc": null,
-   "line": 163
+   "line": 186
   },
   {
    "name": "t",
@@ -386,7 +458,7 @@
    "readonly": true,
    "default": ": root.reverse ? 1 - index / (root._markerCount - 1)",
    "doc": null,
-   "line": 169
+   "line": 192
   },
   {
    "name": "t",
@@ -394,7 +466,7 @@
    "readonly": true,
    "default": ": root.reverse ? 1 - index / (root._markerCount - 1)",
    "doc": null,
-   "line": 189
+   "line": 212
   },
   {
    "name": "txt",
@@ -402,7 +474,7 @@
    "readonly": true,
    "default": ": Array.isArray(root.markerLabels)",
    "doc": null,
-   "line": 191
+   "line": 214
   }
  ],
  "signals": [

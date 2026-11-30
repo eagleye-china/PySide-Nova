@@ -5,15 +5,15 @@
  "description": "NovaField 表单容器壳：浮动 label + hint/error/counter 底行 + 样式四型 + 校验引擎 对标 Quasar QField（use-field 29 props + use-validate 7 props）+ NovaInput/NovaSelect 共用壳 契约统一（二期 Sprint A）：label / hint / error / readonly / disable / clearable / rules 命名红线：基调色 tint（对应 QField 的 color）；QML 无 `for` 保留字 → 辅助名用 name",
  "properties": [
   {
-   "name": "forceDark",
-   "type": "string",
+   "name": "itemAligned",
+   "type": "bool",
    "readonly": false,
-   "default": ": \"\"",
-   "doc": "Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "default": ": false",
+   "doc": "itemAligned · T47-ADDITIVE · 可配置可观测",
    "line": 13
   },
   {
-   "name": "t38CapsNovaField",
+   "name": "t47CapsNovaField",
    "type": "var",
    "readonly": true,
    "default": ": ({",
@@ -21,12 +21,28 @@
    "line": 15
   },
   {
+   "name": "forceDark",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 21
+  },
+  {
+   "name": "t38CapsNovaField",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 23
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": "可读名覆盖（aria-label 等价）",
-   "line": 20
+   "line": 29
   },
   {
    "name": "label",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 28
+   "line": 37
   },
   {
    "name": "stackLabel",
@@ -42,7 +58,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "label 恒浮起（对标 stack-label）",
-   "line": 29
+   "line": 38
   },
   {
    "name": "hint",
@@ -50,7 +66,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 30
+   "line": 39
   },
   {
    "name": "hideHint",
@@ -58,7 +74,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 31
+   "line": 40
   },
   {
    "name": "prefix",
@@ -66,7 +82,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 32
+   "line": 41
   },
   {
    "name": "suffix",
@@ -74,7 +90,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 33
+   "line": 42
   },
   {
    "name": "counter",
@@ -82,7 +98,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "是否显示计数（对标 counter）",
-   "line": 34
+   "line": 43
   },
   {
    "name": "counterText",
@@ -90,7 +106,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "计数内容（子类绑定，如 \"12/40\"）",
-   "line": 35
+   "line": 44
   },
   {
    "name": "labelSlot",
@@ -98,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 label-slot（自定义 label 由默认槽承接）",
-   "line": 36
+   "line": 45
   },
   {
    "name": "tint",
@@ -106,7 +122,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "基调色（对标 color）",
-   "line": 39
+   "line": 48
   },
   {
    "name": "bgColor",
@@ -114,7 +130,7 @@
    "readonly": false,
    "default": ": NovaTheme.surfaceAlt",
    "doc": "对标 bg-color",
-   "line": 40
+   "line": 49
   },
   {
    "name": "labelColor",
@@ -122,7 +138,7 @@
    "readonly": false,
    "default": ": NovaTheme.textMuted",
    "doc": "对标 label-color",
-   "line": 41
+   "line": 50
   },
   {
    "name": "loading",
@@ -130,7 +146,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 42
+   "line": 51
   },
   {
    "name": "filled",
@@ -138,7 +154,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 44
+   "line": 53
   },
   {
    "name": "outlined",
@@ -146,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 45
+   "line": 54
   },
   {
    "name": "standout",
@@ -154,7 +170,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 46
+   "line": 55
   },
   {
    "name": "borderless",
@@ -162,7 +178,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 47
+   "line": 56
   },
   {
    "name": "rounded",
@@ -170,7 +186,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 48
+   "line": 57
   },
   {
    "name": "square",
@@ -178,7 +194,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 49
+   "line": 58
   },
   {
    "name": "dense",
@@ -186,7 +202,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 50
+   "line": 59
   },
   {
    "name": "hideBottomSpace",
@@ -194,7 +210,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 hide-bottom-space",
-   "line": 51
+   "line": 60
   },
   {
    "name": "bottomSlots",
@@ -202,7 +218,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 bottom-slots（预留下行锚点）",
-   "line": 52
+   "line": 61
   },
   {
    "name": "disable",
@@ -210,7 +226,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 55
+   "line": 64
   },
   {
    "name": "readonly",
@@ -218,7 +234,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 56
+   "line": 65
   },
   {
    "name": "autofocus",
@@ -226,7 +242,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 57
+   "line": 66
   },
   {
    "name": "name",
@@ -234,7 +250,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "对标 for（QML 保留字改名）",
-   "line": 58
+   "line": 67
   },
   {
    "name": "clearable",
@@ -242,7 +258,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 59
+   "line": 68
   },
   {
    "name": "clearIcon",
@@ -250,7 +266,7 @@
    "readonly": false,
    "default": ": \"mdi:close-circle\"",
    "doc": null,
-   "line": 60
+   "line": 69
   },
   {
    "name": "value",
@@ -258,7 +274,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 62
+   "line": 71
   },
   {
    "name": "controlFocused",
@@ -266,7 +282,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 63
+   "line": 72
   },
   {
    "name": "customControlH",
@@ -274,7 +290,7 @@
    "readonly": false,
    "default": ": -1",
    "doc": null,
-   "line": 65
+   "line": 74
   },
   {
    "name": "error",
@@ -282,7 +298,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "外部强置错误态",
-   "line": 68
+   "line": 77
   },
   {
    "name": "errorMessage",
@@ -290,7 +306,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 69
+   "line": 78
   },
   {
    "name": "noErrorIcon",
@@ -298,7 +314,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 70
+   "line": 79
   },
   {
    "name": "rules",
@@ -306,7 +322,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "fn(v)->true|msg 或内置字符串规则",
-   "line": 71
+   "line": 80
   },
   {
    "name": "reactiveRules",
@@ -314,7 +330,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Nova 增强：rules 变化即重校验",
-   "line": 72
+   "line": 81
   },
   {
    "name": "lazyRules",
@@ -322,7 +338,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true = 首次失焦后才启用实时校验",
-   "line": 73
+   "line": 82
   },
   {
    "name": "hasError",
@@ -330,7 +346,7 @@
    "readonly": true,
    "default": ": error || _ruleError",
    "doc": null,
-   "line": 75
+   "line": 84
   },
   {
    "name": "effectiveError",
@@ -338,7 +354,7 @@
    "readonly": true,
    "default": ": errorMessage !== \"\" ? errorMessage : _ruleMessage",
    "doc": null,
-   "line": 76
+   "line": 85
   },
   {
    "name": "focused",
@@ -346,7 +362,7 @@
    "readonly": true,
    "default": ": controlFocused",
    "doc": null,
-   "line": 77
+   "line": 86
   },
   {
    "name": "_controlH",
@@ -354,7 +370,7 @@
    "readonly": true,
    "default": ": customControlH > 0 ? customControlH : (dense ? 28 : 40)",
    "doc": null,
-   "line": 83
+   "line": 92
   },
   {
    "name": "_labelH",
@@ -362,7 +378,7 @@
    "readonly": true,
    "default": ": 18",
    "doc": null,
-   "line": 84
+   "line": 93
   },
   {
    "name": "_bottomH",
@@ -370,7 +386,7 @@
    "readonly": true,
    "default": ": 18",
    "doc": null,
-   "line": 85
+   "line": 94
   },
   {
    "name": "_style",
@@ -378,7 +394,7 @@
    "readonly": true,
    "default": ": outlined ? \"outlined\"",
    "doc": null,
-   "line": 86
+   "line": 95
   },
   {
    "name": "_hasValue",
@@ -386,7 +402,7 @@
    "readonly": true,
    "default": ": value !== null && value !== undefined && value !== \"\"",
    "doc": null,
-   "line": 89
+   "line": 98
   },
   {
    "name": "_floated",
@@ -394,7 +410,7 @@
    "readonly": true,
    "default": ": stackLabel || controlFocused || _hasValue || label === \"\"",
    "doc": null,
-   "line": 90
+   "line": 99
   },
   {
    "name": "_showBottom",
@@ -402,7 +418,7 @@
    "readonly": true,
    "default": ": !hideBottomSpace &&",
    "doc": null,
-   "line": 91
+   "line": 100
   },
   {
    "name": "_ruleError",
@@ -410,7 +426,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 98
+   "line": 107
   },
   {
    "name": "_ruleMessage",
@@ -418,7 +434,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 99
+   "line": 108
   },
   {
    "name": "_wasValidated",
@@ -426,7 +442,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "lazyRules 下是否已\"激活\"校验",
-   "line": 100
+   "line": 109
   },
   {
    "name": "_isBoxed",
@@ -434,7 +450,7 @@
    "readonly": true,
    "default": ": _style === \"outlined\" || _style === \"filled\" || _style === \"standout\"",
    "doc": null,
-   "line": 177
+   "line": 186
   },
   {
    "name": "_bodyRadius",
@@ -442,7 +458,7 @@
    "readonly": true,
    "default": ": square ? 0 : (rounded ? _controlH / 2 : NovaTheme.radiusM)",
    "doc": null,
-   "line": 178
+   "line": 187
   },
   {
    "name": "_border",
@@ -450,7 +466,7 @@
    "readonly": true,
    "default": ": hasError ? NovaTheme.negative",
    "doc": null,
-   "line": 181
+   "line": 190
   },
   {
    "name": "_bodyColor",
@@ -458,7 +474,7 @@
    "readonly": true,
    "default": ": _style === \"filled\" || _style === \"standout\"",
    "doc": null,
-   "line": 184
+   "line": 193
   }
  ],
  "signals": [

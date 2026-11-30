@@ -1,9 +1,9 @@
 {
   "schema": "nova-usage-parity-matrix/1",
   "pinned_version": "2.35.5",
-  "api_freeze": "nova-api-1.12.0.json",
+  "api_freeze": "nova-api-1.14.0.json",
   "usage_manifest_signature": "d32d76b2d9577427977e2700b06a38d7094ba6bf771a3c1c7c4c929c7d74fb3c",
-  "matrix_signature": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+  "matrix_signature": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
   "rules_signature": "ba718103fde769628ccd32e207064aea3022b0c01582b797f2ce29655c2081ed",
   "honesty_boundary": [
     "COVERED 仅表示「Nova 对应类型存在名称可机检命中该用法语义的能力属性」，不等于示例逐像素复刻；",
@@ -14,16 +14,16 @@
   ],
   "summary": {
     "quasar_items": 156,
-    "items_with_nova": 103,
-    "items_no_counterpart": 53,
+    "items_with_nova": 111,
+    "items_no_counterpart": 45,
     "usage_units": 941,
     "example_total": 1337,
     "by_state": {
-      "COVERED": 430,
-      "REVIEW": 326,
-      "NO_COUNTERPART": 185
+      "COVERED": 459,
+      "REVIEW": 353,
+      "NO_COUNTERPART": 129
     },
-    "coverage_of_applicable": 0.568783,
+    "coverage_of_applicable": 0.565271,
     "note": "COVERED=名称可机检命中，非像素级复刻；REVIEW=有类型需人工核验；NO_COUNTERPART=无Nova类型。零虚报。"
   },
   "entries": [
@@ -1494,7 +1494,8 @@
           "example_count": 2,
           "state": "COVERED",
           "matched_caps": [
-            "loading"
+            "loading",
+            "percentage"
           ]
         },
         {
@@ -1504,7 +1505,8 @@
           "example_count": 1,
           "state": "COVERED",
           "matched_caps": [
-            "pressed"
+            "pressed",
+            "ripple"
           ]
         },
         {
@@ -1928,7 +1930,8 @@
           "example_count": 1,
           "state": "COVERED",
           "matched_caps": [
-            "control"
+            "control",
+            "type"
           ]
         },
         {
@@ -4435,7 +4438,8 @@
           "example_count": 1,
           "state": "COVERED",
           "matched_caps": [
-            "mask"
+            "mask",
+            "tokens"
           ]
         },
         {
@@ -4732,13 +4736,13 @@
       "upstream": "QKnob.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "unit_count": 8,
       "example_total": 8,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 8
+        "COVERED": 6,
+        "REVIEW": 2,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -4746,7 +4750,7 @@
           "title": "Basic",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -4754,55 +4758,72 @@
           "title": "Show value",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "show",
+            "value"
+          ]
         },
         {
           "id": "min-and-max",
           "title": "Min and max",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "max",
+            "min"
+          ]
         },
         {
           "id": "inner-min-max",
           "title": "Inner min/max",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "inner",
+            "max",
+            "min"
+          ]
         },
         {
           "id": "custom-step",
           "title": "Custom step",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "step"
+          ]
         },
         {
           "id": "offset-angle",
           "title": "Offset angle",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "angle"
+          ]
         },
         {
           "id": "disable-and-readonly",
           "title": "Disable and readonly",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "disable",
+            "readonly"
+          ]
         },
         {
           "id": "native-form-submit",
           "title": "Native form submit",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -4849,13 +4870,13 @@
       "upstream": "QLinearProgress.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "unit_count": 6,
       "example_total": 10,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 6
+        "COVERED": 3,
+        "REVIEW": 3,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -4863,7 +4884,7 @@
           "title": "Determined state",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -4871,15 +4892,17 @@
           "title": "Indeterminate state",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "indeterminate"
+          ]
         },
         {
           "id": "reversed",
           "title": "Reversed",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -4887,7 +4910,7 @@
           "title": "Style",
           "group": "Usage",
           "example_count": 4,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -4895,16 +4918,21 @@
           "title": "Buffer",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "buffer"
+          ]
         },
         {
           "id": "with-a-label",
           "title": "With a label",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "a11ylabel",
+            "label"
+          ]
         }
       ]
     },
@@ -5051,7 +5079,8 @@
           "state": "COVERED",
           "matched_caps": [
             "context",
-            "menu"
+            "menu",
+            "popup"
           ]
         },
         {
@@ -5424,13 +5453,13 @@
       "upstream": "QPageScroller.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/layout/page-scroller",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageScroller",
       "unit_count": 3,
       "example_total": 3,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 3
+        "COVERED": 2,
+        "REVIEW": 1,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -5438,7 +5467,7 @@
           "title": "Basic",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -5446,16 +5475,20 @@
           "title": "Expanded",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "expand"
+          ]
         },
         {
           "id": "reverse",
           "title": "Reverse",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "reverse"
+          ]
         }
       ]
     },
@@ -5463,13 +5496,13 @@
       "upstream": "QPageSticky.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/layout/page-sticky",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageSticky",
       "unit_count": 2,
       "example_total": 2,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 2
+        "COVERED": 1,
+        "REVIEW": 1,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -5477,7 +5510,7 @@
           "title": "Basic",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -5485,8 +5518,10 @@
           "title": "Expanded",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "expand"
+          ]
         }
       ]
     },
@@ -6155,13 +6190,13 @@
       "upstream": "QRating.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "unit_count": 10,
       "example_total": 12,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 10
+        "COVERED": 7,
+        "REVIEW": 3,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -6169,7 +6204,7 @@
           "title": "Basic",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6177,31 +6212,38 @@
           "title": "Accessibility v2.25+",
           "group": "Usage",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "a11ylabel"
+          ]
         },
         {
           "id": "icons",
           "title": "Icons",
           "group": "Usage",
           "example_count": 3,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "icon"
+          ]
         },
         {
           "id": "colors",
           "title": "Colors",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "color",
+            "tint"
+          ]
         },
         {
           "id": "floating-number",
           "title": "Floating number",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6209,39 +6251,49 @@
           "title": "No dimming",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "dimming",
+            "no"
+          ]
         },
         {
           "id": "tooltips",
           "title": "Tooltips",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "tip"
+          ]
         },
         {
           "id": "sizes",
           "title": "Sizes",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "size"
+          ]
         },
         {
           "id": "readonly-and-disable",
           "title": "Readonly and disable",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "disable",
+            "readonly"
+          ]
         },
         {
           "id": "native-form-submit",
           "title": "Native form submit",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -6329,13 +6381,13 @@
       "upstream": "QRouteTab.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "unit_count": 16,
       "example_total": 13,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 16
+        "COVERED": 4,
+        "REVIEW": 12,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -6343,7 +6395,7 @@
           "title": "Basic",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6351,15 +6403,17 @@
           "title": "Accessibility v2.25+",
           "group": "Usage",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "a11ylabel"
+          ]
         },
         {
           "id": "outside-inside-and-visible-on-mobile-arrows",
           "title": "Outside, inside and visible on mobile arrows",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6367,7 +6421,7 @@
           "title": "Vertical",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6375,7 +6429,7 @@
           "title": "Dense",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6383,7 +6437,7 @@
           "title": "Individual colors",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6391,15 +6445,17 @@
           "title": "Ripple",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "ripple"
+          ]
         },
         {
           "id": "custom-indicator",
           "title": "Custom indicator",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6407,15 +6463,18 @@
           "title": "Tab notifications",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "alert",
+            "tab"
+          ]
         },
         {
           "id": "alignment",
           "title": "Alignment",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6423,7 +6482,7 @@
           "title": "With dropdown",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6431,7 +6490,7 @@
           "title": "On QToolbar",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6439,7 +6498,7 @@
           "title": "Dynamic update",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6447,7 +6506,7 @@
           "title": "Along with QTabsPanel",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -6455,15 +6514,17 @@
           "title": "Matching QRouteTab to current route",
           "group": "Connecting to Vue Router",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "route"
+          ]
         },
         {
           "id": "handling-custom-navigation",
           "title": "Handling custom navigation",
           "group": "Connecting to Vue Router",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -6648,6 +6709,7 @@
           "example_count": 1,
           "state": "COVERED",
           "matched_caps": [
+            "menu",
             "popup"
           ]
         },
@@ -6717,6 +6779,7 @@
           "example_count": 3,
           "state": "COVERED",
           "matched_caps": [
+            "menu",
             "popup"
           ]
         },
@@ -6749,7 +6812,10 @@
           "example_count": 1,
           "state": "COVERED",
           "matched_caps": [
-            "disable"
+            "disable",
+            "selected",
+            "selection",
+            "tab"
           ]
         },
         {
@@ -6802,6 +6868,7 @@
           "state": "COVERED",
           "matched_caps": [
             "filter",
+            "menu",
             "popup"
           ]
         },
@@ -6950,13 +7017,13 @@
       "upstream": "QSlideTransition.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/slide-transition",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSlideTransition",
       "unit_count": 1,
       "example_total": 1,
       "by_state": {
         "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 1
+        "REVIEW": 1,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -6964,7 +7031,7 @@
           "title": "Usage",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -7030,7 +7097,8 @@
           "state": "COVERED",
           "matched_caps": [
             "a11ylabel",
-            "label"
+            "label",
+            "text"
           ]
         },
         {
@@ -7053,7 +7121,8 @@
             "a11ylabel",
             "label",
             "labels",
-            "marker"
+            "marker",
+            "text"
           ]
         },
         {
@@ -7689,13 +7758,13 @@
       "upstream": "QSplitter.json",
       "upstream_type": "component",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "unit_count": 10,
       "example_total": 10,
       "by_state": {
-        "COVERED": 0,
-        "REVIEW": 0,
-        "NO_COUNTERPART": 10
+        "COVERED": 6,
+        "REVIEW": 4,
+        "NO_COUNTERPART": 0
       },
       "units": [
         {
@@ -7703,7 +7772,7 @@
           "title": "Basic",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -7711,55 +7780,69 @@
           "title": "Horizontal",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "horizontal"
+          ]
         },
         {
           "id": "custom-dragging-limits",
           "title": "Custom dragging limits",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "limits"
+          ]
         },
         {
           "id": "model-units",
           "title": "Model units",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "model"
+          ]
         },
         {
           "id": "reverse-model",
           "title": "Reverse model",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "model",
+            "reverse"
+          ]
         },
         {
           "id": "adding-content-to-separator",
           "title": "Adding content to separator",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "content",
+            "separator"
+          ]
         },
         {
           "id": "dark-design",
           "title": "Dark design",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
-          "matched_caps": []
+          "state": "COVERED",
+          "matched_caps": [
+            "dark"
+          ]
         },
         {
           "id": "embedded",
           "title": "Embedded",
           "group": "Usage",
           "example_count": 1,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -7767,7 +7850,7 @@
           "title": "Fun examples",
           "group": "Usage",
           "example_count": 2,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         },
         {
@@ -7775,7 +7858,7 @@
           "title": "Keyboard navigation",
           "group": "Accessibility v2.25+",
           "example_count": 0,
-          "state": "NO_COUNTERPART",
+          "state": "REVIEW",
           "matched_caps": []
         }
       ]
@@ -11041,6 +11124,6 @@
       ]
     }
   ],
-  "generated_at": "2026-11-30T02:10:34+08:00",
-  "signature": "a54d2e83ec731b798d671fdc1fb974facd8b04833cc73ebda634d1df3a2be432"
+  "generated_at": "2026-11-30T17:01:47+08:00",
+  "signature": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b"
 }

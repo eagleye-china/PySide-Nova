@@ -1,6 +1,6 @@
 {
   "schema": "nova-t47-inject-plan/1",
-  "rules_sha": "4ae6a4cade74f575",
+  "rules_sha": "0566b922672fc0db",
   "sources": {
     "t45_sha": "3939cd2c036b8e5f",
     "t46_sha": "b8e0de5326f9a213",
@@ -18,19 +18,24 @@
   },
   "summary": {
     "t45_needs_design": 51,
-    "t45_injected": 50,
-    "t45_skipped": 1,
+    "t45_injected": 49,
+    "t45_skipped": 2,
     "variant_targets": 15,
     "variants_injected": 15,
     "variant_orphan": 0,
     "deferred_new_types": 19,
-    "total_additive": 65
+    "total_additive": 64
   },
   "skipped": [
     {
       "nova": "Nova.Controls.NovaInput",
       "name": "itemAligned",
       "reason": "继承撞名跳过：由 Nova.Controls.NovaField 继承"
+    },
+    {
+      "nova": "Nova.Controls.NovaTable",
+      "name": "selection",
+      "reason": "变更信号撞名跳过：NovaTable.qml::signal selectionChanged(var info) 已占用 selectionChanged"
     }
   ],
   "variant_orphan": [],
@@ -525,16 +530,9 @@
           "default": "\"\"",
           "upstream": "QTable.json",
           "facet": "props"
-        },
-        {
-          "name": "selection",
-          "type": "string",
-          "default": "\"\"",
-          "upstream": "QTable.json",
-          "facet": "props"
         }
       ],
-      "count": 5
+      "count": 4
     }
   },
   "honesty_boundary": [
@@ -546,6 +544,6 @@
     "史料不圆场：T41~T46 段、提案 §9~§13、章程 §7 原文、T44/T45/T46 归档基线逐字保留；只追加现行映射注记。",
     "退场不留残影：临时探针 / 对照副本清理；回滚用 .workbuddy/archive/T47-qml-pre-inject/。"
   ],
-  "generated_at": "2026-11-30T13:52:39+08:00",
-  "signature": "a3d0c03e7e0d5aa30eab8d25f9068cc7055764aa1972a2c5406766141befea46"
+  "generated_at": "2026-11-30T16:56:39+08:00",
+  "signature": "18dc93903e5ea85e8384156eff51b1d057b081433d36677bbe18eb065163f39e"
 }

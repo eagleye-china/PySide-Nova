@@ -136,6 +136,15 @@ CONTROLS: dict[str, tuple[str, str, str]] = {
     "NovaCardSection":    (DECORATIVE, "-", "卡片分区"),
     "NovaCardActions":    (DECORATIVE, "-", "卡片动作区"),
     "NovaResizeObserver": (DECORATIVE, "-", "尺寸观察行为"),
+    # ── T49 · 8 个 NEW_COMPONENT 批（1.14.0）──────────────────────
+    "NovaKnob":           (INTERACTIVE, "Dial", "a11yLabel → name"),
+    "NovaLinearProgress": (SEMANTIC, "ProgressBar", "a11yLabel（i18n 后默认「加载中」）"),
+    "NovaPageScroller":   (INTERACTIVE, "Button", "a11yLabel → i18n「回到顶部/回到底部」"),
+    "NovaPageSticky":     (DECORATIVE, "-", "纯定位容器，语义由内部内容自担"),
+    "NovaRating":         (INTERACTIVE, "Slider", "a11yLabel → name（Qt 无 Rating 角色，按单值可调取 Slider）"),
+    "NovaRouteTab":       (INTERACTIVE, "PageTab", "a11yLabel → label"),
+    "NovaSlideTransition": (DECORATIVE, "-", "过渡容器"),
+    "NovaSplitter":       (INTERACTIVE, "Splitter", "a11yLabel（分离条另挂 separatorAriaLabel）"),
 }
 
 # 组合组件专属模块（宪法 0.4.0）：15 项组合根容器（去 Shell 后缀 + NovaChat）

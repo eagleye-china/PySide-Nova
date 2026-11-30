@@ -73,6 +73,15 @@
     ]
   },
 
+  "change_signal_collision_skip": {
+    "reason": "QML 中 `property T x` 会自动生成 `xChanged` 变更信号；若同文件已显式声明 `signal xChanged(...)`，再注入同名属性即造成 QQmlComponent 报 Duplicate signal name / invalid override，**整个类型无法加载**。该缺陷 qmllint 不报（静态检查盲区），只在真机构建时暴露——本机制为 T49-A 验收时发现的 T49-F1 缺陷补的生成器级防线，禁再以手改 QML 绕过。",
+    "entries": [
+      {"nova": "Nova.Controls.NovaTable", "name": "selection",
+       "collides_with": "NovaTable.qml::signal selectionChanged(var info)",
+       "basis": "Quasar QTable 的 `selection` 能力位在 Nova 由两条既有公共面覆盖：属性 `selectionMode`（''|none|single|multiple，语义完全等价）+ 输出信号 `selectionChanged(var info)`；且 parity/scope.json 已登记 upstream `selection` → nova `selectionChanged` 的成员级映射。故不再注入同名属性，能力面无缺口。"}
+    ]
+  },
+
   "variant_injection": {
     "target": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
     "anchor": "_variants 数组 + onPaint switch 分支",

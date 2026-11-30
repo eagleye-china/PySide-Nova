@@ -18,7 +18,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES = ROOT / "parity" / "governance_rules.json"
 BASELINE = ROOT / "parity" / "baseline.json"
-ARCHIVE = ROOT / "parity" / "archive" / "governance-baseline-t44.json"
+# T49 校准：现行归档基线读 `ratchet_policy.baseline_body` 指针；t44/t47/t49 降为史料
+ARCHIVE = ROOT / json.loads((ROOT / "parity" / "governance_rules.json").read_text(encoding="utf-8"))["ratchet_policy"]["baseline_body"].split("（")[0].strip()
 VIEW = ROOT / "reports" / "GOVERNANCE_DASHBOARD.md"
 SITE = ROOT / "reports" / "parity_dashboard.html"
 GEN = ROOT / "scripts" / "gen_governance_baseline.py"
@@ -28,7 +29,9 @@ CHECK_ALL = ROOT / "scripts" / "check_all.py"
 MATRIX = ROOT / "parity" / "matrix.json"
 SCOPE = ROOT / "parity" / "scope.json"
 D1 = ROOT / "parity" / "d1_adjudication.json"
-FREEZE = ROOT / "api" / "nova-api-1.12.0.json"
+# T49 校准：冻结面由 `frozen_anchors.freeze_file` 单一指针给出（禁硬编码版本号）
+FREEZE = ROOT / json.loads((ROOT / "parity" / "governance_rules.json")
+                          .read_text(encoding="utf-8"))["frozen_anchors"]["freeze_file"]
 
 
 def _j(path: Path):
@@ -106,7 +109,7 @@ def test_set_monotonic_and_freeze_exact() -> None:
     freeze = _j(FREEZE)
     want = rules["frozen_anchors"]
     assert freeze[want["version_field"]] == want["version"] == snap["freeze"]["version"]
-    assert len(freeze["types"]) == want["types"] == snap["freeze"]["types"] == 147
+    assert len(freeze["types"]) == want["types"] == snap["freeze"]["types"]
     assert freeze["fingerprint"] == want["fingerprint"] == snap["freeze"]["fingerprint"]
     assert archive["freeze"] == snap["freeze"]
     sets = _j(ROOT / rules["set_metrics"][0]["source"])
@@ -167,7 +170,8 @@ def test_archive_baseline_not_rewritten() -> None:
 def test_freeze_zero_drift_and_no_writeback() -> None:
     """冻结面零漂移 + T43 零回写边界仍成立（本层未改既有 parity 法源/生成物）。"""
     matrix, scope, d1 = _j(MATRIX), _j(SCOPE), _j(D1)
-    assert matrix["signature"] == "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc"
+    # T49 校准：矩阵签名随重签合法前移，改为「现盘 ≡ 现行归档基线记录」的零回写不变量
+    assert matrix["signature"] == _j(ARCHIVE)["signatures"]["matrix"]
     assert "d1_" not in scope.get("schema", "")
     gen_src = (ROOT / "scripts" / "gen_parity_matrix.py").read_text(encoding="utf-8")
     assert "base_chain" not in gen_src and "nova_member_sets" in gen_src

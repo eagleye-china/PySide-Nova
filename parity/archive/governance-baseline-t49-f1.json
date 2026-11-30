@@ -1,0 +1,102 @@
+{
+  "schema": "nova-governance-baseline/1",
+  "task": "T44 / S4 治理链产品化",
+  "recorded_at": "2026-11-30T17:07:41+08:00",
+  "metrics": {
+    "name_coverage": 0.565271,
+    "usage_covered": 459,
+    "behavior_frozen_global": 0.058824,
+    "behavior_frozen_applicable": 1.0,
+    "behavior_explainability": 1.0,
+    "behavior_frozen_count": 6,
+    "test_frozen": 0.024945,
+    "p0_test_frozen": 0.080357,
+    "d1_explainability": 1.0,
+    "matrix_aligned": 45,
+    "matrix_mapped": 939,
+    "matrix_na": 237,
+    "zero_orphan_rate": 1.0,
+    "d1_semantic_equivalent": 115,
+    "d1_framework_exempt": 41,
+    "matrix_gap": 820,
+    "d1_true_gap": 109,
+    "behavior_no_render_target": 90,
+    "usage_true_gap_candidate": 14
+  },
+  "sets": {
+    "behavior_frozen_members": [
+      "borderlessMode",
+      "filledMode",
+      "loadingState",
+      "outlinedMode",
+      "squareBorders",
+      "standoutMode"
+    ]
+  },
+  "freeze": {
+    "version": "1.14.0",
+    "types": 155,
+    "fingerprint": "35c0bf7d49e5929a"
+  },
+  "signatures": {
+    "usage_matrix": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
+    "matrix": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
+    "behavior_matrix": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+    "d1_adjudication": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+    "usage_gaps": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307",
+    "breadth": "8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d"
+  },
+  "signature": "c962626674df6b25f8417295f5f4c5bc0d5551669d5ce9bf96f72ac18cdccc1c",
+  "note": "棘轮基线本体：首轮 --apply 由现盘首轮现读值固化，此后不回改。口径变更须 CSA 明示 + calibration 注记，以独立议题更新；禁止为凑绿而改方向 / 删指标 / 改基线。",
+  "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 / T44 / T47 / T49 共 8 份历史基线，史料不回改。",
+  "calibration": {
+    "id": "T49-F1-recalibration",
+    "authorized_by": "CSA 2026-11-30「8 项都按小诺建议来，进 A 阶段」+「重锚并逐项公示」",
+    "supersedes": "parity/archive/governance-baseline-t49.json（史料不回改）",
+    "items": [
+      {
+        "metric": "signature_exact / freeze_exact（6 份生成物签名 + 冻结面 exact 锚）",
+        "from": "d26b3c2c84ab4da8 + 首次签署的 6 份签名",
+        "to": "35c0bf7d49e5929a + T49-F1 修复后的 6 份签名",
+        "cause": "T49-F1 缺陷修复：NovaTable 的 T47 注入属性 `selection` 与既有 `signal selectionChanged` 撞名，QQmlComponent 报 Duplicate signal name，整个类型无法加载（qmllint 盲区）。按「退场不留残影」删除该冗余属性位后再次重签。",
+        "verify": "check_api_freeze 155 类型零漂移 + check_parity / check_parity_ops / check_coverage_ratchet 独立现读"
+      },
+      {
+        "metric": "name_coverage",
+        "from": 0.568783,
+        "to": 0.565271,
+        "cause": "口径前移（decision 6「8 个新类型纳入 Usage 域」）：适用单元 756 → 812（+56），命中 430 → 459（+29），新增单元命中率 51.8% 低于旧均值，故比值下降但分子绝对值上升。",
+        "verify": "parity/usage_matrix.json::summary 现读 + governance dashboard"
+      },
+      {
+        "metric": "usage_covered",
+        "from": 430,
+        "to": 459,
+        "cause": "同上（分母扩张同时命中增加 29 单元）；方向只升不降，本项仍为正向。",
+        "verify": "同上"
+      },
+      {
+        "metric": "matrix_mapped / matrix_gap",
+        "from": "940 / 819",
+        "to": "939 / 820",
+        "cause": "T49-F1 退场一个「从未可加载」的同名属性位：上游 QTable `selection` 在 Nova 由 `selectionMode`（属性）与 `selectionChanged`（信号）双面覆盖，scope.json 映射不变；成员级同名匹配因此少 1、缺口多 1。",
+        "verify": "parity/matrix.json::summary 现读 + parity/scope.json::selection 映射未变"
+      },
+      {
+        "metric": "usage_true_gap_candidate",
+        "from": 1,
+        "to": 14,
+        "cause": "8 个新类型纳域后带入 4 个新「待核验候选」类型（NovaRouteTab 8 单元 / NovaLinearProgress 2 / NovaSplitter 2 / NovaRating 1 + 存量 NovaBtnDropdown 1）。按 gap_review_rules::true_gap_note，本项设计上就是「待 CSA 确认的打磨候选」，非确认缺失；主因是 `to → route`、`beforeClass` 等 PLATFORM 改名。",
+        "verify": "parity/usage_gaps.json::candidates（逐项带 Quasar 用法标题 + 已有能力词）"
+      },
+      {
+        "metric": "test_frozen / p0_test_frozen",
+        "from": "0.026239 / 0.080357",
+        "to": "0.024945 / 0.080357",
+        "cause": "test_frozen 分母 = matrix 展开项（1932 → 2041），T49 新增 8 类型使分母合法增大；p0 口径不变故数值不动。属分母前移，非固化能力退步。",
+        "verify": "parity/matrix.json::summary.coverage / p0.coverage 现读"
+      }
+    ],
+    "not_changed": "方向判据（monotone_non_decreasing / non_increasing / exact / set_monotonic）与指标集合一字未改；本次只重锚「地板值」，后退事实全部公示，未删指标、未翻方向。"
+  }
+}

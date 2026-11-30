@@ -119,18 +119,23 @@ def render_block(props: list[dict], root_id: str, type_short: str, rules: dict) 
 
 
 def inject_props(text: str, props: list[dict], type_short: str, rules: dict) -> str:
-    """幂等注入属性块到 id: 行之后。"""
+    """幂等注入属性块到 id: 行之后。
+
+    幂等关键（T49-F2）：注入点前后的空白必须归一，否则每次 ``--apply`` 会在
+    ``strip_block`` 残留的空行上再叠一层，文件逐轮膨胀（实测每轮 +1 空行）。
+    规范形：``<id 行>\\n\\n<块>\\n\\n<其余内容>``，只由剥离后的文本决定，与轮次无关。
+    """
     text = strip_block(text, rules)
     block = render_block(props, "root", type_short, rules)
-    m = ID_LINE_RE.search(text)
-    if m:
-        pos = m.end()
-        return text[:pos] + "\n" + block + "\n" + text[pos:]
-    m = ROOT_TYPE_RE.search(text)
+    m = ID_LINE_RE.search(text) or ROOT_TYPE_RE.search(text)
     if not m:
         raise RuntimeError("找不到注入锚点（id 行或根类型行）")
-    pos = m.end()
-    return text[:pos] + "\n" + block + "\n" + text[pos:]
+    # 锚点取 `rstrip()`：ID_LINE_RE 的 `\s*$` 会把尾随换行一并吞进 match，
+    # 直接用 m.end() 会让空行逐轮累积（T49-F2 实测每轮 +2 行）。
+    anchor = text[m.start():m.end()].rstrip()
+    head = text[:m.start()] + anchor
+    tail = text[m.end():].lstrip("\n")
+    return head + "\n\n" + block + "\n\n" + tail
 
 
 # ── T46 variant 注入（NovaSpinner Canvas 绘制分支）──────────────────
@@ -252,6 +257,20 @@ def build_plan(rules: dict, t45: dict, t46: dict, freeze: dict) -> dict:
     skipped: list[dict] = []
     inherit_entries = rules.get("inherit_collision_skip", {}).get("entries", [])
     inherit_skip = {(e["nova"], e["name"]): e for e in inherit_entries}
+    # 属性变更信号撞名防线（T49-F1）：`property T x` 自动生成 `xChanged`，
+    # 若同文件已显式 `signal xChanged(...)` 再注入即 Duplicate signal name → 类型整体无法加载。
+    # 该缺陷 qmllint 不报，只在真机 QQmlComponent.create() 暴露（静态门禁盲区）。
+    sig_entries = rules.get("change_signal_collision_skip", {}).get("entries", [])
+    sig_skip = {(e["nova"], e["name"]): e for e in sig_entries}
+    _sig_cache: dict[str, set[str]] = {}
+
+    def _declared_signals(nova: str) -> set[str]:
+        if nova not in _sig_cache:
+            p = qml_path_for(nova, freeze)
+            txt = p.read_text(encoding="utf-8") if p.exists() else ""
+            _sig_cache[nova] = set(re.findall(r"^\s*signal\s+(\w+)\s*\(", txt, re.MULTILINE))
+        return _sig_cache[nova]
+
     for r in rows45:
         nova = r["nova"]
         target = r["target_name"]
@@ -264,6 +283,17 @@ def build_plan(rules: dict, t45: dict, t46: dict, freeze: dict) -> dict:
             inherited_from = inherit_skip[(nova, target)]["inherited_from"]
             skipped.append({"nova": nova, "name": target,
                             "reason": f"继承撞名跳过：由 {inherited_from} 继承"})
+            continue
+        # 变更信号撞名：必须先在法源登记根因，否则直接失败（禁静默跳过）
+        if f"{target}Changed" in _declared_signals(nova):
+            entry = sig_skip.get((nova, target))
+            if entry is None:
+                raise SystemExit(
+                    f"[t47] 属性变更信号撞名但未登记根因：{nova}.{target} —— "
+                    f"`{target}Changed` 已被显式 signal 占用。"
+                    "请在 parity/t47_inject_rules.json::change_signal_collision_skip 登记 basis 后再跑。")
+            skipped.append({"nova": nova, "name": target,
+                            "reason": f"变更信号撞名跳过：{entry['collides_with']} 已占用 {target}Changed"})
             continue
         typ, default = infer_type(target, rules, override)
         by_type[nova].append({

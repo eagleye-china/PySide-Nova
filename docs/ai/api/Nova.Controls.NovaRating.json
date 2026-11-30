@@ -1,0 +1,264 @@
+{
+ "name": "Nova.Controls.NovaRating",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaRating.qml",
+ "description": "NovaRating 评分：NovaIcon 星形渲染 + 半星量化（step 0.5）+ 键盘/点击取值 + 逐星提示 NovaRating —— 评分（对标 QRating） 如实标注：Qt `Accessible.Role` **无 Rating**，选 `Slider`（评分本质是单值连续可调， 屏读语义「当前值 / 范围 / 只读」最贴近），理由同步写入 docs/A11Y_MATRIX.md 备注列。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 18
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "name · CAPABILITY · 表单标识",
+   "line": 31
+  },
+  {
+   "name": "size",
+   "type": "real",
+   "readonly": false,
+   "default": ": 24",
+   "doc": "size · CAPABILITY · 每颗星尺寸",
+   "line": 32
+  },
+  {
+   "name": "modelValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "model-value · CAPABILITY · 当前评分（支持 0.5 步进）",
+   "line": 33
+  },
+  {
+   "name": "max",
+   "type": "int",
+   "readonly": false,
+   "default": ": 5",
+   "doc": "max · CAPABILITY · 星数",
+   "line": 34
+  },
+  {
+   "name": "icon",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"star_border\"",
+   "doc": "icon · CAPABILITY · 未选中图标",
+   "line": 35
+  },
+  {
+   "name": "iconSelected",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"star\"",
+   "doc": "icon-selected · CAPABILITY · 选中图标",
+   "line": 36
+  },
+  {
+   "name": "iconHalf",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"star_half\"",
+   "doc": "icon-half · CAPABILITY · 半星图标",
+   "line": 37
+  },
+  {
+   "name": "iconAriaLabels",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "icon-aria-label · CAPABILITY · 逐星可读名",
+   "line": 38
+  },
+  {
+   "name": "tint",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.textMuted",
+   "doc": "color · CAPABILITY · 未选中色",
+   "line": 39
+  },
+  {
+   "name": "selectedColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": "color-selected · CAPABILITY · 选中色",
+   "line": 40
+  },
+  {
+   "name": "halfColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": "color-half · CAPABILITY · 半星色",
+   "line": 41
+  },
+  {
+   "name": "noDimming",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "no-dimming · CAPABILITY · 未选中不降透明度",
+   "line": 42
+  },
+  {
+   "name": "noReset",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "no-reset · CAPABILITY · 再点当前值不清零",
+   "line": 43
+  },
+  {
+   "name": "readonly",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "readonly · CAPABILITY · 只读展示",
+   "line": 44
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY · 禁用",
+   "line": 45
+  },
+  {
+   "name": "tips",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "String→全量套用 / Array|Object→按键（星序号）取文案",
+   "line": 48
+  },
+  {
+   "name": "t49CapsNovaRating",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 53
+  },
+  {
+   "name": "step",
+   "type": "real",
+   "readonly": true,
+   "default": ": 0.5",
+   "doc": null,
+   "line": 73
+  },
+  {
+   "name": "_max",
+   "type": "int",
+   "readonly": true,
+   "default": ": Math.max(1, Math.floor(Number(rating.max)))",
+   "doc": null,
+   "line": 74
+  },
+  {
+   "name": "_value",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(rating._max, Number(rating.modelValue)))",
+   "doc": null,
+   "line": 75
+  },
+  {
+   "name": "spacing",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(2, rating.size * 0.14)",
+   "doc": null,
+   "line": 138
+  },
+  {
+   "name": "fill",
+   "type": "real",
+   "readonly": true,
+   "default": ": rating._value - star.index",
+   "doc": null,
+   "line": 155
+  },
+  {
+   "name": "iconName",
+   "type": "string",
+   "readonly": true,
+   "default": ": star.fill >= 1 ? rating.iconSelected",
+   "doc": null,
+   "line": 156
+  },
+  {
+   "name": "iconColor",
+   "type": "color",
+   "readonly": true,
+   "default": ": star.fill >= 1 ? rating.selectedColor",
+   "doc": null,
+   "line": 158
+  },
+  {
+   "name": "dimmed",
+   "type": "bool",
+   "readonly": true,
+   "default": ": !rating.noDimming && star.fill <= 0",
+   "doc": null,
+   "line": 160
+  },
+  {
+   "name": "_hoverIndex",
+   "type": "int",
+   "readonly": false,
+   "default": ": -1",
+   "doc": null,
+   "line": 188
+  },
+  {
+   "name": "txt",
+   "type": "string",
+   "readonly": true,
+   "default": ": rating._hoverIndex >= 0 ? rating.tipOf(rating._hoverIndex) : \"\"",
+   "doc": null,
+   "line": 192
+  }
+ ],
+ "signals": [
+  {
+   "name": "valueChanged",
+   "params": "real value"
+  }
+ ],
+ "methods": [
+  {
+   "name": "quantize",
+   "params": "v"
+  },
+  {
+   "name": "setValue",
+   "params": "v"
+  },
+  {
+   "name": "stepBy",
+   "params": "n"
+  },
+  {
+   "name": "tapAt",
+   "params": "i, ratio"
+  },
+  {
+   "name": "ariaOf",
+   "params": "i"
+  },
+  {
+   "name": "tipOf",
+   "params": "i"
+  }
+ ]
+}

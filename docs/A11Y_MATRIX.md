@@ -4,7 +4,7 @@
 > 契约分类与门禁规则见 [A11Y.md](A11Y.md)；分类是审计结论：interactive=可操作控件，
 > semantic=只读语义元素，decorative=布局/装饰（**故意不挂** Accessible，避免屏读器噪声）。
 
-总计 144 个导出类型：interactive 32 · semantic 28 · decorative 84
+总计 155 个导出类型：interactive 38 · semantic 30 · decorative 87
 
 | 层 | 类型 | 分类 | Accessible.role | 可读名来源 | 键盘入口 | 按键路径 | 焦点环 | 门禁 |
 |---|---|---|---|---|---|---|---|---|
@@ -39,6 +39,7 @@
 | Controls | `NovaItemLabel` | decorative | - | 文本节点，由父项可读名承载 | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaItemSection` | decorative | - | 分组容器 | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaList` | semantic | List | a11yLabel（可选） | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaMarkdown` | semantic | StaticText | a11yLabel →「Markdown 文档」 | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaMarkupTable` | semantic | Table | a11yLabel（可选） | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaPage` | decorative | - | 布局骨架 | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaPagination` | interactive | Grouping | a11yLabel | ✅ | ✅ | ✅ | ✅ |
@@ -99,6 +100,15 @@
 | Controls | `NovaResizeObserver` | decorative | - | 尺寸观察行为 | ❌ | ❌ | ❌ | ✅ |
 | Controls | `NovaBtnDropdown` | interactive | ButtonDropDown | a11yLabel → label | ✅ | ✅ | ✅ | ✅ |
 | Controls | `NovaBtnGroup` | semantic | Grouping | a11yLabel（可选） | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaDataGrid` | interactive | Table | a11yLabel → title | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaKnob` | interactive | Dial | a11yLabel → name | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaLinearProgress` | semantic | ProgressBar | a11yLabel（i18n 后默认「加载中」） | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaPageScroller` | interactive | Button | a11yLabel → i18n「回到顶部/回到底部」 | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaPageSticky` | decorative | - | 纯定位容器，语义由内部内容自担 | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaRating` | interactive | Slider | a11yLabel → name（Qt 无 Rating 角色，按单值可调取 Slider） | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaRouteTab` | interactive | PageTab | a11yLabel → label | ✅ | ✅ | ✅ | ✅ |
+| Controls | `NovaSlideTransition` | decorative | - | 过渡容器 | ❌ | ❌ | ❌ | ✅ |
+| Controls | `NovaSplitter` | interactive | Splitter | a11yLabel（分离条另挂 separatorAriaLabel） | ✅ | ✅ | ✅ | ✅ |
 | Behaviors | `NovaMorphPool` | decorative | - | 形变注册表 | ❌ | ❌ | ❌ | ✅ |
 | Behaviors | `NovaRipple` | decorative | - | 纯视觉反馈，无信息量 | ❌ | ❌ | ❌ | ✅ |
 | Behaviors | `NovaIntersection` | decorative | - | 观察器行为 | ❌ | ❌ | ❌ | ✅ |
@@ -152,3 +162,4 @@
 | Composite/LayoutShell | `NovaCopilot` | decorative | - | 增强型协作面板骨架，建议/闸门/撤销语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
 | Composite/LayoutShell | `NovaOrbit` | decorative | - | 意图轨道工作台骨架，轨道态势/活产物/孵化确认语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
 | Composite/LayoutShell | `NovaIncubator` | decorative | - | 应用孵化器工作台骨架，配方/七区契约/三重校验/封版证书语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |
+| Composite/LayoutShell | `NovaAIReport` | decorative | - | 智能报表工作台骨架，对标/诊断/预测/问数/审批语义由注入槽位承担 | ❌ | ✅ | ❌ | ✅ |

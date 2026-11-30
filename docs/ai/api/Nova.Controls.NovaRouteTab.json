@@ -1,0 +1,196 @@
+{
+ "name": "Nova.Controls.NovaRouteTab",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaRouteTab.qml",
+ "description": "NovaRouteTab 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple（对标 QRouteTab） NovaRouteTab —— 路由标签（对标 QRouteTab） 如实标注（本批最大降级面）：`to`/`exact` 是 Vue Router 语义，**QML 没有路由器**。Nova 的做法是把 `route`/`exact` 保留为**纯匹配字段**——isActive 真实消费它们，activeRoute 由宿主注入。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 19
+  },
+  {
+   "name": "route",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "to · CAPABILITY · 路由目标（纯匹配字段）",
+   "line": 31
+  },
+  {
+   "name": "exact",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "exact · CAPABILITY · 匹配模式：真→全等、假→前缀",
+   "line": 32
+  },
+  {
+   "name": "replace",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "replace · PLATFORM · QML 无 history 栈",
+   "line": 33
+  },
+  {
+   "name": "activeClass",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "active-class · PLATFORM · CSS class 无对等",
+   "line": 34
+  },
+  {
+   "name": "exactActiveClass",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "exact-active-class · PLATFORM · 同上",
+   "line": 35
+  },
+  {
+   "name": "href",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "href · CAPABILITY · 真外链 → Qt.openUrlExternally",
+   "line": 36
+  },
+  {
+   "name": "target",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "target · PLATFORM · HTML 窗口概念，QML 无",
+   "line": 37
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY",
+   "line": 38
+  },
+  {
+   "name": "icon",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "icon · CAPABILITY",
+   "line": 39
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "label · CAPABILITY",
+   "line": 40
+  },
+  {
+   "name": "alert",
+   "type": "var",
+   "readonly": false,
+   "default": ": false",
+   "doc": "alert · CAPABILITY · true→红点 / 字符串→徽标",
+   "line": 41
+  },
+  {
+   "name": "alertIcon",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "alert-icon · CAPABILITY · 浮动图标",
+   "line": 42
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "name · CAPABILITY · 面板寻址名",
+   "line": 43
+  },
+  {
+   "name": "noCaps",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "no-caps · CAPABILITY · 文本不做全大写",
+   "line": 44
+  },
+  {
+   "name": "contentClass",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "content-class · PLATFORM · CSS class 无对等",
+   "line": 45
+  },
+  {
+   "name": "ripple",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "ripple · CAPABILITY · NovaRipple 开关",
+   "line": 46
+  },
+  {
+   "name": "tabIndex",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "tabindex · CAPABILITY · <0 时不进 Tab 序",
+   "line": 47
+  },
+  {
+   "name": "activeRoute",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 50
+  },
+  {
+   "name": "t49CapsNovaRouteTab",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 57
+  },
+  {
+   "name": "isActive",
+   "type": "bool",
+   "readonly": true,
+   "default": ": routeTab.route !== \"\"",
+   "doc": null,
+   "line": 79
+  },
+  {
+   "name": "_tabH",
+   "type": "real",
+   "readonly": true,
+   "default": ": 48",
+   "doc": null,
+   "line": 93
+  }
+ ],
+ "signals": [
+  {
+   "name": "clicked",
+   "params": ""
+  }
+ ],
+ "methods": [
+  {
+   "name": "activate",
+   "params": ""
+  }
+ ]
+}

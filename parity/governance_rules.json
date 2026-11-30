@@ -289,12 +289,12 @@
     }
   ],
   "frozen_anchors": {
-    "freeze_file": "api/nova-api-1.13.0.json",
+    "freeze_file": "api/nova-api-1.14.0.json",
     "version_field": "apiVersion",
-    "version": "1.13.0",
-    "types": 147,
-    "fingerprint": "b50ae6613f707cbb",
-    "note": "T47 additive 重签 + R 阶段继承撞名打磨（1.12.0 bcfe4b9e5ea3e2c8 → 1.13.0 b50ae6613f707cbb，147 类型 / +58 props = 50 能力位 + 8 状态镜像；NovaInput::itemAligned 由 NovaField 继承、禁重复声明以守住 qmllint property-override 零新增）。旧锚为史料不回改；exact 锚由 T47-A 按 ratchet_policy.calibration_rule 校准，经 CSA 明示放行。"
+    "version": "1.14.0",
+    "types": 155,
+    "fingerprint": "35c0bf7d49e5929a",
+    "note": "T49 新建 8 个 NEW_COMPONENT 重签（1.13.0 b50ae6613f707cbb → 1.14.0 35c0bf7d49e5929a，147 → 155 类型 / Controls 93 → 101；props 2063 → 2192 / signals 233 / methods 432；a11y 38·30·87）。二次签署说明（T49-F1 缺陷修复）：A 阶段首次签署为 d26b3c2c84ab4da8，验收时发现 NovaTable 的 T47 注入属性 `selection` 与既有 `signal selectionChanged` 撞名，导致该类型整体无法加载（qmllint 盲区，仅真机 QQMLComponent 报 Duplicate signal name），遂按「退场不留残影」删除该冗余属性位（Quasar `selection` 能力由 `selectionMode` + `selectionChanged` 双面覆盖，scope.json 映射不变）并重签为 35c0bf7d49e5929a。旧锚 b50ae6613f707cbb / d26b3c2c84ab4da8 均为史料不回改。"
   },
   "signature_anchors": [
     {
@@ -381,7 +381,7 @@
     }
   ],
   "ratchet_policy": {
-    "baseline_body": "parity/archive/governance-baseline-t47.json（T47 additive 重签 calibration；指标基线沿用 T44、冻结面 exact 锚校准到 1.13.0。T44 基线保留为史料不回改）",
+    "baseline_body": "parity/archive/governance-baseline-t49-f1.json（T49-A 二次签署 + 口径前移重锚：冻结面 exact 锚 1.14.0/155/35c0bf7d49e5929a，6 份生成物签名随 T49-F1 缺陷修复再度重签；T44 / T47 / T49 基线保留为史料不回改。重锚经 CSA 明示「重锚并逐项公示」放行）",
     "current_snapshot": "parity/baseline.json（生成物，每次 --apply 从现盘重算；含 metrics[].baseline / current / status）",
     "numeric_tolerance": 1e-09,
     "directions": {
@@ -392,7 +392,57 @@
     },
     "calibration_rule": "口径变更（分母定义变化）导致数值不可比时，不得直接改基线；须在提案 / SESSION_HANDOFF 登记 calibration 注记、经 CSA 明示后以独立议题更新归档基线。禁止为凑绿而改方向或删指标。",
     "independent_read": "check_coverage_ratchet.py 必须自己现读现盘矩阵，不得信任 parity/baseline.json 的 current 字段（生成物禁手改 / 防伪造）。",
-    "no_hardcode": "所有指标数值由 JSON path 现读；法源与生成器内不得出现指标数值常量。"
+    "no_hardcode": "所有指标数值由 JSON path 现读；法源与生成器内不得出现指标数值常量。",
+    "calibration_note": {
+      "id": "T49-F1-recalibration",
+      "authorized_by": "CSA 2026-11-30「8 项都按小诺建议来，进 A 阶段」+「重锚并逐项公示」",
+      "supersedes": "parity/archive/governance-baseline-t49.json（史料不回改）",
+      "items": [
+        {
+          "metric": "signature_exact / freeze_exact（6 份生成物签名 + 冻结面 exact 锚）",
+          "from": "d26b3c2c84ab4da8 + 首次签署的 6 份签名",
+          "to": "35c0bf7d49e5929a + T49-F1 修复后的 6 份签名",
+          "cause": "T49-F1 缺陷修复：NovaTable 的 T47 注入属性 `selection` 与既有 `signal selectionChanged` 撞名，QQmlComponent 报 Duplicate signal name，整个类型无法加载（qmllint 盲区）。按「退场不留残影」删除该冗余属性位后再次重签。",
+          "verify": "check_api_freeze 155 类型零漂移 + check_parity / check_parity_ops / check_coverage_ratchet 独立现读"
+        },
+        {
+          "metric": "name_coverage",
+          "from": 0.568783,
+          "to": 0.565271,
+          "cause": "口径前移（decision 6「8 个新类型纳入 Usage 域」）：适用单元 756 → 812（+56），命中 430 → 459（+29），新增单元命中率 51.8% 低于旧均值，故比值下降但分子绝对值上升。",
+          "verify": "parity/usage_matrix.json::summary 现读 + governance dashboard"
+        },
+        {
+          "metric": "usage_covered",
+          "from": 430,
+          "to": 459,
+          "cause": "同上（分母扩张同时命中增加 29 单元）；方向只升不降，本项仍为正向。",
+          "verify": "同上"
+        },
+        {
+          "metric": "matrix_mapped / matrix_gap",
+          "from": "940 / 819",
+          "to": "939 / 820",
+          "cause": "T49-F1 退场一个「从未可加载」的同名属性位：上游 QTable `selection` 在 Nova 由 `selectionMode`（属性）与 `selectionChanged`（信号）双面覆盖，scope.json 映射不变；成员级同名匹配因此少 1、缺口多 1。",
+          "verify": "parity/matrix.json::summary 现读 + parity/scope.json::selection 映射未变"
+        },
+        {
+          "metric": "usage_true_gap_candidate",
+          "from": 1,
+          "to": 14,
+          "cause": "8 个新类型纳域后带入 4 个新「待核验候选」类型（NovaRouteTab 8 单元 / NovaLinearProgress 2 / NovaSplitter 2 / NovaRating 1 + 存量 NovaBtnDropdown 1）。按 gap_review_rules::true_gap_note，本项设计上就是「待 CSA 确认的打磨候选」，非确认缺失；主因是 `to → route`、`beforeClass` 等 PLATFORM 改名。",
+          "verify": "parity/usage_gaps.json::candidates（逐项带 Quasar 用法标题 + 已有能力词）"
+        },
+        {
+          "metric": "test_frozen / p0_test_frozen",
+          "from": "0.026239 / 0.080357",
+          "to": "0.024945 / 0.080357",
+          "cause": "test_frozen 分母 = matrix 展开项（1932 → 2041），T49 新增 8 类型使分母合法增大；p0 口径不变故数值不动。属分母前移，非固化能力退步。",
+          "verify": "parity/matrix.json::summary.coverage / p0.coverage 现读"
+        }
+      ],
+      "not_changed": "方向判据（monotone_non_decreasing / non_increasing / exact / set_monotonic）与指标集合一字未改；本次只重锚「地板值」，后退事实全部公示，未删指标、未翻方向。"
+    }
   },
   "cadence_plan": {
     "id": "T44-weekly-offline",

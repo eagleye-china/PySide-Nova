@@ -1,8 +1,8 @@
 # Nova 1.0 API 冻结清单（RC1 签署件）
 
-> **冻结日期**：2026-11-30　**包版本**：`1.13.0`　
-> **API 版本**：`1.13.0`　**对标基线**：Quasar 2.35.5
-> **内容指纹**：`b50ae6613f707cbb`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
+> **冻结日期**：2026-11-30　**包版本**：`1.14.0`　
+> **API 版本**：`1.14.0`　**对标基线**：Quasar 2.35.5
+> **内容指纹**：`35c0bf7d49e5929a`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
 
 ## 1. 冻结口径
 
@@ -18,23 +18,23 @@
 | 公共 `function` 的名字与参数签名 | 文件内部拆分、委托组件命名 |
 | a11y 分类（interactive / semantic / decorative） | 内部性能优化与重绘策略 |
 
-机器可校验副本：`api/nova-api-1.13.0.json`（schema `nova-api-freeze/1`）。
+机器可校验副本：`api/nova-api-1.14.0.json`（schema `nova-api-freeze/1`）。
 其 `types` 里每个公共成员都是 `名字:类型` / `名字(参数)` 的签名串，任何增删改都会让
 `scripts/check_api_freeze.py` 变红。
 
-## 2. 冻结统计（147 类型）
+## 2. 冻结统计（155 类型）
 
 | 模块 | 组件 | 单例 | 合计 |
 |---|---|---|---|
-| Nova.Controls | 93 | 0 | 93 |
+| Nova.Controls | 101 | 0 | 101 |
 | Nova.Behaviors | 12 | 1 | 13 |
 | Nova.Services | 4 | 12 | 16 |
 | Nova.Design | 0 | 4 | 4 |
 | Nova.Composite.LayoutShell | 21 | 0 | 21 |
-| **合计** | **130** | **17** | **147** |
+| **合计** | **138** | **17** | **155** |
 
-a11y 分类：interactive **33** / semantic **29** /
-decorative **85**（与 `scripts/check_a11y.py` 同一契约表，双通道一致才放行）。
+a11y 分类：interactive **38** / semantic **30** /
+decorative **87**（与 `scripts/check_a11y.py` 同一契约表，双通道一致才放行）。
 
 ## 3. 冻结后的变更政策（语义化版本）
 
@@ -51,7 +51,7 @@ console.warn（不污染绑定、不刷屏）。1.0 封版时清单内**无废�
 
 ## 4. 签署
 
-- [x] 导出清单清点完毕（147 类型，五模块）
+- [x] 导出清单清点完毕（155 类型，五模块）
 - [x] 每类型文件存在、文件名与类型名一致、qmldir 版本 `1.0`
 - [x] a11y 分类 100% 登记（三分类制，见 `docs/A11Y.md`）
 - [x] 无跨模块重名（同名类型必须全库唯一，否则 QML 侧歧义）
@@ -59,8 +59,8 @@ console.warn（不污染绑定、不刷屏）。1.0 封版时清单内**无废�
 - [x] 命名红线扫描通过（无 `on*` 前缀属性 / 无 `color` 撞名 / 无 `palette`·`show`·`hide`）
 - [ ] RC2：24 条验收清单（`docs/ECOSYSTEM_PARITY.md` §6）全勾后随 1.0.0 正式生效
 
-**签署结论**：自 2026-11-30 起，上表 147 个类型的公共面视为
-**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `b50ae6613f707cbb` → 新指纹）。
+**签署结论**：自 2026-11-30 起，上表 155 个类型的公共面视为
+**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `35c0bf7d49e5929a` → 新指纹）。
 
 ## 5. 已知偏差与例外（冻结保留，2.0 再谈）
 
@@ -158,7 +158,9 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaItem` | Nova.Controls | 组件 | interactive | 14 | 2 | 2 |
 | `NovaItemLabel` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
 | `NovaItemSection` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
+| `NovaKnob` | Nova.Controls | 组件 | interactive | 30 | 3 | 6 |
 | `NovaLayout` | Nova.Controls | 组件 | decorative | 11 | 0 | 3 |
+| `NovaLinearProgress` | Nova.Controls | 组件 | semantic | 15 | 0 | 0 |
 | `NovaList` | Nova.Controls | 组件 | semantic | 5 | 0 | 2 |
 | `NovaMarkdown` | Nova.Controls | 组件 | semantic | 10 | 3 | 3 |
 | `NovaMarkupTable` | Nova.Controls | 组件 | semantic | 6 | 0 | 0 |
@@ -166,6 +168,8 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaNoSsr` | Nova.Controls | 组件 | decorative | 7 | 0 | 0 |
 | `NovaOptionGroup` | Nova.Controls | 组件 | semantic | 25 | 1 | 2 |
 | `NovaPage` | Nova.Controls | 组件 | decorative | 1 | 0 | 0 |
+| `NovaPageScroller` | Nova.Controls | 组件 | interactive | 10 | 0 | 3 |
+| `NovaPageSticky` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
 | `NovaPagination` | Nova.Controls | 组件 | interactive | 13 | 1 | 5 |
 | `NovaParallax` | Nova.Controls | 组件 | decorative | 9 | 1 | 1 |
 | `NovaPopupEdit` | Nova.Controls | 组件 | interactive | 18 | 6 | 4 |
@@ -173,24 +177,28 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaPullToRefresh` | Nova.Controls | 组件 | semantic | 10 | 1 | 1 |
 | `NovaRadio` | Nova.Controls | 组件 | interactive | 22 | 2 | 1 |
 | `NovaRange` | Nova.Controls | 组件 | interactive | 45 | 2 | 4 |
+| `NovaRating` | Nova.Controls | 组件 | interactive | 25 | 1 | 6 |
 | `NovaResizeObserver` | Nova.Controls | 组件 | decorative | 2 | 1 | 3 |
 | `NovaResponsive` | Nova.Controls | 组件 | decorative | 5 | 0 | 0 |
+| `NovaRouteTab` | Nova.Controls | 组件 | interactive | 21 | 1 | 1 |
 | `NovaRow` | Nova.Controls | 组件 | decorative | 4 | 0 | 1 |
 | `NovaScrollArea` | Nova.Controls | 组件 | decorative | 5 | 0 | 0 |
 | `NovaSelect` | Nova.Controls | 组件 | interactive | 43 | 3 | 3 |
 | `NovaSeparator` | Nova.Controls | 组件 | semantic | 5 | 0 | 0 |
 | `NovaSkeleton` | Nova.Controls | 组件 | decorative | 8 | 0 | 0 |
 | `NovaSlideItem` | Nova.Controls | 组件 | interactive | 8 | 4 | 3 |
+| `NovaSlideTransition` | Nova.Controls | 组件 | decorative | 5 | 2 | 0 |
 | `NovaSlider` | Nova.Controls | 组件 | interactive | 46 | 2 | 3 |
 | `NovaSpace` | Nova.Controls | 组件 | decorative | 0 | 0 | 0 |
 | `NovaSpinner` | Nova.Controls | 组件 | semantic | 6 | 0 | 0 |
+| `NovaSplitter` | Nova.Controls | 组件 | interactive | 20 | 2 | 4 |
 | `NovaStep` | Nova.Controls | 组件 | semantic | 23 | 0 | 0 |
 | `NovaStepper` | Nova.Controls | 组件 | semantic | 30 | 3 | 5 |
 | `NovaStepperNavigation` | Nova.Controls | 组件 | semantic | 1 | 0 | 0 |
 | `NovaTab` | Nova.Controls | 组件 | interactive | 11 | 1 | 2 |
 | `NovaTabPanel` | Nova.Controls | 组件 | decorative | 9 | 0 | 0 |
 | `NovaTabPanels` | Nova.Controls | 组件 | decorative | 8 | 3 | 3 |
-| `NovaTable` | Nova.Controls | 组件 | interactive | 119 | 18 | 26 |
+| `NovaTable` | Nova.Controls | 组件 | interactive | 118 | 18 | 26 |
 | `NovaTabs` | Nova.Controls | 组件 | interactive | 24 | 1 | 3 |
 | `NovaTd` | Nova.Controls | 组件 | decorative | 3 | 0 | 0 |
 | `NovaText` | Nova.Controls | 组件 | semantic | 6 | 0 | 0 |

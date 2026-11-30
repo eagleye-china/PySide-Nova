@@ -48,7 +48,7 @@
    "name": "_variants",
    "type": "var",
    "readonly": true,
-   "default": ": [\"ring\", \"ball\", \"dots\", \"hourglass\", \"gears\", \"grid\", \"radio\", \"comment\"]",
+   "default": ": [\"audio\", \"ball\", \"bars\", \"box\", \"clock\", \"comment\", \"cube\", \"dots\", \"facebook\", \"gears\", \"grid\", \"hearts\", \"hourglass\", \"infinity\", \"ios\", \"orbit\", \"oval\", \"pie\", \"puff\", \"radio\", \"ring\", \"rings\", \"tail\"]",
    "doc": null,
    "line": 21
   },

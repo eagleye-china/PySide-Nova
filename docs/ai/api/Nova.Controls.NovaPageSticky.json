@@ -1,0 +1,119 @@
+{
+ "name": "Nova.Controls.NovaPageSticky",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaPageSticky.qml",
+ "description": "NovaPageSticky 页面象限粘附容器：position 六向定位 + offset 叠加 + expand 横向铺满 NovaPageSticky —— 页面粘附容器（对标 QPageSticky） 用法：作为页面最后一个子项声明，内容随 position 贴到父容器指定象限；offset 为 [x, y] a11y: decorative —— 纯定位容器，语义由内部内容自担，故意不挂 Accessible.*（避免屏读器噪声）",
+ "properties": [
+  {
+   "name": "position",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"bottom-right\"",
+   "doc": "position · CAPABILITY · 六向枚举 top/bottom/left/right + 四角",
+   "line": 12
+  },
+  {
+   "name": "offset",
+   "type": "var",
+   "readonly": false,
+   "default": ": [0, 0]",
+   "doc": "offset · CAPABILITY · [x, y] 叠加到锚点坐标",
+   "line": 13
+  },
+  {
+   "name": "expand",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "expand · CAPABILITY · 真→横向铺满父宽",
+   "line": 14
+  },
+  {
+   "name": "t49CapsNovaPageSticky",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 19
+  },
+  {
+   "name": "_p",
+   "type": "string",
+   "readonly": true,
+   "default": ": String(root.position).toLowerCase()",
+   "doc": null,
+   "line": 26
+  },
+  {
+   "name": "_right",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root._p.indexOf(\"right\") >= 0",
+   "doc": null,
+   "line": 27
+  },
+  {
+   "name": "_left",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root._p.indexOf(\"left\") >= 0",
+   "doc": null,
+   "line": 28
+  },
+  {
+   "name": "_bottom",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root._p.indexOf(\"bottom\") >= 0",
+   "doc": null,
+   "line": 29
+  },
+  {
+   "name": "_top",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root._p.indexOf(\"top\") >= 0",
+   "doc": null,
+   "line": 30
+  },
+  {
+   "name": "_ox",
+   "type": "real",
+   "readonly": true,
+   "default": ": root._off(0)",
+   "doc": null,
+   "line": 39
+  },
+  {
+   "name": "_oy",
+   "type": "real",
+   "readonly": true,
+   "default": ": root._off(1)",
+   "doc": null,
+   "line": 40
+  },
+  {
+   "name": "_pw",
+   "type": "real",
+   "readonly": true,
+   "default": ": root.parent ? root.parent.width : 0",
+   "doc": null,
+   "line": 42
+  },
+  {
+   "name": "_ph",
+   "type": "real",
+   "readonly": true,
+   "default": ": root.parent ? root.parent.height : 0",
+   "doc": null,
+   "line": 43
+  }
+ ],
+ "signals": [],
+ "methods": [
+  {
+   "name": "_off",
+   "params": "i"
+  }
+ ]
+}

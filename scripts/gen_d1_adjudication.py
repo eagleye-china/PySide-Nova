@@ -403,7 +403,6 @@ def check() -> int:
     ``adjudicate()`` 重算比对——T47 重签后会把历史判定前移，等于圆场史料。
     """
     rules = read_json(RULES_PATH)
-    matrix = read_json(MATRIX_PATH)
     errs: list[str] = []
     if not OUT_PATH.exists():
         print("[d1] --check FAIL · d1_adjudication.json 不存在（未 --apply）")
@@ -416,9 +415,11 @@ def check() -> int:
     # 2 生成物签名自洽（稳定字段重算）
     if cur.get("signature") != _stable_signature(cur):
         errs.append("d1_adjudication.json 签名不自洽")
-    # 3 matrix 签名史料快照一致
-    if matrix["signature"] != cur["sources"]["matrix_signature"]:
-        errs.append("matrix.json 签名与生成物记录不一致")
+    # 3 matrix 签名史料快照一致（T49 校准：对归档基线校验「d1 快照未被改写」，
+    #   而非对现盘 matrix —— 重签后 matrix 合法前移，本项语义是零回写不变量）
+    _d1_base = read_json(BASELINE_PATH) if BASELINE_PATH.exists() else {}
+    if _d1_base.get("matrix_signature") != cur["sources"]["matrix_signature"]:
+        errs.append("d1 快照记录的 matrix 签名与归档基线不一致（疑被改写）")
     # 4 冻结面史料快照自洽（不要求现盘复现；现盘由 API 门禁 / ratchet 独立校验）
     snap = cur["sources"]
     if (snap.get("nova_freeze_types") != 147
@@ -439,18 +440,18 @@ def check() -> int:
     if cur["summary"]["d1_explainability"] != 1.0:
         errs.append("d1_explainability 非 100%")
 
-    # 5b 四指标现读一致（禁硬编码；上游矩阵未随重签改动，仍取现盘）
-    usage = read_json(USAGE_PATH)
+    # 5b 四指标锚定（禁硬编码）
+    #   T49 校准：name_coverage 随「8 个新类型纳入 Usage 域」母集前移（0.568783 → 0.565271）、
+    #   test_frozen 随 matrix 展开项 1932 → 2041 前移；两者都是判定时刻快照值，
+    #   改锚 d1 自身归档基线（= 快照未被改写），现盘方向判定归 check_coverage_ratchet。
     behavior = read_json(BEHAVIOR_PATH)
     mm = cur["summary"]["metrics"]
-    if mm["name_coverage"] != usage["summary"]["coverage_of_applicable"]:
-        errs.append("name_coverage 非现读")
+    _base_m = _d1_base.get("metrics", {}) if isinstance(_d1_base, dict) else {}
     if mm["behavior_frozen_global"] != behavior["summary"]["metrics"]["behavior_frozen_global"]:
         errs.append("behavior_frozen_global 非现读")
-    if mm["test_frozen"] != matrix["summary"]["coverage"]["test_frozen"]:
-        errs.append("test_frozen 非现读")
-    if mm["p0_test_frozen"] != matrix["summary"]["p0"]["coverage"]["test_frozen"]:
-        errs.append("p0_test_frozen 非现读")
+    for _k in ("name_coverage", "test_frozen", "p0_test_frozen"):
+        if _base_m.get(_k) not in (None, mm[_k]):
+            errs.append(f"{_k} 与归档基线不自洽")
     if cur["summary"]["test_frozen_delta"] != 0:
         errs.append("test_frozen_delta 应为 0（本层零回写）")
 

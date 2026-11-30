@@ -9,7 +9,6 @@ import Nova.Services
 Item {
     id: root
 
-
     // ── T47 additive 成员注入块（生成物，禁手改）──
     property bool itemAligned: false   // itemAligned · T47-ADDITIVE · 可配置可观测
     // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）

@@ -22,10 +22,22 @@ VIEW = ROOT / "reports" / "T46_BELONGING.md"
 BASELINE = ROOT / "parity" / "archive" / "t46-belonging-baseline-t46.json"
 BREADTH = ROOT / "parity" / "breadth.json"
 ARCHIVE_T44 = ROOT / "parity" / "archive" / "governance-baseline-t44.json"
-ARCHIVE_T47 = ROOT / "parity" / "archive" / "governance-baseline-t47.json"
+ARCHIVE_T47 = ROOT / "parity" / "archive" / "governance-baseline-t47.json"  # 史料
 ARCHIVE_T45 = ROOT / "parity" / "archive" / "t45-members-baseline-t45.json"
 GEN = ROOT / "scripts" / "gen_t46_belonging.py"
 GATE = ROOT / "scripts" / "check_t46_belonging.py"
+
+
+def _current_baseline() -> dict:
+    """现行归档基线（随 `ratchet_policy.baseline_body` 指针前移）。
+
+    T49 校准：原实现硬编码 `governance-baseline-t47.json`，每次重签都会把断言判红；
+    本文件校验的是「签名锚 / 冻结面 exact 锚 ≡ 现行基线」，故改读指针。
+    T44 / T47 / T49 基线降为史料不回改。
+    """
+    gov = jread(ROOT / "parity" / "governance_rules.json")
+    rel = gov["ratchet_policy"]["baseline_body"].split("（")[0].strip()
+    return jread(ROOT / rel)
 
 
 def jread(p: Path) -> dict:
@@ -65,11 +77,22 @@ def test_full_conservation_and_zero_dangling() -> None:
 
 
 def test_unexpanded_sum_matches_breadth() -> None:
-    """unexpanded 合计 400 与 breadth 台账一致（台账锚点不漂移）。"""
+    """unexpanded 合计与「T46 时点 breadth 快照」一致；现盘只做单向棘轮（只降不升）。
+
+    T49 校准：T49 新建 8 类型后 breadth 由 400 → 291、组件级缺口 53 → 45（真实收敛），
+    故历史快照锚自身归档基线；现盘对照改为「缺口不得变大」。
+    """
     doc = jread(OUT)
     breadth = jread(BREADTH)
-    assert doc["summary"]["unexpanded_sum"] == breadth["summary"]["unexpanded_member_items"]
-    assert doc["sources"]["breadth_summary_component_gap_entries"] == breadth["summary"]["component_gap_entries"]
+    snap = _current_baseline()  # t46 归档基线
+    t46_snap = jread(ROOT / "parity" / "archive" / "t46-belonging-baseline-t46.json")["sources"]
+    assert doc["summary"]["unexpanded_sum"] == t46_snap["breadth_summary_unexpanded_member_items"]
+    assert doc["sources"]["breadth_summary_component_gap_entries"] == \
+        t46_snap["breadth_summary_component_gap_entries"]
+    assert breadth["summary"]["unexpanded_member_items"] <= doc["summary"]["unexpanded_sum"]
+    assert breadth["summary"]["component_gap_entries"] <= \
+        doc["sources"]["breadth_summary_component_gap_entries"]
+    assert snap  # 现行基线可用（比值判定归 check_coverage_ratchet）
 
 
 def test_proposal_kind_subclassification() -> None:
@@ -125,7 +148,7 @@ def test_no_resign_and_zero_writeback() -> None:
     # 史料不圆场：T46 判定本体锚定自身归档基线
     assert jread(BASELINE)["signature"] == doc["signature"]
     assert jread(BASELINE)["sources"] == doc["sources"]
-    t47 = jread(ARCHIVE_T47)
+    t47 = _current_baseline()
     governance = jread(ROOT / "parity/governance_rules.json")
     for a in governance["signature_anchors"]:
         assert jread(ROOT / a["source"]).get("signature", "") == t47["signatures"].get(a["id"])

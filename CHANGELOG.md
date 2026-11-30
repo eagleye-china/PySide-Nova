@@ -3,6 +3,35 @@
 All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.14.0] - 2026-11-30 — T49 · 8 个 `NEW_COMPONENT` 批落地（147 → 155 类型 · +129 props · 本地完成，待 CSA 发布）⭐ 当前状态
+
+> **版本说明**：**1.13.0 及更早为已发布基线**，史料正文逐字保留、不回改；本段接替「⭐ 当前状态」。
+> **CSA 指令（11-30 16:29）**：「8 项都按小诺建议来，进 A 阶段」——即 C 阶段 8 个拍板点全部按建议执行；
+> 后续（11-30 17:0x）对棘轮基线口径追加明示：「重锚并逐项公示」。
+>
+> **本轮交付（T49-A）**：
+> - **新增 8 个 `Nova.Controls` 类型**（93 → 101，全库 147 → 155）：`NovaKnob`（21 props，Canvas 弧 + atan2 角度映射，复用 NovaSlider 数值管道）、`NovaLinearProgress`（13 props，双轨 / 斜纹 Canvas / 循环与往返动画）、`NovaPageScroller`（6 props + `scrollRoot` 接线，复用 NovaScrollObserver + NovaIntersectionPool 唯一驱动源）、`NovaPageSticky`（3 props，六向象限定位）、`NovaRating`（15 props，NovaIcon 星形 + 半星量化 step 0.5）、`NovaRouteTab`（17 props，`route`/`exact` 真实参与 `isActive` 匹配）、`NovaSlideTransition`（薄壳，固定 `slide-right` 预设，转发 `entered`/`exited`）、`NovaSplitter`（13 props，SplitView 承载两面板 + 自定义分离条 + 受控 `modelValue`）。
+> - **零空壳**：90 个上游成员逐一落到真实引用点（渲染 / 几何 / 行为分支 / a11y 派生 / 状态镜像）；8 项 CSS class / Vue Router / HTML target 成员如实落 `PLATFORM`（收 + 标注 + 类型专属 `t49Caps<Type>` 状态镜像真实读取）。
+> - **a11y**：8 条契约登记，`interactive` 33 → **38**、`semantic` 29 → **30**、`decorative` 85 → **87**（38+30+87 = 155 ✓）。`NovaRating` 用 `Slider` 角色（Qt 无 `Rating`），`NovaKnob` 用 `Dial`，`NovaSplitter` 用 `Splitter`。
+> - **重签**：`1.13.0 → 1.14.0` minor，`api/nova-api-1.14.0.json`；147 类型零删除零改名，props 2063 → **2192**（+129）/ signals 224 → **233**（+9）/ methods 412 → **432**（+20），指纹 `b50ae6613f707cbb` → **`35c0bf7d49e5929a`**；旧 `1.13.0` 归档为史料不回改。
+> - **测试**：新增 `tests/test_t49_new_components.py`（12 用例：实例化 / 槽位真实挂载 / 单位换算 / 角度管道 / 激活匹配 / 几何定位，全部为纯函数与静态口径）。**不模拟鼠标拖拽**。
+>
+> **验收期发现并修复的两个生成器级缺陷（本轮引入防线，非新增功能）**：
+> - **T49-F1 · 属性变更信号撞名致整个类型不可加载**：`NovaTable` 的 T47 注入属性 `selection` 与既有 `signal selectionChanged(var info)` 撞名，QML 规则下 `property T x` 自动生成 `xChanged`，重复声明使 `QQmlComponent.create()` 报 `Duplicate signal name / invalid override`——**该类型自 T47-A 起整体无法实例化**，而 qmllint 不报此错（静态门禁盲区，memory 记的「存量 pytest FAIL」即此）。处置：按「退场不留残影」删除该冗余属性位（上游 `selection` 能力由 `selectionMode` 属性 + `selectionChanged` 信号双面覆盖，`parity/scope.json` 映射未变），并在 `parity/t47_inject_rules.json` 增设 `change_signal_collision_skip` 法源、`gen_t47_inject.py` 增设动态检测（撞名未登记即直接失败，禁静默跳过）。真机复验：`NovaTable` 0 error 创建成功。
+> - **T49-F2 · 注入器非幂等（每次 `--apply` 累积空行）**：`ID_LINE_RE` 的 `\s*$` 把尾随换行吞进 match，`strip_block` 残留空行逐轮叠加（实测每轮 +2 行）。处置：注入点空白归一为规范形 `<id 行>\n\n<块>\n\n<其余>`，二次 `--apply` 逐字节一致（已实测）。
+>
+> **口径校准（CSA「重锚并逐项公示」，全部退后项逐条登记，未删指标、未翻方向）**：
+> - `name_coverage` **56.88% → 56.53%**：8 个新类型纳入 Usage 域后适用单元 756 → 812（+56）、命中 430 → 459（+29），新增单元命中率 51.8% 低于旧均值故比值下降（分子绝对值上升）。
+> - `matrix_mapped` **940 → 939** / `matrix_gap` **819 → 820**：T49-F1 退场一个「从未可加载」的同名属性位。
+> - `usage_true_gap_candidate` **1 → 14 单元 / 5 类型**：新类型纳域带入 4 个「待核验候选」（NovaRouteTab 8 / NovaLinearProgress 2 / NovaSplitter 2 / NovaRating 1），主因是 `to → route`、`beforeClass` 等 PLATFORM 改名；按 `gap_review_rules::true_gap_note`，本项设计上即「待 CSA 确认的打磨候选」，非确认缺失。
+> - `test_frozen` **0.026239 → 0.024945**：分母 = matrix 展开项 1932 → 2041，属分母前移；`p0_test_frozen` 0.080357 不动。
+> - 同时记录两项正向收益：**组件级缺口 53 → 45**（8 个上游组件由 `NO_NOVA_COUNTERPART` 转为有对应）、`usage_covered` **430 → 459**。
+> - 重锚落 `parity/archive/governance-baseline-t49-f1.json`（旧 `t49` 保留为史料），calibration 逐项注记在 `parity/governance_rules.json::ratchet_policy.calibration_note`。
+>
+> **史料校准**：`check_d1_adjudication` / `check_behavior_binding` / `check_t45_members` / `check_t46_belonging` 的「现读一致 / 对齐 T47 calibration」硬编码改为「快照锚自身归档基线 + 签名锚随 `ratchet_policy.baseline_body` 指针前移」；`check_parity` / `check_parity_ops` 的 147 / 1932 硬编码改为「现盘三方自洽 + governance 唯一锚」。方向判据（只升不降 / 只降不升 / exact / 集合单调）一字未改，全部集中在 `check_coverage_ratchet` 单一出口判定。
+>
+> **诚实边界**：`NovaSplitter.modelValue` 是像素语义（`unit:"percent"` 换算在组件内完成，与 Quasar 的 CSS 计算语义不等价）；`NovaRouteTab` **不是路由器**，`route/exact` 只是标签激活匹配；`NovaRating` 用 `Slider` 角色（Qt 无 `Rating`）；`NovaKnob`/`NovaRating`/`NovaSplitter`/`NovaPageScroller` 的拖拽与滚动交互**离屏不可机检**（坑位 49）；`NovaSlideTransition` 是 NovaTransition 薄壳，不新增动画能力。`perf` / `visual` 两道门禁在 Qt 6.12 offscreen 下批量常驻创建 QQuickItem 触发堆损坏（实测崩溃点 80 / 90 / 93 随机，8 个新类型逐类型隔离实例化 8/8 通过，非组件缺陷），验收口径仍为「静态 3/3 + 子集」。**发布归 CSA，重签不等于发布**。
+
 ## [1.13.0] - 2026-11-30 — T47 · T45-B/T46-B additive 级联重签（65 additive · 147 类型 / +58 props · 本地完成，待 CSA 发布）⭐ 当前状态
 
 > **版本说明**：**1.12.0 及更早为已发布基线**，史料正文逐字保留、不回改；本段接替「⭐ 当前状态」。

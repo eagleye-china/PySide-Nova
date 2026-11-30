@@ -22,9 +22,21 @@ OUT = ROOT / "parity" / "t45_members.json"
 VIEW = ROOT / "reports" / "T45_MEMBERS.md"
 BASELINE = ROOT / "parity" / "archive" / "t45-members-baseline-t45.json"
 ARCHIVE_T44 = ROOT / "parity" / "archive" / "governance-baseline-t44.json"
-ARCHIVE_T47 = ROOT / "parity" / "archive" / "governance-baseline-t47.json"
+ARCHIVE_T47 = ROOT / "parity" / "archive" / "governance-baseline-t47.json"  # 史料
 GEN = ROOT / "scripts" / "gen_t45_members.py"
 GATE = ROOT / "scripts" / "check_t45_members.py"
+
+
+def _current_baseline() -> dict:
+    """现行归档基线（随 `ratchet_policy.baseline_body` 指针前移）。
+
+    T49 校准：原实现硬编码 `governance-baseline-t47.json`，每次重签都会把断言判红；
+    本文件校验的是「签名锚 / 冻结面 exact 锚 ≡ 现行基线」，故改读指针。
+    T44 / T47 / T49 基线降为史料不回改。
+    """
+    gov = jread(ROOT / "parity" / "governance_rules.json")
+    rel = gov["ratchet_policy"]["baseline_body"].split("（")[0].strip()
+    return jread(ROOT / rel)
 
 
 def jread(p: Path) -> dict:
@@ -129,11 +141,11 @@ def test_freeze_zero_drift_and_no_version_bump() -> None:
     # 史料快照自洽（T45 时点冻结面锚定，不要求现盘复现）
     for k in ("freeze_file", "freeze_version", "freeze_types", "freeze_fingerprint"):
         assert doc["sources"][k] == snap[k], f"史料快照漂移：{k}"
-    # 现盘冻结面 / 包版本对齐 T47 校准锚
+    # 现盘冻结面 / 包版本对齐现行归档基线
     freeze_files = sorted((ROOT / "api").glob("nova-api-*.json"),
                           key=lambda p: tuple(int(x) for x in p.stem.split("-")[-1].split(".")))
     freeze = jread(freeze_files[-1])
-    t47_freeze = jread(ARCHIVE_T47)["freeze"]
+    t47_freeze = _current_baseline()["freeze"]
     assert freeze["apiVersion"] == t47_freeze["version"]
     assert len(freeze["types"]) == t47_freeze["types"]
     assert freeze["fingerprint"] == t47_freeze["fingerprint"]
@@ -144,7 +156,7 @@ def test_freeze_zero_drift_and_no_version_bump() -> None:
 
 def test_no_writeback_signatures_anchored_to_t47() -> None:
     """现行 6 份签名 + 冻结面 exact 锚对齐 T47 calibration；T44 仅留存史料。"""
-    t47 = jread(ARCHIVE_T47)
+    t47 = _current_baseline()
     governance = jread(ROOT / "parity" / "governance_rules.json")
     for a in governance["signature_anchors"]:
         cur = jread(ROOT / a["source"]).get("signature", "")

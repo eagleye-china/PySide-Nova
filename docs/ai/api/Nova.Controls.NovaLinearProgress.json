@@ -1,0 +1,207 @@
+{
+ "name": "Nova.Controls.NovaLinearProgress",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaLinearProgress.qml",
+ "description": "NovaLinearProgress 线性进度条：value/buffer 双轨 + 斜纹 + 循环/往返动画 + reverse/rounded NovaLinearProgress —— 线性进度（对标 QLinearProgress） 互斥规则：indeterminate 与 query 同时为真时按 query 渲染并 console.warn（避免两个动画打架） a11y: semantic —— 只读语义元素（ProgressBar），不设键盘入口",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "可读名（空则由宿主 i18n 提供，见 A11Y_MATRIX 备注）",
+   "line": 13
+  },
+  {
+   "name": "modelValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "model-value · CAPABILITY · 0–1 填充量",
+   "line": 18
+  },
+  {
+   "name": "buffer",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "buffer · CAPABILITY · 0–1 缓冲量（第二层）",
+   "line": 19
+  },
+  {
+   "name": "size",
+   "type": "real",
+   "readonly": false,
+   "default": ": 4",
+   "doc": "size · CAPABILITY · 条厚度",
+   "line": 20
+  },
+  {
+   "name": "tint",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": "color · CAPABILITY · 填充色",
+   "line": 21
+  },
+  {
+   "name": "trackColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.outline",
+   "doc": "track-color · CAPABILITY · 轨道色",
+   "line": 22
+  },
+  {
+   "name": "dark",
+   "type": "bool",
+   "readonly": false,
+   "default": ": NovaTheme.isDark",
+   "doc": "dark · CAPABILITY · 轨道明暗分支",
+   "line": 23
+  },
+  {
+   "name": "reverse",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "reverse · CAPABILITY · 填充从右端起算",
+   "line": 24
+  },
+  {
+   "name": "stripe",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "stripe · CAPABILITY · 45° 斜纹（Canvas）",
+   "line": 25
+  },
+  {
+   "name": "indeterminate",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "indeterminate · CAPABILITY · 无限循环段",
+   "line": 26
+  },
+  {
+   "name": "query",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "query · CAPABILITY · 往返动画（与 indeterminate 互斥）",
+   "line": 27
+  },
+  {
+   "name": "rounded",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "rounded · CAPABILITY · 端头圆角",
+   "line": 28
+  },
+  {
+   "name": "instantFeedback",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "instant-feedback · CAPABILITY · 关补间",
+   "line": 29
+  },
+  {
+   "name": "animationSpeed",
+   "type": "int",
+   "readonly": false,
+   "default": ": 300",
+   "doc": "animation-speed · CAPABILITY · 补间时长",
+   "line": 30
+  },
+  {
+   "name": "t49CapsNovaLinearProgress",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 33
+  },
+  {
+   "name": "_value",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(1, Number(root.modelValue)))",
+   "doc": null,
+   "line": 50
+  },
+  {
+   "name": "_bufferV",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(1, Number(root.buffer)))",
+   "doc": null,
+   "line": 51
+  },
+  {
+   "name": "_thickness",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0, Number(root.size))",
+   "doc": null,
+   "line": 52
+  },
+  {
+   "name": "_radius",
+   "type": "real",
+   "readonly": true,
+   "default": ": root.rounded ? root._thickness / 2 : 0",
+   "doc": null,
+   "line": 53
+  },
+  {
+   "name": "_running",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.indeterminate || root.query",
+   "doc": null,
+   "line": 54
+  },
+  {
+   "name": "_queryMode",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.query",
+   "doc": null,
+   "line": 55
+  },
+  {
+   "name": "_indMode",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.indeterminate && !root.query",
+   "doc": null,
+   "line": 56
+  },
+  {
+   "name": "_valueW",
+   "type": "real",
+   "readonly": true,
+   "default": ": root.width * root._value",
+   "doc": null,
+   "line": 57
+  },
+  {
+   "name": "_bufferW",
+   "type": "real",
+   "readonly": true,
+   "default": ": root.width * Math.max(root._value, root._bufferV)",
+   "doc": null,
+   "line": 58
+  }
+ ],
+ "signals": [],
+ "methods": [
+  {
+   "name": "_warnExclusive",
+   "params": ""
+  }
+ ]
+}

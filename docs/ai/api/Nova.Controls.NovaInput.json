@@ -5,12 +5,52 @@
  "description": "NovaInput 文本输入：单行/密码/多行/数字、modelModifiers、debounce、autogrow、clearable 对标 Quasar QInput（input 8 props + use-field + use-validate；NovaField 之下的控制层） 契约统一：label / hint / error / readonly / disable / clearable / rules",
  "properties": [
   {
+   "name": "fillMask",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "fillMask · T47-ADDITIVE · 可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "reverseFillMask",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "reverseFillMask · T47-ADDITIVE · 可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "unmaskedValue",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "unmaskedValue · T47-ADDITIVE · 可配置可观测",
+   "line": 17
+  },
+  {
+   "name": "maskTokens",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "maskTokens · T47-ADDITIVE · 可配置可观测",
+   "line": 18
+  },
+  {
+   "name": "t47CapsNovaInput",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 20
+  },
+  {
    "name": "filledMode",
    "type": "bool",
    "readonly": false,
    "default": ": false",
    "doc": "Filled · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 15
+   "line": 29
   },
   {
    "name": "outlinedMode",
@@ -18,7 +58,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Outlined · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 16
+   "line": 30
   },
   {
    "name": "standoutMode",
@@ -26,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Standout · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 17
+   "line": 31
   },
   {
    "name": "borderlessMode",
@@ -34,7 +74,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Borderless · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 18
+   "line": 32
   },
   {
    "name": "squareBorders",
@@ -42,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Square borders · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 19
+   "line": 33
   },
   {
    "name": "force",
@@ -50,7 +90,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
-   "line": 20
+   "line": 34
   },
   {
    "name": "clearenabled",
@@ -58,7 +98,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Clearable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 21
+   "line": 35
   },
   {
    "name": "inputTypes",
@@ -66,7 +106,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Input types · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 22
+   "line": 36
   },
   {
    "name": "textarea",
@@ -74,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Textarea · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 23
+   "line": 37
   },
   {
    "name": "prefixSuffix",
@@ -82,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Prefix and suffix · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 24
+   "line": 38
   },
   {
    "name": "loadingState",
@@ -90,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Loading state · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 25
+   "line": 39
   },
   {
    "name": "masks",
@@ -98,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Multiple masks · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 26
+   "line": 40
   },
   {
    "name": "thirdPartyMask",
@@ -106,7 +146,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "Using third party mask processors · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 27
+   "line": 41
   },
   {
    "name": "internalValidation",
@@ -114,7 +154,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "Internal validation · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 28
+   "line": 42
   },
   {
    "name": "externalValidation",
@@ -122,7 +162,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "External validation · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 29
+   "line": 43
   },
   {
    "name": "t38CapsNovaInput",
@@ -130,7 +170,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 31
+   "line": 45
   },
   {
    "name": "a11yLabel",
@@ -138,7 +178,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 50
+   "line": 82
   },
   {
    "name": "modelValue",
@@ -146,7 +186,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "对标 modelValue（string/number）",
-   "line": 58
+   "line": 90
   },
   {
    "name": "modelModifiers",
@@ -154,7 +194,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "number | trim | capitalize",
-   "line": 59
+   "line": 91
   },
   {
    "name": "shadowText",
@@ -162,7 +202,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "空值且未聚焦时的影子文本（对标 shadowText）",
-   "line": 60
+   "line": 92
   },
   {
    "name": "type",
@@ -170,7 +210,7 @@
    "readonly": false,
    "default": ": \"text\"",
    "doc": "text|password|number|int|textarea|search|email|tel|url",
-   "line": 61
+   "line": 93
   },
   {
    "name": "debounce",
@@ -178,7 +218,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "valueChanged 防抖毫秒（对标 debounce）",
-   "line": 62
+   "line": 94
   },
   {
    "name": "autogrow",
@@ -186,7 +226,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "textarea 自增高（对标 autogrow）",
-   "line": 63
+   "line": 95
   },
   {
    "name": "maxLength",
@@ -194,7 +234,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "Nova 增强（HTML maxlength 语义）",
-   "line": 64
+   "line": 96
   },
   {
    "name": "placeholder",
@@ -202,7 +242,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "Nova 增强：原生 placeholder",
-   "line": 65
+   "line": 97
   },
   {
    "name": "_emitting",
@@ -210,7 +250,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "内部提交旗标：避免 number 模式改写用户输入",
-   "line": 71
+   "line": 103
   },
   {
    "name": "_isArea",
@@ -218,7 +258,7 @@
    "readonly": true,
    "default": ": type === \"textarea\"",
    "doc": null,
-   "line": 74
+   "line": 106
   },
   {
    "name": "_isPassword",
@@ -226,7 +266,7 @@
    "readonly": true,
    "default": ": type === \"password\"",
    "doc": null,
-   "line": 75
+   "line": 107
   },
   {
    "name": "_text",
@@ -234,7 +274,7 @@
    "readonly": true,
    "default": ": _isArea ? area.text : input.text",
    "doc": null,
-   "line": 76
+   "line": 108
   },
   {
    "name": "_mods",
@@ -242,7 +282,7 @@
    "readonly": true,
    "default": ": Array.isArray(modelModifiers) ? modelModifiers : []",
    "doc": null,
-   "line": 77
+   "line": 109
   },
   {
    "name": "typedValue",
@@ -250,7 +290,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 79
+   "line": 111
   }
  ],
  "signals": [

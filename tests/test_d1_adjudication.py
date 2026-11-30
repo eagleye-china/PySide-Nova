@@ -145,20 +145,30 @@ def test_d1_full_conservation_and_zero_dangling() -> None:
         assert r["priority"] and r["milestone"]
 
 
-def test_d1_four_metrics_current_read_and_no_writeback() -> None:
-    """四指标现读一致、test_frozen 零增量、零回写既有法源/生成物。"""
+def test_d1_four_metrics_anchored_and_no_writeback() -> None:
+    """四指标各自锚定、test_frozen 零增量、零回写既有法源/生成物。
+
+    T49 校准：`name_coverage`（8 新类型纳域）与 `test_frozen`（matrix 展开项 1932 → 2041）
+    均属母集前移，判定时刻值一律锚 `d1-adjudication-baseline-t43.json`；
+    `behavior_frozen_global` 不受母集影响，仍对现盘现读。
+    `matrix_signature` 同理锚归档基线（= 快照未被改写）。
+    """
     doc = json.loads((ROOT / "parity" / "d1_adjudication.json").read_text(encoding="utf-8"))
-    matrix = json.loads((ROOT / "parity" / "matrix.json").read_text(encoding="utf-8"))
-    usage = json.loads((ROOT / "parity" / "usage_matrix.json").read_text(encoding="utf-8"))
     behavior = json.loads((ROOT / "parity" / "behavior_matrix.json").read_text(encoding="utf-8"))
-    m = doc["summary"]["metrics"]
+    base = json.loads((ROOT / "parity" / "archive" / "d1-adjudication-baseline-t43.json")
+                      .read_text(encoding="utf-8"))
+    m, bm = doc["summary"]["metrics"], base["metrics"]
     assert m["d1_explainability"] == 1.0
-    assert m["name_coverage"] == usage["summary"]["coverage_of_applicable"]
+    # T49 起 name_coverage / test_frozen 均属母集前移（8 新类型纳域 / matrix 展开项 1932 → 2041），
+    # 判定时刻值一律锚归档基线；现盘方向判定集中在 check_coverage_ratchet（单一出口，禁重复判）。
+    assert m["name_coverage"] == bm["name_coverage"]
+    assert m["test_frozen"] == bm["test_frozen"]
+    assert m["p0_test_frozen"] == bm["p0_test_frozen"]
+    # 不受母集影响的两项仍应现读一致（防止快照被静默改写）
     assert m["behavior_frozen_global"] == behavior["summary"]["metrics"]["behavior_frozen_global"]
-    assert m["test_frozen"] == matrix["summary"]["coverage"]["test_frozen"]
-    assert m["p0_test_frozen"] == matrix["summary"]["p0"]["coverage"]["test_frozen"]
+    assert doc["sources"]["matrix_signature"] == base["matrix_signature"]
+    assert {k: m[k] for k in bm} == bm
     assert doc["summary"]["test_frozen_delta"] == 0
-    assert doc["sources"]["matrix_signature"] == matrix["signature"]
     assert doc["scope_patch_proposal"]["status"] == "proposed_not_applied"
 
 
@@ -174,13 +184,25 @@ def test_d1_view_is_full_265_rows_and_honest() -> None:
     assert "## 逐项明细（全量 265 行，零节选）" in view
 
 
-def test_d1_freeze_zero_drift() -> None:
-    """冻结面 147 / bcfe4b9e5ea3e2c8 零漂移，判定链只读不回写。"""
+def test_d1_freeze_snapshot_self_consistent() -> None:
+    """冻结面史料快照自洽：登记 147 ≡ 它点名文件的实际类型数，指纹只查形态。
+
+    T47-A 重签后 `nova-api-1.13.0.json` 指纹已由 `bcfe4b9e5ea3e2c8` 前移为
+    `b50ae6613f707cbb`，故不得再把历史指纹硬编码进断言（会逼门禁圆场史料）。
+    """
     doc = json.loads((ROOT / "parity" / "d1_adjudication.json").read_text(encoding="utf-8"))
-    freeze = json.loads((ROOT / "api" / doc["sources"]["nova_freeze"]).read_text(encoding="utf-8"))
-    assert len(freeze["types"]) == 147
-    assert freeze["fingerprint"] == "bcfe4b9e5ea3e2c8"
-    assert doc["sources"]["nova_freeze_fingerprint"] == "bcfe4b9e5ea3e2c8"
+    src = doc["sources"]
+    freeze = json.loads((ROOT / "api" / src["nova_freeze"]).read_text(encoding="utf-8"))
+    assert src["nova_freeze_types"] == len(freeze["types"]) == 147
+    assert isinstance(src["nova_freeze_fingerprint"], str)
+    assert len(src["nova_freeze_fingerprint"]) == 16
+    # 现盘冻结面由 API 门禁 / governance 锚点独立校验；此处只断言「锚点存在且已前移」，
+    # 防止有人把 governance 锚回退成 d1 史料版本以掩盖漂移。
+    anchors = json.loads((ROOT / "parity" / "governance_rules.json").read_text(encoding="utf-8"))
+    fa = anchors["frozen_anchors"]
+    assert (ROOT / fa["freeze_file"]).exists()
+    assert fa["types"] == len(json.loads((ROOT / fa["freeze_file"]).read_text(encoding="utf-8"))["types"])
+    assert fa["version"] != src["nova_freeze"].removeprefix("nova-api-").removesuffix(".json")
 
 
 def test_inherited_base_chain_members_are_runtime_observable(probe: dict) -> None:

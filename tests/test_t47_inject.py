@@ -37,15 +37,20 @@ def test_conservation():
     assert s["variants_injected"] + s["variant_orphan"] == 15
     assert s["deferred_new_types"] == 19
     assert len(plan["deferred"]) == 19
-    assert s["total_additive"] == s["t45_injected"] + s["variants_injected"] == 65
+    # T49-F1 校准：`NovaTable::selection` 因与既有 `signal selectionChanged` 撞名退场
+    # （属性变更信号撞名，整类型不可加载），additive 65 → 64；守恒式本身不变。
+    assert s["total_additive"] == s["t45_injected"] + s["variants_injected"] == 64
 
 
 def test_no_orphan_and_skip_strictly_declared():
     plan = _load("parity/t47_inject_plan.json")
     rules = _load("parity/t47_inject_rules.json")
     assert plan["variant_orphan"] == []
+    # 两类跳过都必须逐条登记在法源：继承撞名 + 属性变更信号撞名
     expect = {(e["nova"], e["name"])
-              for e in rules["inherit_collision_skip"]["entries"]}
+              for e in rules["inherit_collision_skip"]["entries"]} | \
+             {(e["nova"], e["name"])
+              for e in rules["change_signal_collision_skip"]["entries"]}
     actual = {(x["nova"], x["name"]) for x in plan["skipped"]}
     assert actual == expect  # 禁静默跳过；跳过项须逐条写入法源
 
@@ -55,7 +60,10 @@ def test_target_names_match_t45():
     t45 = _load("parity/t45_members.json")
     expected = {r["target_name"] for r in t45["rows"] if r["verdict"] == "NEEDS_DESIGN"}
     injected = {p["name"] for v in plan["types"].values() for p in v["properties"]}
-    assert injected == expected
+    # T49-F1 校准：撞名退场项须从期望集中扣除，且必须真的登记在法源跳过表里
+    rules = _load("parity/t47_inject_rules.json")
+    signal_skip = {e["name"] for e in rules["change_signal_collision_skip"]["entries"]}
+    assert injected == expected - signal_skip
 
 
 def test_variants_match_t46():
@@ -101,7 +109,8 @@ def test_deferred_not_injected():
                       for nova, v in plan["types"].items() for p in v["properties"]]
     for d in plan["deferred"]:
         assert d["proposal_kind"] in ("NEW_COMPONENT", "NEW_SERVICE", "NEW_BEHAVIOR")
-    assert len(injected_pairs) == 50  # 51 项减去 NovaInput::itemAligned 继承撞名跳过；含 itemAligned 另两处同名
+    # 51 项 − NovaInput::itemAligned（继承撞名）− NovaTable::selection（变更信号撞名，T49-F1）= 49
+    assert len(injected_pairs) == 49
 
 
 def test_honesty_boundary():

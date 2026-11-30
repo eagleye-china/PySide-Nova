@@ -5,12 +5,84 @@
  "description": "NovaBtn 按钮：filled/outlined/flat × sm/md/lg，内置按压水波纹、hover、loading、disable、键盘触发（对标 QBtn） NovaBtn —— 按钮（对标 QBtn） variant: filled(默认) | outlined | flat；size: sm | md | lg；round 图形按钮 内置：按压水波纹 / hover 反馈 / loading 旋转 / disable / 键盘 Enter 触发",
  "properties": [
   {
+   "name": "glossy",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "glossy · T47-ADDITIVE · 可配置可观测",
+   "line": 17
+  },
+  {
+   "name": "fab",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "fab · T47-ADDITIVE · 可配置可观测",
+   "line": 18
+  },
+  {
+   "name": "fabMini",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "fabMini · T47-ADDITIVE · 可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "noWrap",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "noWrap · T47-ADDITIVE · 可配置可观测",
+   "line": 20
+  },
+  {
+   "name": "ripple",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "ripple · T47-ADDITIVE · 可配置可观测",
+   "line": 21
+  },
+  {
+   "name": "stack",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "stack · T47-ADDITIVE · 可配置可观测",
+   "line": 22
+  },
+  {
+   "name": "percentage",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "percentage · T47-ADDITIVE · 可配置可观测",
+   "line": 23
+  },
+  {
+   "name": "darkPercentage",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "darkPercentage · T47-ADDITIVE · 可配置可观测",
+   "line": 24
+  },
+  {
+   "name": "t47CapsNovaBtn",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 26
+  },
+  {
    "name": "square",
    "type": "bool",
    "readonly": false,
    "default": ": false",
    "doc": "Square · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 17
+   "line": 39
   },
   {
    "name": "halign",
@@ -18,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Alignment · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 18
+   "line": 40
   },
   {
    "name": "margin",
@@ -26,7 +98,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "Padding · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 19
+   "line": 41
   },
   {
    "name": "controllingButtonForm",
@@ -34,7 +106,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Controlling the button for form submission · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
-   "line": 20
+   "line": 42
   },
   {
    "name": "t38CapsNovaBtn",
@@ -42,7 +114,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 22
+   "line": 44
   },
   {
    "name": "text",
@@ -50,7 +122,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 34
+   "line": 57
   },
   {
    "name": "icon",
@@ -58,7 +130,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 35
+   "line": 58
   },
   {
    "name": "iconRight",
@@ -66,7 +138,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 36
+   "line": 59
   },
   {
    "name": "variant",
@@ -74,7 +146,7 @@
    "readonly": false,
    "default": ": \"filled\"",
    "doc": null,
-   "line": 39
+   "line": 62
   },
   {
    "name": "size",
@@ -82,7 +154,7 @@
    "readonly": false,
    "default": ": \"md\"",
    "doc": null,
-   "line": 40
+   "line": 63
   },
   {
    "name": "round",
@@ -90,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 41
+   "line": 64
   },
   {
    "name": "dense",
@@ -98,7 +170,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 42
+   "line": 65
   },
   {
    "name": "tint",
@@ -106,7 +178,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": null,
-   "line": 43
+   "line": 66
   },
   {
    "name": "disable",
@@ -114,7 +186,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 46
+   "line": 69
   },
   {
    "name": "loading",
@@ -122,7 +194,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 47
+   "line": 70
   },
   {
    "name": "a11yLabel",
@@ -130,7 +202,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 51
+   "line": 74
   },
   {
    "name": "isPressed",
@@ -138,7 +210,7 @@
    "readonly": true,
    "default": ": ma.pressed",
    "doc": null,
-   "line": 64
+   "line": 87
   },
   {
    "name": "isHovered",
@@ -146,7 +218,7 @@
    "readonly": true,
    "default": ": ma.containsMouse",
    "doc": null,
-   "line": 65
+   "line": 88
   },
   {
    "name": "_iconIsRef",
@@ -154,7 +226,7 @@
    "readonly": true,
    "default": ": icon.indexOf(\":\") > -1",
    "doc": null,
-   "line": 68
+   "line": 91
   },
   {
    "name": "_h",
@@ -162,7 +234,7 @@
    "readonly": true,
    "default": ": size === \"sm\" ? 28",
    "doc": null,
-   "line": 72
+   "line": 95
   },
   {
    "name": "_fs",
@@ -170,7 +242,7 @@
    "readonly": true,
    "default": ": size === \"sm\" ? 12 : (size === \"lg\" ? 16 : 14)",
    "doc": null,
-   "line": 75
+   "line": 98
   },
   {
    "name": "_padX",
@@ -178,7 +250,7 @@
    "readonly": true,
    "default": ": round ? 0 : (size === \"sm\" ? 10 : (size === \"lg\" ? 20 : 14))",
    "doc": null,
-   "line": 76
+   "line": 99
   },
   {
    "name": "_fg",
@@ -186,7 +258,7 @@
    "readonly": true,
    "default": ": variant === \"filled\" ? NovaTheme.textOnPrimary",
    "doc": null,
-   "line": 78
+   "line": 101
   },
   {
    "name": "_fillBase",
@@ -194,7 +266,7 @@
    "readonly": true,
    "default": ": NovaTheme.fillTint(tint)",
    "doc": null,
-   "line": 81
+   "line": 104
   },
   {
    "name": "_bg",
@@ -202,7 +274,7 @@
    "readonly": true,
    "default": ": variant === \"filled\"",
    "doc": null,
-   "line": 82
+   "line": 105
   }
  ],
  "signals": [

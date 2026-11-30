@@ -1,0 +1,219 @@
+{
+ "name": "Nova.Controls.NovaPageScroller",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaPageScroller.qml",
+ "description": "NovaPageScroller 悬浮滚动按钮：滚动过半阈值后浮现，点击平滑回到顶/底（对标 QPageScroller） NovaPageScroller —— 回到顶部 / 底部按钮（对标 QPageScroller） 滚动目标解析顺序（沿用 NovaScrollObserver 既有范式）：显式 scrollRoot → 最近可滚动祖先 → 窗口视口 reverse=true 时语义反转：滚到顶才显示，点击回到底部",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "可读名（空则回落 i18n 默认文案）",
+   "line": 16
+  },
+  {
+   "name": "position",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"bottom-right\"",
+   "doc": "position · CAPABILITY · 六向枚举",
+   "line": 28
+  },
+  {
+   "name": "offset",
+   "type": "var",
+   "readonly": false,
+   "default": ": [18, 18]",
+   "doc": "offset · CAPABILITY · [x, y] 叠加",
+   "line": 29
+  },
+  {
+   "name": "expand",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "expand · CAPABILITY · 真→铺满父宽",
+   "line": 30
+  },
+  {
+   "name": "scrollOffset",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "scroll-offset · CAPABILITY · 浮现阈值（px）",
+   "line": 31
+  },
+  {
+   "name": "reverse",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "reverse · CAPABILITY · 真→滚到顶才显示、点击回底",
+   "line": 32
+  },
+  {
+   "name": "duration",
+   "type": "int",
+   "readonly": false,
+   "default": ": NovaMotion.duration(NovaMotion.transitionDuration)",
+   "doc": "duration · CAPABILITY · 滚回时长",
+   "line": 33
+  },
+  {
+   "name": "scrollRoot",
+   "type": "Item",
+   "readonly": false,
+   "default": ": null",
+   "doc": "显式滚动宿主；null = 自动解析最近可滚动祖先",
+   "line": 36
+  },
+  {
+   "name": "t49CapsNovaPageScroller",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 39
+  },
+  {
+   "name": "_pos",
+   "type": "real",
+   "readonly": true,
+   "default": ": obs.verticalPosition",
+   "doc": null,
+   "line": 56
+  },
+  {
+   "name": "_past",
+   "type": "bool",
+   "readonly": true,
+   "default": ": scroller._pos > scroller.scrollOffset",
+   "doc": null,
+   "line": 57
+  },
+  {
+   "name": "_shouldShow",
+   "type": "bool",
+   "readonly": true,
+   "default": ": scroller.reverse ? !scroller._past : scroller._past",
+   "doc": null,
+   "line": 58
+  },
+  {
+   "name": "_btnSize",
+   "type": "real",
+   "readonly": true,
+   "default": ": 44",
+   "doc": "触达尺寸：44pt 为 WCAG 2.1 AA 最小可点区",
+   "line": 59
+  },
+  {
+   "name": "_p",
+   "type": "string",
+   "readonly": true,
+   "default": ": String(scroller.position).toLowerCase()",
+   "doc": null,
+   "line": 65
+  },
+  {
+   "name": "_right",
+   "type": "bool",
+   "readonly": true,
+   "default": ": scroller._p.indexOf(\"right\") >= 0",
+   "doc": null,
+   "line": 66
+  },
+  {
+   "name": "_left",
+   "type": "bool",
+   "readonly": true,
+   "default": ": scroller._p.indexOf(\"left\") >= 0",
+   "doc": null,
+   "line": 67
+  },
+  {
+   "name": "_bottom",
+   "type": "bool",
+   "readonly": true,
+   "default": ": scroller._p.indexOf(\"bottom\") >= 0",
+   "doc": null,
+   "line": 68
+  },
+  {
+   "name": "_top",
+   "type": "bool",
+   "readonly": true,
+   "default": ": scroller._p.indexOf(\"top\") >= 0",
+   "doc": null,
+   "line": 69
+  },
+  {
+   "name": "_ox",
+   "type": "real",
+   "readonly": true,
+   "default": ": scroller._off(0)",
+   "doc": null,
+   "line": 77
+  },
+  {
+   "name": "_oy",
+   "type": "real",
+   "readonly": true,
+   "default": ": scroller._off(1)",
+   "doc": null,
+   "line": 78
+  },
+  {
+   "name": "_pw",
+   "type": "real",
+   "readonly": true,
+   "default": ": scroller.parent ? scroller.parent.width : 0",
+   "doc": null,
+   "line": 79
+  },
+  {
+   "name": "_ph",
+   "type": "real",
+   "readonly": true,
+   "default": ": scroller.parent ? scroller.parent.height : 0",
+   "doc": null,
+   "line": 80
+  },
+  {
+   "name": "scrollAnimating",
+   "type": "bool",
+   "readonly": true,
+   "default": ": scrollAnim.running",
+   "doc": "回位补间是否进行中（宿主可据此禁用按钮）",
+   "line": 133
+  }
+ ],
+ "signals": [],
+ "methods": [
+  {
+   "name": "_off",
+   "params": "i"
+  },
+  {
+   "name": "_num",
+   "params": "obj, key"
+  },
+  {
+   "name": "_has",
+   "params": "obj, key"
+  },
+  {
+   "name": "targetY",
+   "params": ""
+  },
+  {
+   "name": "refresh",
+   "params": ""
+  },
+  {
+   "name": "activate",
+   "params": ""
+  }
+ ]
+}

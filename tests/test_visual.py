@@ -202,7 +202,6 @@ def test_visual_full_matrix(engine, request, tmp_path):
                     failures.append(f"{name}: {ratio:.4f}")
     if failures:
         assert False, "视觉回归超差/缺基线：\n" + "\n".join(failures[:12])
-    # 坑位 49（0.16.2）：全矩阵长跑（240 截图 × 148s）后解释器收尾期 GC 触发
-    # shiboken refcount 崩溃（none_dealloc，deleteLater/显式 close/GC 均无效）。
-    # 标记后由 conftest.pytest_unconfigure 硬退出（报告已完成），保 CI 退出码语义。
-    request.config._nova_visual_hard_exit = True
+    # 坑位 49 根治（T50-C）：收尾期 Qt 析构链崩溃统一由 conftest.pytest_unconfigure
+    # 在报告输出后跳过析构链（OS 回收），对所有跑过 QML 的会话默认生效；
+    # 不再需要本模块单独打 `_nova_visual_hard_exit` 标记（原标记漏覆盖 perf/a11y）。

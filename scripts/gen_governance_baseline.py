@@ -197,15 +197,21 @@ def archive_core(metrics: dict, sets: dict, freeze: dict, signatures: dict) -> d
 def archive_payload(rules: dict, current: dict) -> dict:
     core = archive_core(current["metrics"], current["sets"],
                         current["freeze"], current["signatures"])
-    return {
+    # calibration 注记（可选，唯一手写法源）：仅在 CSA 明示重锚时填写，
+    # 逐项写明「哪一项、从多少到多少、由什么授权动作引起、如何核验」，禁写结论式空话。
+    cal = rules.get("ratchet_policy", {}).get("calibration_note") or {}
+    payload = {
         "schema": "nova-governance-baseline/1",
         "task": "T44 / S4 治理链产品化",
         "recorded_at": datetime.now().astimezone().isoformat(timespec="seconds"),
         **core,
         "signature": stable_signature(core),
         "note": "棘轮基线本体：首轮 --apply 由现盘首轮现读值固化，此后不回改。口径变更须 CSA 明示 + calibration 注记，以独立议题更新；禁止为凑绿而改方向 / 删指标 / 改基线。",
-        "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 共 7 份历史基线，史料不回改。",
+        "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 / T44 / T47 / T49 共 8 份历史基线，史料不回改。",
     }
+    if cal:
+        payload["calibration"] = cal
+    return payload
 
 
 def ratchet_rows(rules: dict, current: dict, archive: dict) -> list[dict]:
@@ -259,7 +265,7 @@ def baseline_payload(rules: dict, current: dict, archive: dict) -> dict:
         "schema": "nova-governance-snapshot/1",
         "note": "治理链现行快照（生成物，禁手改）。baseline 取自 archive 首轮不回改基线，current 每次从现盘 JSON path 现读；倒退由 check_coverage_ratchet.py 独立现读判定，门禁不信任本文件 current 字段。",
         "sources": {"rules": "parity/governance_rules.json",
-                    "archive": "parity/archive/governance-baseline-t44.json",
+                    "archive": ARCHIVE.relative_to(ROOT).as_posix(),
                     "freeze": rules["frozen_anchors"]["freeze_file"]},
         "freeze": current["freeze"],
         "metrics": [{"id": r["id"], "label": r["label"], "dimension": r["dimension"],
@@ -298,7 +304,7 @@ def render_view(rules: dict, current: dict, archive: dict, snap: dict) -> str:
         "",
         "## 1. 全指标并列（口径不同，禁止混算 / 禁止单列漂亮数字）",
         "",
-        (f"棘轮状态：**{passed}/{total} PASS**（基线 `parity/archive/governance-baseline-t44.json` "
+        (f"棘轮状态：**{passed}/{total} PASS**（基线 `{ARCHIVE.relative_to(ROOT).as_posix()}` "
         f"签名 `{archive['signature'][:16]}…`，首轮写入后不回改）。"),
         "",
         "| 指标 | 口径维度 | 方向 | 基线 | 现值 | 棘轮 |",
@@ -351,7 +357,7 @@ def render_view(rules: dict, current: dict, archive: dict, snap: dict) -> str:
         "| 唯一手写法源 | `parity/governance_rules.json`（`nova-governance-rules/1`） |",
         "| 生成器 | `scripts/gen_governance_baseline.py`（`--dry-run / --apply / --check`） |",
         "| 生成物 | `parity/baseline.json` · `reports/GOVERNANCE_DASHBOARD.md` · `reports/parity_dashboard.html` |",
-        "| 基线本体 | `parity/archive/governance-baseline-t44.json`（首轮不回改） |",
+        f"| 基线本体 | `{ARCHIVE.relative_to(ROOT).as_posix()}`（首轮不回改） |",
         "| 门禁 | `scripts/check_coverage_ratchet.py`（挂 `check_all.py --tier dynamic`） |",
         "| 周巡编排 | `scripts/run_governance_cadence.py`（一键离线，非调度器） |",
         "| 机检 | `tests/test_governance_baseline.py`（pytest 子集） |",
@@ -486,11 +492,11 @@ footer {{ margin-top:36px; border-top:1px solid var(--line); padding-top:14px;
 </header>
 
 <div class="banner"><strong>红线① · 名称覆盖 ≠ 行为覆盖。</strong>
-下列指标分母各不相同（Usage 用法单元 / T38 能力位 / API 成员 1932 展开项 / D1 265 项），
-禁止混算、禁止单列漂亮数字。S4 是治理链<strong>产品化</strong>，不是覆盖率提升；全部指标相对 T43 零增量。</div>
+下列指标分母各不相同（Usage 用法单元 / T38 能力位 / API 成员 2041 展开项 / D1 265 项），
+禁止混算、禁止单列漂亮数字。S4 是治理链<strong>产品化</strong>，不是覆盖率提升；T49 重签后指标按新类型面重算（缺口随 8 个新类型下降，非凑数）。</div>
 
 <h2>1. 全指标并列 · 棘轮 {r["passed"]}/{r["total"]} PASS</h2>
-<div class="meta">基线本体 <code>parity/archive/governance-baseline-t44.json</code> ·
+<div class="meta">基线本体 <code>{ARCHIVE.relative_to(ROOT).as_posix()}</code> ·
 签名 <code>{esc(archive["signature"][:16])}…</code> · 首轮写入后不回改</div>
 <div class="grid" style="margin-top:14px">{''.join(cards)}</div>
 

@@ -5,21 +5,21 @@
   "sources": {
     "upstream_manifest": "upstream/manifest-2.35.5.json",
     "upstream_manifest_signature": "694ec4f514deac837d25f86cbb07db2791669e1714d5180bc6c26665136c3cc9",
-    "nova_freeze": "nova-api-1.12.0.json",
+    "nova_freeze": "nova-api-1.14.0.json",
     "scope": "parity/scope.json",
     "tests": "tests/*.py (real def test_* functions)"
   },
   "summary": {
     "upstream_entries": 156,
-    "nova_mapped_entries": 103,
+    "nova_mapped_entries": 111,
     "p0_pairs": 12,
-    "expanded_member_items": 1932,
-    "unexpanded_member_items": 400,
+    "expanded_member_items": 2041,
+    "unexpanded_member_items": 291,
     "by_state": {
       "ALIGNED": 45,
-      "GAP": 856,
-      "MAPPED": 814,
-      "N/A": 217
+      "GAP": 820,
+      "MAPPED": 939,
+      "N/A": 237
     },
     "by_upstream_type": {
       "component": 123,
@@ -28,26 +28,26 @@
     },
     "orphans": 0,
     "zero_orphan_rate": 1.0,
-    "applicable_items": 1715,
+    "applicable_items": 1804,
     "coverage": {
-      "literal": 0.026239,
-      "explainable": 0.556936,
-      "test_frozen": 0.026239
+      "literal": 0.024945,
+      "explainable": 0.598236,
+      "test_frozen": 0.024945
     },
     "p0": {
       "pairs": 12,
       "items": 613,
       "by_state": {
         "ALIGNED": 45,
-        "GAP": 265,
-        "MAPPED": 250,
+        "GAP": 216,
+        "MAPPED": 299,
         "N/A": 53
       },
       "applicable_items": 560,
-      "gap_count": 265,
+      "gap_count": 216,
       "coverage": {
         "literal": 0.080357,
-        "explainable": 0.5677,
+        "explainable": 0.647635,
         "test_frozen": 0.080357
       }
     }
@@ -147,36 +147,6 @@
       "upstream": "QBtn.json",
       "nova": "Nova.Controls.NovaBtn",
       "facet": "props",
-      "name": "glossy",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
-      "name": "fab",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
-      "name": "fab-mini",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
       "name": "padding",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
@@ -207,26 +177,6 @@
       "upstream": "QBtn.json",
       "nova": "Nova.Controls.NovaBtn",
       "facet": "props",
-      "name": "no-wrap",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
-      "name": "ripple",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
       "name": "align",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
@@ -237,37 +187,7 @@
       "upstream": "QBtn.json",
       "nova": "Nova.Controls.NovaBtn",
       "facet": "props",
-      "name": "stack",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
       "name": "stretch",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
-      "name": "percentage",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
-      "name": "dark-percentage",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
       "priority": "P1",
@@ -366,36 +286,6 @@
     {
       "upstream": "QCarousel.json",
       "nova": "Nova.Controls.NovaCarousel",
-      "facet": "props",
-      "name": "control-color",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QCarousel.json",
-      "nova": "Nova.Controls.NovaCarousel",
-      "facet": "props",
-      "name": "control-type",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QCarousel.json",
-      "nova": "Nova.Controls.NovaCarousel",
-      "facet": "props",
-      "name": "navigation-active-icon",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QCarousel.json",
-      "nova": "Nova.Controls.NovaCarousel",
       "facet": "slots",
       "name": "control",
       "state": "GAP",
@@ -448,16 +338,6 @@
       "nova": "Nova.Controls.NovaCarousel",
       "facet": "methods",
       "name": "exitFullscreen",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QField.json",
-      "nova": "Nova.Controls.NovaField",
-      "facet": "props",
-      "name": "item-aligned",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
       "priority": "P1",
@@ -608,46 +488,6 @@
       "nova": "Nova.Controls.NovaInput",
       "facet": "props",
       "name": "mask",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QInput.json",
-      "nova": "Nova.Controls.NovaInput",
-      "facet": "props",
-      "name": "fill-mask",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QInput.json",
-      "nova": "Nova.Controls.NovaInput",
-      "facet": "props",
-      "name": "reverse-fill-mask",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QInput.json",
-      "nova": "Nova.Controls.NovaInput",
-      "facet": "props",
-      "name": "unmasked-value",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QInput.json",
-      "nova": "Nova.Controls.NovaInput",
-      "facet": "props",
-      "name": "mask-tokens",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
       "priority": "P1",
@@ -1186,46 +1026,6 @@
     {
       "upstream": "QMenu.json",
       "nova": "Nova.Controls.NovaMenu",
-      "facet": "props",
-      "name": "touch-position",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QMenu.json",
-      "nova": "Nova.Controls.NovaMenu",
-      "facet": "props",
-      "name": "separate-close-popup",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QMenu.json",
-      "nova": "Nova.Controls.NovaMenu",
-      "facet": "props",
-      "name": "no-refocus",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QMenu.json",
-      "nova": "Nova.Controls.NovaMenu",
-      "facet": "props",
-      "name": "no-focus",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QMenu.json",
-      "nova": "Nova.Controls.NovaMenu",
       "facet": "events",
       "name": "show",
       "state": "GAP",
@@ -1637,16 +1437,6 @@
       "upstream": "QSelect.json",
       "nova": "Nova.Controls.NovaSelect",
       "facet": "props",
-      "name": "item-aligned",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
       "name": "disable",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
@@ -1677,46 +1467,6 @@
       "upstream": "QSelect.json",
       "nova": "Nova.Controls.NovaSelect",
       "facet": "props",
-      "name": "hide-selected",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "hide-dialog-close",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "options-dark",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "menu-shrink",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
       "name": "popup-no-route-dismiss",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
@@ -1727,97 +1477,7 @@
       "upstream": "QSelect.json",
       "nova": "Nova.Controls.NovaSelect",
       "facet": "props",
-      "name": "use-chips",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "no-chip-remove",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
       "name": "maxlength",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "fill-input",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "new-value-mode",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "map-options",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "no-option-prefetch",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "disable-tab-selection",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "input-debounce",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "autocomplete",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
       "priority": "P1",
@@ -1858,36 +1518,6 @@
       "nova": "Nova.Controls.NovaSelect",
       "facet": "props",
       "name": "behavior",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "menu-anchor",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "menu-self",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSelect.json",
-      "nova": "Nova.Controls.NovaSelect",
-      "facet": "props",
-      "name": "menu-offset",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
       "priority": "P1",
@@ -2366,86 +1996,6 @@
     {
       "upstream": "QSlider.json",
       "nova": "Nova.Controls.NovaSlider",
-      "facet": "props",
-      "name": "track-img",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSlider.json",
-      "nova": "Nova.Controls.NovaSlider",
-      "facet": "props",
-      "name": "inner-track-color",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSlider.json",
-      "nova": "Nova.Controls.NovaSlider",
-      "facet": "props",
-      "name": "inner-track-img",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSlider.json",
-      "nova": "Nova.Controls.NovaSlider",
-      "facet": "props",
-      "name": "selection-img",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSlider.json",
-      "nova": "Nova.Controls.NovaSlider",
-      "facet": "props",
-      "name": "label-text-color",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSlider.json",
-      "nova": "Nova.Controls.NovaSlider",
-      "facet": "props",
-      "name": "switch-label-side",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSlider.json",
-      "nova": "Nova.Controls.NovaSlider",
-      "facet": "props",
-      "name": "switch-marker-labels-side",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSlider.json",
-      "nova": "Nova.Controls.NovaSlider",
-      "facet": "props",
-      "name": "thumb-path",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QSlider.json",
-      "nova": "Nova.Controls.NovaSlider",
       "facet": "slots",
       "name": "marker-label",
       "state": "GAP",
@@ -2598,46 +2148,6 @@
       "nova": "Nova.Controls.NovaTable",
       "facet": "props",
       "name": "table-colspan",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QTable.json",
-      "nova": "Nova.Controls.NovaTable",
-      "facet": "props",
-      "name": "icon-first-page",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QTable.json",
-      "nova": "Nova.Controls.NovaTable",
-      "facet": "props",
-      "name": "icon-prev-page",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QTable.json",
-      "nova": "Nova.Controls.NovaTable",
-      "facet": "props",
-      "name": "icon-next-page",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QTable.json",
-      "nova": "Nova.Controls.NovaTable",
-      "facet": "props",
-      "name": "icon-last-page",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
       "priority": "P1",
@@ -3970,10 +3480,10 @@
         "methods": 1
       },
       "expanded_member_items": 38,
-      "enhancement_members": 10,
+      "enhancement_members": 11,
       "by_state": {
-        "GAP": 22,
-        "MAPPED": 10,
+        "GAP": 14,
+        "MAPPED": 18,
         "N/A": 6
       },
       "items": [
@@ -4088,26 +3598,23 @@
         {
           "facet": "props",
           "name": "glossy",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "glossy",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "fab",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "fab",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "fab-mini",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "fabmini",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -4143,10 +3650,9 @@
         {
           "facet": "props",
           "name": "no-wrap",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "nowrap",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -4158,10 +3664,9 @@
         {
           "facet": "props",
           "name": "ripple",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "ripple",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -4180,10 +3685,9 @@
         {
           "facet": "props",
           "name": "stack",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "stack",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -4217,18 +3721,16 @@
         {
           "facet": "props",
           "name": "percentage",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "percentage",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "dark-percentage",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "darkpercentage",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "slots",
@@ -5308,10 +4810,10 @@
         "methods": 6
       },
       "expanded_member_items": 43,
-      "enhancement_members": 15,
+      "enhancement_members": 16,
       "by_state": {
-        "GAP": 16,
-        "MAPPED": 25,
+        "GAP": 13,
+        "MAPPED": 28,
         "N/A": 2
       },
       "items": [
@@ -5443,10 +4945,9 @@
         {
           "facet": "props",
           "name": "control-color",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "controlcolor",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -5458,10 +4959,9 @@
         {
           "facet": "props",
           "name": "control-type",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "controltype",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -5515,10 +5015,9 @@
         {
           "facet": "props",
           "name": "navigation-active-icon",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "navigationactiveicon",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -8426,10 +7925,10 @@
         "computedProps": 1
       },
       "expanded_member_items": 57,
-      "enhancement_members": 12,
+      "enhancement_members": 13,
       "by_state": {
-        "GAP": 14,
-        "MAPPED": 41,
+        "GAP": 13,
+        "MAPPED": 42,
         "N/A": 2
       },
       "items": [
@@ -8653,10 +8152,9 @@
         {
           "facet": "props",
           "name": "item-aligned",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "itemaligned",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -9762,10 +9260,10 @@
         "computedProps": 2
       },
       "expanded_member_items": 69,
-      "enhancement_members": 20,
+      "enhancement_members": 21,
       "by_state": {
-        "GAP": 55,
-        "MAPPED": 10,
+        "GAP": 51,
+        "MAPPED": 14,
         "N/A": 4
       },
       "items": [
@@ -9788,34 +9286,30 @@
         {
           "facet": "props",
           "name": "fill-mask",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "fillmask",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "reverse-fill-mask",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "reversefillmask",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "unmasked-value",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "unmaskedvalue",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "mask-tokens",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "masktokens",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -10697,19 +10191,199 @@
     {
       "upstream": "QKnob.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "unexpanded_member_items": 25,
+      "state": "MAPPED",
       "member_counts": {
         "props": 21,
         "slots": 1,
         "events": 3
       },
-      "items": []
+      "expanded_member_items": 25,
+      "enhancement_members": 10,
+      "by_state": {
+        "GAP": 3,
+        "MAPPED": 20,
+        "N/A": 2
+      },
+      "items": [
+        {
+          "facet": "props",
+          "name": "name",
+          "state": "MAPPED",
+          "nova_member": "name",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "size",
+          "state": "MAPPED",
+          "nova_member": "size",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "model-value",
+          "state": "MAPPED",
+          "nova_member": "value",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "min",
+          "state": "MAPPED",
+          "nova_member": "min",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "max",
+          "state": "MAPPED",
+          "nova_member": "max",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "inner-min",
+          "state": "MAPPED",
+          "nova_member": "innermin",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "inner-max",
+          "state": "MAPPED",
+          "nova_member": "innermax",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "step",
+          "state": "MAPPED",
+          "nova_member": "step",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "reverse",
+          "state": "MAPPED",
+          "nova_member": "reverse",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "color",
+          "state": "MAPPED",
+          "nova_member": "tint",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "tabindex",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "props",
+          "name": "disable",
+          "state": "MAPPED",
+          "nova_member": "disable",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "readonly",
+          "state": "MAPPED",
+          "nova_member": "readonly",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "instant-feedback",
+          "state": "MAPPED",
+          "nova_member": "instantfeedback",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "center-color",
+          "state": "MAPPED",
+          "nova_member": "centercolor",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "track-color",
+          "state": "MAPPED",
+          "nova_member": "trackcolor",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "font-size",
+          "state": "MAPPED",
+          "nova_member": "fontsize",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "rounded",
+          "state": "MAPPED",
+          "nova_member": "rounded",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "thickness",
+          "state": "MAPPED",
+          "nova_member": "thickness",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "angle",
+          "state": "MAPPED",
+          "nova_member": "angle",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "show-value",
+          "state": "MAPPED",
+          "nova_member": "showvalue",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "slots",
+          "name": "default",
+          "state": "N/A",
+          "reason_code": "QT_NATIVE"
+        },
+        {
+          "facet": "events",
+          "name": "update:model-value",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "events",
+          "name": "change",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "events",
+          "name": "drag-value",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        }
+      ]
     },
     {
       "upstream": "QLayout.json",
@@ -10780,18 +10454,120 @@
     {
       "upstream": "QLinearProgress.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "unexpanded_member_items": 14,
+      "state": "MAPPED",
       "member_counts": {
         "props": 13,
         "slots": 1
       },
-      "items": []
+      "expanded_member_items": 14,
+      "enhancement_members": 4,
+      "by_state": {
+        "GAP": 1,
+        "MAPPED": 12,
+        "N/A": 1
+      },
+      "items": [
+        {
+          "facet": "props",
+          "name": "size",
+          "state": "MAPPED",
+          "nova_member": "size",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "value",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "props",
+          "name": "buffer",
+          "state": "MAPPED",
+          "nova_member": "buffer",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "color",
+          "state": "MAPPED",
+          "nova_member": "tint",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "track-color",
+          "state": "MAPPED",
+          "nova_member": "trackcolor",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "dark",
+          "state": "MAPPED",
+          "nova_member": "isDark",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "reverse",
+          "state": "MAPPED",
+          "nova_member": "reverse",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "stripe",
+          "state": "MAPPED",
+          "nova_member": "stripe",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "indeterminate",
+          "state": "MAPPED",
+          "nova_member": "indeterminate",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "query",
+          "state": "MAPPED",
+          "nova_member": "query",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "rounded",
+          "state": "MAPPED",
+          "nova_member": "rounded",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "instant-feedback",
+          "state": "MAPPED",
+          "nova_member": "instantfeedback",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "animation-speed",
+          "state": "MAPPED",
+          "nova_member": "animationspeed",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "slots",
+          "name": "default",
+          "state": "N/A",
+          "reason_code": "QT_NATIVE"
+        }
+      ]
     },
     {
       "upstream": "QList.json",
@@ -10964,10 +10740,10 @@
         "computedProps": 1
       },
       "expanded_member_items": 39,
-      "enhancement_members": 10,
+      "enhancement_members": 11,
       "by_state": {
-        "GAP": 11,
-        "MAPPED": 25,
+        "GAP": 7,
+        "MAPPED": 29,
         "N/A": 3
       },
       "items": [
@@ -11089,10 +10865,9 @@
         {
           "facet": "props",
           "name": "touch-position",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "touchposition",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -11124,10 +10899,9 @@
         {
           "facet": "props",
           "name": "separate-close-popup",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "separateclosepopup",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -11139,18 +10913,16 @@
         {
           "facet": "props",
           "name": "no-refocus",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "norefocus",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "no-focus",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "nofocus",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -11512,34 +11284,115 @@
     {
       "upstream": "QPageScroller.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageScroller",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "unexpanded_member_items": 7,
+      "state": "MAPPED",
       "member_counts": {
         "props": 6,
         "slots": 1
       },
-      "items": []
+      "expanded_member_items": 7,
+      "enhancement_members": 4,
+      "by_state": {
+        "MAPPED": 6,
+        "N/A": 1
+      },
+      "items": [
+        {
+          "facet": "props",
+          "name": "position",
+          "state": "MAPPED",
+          "nova_member": "position",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "offset",
+          "state": "MAPPED",
+          "nova_member": "offset",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "expand",
+          "state": "MAPPED",
+          "nova_member": "expand",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "scroll-offset",
+          "state": "MAPPED",
+          "nova_member": "scrolloffset",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "reverse",
+          "state": "MAPPED",
+          "nova_member": "reverse",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "duration",
+          "state": "MAPPED",
+          "nova_member": "duration",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "slots",
+          "name": "default",
+          "state": "N/A",
+          "reason_code": "QT_NATIVE"
+        }
+      ]
     },
     {
       "upstream": "QPageSticky.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageSticky",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "unexpanded_member_items": 4,
+      "state": "MAPPED",
       "member_counts": {
         "props": 3,
         "slots": 1
       },
-      "items": []
+      "expanded_member_items": 4,
+      "enhancement_members": 1,
+      "by_state": {
+        "MAPPED": 3,
+        "N/A": 1
+      },
+      "items": [
+        {
+          "facet": "props",
+          "name": "position",
+          "state": "MAPPED",
+          "nova_member": "position",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "offset",
+          "state": "MAPPED",
+          "nova_member": "offset",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "expand",
+          "state": "MAPPED",
+          "nova_member": "expand",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "slots",
+          "name": "default",
+          "state": "N/A",
+          "reason_code": "QT_NATIVE"
+        }
+      ]
     },
     {
       "upstream": "QPagination.json",
@@ -13375,19 +13228,146 @@
     {
       "upstream": "QRating.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "unexpanded_member_items": 17,
+      "state": "MAPPED",
       "member_counts": {
         "props": 15,
         "slots": 1,
         "events": 1
       },
-      "items": []
+      "expanded_member_items": 17,
+      "enhancement_members": 14,
+      "by_state": {
+        "GAP": 5,
+        "MAPPED": 12
+      },
+      "items": [
+        {
+          "facet": "props",
+          "name": "name",
+          "state": "MAPPED",
+          "nova_member": "name",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "size",
+          "state": "MAPPED",
+          "nova_member": "size",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "model-value",
+          "state": "MAPPED",
+          "nova_member": "value",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "max",
+          "state": "MAPPED",
+          "nova_member": "max",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "icon",
+          "state": "MAPPED",
+          "nova_member": "iconName",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "icon-selected",
+          "state": "MAPPED",
+          "nova_member": "iconselected",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "icon-half",
+          "state": "MAPPED",
+          "nova_member": "iconhalf",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "icon-aria-label",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "props",
+          "name": "color",
+          "state": "MAPPED",
+          "nova_member": "tint",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "color-selected",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "props",
+          "name": "color-half",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "props",
+          "name": "no-dimming",
+          "state": "MAPPED",
+          "nova_member": "nodimming",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "no-reset",
+          "state": "MAPPED",
+          "nova_member": "noreset",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "readonly",
+          "state": "MAPPED",
+          "nova_member": "readonly",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "disable",
+          "state": "MAPPED",
+          "nova_member": "disable",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "slots",
+          "name": "tip-[name]",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "events",
+          "name": "update:model-value",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        }
+      ]
     },
     {
       "upstream": "QResizeObserver.json",
@@ -13464,19 +13444,148 @@
     {
       "upstream": "QRouteTab.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "unexpanded_member_items": 19,
+      "state": "MAPPED",
       "member_counts": {
         "props": 17,
         "slots": 1,
         "events": 1
       },
-      "items": []
+      "expanded_member_items": 19,
+      "enhancement_members": 5,
+      "by_state": {
+        "GAP": 1,
+        "MAPPED": 9,
+        "N/A": 9
+      },
+      "items": [
+        {
+          "facet": "props",
+          "name": "to",
+          "state": "N/A",
+          "reason_code": "WEB_PLATFORM"
+        },
+        {
+          "facet": "props",
+          "name": "exact",
+          "state": "MAPPED",
+          "nova_member": "exact",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "replace",
+          "state": "N/A",
+          "reason_code": "WEB_PLATFORM"
+        },
+        {
+          "facet": "props",
+          "name": "active-class",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "props",
+          "name": "exact-active-class",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "props",
+          "name": "href",
+          "state": "N/A",
+          "reason_code": "WEB_PLATFORM"
+        },
+        {
+          "facet": "props",
+          "name": "target",
+          "state": "N/A",
+          "reason_code": "WEB_PLATFORM"
+        },
+        {
+          "facet": "props",
+          "name": "disable",
+          "state": "MAPPED",
+          "nova_member": "disable",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "icon",
+          "state": "MAPPED",
+          "nova_member": "iconName",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "label",
+          "state": "MAPPED",
+          "nova_member": "label",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "alert",
+          "state": "MAPPED",
+          "nova_member": "alert",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "alert-icon",
+          "state": "MAPPED",
+          "nova_member": "alerticon",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "name",
+          "state": "MAPPED",
+          "nova_member": "name",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "no-caps",
+          "state": "MAPPED",
+          "nova_member": "nocaps",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "content-class",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "props",
+          "name": "ripple",
+          "state": "MAPPED",
+          "nova_member": "ripple",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "tabindex",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "slots",
+          "name": "default",
+          "state": "N/A",
+          "reason_code": "QT_NATIVE"
+        },
+        {
+          "facet": "events",
+          "name": "click",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        }
+      ]
     },
     {
       "upstream": "QScrollArea.json",
@@ -13735,10 +13844,10 @@
         "computedProps": 1
       },
       "expanded_member_items": 144,
-      "enhancement_members": 10,
+      "enhancement_members": 11,
       "by_state": {
-        "GAP": 110,
-        "MAPPED": 24,
+        "GAP": 93,
+        "MAPPED": 41,
         "N/A": 10
       },
       "items": [
@@ -14084,10 +14193,9 @@
         {
           "facet": "props",
           "name": "item-aligned",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "itemaligned",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14170,10 +14278,9 @@
         {
           "facet": "props",
           "name": "hide-selected",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "hideselected",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14185,10 +14292,9 @@
         {
           "facet": "props",
           "name": "hide-dialog-close",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "hidedialogclose",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14214,10 +14320,9 @@
         {
           "facet": "props",
           "name": "options-dark",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "optionsdark",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14248,10 +14353,9 @@
         {
           "facet": "props",
           "name": "menu-shrink",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "menushrink",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14276,18 +14380,16 @@
         {
           "facet": "props",
           "name": "use-chips",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "usechips",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "no-chip-remove",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "nochipremove",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14307,42 +14409,37 @@
         {
           "facet": "props",
           "name": "fill-input",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "fillinput",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "new-value-mode",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "newvaluemode",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "map-options",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "mapoptions",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "no-option-prefetch",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "nooptionprefetch",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "disable-tab-selection",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "disabletabselection",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14354,10 +14451,9 @@
         {
           "facet": "props",
           "name": "input-debounce",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "inputdebounce",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14380,10 +14476,9 @@
         {
           "facet": "props",
           "name": "autocomplete",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "autocomplete",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -14420,26 +14515,23 @@
         {
           "facet": "props",
           "name": "menu-anchor",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "menuanchor",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "menu-self",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "menuself",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "menu-offset",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "menuoffset",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "slots",
@@ -15180,10 +15272,10 @@
         "events": 3
       },
       "expanded_member_items": 41,
-      "enhancement_members": 14,
+      "enhancement_members": 15,
       "by_state": {
-        "GAP": 14,
-        "MAPPED": 25,
+        "GAP": 6,
+        "MAPPED": 33,
         "N/A": 2
       },
       "items": [
@@ -15268,26 +15360,23 @@
         {
           "facet": "props",
           "name": "track-img",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "trackimg",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "inner-track-color",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "innertrackcolor",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "inner-track-img",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "innertrackimg",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -15299,10 +15388,9 @@
         {
           "facet": "props",
           "name": "selection-img",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "selectionimg",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -15321,18 +15409,16 @@
         {
           "facet": "props",
           "name": "label-text-color",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "labeltextcolor",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "switch-label-side",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "switchlabelside",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -15364,10 +15450,9 @@
         {
           "facet": "props",
           "name": "switch-marker-labels-side",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "switchmarkerlabelsside",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -15393,10 +15478,9 @@
         {
           "facet": "props",
           "name": "thumb-path",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "thumbpath",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -15491,19 +15575,59 @@
     {
       "upstream": "QSlideTransition.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSlideTransition",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "unexpanded_member_items": 5,
+      "state": "MAPPED",
       "member_counts": {
         "props": 2,
         "slots": 1,
         "events": 2
       },
-      "items": []
+      "expanded_member_items": 5,
+      "enhancement_members": 3,
+      "by_state": {
+        "GAP": 2,
+        "MAPPED": 2,
+        "N/A": 1
+      },
+      "items": [
+        {
+          "facet": "props",
+          "name": "appear",
+          "state": "MAPPED",
+          "nova_member": "appear",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "duration",
+          "state": "MAPPED",
+          "nova_member": "duration",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "slots",
+          "name": "default",
+          "state": "N/A",
+          "reason_code": "QT_NATIVE"
+        },
+        {
+          "facet": "events",
+          "name": "show",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "events",
+          "name": "hide",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        }
+      ]
     },
     {
       "upstream": "QSpace.json",
@@ -15888,19 +16012,145 @@
     {
       "upstream": "QSplitter.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "unexpanded_member_items": 18,
+      "state": "MAPPED",
       "member_counts": {
         "props": 13,
         "slots": 4,
         "events": 1
       },
-      "items": []
+      "expanded_member_items": 18,
+      "enhancement_members": 7,
+      "by_state": {
+        "GAP": 1,
+        "MAPPED": 12,
+        "N/A": 5
+      },
+      "items": [
+        {
+          "facet": "props",
+          "name": "model-value",
+          "state": "MAPPED",
+          "nova_member": "value",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "props",
+          "name": "reverse",
+          "state": "MAPPED",
+          "nova_member": "reverse",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "unit",
+          "state": "MAPPED",
+          "nova_member": "unit",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "emit-immediately",
+          "state": "MAPPED",
+          "nova_member": "emitimmediately",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "horizontal",
+          "state": "MAPPED",
+          "nova_member": "horizontal",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "limits",
+          "state": "MAPPED",
+          "nova_member": "limits",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "disable",
+          "state": "MAPPED",
+          "nova_member": "disable",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "before-class",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "props",
+          "name": "after-class",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "props",
+          "name": "separator-class",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "props",
+          "name": "separator-style",
+          "state": "N/A",
+          "reason_code": "QML_NO_DOM_CSS"
+        },
+        {
+          "facet": "props",
+          "name": "separator-aria-label",
+          "state": "MAPPED",
+          "nova_member": "separatorarialabel",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "props",
+          "name": "dark",
+          "state": "MAPPED",
+          "nova_member": "isDark",
+          "reason_code": "RENAMED_MAPPING"
+        },
+        {
+          "facet": "slots",
+          "name": "default",
+          "state": "N/A",
+          "reason_code": "QT_NATIVE"
+        },
+        {
+          "facet": "slots",
+          "name": "before",
+          "state": "MAPPED",
+          "nova_member": "before",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "slots",
+          "name": "after",
+          "state": "MAPPED",
+          "nova_member": "after",
+          "reason_code": "LITERAL_MEMBER"
+        },
+        {
+          "facet": "slots",
+          "name": "separator",
+          "state": "GAP",
+          "reason_code": "NO_MEMBER",
+          "priority": "P2",
+          "milestone": "P2 · 全生态广度台账"
+        },
+        {
+          "facet": "events",
+          "name": "update:model-value",
+          "state": "MAPPED",
+          "nova_member": "updatemodelvalue",
+          "reason_code": "LITERAL_MEMBER"
+        }
+      ]
     },
     {
       "upstream": "QStep.json",
@@ -16450,11 +16700,11 @@
         "computedProps": 3
       },
       "expanded_member_items": 114,
-      "enhancement_members": 72,
+      "enhancement_members": 73,
       "by_state": {
         "ALIGNED": 45,
-        "GAP": 14,
-        "MAPPED": 41,
+        "GAP": 10,
+        "MAPPED": 45,
         "N/A": 14
       },
       "items": [
@@ -16562,34 +16812,30 @@
         {
           "facet": "props",
           "name": "icon-first-page",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "iconfirstpage",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "icon-prev-page",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "iconprevpage",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "icon-next-page",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "iconnextpage",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
           "name": "icon-last-page",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "iconlastpage",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -19881,6 +20127,6 @@
       ]
     }
   ],
-  "signature": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
-  "generated_at": "2026-11-30T02:02:17+08:00"
+  "signature": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
+  "generated_at": "2026-11-30T17:01:36+08:00"
 }

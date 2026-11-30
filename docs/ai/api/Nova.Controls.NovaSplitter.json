@@ -1,0 +1,280 @@
+{
+ "name": "Nova.Controls.NovaSplitter",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaSplitter.qml",
+ "description": "NovaSplitter 可拖拽分栏：SplitView 承载两面板 + 自定义分离条 + 受控尺寸契约（对标 QSplitter） NovaSplitter —— 分栏容器（对标 QSplitter）：before/after 两槽 + model-value 首面板尺寸 如实标注的映射差异：Quasar model-value 是 CSS 单位值、unit 可换；QML SplitView 原生是像素 preferredWidth/Height。Nova 保留 unit:\"percent\" 支持但换算在组件内部完成，**与 Quasar 的 CSS 计算语义不等价**。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 20
+  },
+  {
+   "name": "modelValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": 200",
+   "doc": "model-value · CAPABILITY · 首面板尺寸（px / percent）",
+   "line": 29
+  },
+  {
+   "name": "reverse",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "reverse · CAPABILITY · 真→尺寸作用于第二面板",
+   "line": 30
+  },
+  {
+   "name": "unit",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"px\"",
+   "doc": "unit · CAPABILITY · \"px\" / \"percent\"",
+   "line": 31
+  },
+  {
+   "name": "emitImmediately",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "emit-immediately · CAPABILITY · 拖拽中即时上报",
+   "line": 32
+  },
+  {
+   "name": "horizontal",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "horizontal · CAPABILITY · 方向",
+   "line": 33
+  },
+  {
+   "name": "limits",
+   "type": "var",
+   "readonly": false,
+   "default": ": [0, 0]",
+   "doc": "limits · CAPABILITY · [min, max]，0 = 不限",
+   "line": 34
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY · 禁交互",
+   "line": 35
+  },
+  {
+   "name": "beforeClass",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "before-class · PLATFORM · CSS class 无 QML 对等，如实标注",
+   "line": 36
+  },
+  {
+   "name": "afterClass",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "after-class · PLATFORM · 同上",
+   "line": 37
+  },
+  {
+   "name": "separatorClass",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "separator-class · PLATFORM · 同上",
+   "line": 38
+  },
+  {
+   "name": "separatorStyle",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "separator-style · CAPABILITY · { thickness, color, hoverColor }",
+   "line": 39
+  },
+  {
+   "name": "separatorAriaLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "separator-aria-label · CAPABILITY · 分离条可读名",
+   "line": 40
+  },
+  {
+   "name": "dark",
+   "type": "bool",
+   "readonly": false,
+   "default": ": NovaTheme.isDark",
+   "doc": "dark · CAPABILITY · 分离条明暗分支",
+   "line": 41
+  },
+  {
+   "name": "before",
+   "type": "alias",
+   "readonly": false,
+   "default": ": beforeHost.data",
+   "doc": "第一面板（左/上）",
+   "line": 48
+  },
+  {
+   "name": "after",
+   "type": "alias",
+   "readonly": false,
+   "default": ": afterHost.data",
+   "doc": "第二面板（右/下）",
+   "line": 49
+  },
+  {
+   "name": "separatorContent",
+   "type": "Component",
+   "readonly": false,
+   "default": ": null",
+   "doc": "分离条内自定义内容",
+   "line": 51
+  },
+  {
+   "name": "t49CapsNovaSplitter",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 54
+  },
+  {
+   "name": "_axisLen",
+   "type": "real",
+   "readonly": true,
+   "default": ": splitter.horizontal ? splitter.width : splitter.height",
+   "doc": null,
+   "line": 73
+  },
+  {
+   "name": "_dragging",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 74
+  },
+  {
+   "name": "_minPx",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0, splitter._limit(0))",
+   "doc": null,
+   "line": 82
+  },
+  {
+   "name": "_maxPx",
+   "type": "real",
+   "readonly": true,
+   "default": ": {",
+   "doc": null,
+   "line": 83
+  },
+  {
+   "name": "_beforePx",
+   "type": "real",
+   "readonly": true,
+   "default": ": {",
+   "doc": null,
+   "line": 105
+  },
+  {
+   "name": "_thickness",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(1, Number(splitter._style(\"thickness\", 6)))",
+   "doc": null,
+   "line": 163
+  },
+  {
+   "name": "_sepColor",
+   "type": "color",
+   "readonly": true,
+   "default": ": splitter._style(\"color\",",
+   "doc": null,
+   "line": 164
+  },
+  {
+   "name": "_sepHover",
+   "type": "color",
+   "readonly": true,
+   "default": ": splitter._style(\"hoverColor\", NovaTheme.primary)",
+   "doc": null,
+   "line": 166
+  },
+  {
+   "name": "pressedState",
+   "type": "bool",
+   "readonly": true,
+   "default": ": SplitHandle.pressed",
+   "doc": null,
+   "line": 200
+  },
+  {
+   "name": "hoverState",
+   "type": "bool",
+   "readonly": true,
+   "default": ": SplitHandle.hovered",
+   "doc": null,
+   "line": 201
+  }
+ ],
+ "signals": [
+  {
+   "name": "updateModelValue",
+   "params": "real size"
+  },
+  {
+   "name": "resized",
+   "params": "real size"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_limit",
+   "params": "i"
+  },
+  {
+   "name": "modelToPx",
+   "params": "v"
+  },
+  {
+   "name": "pxToModel",
+   "params": "px"
+  },
+  {
+   "name": "currentSize",
+   "params": ""
+  },
+  {
+   "name": "_emitSize",
+   "params": "px, withResized"
+  },
+  {
+   "name": "_commit",
+   "params": ""
+  },
+  {
+   "name": "stepBy",
+   "params": "delta"
+  },
+  {
+   "name": "_style",
+   "params": "key, fallback"
+  },
+  {
+   "name": "_onPanelResized",
+   "params": ""
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 > 生成物，禁手改。法源：`upstream/usage-manifest-2.35.5.json`（真实抓取）
 > + `parity/matrix.json`（nova 映射）+ `api` 冻结面（能力词）+ `parity/usage_rules.json`（手写规则）。
-> 签名 `a54d2e83ec731b79…` · pinned 2.35.5 · nova-api-1.12.0.json
+> 签名 `7f54c230e1ccea3d…` · pinned 2.35.5 · nova-api-1.14.0.json
 
 ## 口径（诚实边界，零虚报）
 
@@ -17,14 +17,14 @@
 | 指标 | 值 |
 |---|---|
 | Quasar 项 | 156 |
-| 有 Nova 对应类型 | 103 |
-| 无 Nova 对应类型 | 53 |
+| 有 Nova 对应类型 | 111 |
+| 无 Nova 对应类型 | 45 |
 | Usage 用法单元 | 941 |
 | 用法示例锚点 | 1337 |
-| COVERED（可机检命中） | 430 |
-| REVIEW（有类型需人工核验） | 326 |
-| NO_COUNTERPART（无类型） | 185 |
-| 适用域内机检覆盖率 | 56.88% |
+| COVERED（可机检命中） | 459 |
+| REVIEW（有类型需人工核验） | 353 |
+| NO_COUNTERPART（无类型） | 129 |
+| 适用域内机检覆盖率 | 56.53% |
 
 ## 逐项明细
 
@@ -97,9 +97,9 @@
 | `QItem` | component | `Nova.Controls.NovaItem` | 6 | 1 | 5 | 0 |
 | `QItemLabel` | component | `Nova.Controls.NovaItemLabel` | 6 | 0 | 6 | 0 |
 | `QItemSection` | component | `Nova.Controls.NovaItemSection` | 6 | 0 | 6 | 0 |
-| `QKnob` | component | `—` | 8 | 0 | 0 | 8 |
+| `QKnob` | component | `Nova.Controls.NovaKnob` | 8 | 6 | 2 | 0 |
 | `QLayout` | component | `Nova.Controls.NovaLayout` | 2 | 2 | 0 | 0 |
-| `QLinearProgress` | component | `—` | 6 | 0 | 0 | 6 |
+| `QLinearProgress` | component | `Nova.Controls.NovaLinearProgress` | 6 | 3 | 3 | 0 |
 | `QList` | component | `Nova.Controls.NovaList` | 6 | 0 | 6 | 0 |
 | `QMarkupTable` | component | `Nova.Controls.NovaMarkupTable` | 1 | 0 | 1 | 0 |
 | `QMenu` | component | `Nova.Controls.NovaMenu` | 12 | 10 | 2 | 0 |
@@ -107,8 +107,8 @@
 | `QOptionGroup` | component | `Nova.Controls.NovaOptionGroup` | 12 | 10 | 2 | 0 |
 | `QPage` | component | `Nova.Controls.NovaPage` | 2 | 0 | 2 | 0 |
 | `QPageContainer` | component | `—` | 2 | 0 | 0 | 2 |
-| `QPageScroller` | component | `—` | 3 | 0 | 0 | 3 |
-| `QPageSticky` | component | `—` | 2 | 0 | 0 | 2 |
+| `QPageScroller` | component | `Nova.Controls.NovaPageScroller` | 3 | 2 | 1 | 0 |
+| `QPageSticky` | component | `Nova.Controls.NovaPageSticky` | 2 | 1 | 1 | 0 |
 | `QPagination` | component | `Nova.Controls.NovaPagination` | 7 | 3 | 4 | 0 |
 | `QParallax` | component | `Nova.Controls.NovaParallax` | 5 | 5 | 0 | 0 |
 | `QPopupEdit` | component | `Nova.Controls.NovaPopupEdit` | 7 | 6 | 1 | 0 |
@@ -116,17 +116,17 @@
 | `QPullToRefresh` | component | `Nova.Controls.NovaPullToRefresh` | 4 | 3 | 1 | 0 |
 | `QRadio` | component | `Nova.Controls.NovaRadio` | 11 | 8 | 3 | 0 |
 | `QRange` | component | `Nova.Controls.NovaRange` | 17 | 13 | 4 | 0 |
-| `QRating` | component | `—` | 10 | 0 | 0 | 10 |
+| `QRating` | component | `Nova.Controls.NovaRating` | 10 | 7 | 3 | 0 |
 | `QResizeObserver` | component | `Nova.Controls.NovaResizeObserver` | 1 | 0 | 1 | 0 |
 | `QResponsive` | component | `Nova.Controls.NovaResponsive` | 4 | 3 | 1 | 0 |
-| `QRouteTab` | component | `—` | 16 | 0 | 0 | 16 |
+| `QRouteTab` | component | `Nova.Controls.NovaRouteTab` | 16 | 4 | 12 | 0 |
 | `QScrollArea` | component | `Nova.Controls.NovaScrollArea` | 7 | 4 | 3 | 0 |
 | `QScrollObserver` | component | `Nova.Behaviors.NovaScrollObserver` | 1 | 0 | 1 | 0 |
 | `QSelect` | component | `Nova.Controls.NovaSelect` | 25 | 19 | 6 | 0 |
 | `QSeparator` | component | `Nova.Controls.NovaSeparator` | 1 | 0 | 1 | 0 |
 | `QSkeleton` | component | `Nova.Controls.NovaSkeleton` | 5 | 4 | 1 | 0 |
 | `QSlideItem` | component | `Nova.Controls.NovaSlideItem` | 1 | 0 | 1 | 0 |
-| `QSlideTransition` | component | `—` | 1 | 0 | 0 | 1 |
+| `QSlideTransition` | component | `Nova.Controls.NovaSlideTransition` | 1 | 0 | 1 | 0 |
 | `QSlider` | component | `Nova.Controls.NovaSlider` | 15 | 11 | 4 | 0 |
 | `QSpace` | component | `Nova.Controls.NovaSpace` | 1 | 0 | 1 | 0 |
 | `QSpinner` | component | `Nova.Controls.NovaSpinner` | 1 | 0 | 1 | 0 |
@@ -152,7 +152,7 @@
 | `QSpinnerRadio` | component | `—` | 1 | 0 | 0 | 1 |
 | `QSpinnerRings` | component | `—` | 1 | 0 | 0 | 1 |
 | `QSpinnerTail` | component | `—` | 1 | 0 | 0 | 1 |
-| `QSplitter` | component | `—` | 10 | 0 | 0 | 10 |
+| `QSplitter` | component | `Nova.Controls.NovaSplitter` | 10 | 6 | 4 | 0 |
 | `QStep` | component | `Nova.Controls.NovaStep` | 8 | 7 | 1 | 0 |
 | `QStepper` | component | `Nova.Controls.NovaStepper` | 8 | 5 | 3 | 0 |
 | `QStepperNavigation` | component | `Nova.Controls.NovaStepperNavigation` | 8 | 1 | 7 | 0 |
@@ -196,19 +196,16 @@
 | `QTd` | `Nova.Controls.NovaTd` | Basic usage、Omitting columns definition、Sticky header/column、Separators、Styling、Virtual scrolling… |
 | `QTr` | `Nova.Controls.NovaTr` | Basic usage、Omitting columns definition、Sticky header/column、Separators、Styling、Virtual scrolling… |
 | `QTh` | `Nova.Controls.NovaTh` | Basic usage、Omitting columns definition、Sticky header/column、Separators、Styling、Virtual scrolling… |
-| `QRouteTab` | `—` | （无类型） |
 | `QTab` | `Nova.Controls.NovaTab` | Basic、Outside, inside and visible on mobile arrows、Vertical、Dense、Individual colors、Ripple… |
 | `QUploader` | `—` | （无类型） |
 | `QUploaderAddTrigger` | `—` | （无类型） |
 | `QCarouselSlide` | `Nova.Controls.NovaCarouselSlide` | Basic、Transitions、Vertical、Control type、Navigation position、Custom navigation… |
 | `Cookies` | `—` | （无类型） |
+| `QRouteTab` | `Nova.Controls.NovaRouteTab` | Basic、Outside, inside and visible on mobile arrows、Vertical、Dense、Individual colors、Custom indicator… |
 | `QCarouselControl` | `Nova.Controls.NovaCarouselControl` | Basic、Transitions、Vertical、Control type、Custom navigation、Auto padding… |
 | `QColor` | `—` | （无类型） |
 | `QFile` | `—` | （无类型） |
-| `QRating` | `—` | （无类型） |
-| `QSplitter` | `—` | （无类型） |
 | `QFabAction` | `Nova.Controls.NovaFabAction` | Non-Expandable、Expandable、Hover v2.27+、Padding、Animating the actions v2.30+、Slots… |
-| `QKnob` | `—` | （无类型） |
 | `QStepperNavigation` | `Nova.Controls.NovaStepperNavigation` | Horizontal、Vertical、Responsive、Header navigation、Header options、Style… |
 | `QTabs` | `Nova.Controls.NovaTabs` | Basic、Ripple、Tab notifications、With dropdown、On QToolbar、Along with QTabsPanel… |
 | `Dialog` | `Nova.Services.NovaDialog` | Usage、Native attributes、Using HTML、Triggering the custom component、Writing the custom component、Example: async submission |
@@ -216,7 +213,6 @@
 | `QCardSection` | `Nova.Controls.NovaCardSection` | Basic、With actions、Media content、Horizontal、Various content、Expandable |
 | `QItemLabel` | `Nova.Controls.NovaItemLabel` | Basic、QItemSection、Active state、QItemLabel、More involved examples、Connecting to Vue Router |
 | `QItemSection` | `Nova.Controls.NovaItemSection` | Basic、QItemSection、Active state、QItemLabel、More involved examples、Connecting to Vue Router |
-| `QLinearProgress` | `—` | （无类型） |
 | `QList` | `Nova.Controls.NovaList` | Basic、QItemSection、Active state、QItemLabel、More involved examples、Connecting to Vue Router |
 | `QSelect` | `Nova.Controls.NovaSelect` | Overview、Coloring、Slots with QBtn type “submit”、Options type、Custom prop names、Native form submit |
 | `Lang` | `—` | （无类型） |
@@ -232,7 +228,11 @@
 | `QPagination` | `Nova.Controls.NovaPagination` | Design、Custom icons、Custom ellipsis v2.30+、Localized digits v2.31+ |
 | `QRange` | `Nova.Controls.NovaRange` | Standard、Other customizations、With QItem、Native form submit |
 | `QSlider` | `Nova.Controls.NovaSlider` | Standard、Other customizations、With QItem、Native form submit |
+| `QSplitter` | `Nova.Controls.NovaSplitter` | Basic、Embedded、Fun examples、Keyboard navigation |
 | `QTabPanels` | `Nova.Controls.NovaTabPanels` | Basic、Accessibility v2.25+、With QTabs、Coloring |
+| `QTime` | `Nova.Controls.NovaTime` | Basic、Custom ad-hoc locale、Limiting options、Native form submit |
+| `QTimelineEntry` | `Nova.Controls.NovaTimelineEntry` | Basic、Using props only、Dark design、Responsive |
+| `QToggle` | `Nova.Controls.NovaToggle` | Basic、Dark design、With QItem、Native form submit |
 
 ---
 

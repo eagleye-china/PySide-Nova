@@ -96,3 +96,12 @@ NovaResizeObserver 1.0 NovaResizeObserver.qml
 NovaBtnDropdown 1.0 NovaBtnDropdown.qml
 NovaBtnGroup 1.0 NovaBtnGroup.qml
 NovaDataGrid 1.0 NovaDataGrid.qml
+# ── T49 · 8 个 NEW_COMPONENT 批（1.14.0）──
+NovaKnob 1.0 NovaKnob.qml
+NovaLinearProgress 1.0 NovaLinearProgress.qml
+NovaPageScroller 1.0 NovaPageScroller.qml
+NovaPageSticky 1.0 NovaPageSticky.qml
+NovaRating 1.0 NovaRating.qml
+NovaRouteTab 1.0 NovaRouteTab.qml
+NovaSlideTransition 1.0 NovaSlideTransition.qml
+NovaSplitter 1.0 NovaSplitter.qml

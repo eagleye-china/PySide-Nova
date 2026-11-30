@@ -5,12 +5,52 @@
  "description": "NovaTable 数据表格（对标 QTable） v0.11.0 基础：列定义/排序/过滤/分页/多选/展开行/grid 模式 1.9.0：对标 Quasar QTable 收口 PARITY 留痕五项（column-sort-order / sort-method / visible-columns / fullscreen / grid 定制）+ 补齐招牌插槽体系、列定义元字段、",
  "properties": [
   {
+   "name": "iconFirstPage",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "iconFirstPage · T47-ADDITIVE · 可配置可观测",
+   "line": 28
+  },
+  {
+   "name": "iconPrevPage",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "iconPrevPage · T47-ADDITIVE · 可配置可观测",
+   "line": 29
+  },
+  {
+   "name": "iconNextPage",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "iconNextPage · T47-ADDITIVE · 可配置可观测",
+   "line": 30
+  },
+  {
+   "name": "iconLastPage",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "iconLastPage · T47-ADDITIVE · 可配置可观测",
+   "line": 31
+  },
+  {
+   "name": "t47CapsNovaTable",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 33
+  },
+  {
    "name": "popupEditing",
    "type": "bool",
    "readonly": false,
    "default": ": false",
    "doc": "Popup editing · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 28
+   "line": 42
   },
   {
    "name": "editingInput",
@@ -18,7 +58,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Editing with an input · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
-   "line": 29
+   "line": 43
   },
   {
    "name": "t38CapsNovaTable",
@@ -26,7 +66,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 31
+   "line": 45
   },
   {
    "name": "a11yLabel",
@@ -34,7 +74,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 37
+   "line": 52
   },
   {
    "name": "_a11yRow",
@@ -42,7 +82,7 @@
    "readonly": false,
    "default": ": -1",
    "doc": "键盘游标（-1 = 未定位）",
-   "line": 38
+   "line": 53
   },
   {
    "name": "columns",
@@ -50,7 +90,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "[{name,label,field,align,sortable,...}] 或字符串",
-   "line": 79
+   "line": 94
   },
   {
    "name": "rows",
@@ -58,7 +98,7 @@
    "readonly": false,
    "default": ": []",
    "doc": null,
-   "line": 80
+   "line": 95
   },
   {
    "name": "rowKey",
@@ -66,7 +106,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "行键字段名；空则用原始行序号",
-   "line": 81
+   "line": 96
   },
   {
    "name": "filter",
@@ -74,7 +114,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "客户端过滤（全字段包含匹配）",
-   "line": 82
+   "line": 97
   },
   {
    "name": "filterMethod",
@@ -82,7 +122,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "自定义过滤 function(row, filter) -> bool",
-   "line": 83
+   "line": 98
   },
   {
    "name": "serverSide",
@@ -90,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true=过滤/排序/分页均由宿主执行，rows 即当前页数据",
-   "line": 86
+   "line": 101
   },
   {
    "name": "rowsNumber",
@@ -98,7 +138,7 @@
    "readonly": false,
    "default": ": -1",
    "doc": "服务端总行数（pageCount 依据；-1 回落 rows.length）",
-   "line": 87
+   "line": 102
   },
   {
    "name": "virtualScroll",
@@ -106,7 +146,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "表体走 ListView 真虚拟化（建议 rowsPerPage: 0）",
-   "line": 90
+   "line": 105
   },
   {
    "name": "virtualScrollItemSize",
@@ -114,7 +154,7 @@
    "readonly": false,
    "default": ": 48",
    "doc": "行高（虚拟化估高）",
-   "line": 91
+   "line": 106
   },
   {
    "name": "loading",
@@ -122,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "loading 覆盖层（对标 loading）",
-   "line": 94
+   "line": 109
   },
   {
    "name": "loadingLabel",
@@ -130,7 +170,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "loading 文案（对标 loading-label）",
-   "line": 95
+   "line": 110
   },
   {
    "name": "noDataLabel",
@@ -138,7 +178,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "空态文案（对标 no-data-label；空用内置文案）",
-   "line": 96
+   "line": 111
   },
   {
    "name": "noResultsLabel",
@@ -146,7 +186,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "1.9.0：筛选无结果文案（对标 no-results-label）",
-   "line": 97
+   "line": 112
   },
   {
    "name": "sortBy",
@@ -154,7 +194,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 100
+   "line": 115
   },
   {
    "name": "descending",
@@ -162,7 +202,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 101
+   "line": 116
   },
   {
    "name": "binaryStateSort",
@@ -170,7 +210,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true=升↔降两态；false=三态（无序→升→降→无序）",
-   "line": 102
+   "line": 117
   },
   {
    "name": "columnSortOrder",
@@ -178,7 +218,7 @@
    "readonly": false,
    "default": ": \"ad\"",
    "doc": "1.9.0：'ad' 升序优先 / 'da' 降序优先（对标 column-sort-order）",
-   "line": 103
+   "line": 118
   },
   {
    "name": "selected",
@@ -186,7 +226,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "选中行对象数组（single 时长度 0/1）",
-   "line": 106
+   "line": 121
   },
   {
    "name": "singleSelection",
@@ -194,7 +234,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true=单选（点新行替换）",
-   "line": 107
+   "line": 122
   },
   {
    "name": "rowsPerPage",
@@ -202,7 +242,7 @@
    "readonly": false,
    "default": ": 10",
    "doc": null,
-   "line": 110
+   "line": 125
   },
   {
    "name": "page",
@@ -210,7 +250,7 @@
    "readonly": false,
    "default": ": 1",
    "doc": null,
-   "line": 111
+   "line": 126
   },
   {
    "name": "rowsPerPageOptions",
@@ -218,7 +258,7 @@
    "readonly": false,
    "default": ": [5, 10, 20, 50]",
    "doc": null,
-   "line": 112
+   "line": 127
   },
   {
    "name": "hideBottom",
@@ -226,7 +266,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 113
+   "line": 128
   },
   {
    "name": "expanded",
@@ -234,7 +274,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "展开行 key 数组",
-   "line": 116
+   "line": 131
   },
   {
    "name": "expandSlot",
@@ -242,7 +282,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "展开区渲染组件（上下文 row/index/expand）",
-   "line": 117
+   "line": 132
   },
   {
    "name": "title",
@@ -250,7 +290,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 120
+   "line": 135
   },
   {
    "name": "hideHeader",
@@ -258,7 +298,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 121
+   "line": 136
   },
   {
    "name": "grid",
@@ -266,7 +306,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "网格模式（单元格描边；1.9.0 保留原语义，非卡片视图）",
-   "line": 122
+   "line": 137
   },
   {
    "name": "flat",
@@ -274,7 +314,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 123
+   "line": 138
   },
   {
    "name": "bordered",
@@ -282,7 +322,7 @@
    "readonly": false,
    "default": ": !flat",
    "doc": null,
-   "line": 124
+   "line": 139
   },
   {
    "name": "viewMode",
@@ -290,7 +330,7 @@
    "readonly": false,
    "default": ": \"table\"",
    "doc": "table | grid（grid = 卡片视图，与描边开关 `grid` 解耦）",
-   "line": 131
+   "line": 146
   },
   {
    "name": "gridHeader",
@@ -298,7 +338,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "grid 视图下保留表头",
-   "line": 132
+   "line": 147
   },
   {
    "name": "gridDelegate",
@@ -306,7 +346,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "卡片委托，收 slotData",
-   "line": 133
+   "line": 148
   },
   {
    "name": "gridCellWidth",
@@ -314,7 +354,7 @@
    "readonly": false,
    "default": ": 220",
    "doc": null,
-   "line": 134
+   "line": 149
   },
   {
    "name": "gridCellHeight",
@@ -322,7 +362,7 @@
    "readonly": false,
    "default": ": 128",
    "doc": null,
-   "line": 135
+   "line": 150
   },
   {
    "name": "dense",
@@ -330,7 +370,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 138
+   "line": 153
   },
   {
    "name": "responsive",
@@ -338,7 +378,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 139
+   "line": 154
   },
   {
    "name": "gridBreakpoint",
@@ -346,7 +386,7 @@
    "readonly": false,
    "default": ": 640",
    "doc": null,
-   "line": 140
+   "line": 155
   },
   {
    "name": "separator",
@@ -354,7 +394,7 @@
    "readonly": false,
    "default": ": \"horizontal\"",
    "doc": "horizontal | vertical | cell | none",
-   "line": 141
+   "line": 156
   },
   {
    "name": "visibleColumns",
@@ -362,7 +402,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "空 = 全部可见；required 列恒可见",
-   "line": 144
+   "line": 159
   },
   {
    "name": "showColumnSelector",
@@ -370,7 +410,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 145
+   "line": 160
   },
   {
    "name": "fullScreen",
@@ -378,7 +418,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 148
+   "line": 163
   },
   {
    "name": "showFullScreenButton",
@@ -386,7 +426,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 149
+   "line": 164
   },
   {
    "name": "showExportButton",
@@ -394,7 +434,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 150
+   "line": 165
   },
   {
    "name": "exportDelimiter",
@@ -402,7 +442,7 @@
    "readonly": false,
    "default": ": \",\"",
    "doc": null,
-   "line": 151
+   "line": 166
   },
   {
    "name": "loadMoreEnabled",
@@ -410,7 +450,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 152
+   "line": 167
   },
   {
    "name": "loadMoreThreshold",
@@ -418,7 +458,7 @@
    "readonly": false,
    "default": ": 80",
    "doc": null,
-   "line": 153
+   "line": 168
   },
   {
    "name": "clearFilterText",
@@ -426,7 +466,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "空 = 内置「清除筛选」",
-   "line": 154
+   "line": 169
   },
   {
    "name": "bodyDelegate",
@@ -434,7 +474,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 159
+   "line": 174
   },
   {
    "name": "headerDelegate",
@@ -442,7 +482,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 160
+   "line": 175
   },
   {
    "name": "cellDelegates",
@@ -450,7 +490,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": "{ \"<colName>\": Component }，等价 body-cell-[name]",
-   "line": 161
+   "line": 176
   },
   {
    "name": "headerCellDelegates",
@@ -458,7 +498,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": "{ \"<colName>\": Component }，等价 header-cell-[name]",
-   "line": 162
+   "line": 177
   },
   {
    "name": "topDelegate",
@@ -466,7 +506,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 163
+   "line": 178
   },
   {
    "name": "bottomDelegate",
@@ -474,7 +514,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 164
+   "line": 179
   },
   {
    "name": "topRowDelegate",
@@ -482,7 +522,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 165
+   "line": 180
   },
   {
    "name": "bottomRowDelegate",
@@ -490,7 +530,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 166
+   "line": 181
   },
   {
    "name": "footerDelegate",
@@ -498,7 +538,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 167
+   "line": 182
   },
   {
    "name": "noDataDelegate",
@@ -506,7 +546,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 168
+   "line": 183
   },
   {
    "name": "loadingDelegate",
@@ -514,7 +554,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 169
+   "line": 184
   },
   {
    "name": "rowKeyFn",
@@ -522,7 +562,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "function(row) -> key（对标 row-key: Function，优先于 rowKey）",
-   "line": 179
+   "line": 194
   },
   {
    "name": "selectionMode",
@@ -530,7 +570,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "\"\" | \"none\" | \"single\" | \"multiple\"；空=沿用 singleSelection",
-   "line": 180
+   "line": 195
   },
   {
    "name": "sortMethod",
@@ -538,7 +578,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "function(rows, sortBy, descending) -> Array（官方 sort-method 整体排序）",
-   "line": 181
+   "line": 196
   },
   {
    "name": "filterRowsMethod",
@@ -546,7 +586,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "function(rows, terms, cols, getCellValue) -> Array（官方 filter-method 等价）",
-   "line": 182
+   "line": 197
   },
   {
    "name": "square",
@@ -554,7 +594,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 185
+   "line": 200
   },
   {
    "name": "wrapCells",
@@ -562,7 +602,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 186
+   "line": 201
   },
   {
    "name": "colorToken",
@@ -570,7 +610,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "语义色令牌（对标 color，只映射 NovaTheme）",
-   "line": 187
+   "line": 202
   },
   {
    "name": "titleClass",
@@ -578,7 +618,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "标题语义样式名",
-   "line": 188
+   "line": 203
   },
   {
    "name": "hideSelectedBanner",
@@ -586,7 +626,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 189
+   "line": 204
   },
   {
    "name": "hideNoData",
@@ -594,7 +634,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 190
+   "line": 205
   },
   {
    "name": "hidePagination",
@@ -602,7 +642,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 191
+   "line": 206
   },
   {
    "name": "selectedRowsLabel",
@@ -610,7 +650,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "string | function(n) -> string",
-   "line": 194
+   "line": 209
   },
   {
    "name": "rowsPerPageLabel",
@@ -618,7 +658,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 195
+   "line": 210
   },
   {
    "name": "paginationLabel",
@@ -626,7 +666,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "string | function(start,end,total) -> string",
-   "line": 196
+   "line": 211
   },
   {
    "name": "tableStyleToken",
@@ -634,7 +674,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 199
+   "line": 214
   },
   {
    "name": "tableHeaderStyleToken",
@@ -642,7 +682,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 200
+   "line": 215
   },
   {
    "name": "rowStyleFn",
@@ -650,7 +690,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "function(row, index) -> 语义色令牌名",
-   "line": 201
+   "line": 216
   },
   {
    "name": "cardContainerStyleToken",
@@ -658,7 +698,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 202
+   "line": 217
   },
   {
    "name": "cardStyleToken",
@@ -666,7 +706,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 203
+   "line": 218
   },
   {
    "name": "cardStyleFn",
@@ -674,7 +714,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "function(row, index) -> 语义色令牌名",
-   "line": 204
+   "line": 219
   },
   {
    "name": "virtualScrollSliceSize",
@@ -682,7 +722,7 @@
    "readonly": false,
    "default": ": 10",
    "doc": null,
-   "line": 207
+   "line": 222
   },
   {
    "name": "virtualScrollStickySizeStart",
@@ -690,7 +730,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 208
+   "line": 223
   },
   {
    "name": "virtualScrollStickySizeEnd",
@@ -698,7 +738,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 209
+   "line": 224
   },
   {
    "name": "bodyCellDelegate",
@@ -706,7 +746,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "body-cell（全局）",
-   "line": 212
+   "line": 227
   },
   {
    "name": "headerCellDelegate",
@@ -714,7 +754,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "header-cell（全局）",
-   "line": 213
+   "line": 228
   },
   {
    "name": "bodySelectionDelegate",
@@ -722,7 +762,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "body-selection",
-   "line": 214
+   "line": 229
   },
   {
    "name": "headerSelectionDelegate",
@@ -730,7 +770,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "header-selection",
-   "line": 215
+   "line": 230
   },
   {
    "name": "paginationDelegate",
@@ -738,7 +778,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "pagination",
-   "line": 216
+   "line": 231
   },
   {
    "name": "topLeftDelegate",
@@ -746,7 +786,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "top-left",
-   "line": 217
+   "line": 232
   },
   {
    "name": "topRightDelegate",
@@ -754,7 +794,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "top-right",
-   "line": 218
+   "line": 233
   },
   {
    "name": "topSelectionDelegate",
@@ -762,7 +802,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "top-selection",
-   "line": 219
+   "line": 234
   },
   {
    "name": "filteredRows",
@@ -770,7 +810,7 @@
    "readonly": true,
    "default": ": serverSide ? rows : _filterRows()",
    "doc": null,
-   "line": 237
+   "line": 252
   },
   {
    "name": "sortedRows",
@@ -778,7 +818,7 @@
    "readonly": true,
    "default": ": serverSide ? rows : _sortRows(filteredRows)",
    "doc": null,
-   "line": 238
+   "line": 253
   },
   {
    "name": "rowCount",
@@ -786,7 +826,7 @@
    "readonly": true,
    "default": ": serverSide && rowsNumber >= 0 ? rowsNumber : sortedRows.length",
    "doc": null,
-   "line": 239
+   "line": 254
   },
   {
    "name": "pageCount",
@@ -794,7 +834,7 @@
    "readonly": true,
    "default": ": rowsPerPage > 0 ? Math.max(1, Math.ceil(rowCount / rowsPerPage)) : 1",
    "doc": null,
-   "line": 240
+   "line": 255
   },
   {
    "name": "visibleRows",
@@ -802,7 +842,7 @@
    "readonly": true,
    "default": ": serverSide ? rows",
    "doc": null,
-   "line": 242
+   "line": 257
   },
   {
    "name": "allVisibleSelected",
@@ -810,7 +850,7 @@
    "readonly": true,
    "default": ": visibleRows.length > 0 && _allSelected()",
    "doc": null,
-   "line": 245
+   "line": 260
   },
   {
    "name": "someSelected",
@@ -818,7 +858,7 @@
    "readonly": true,
    "default": ": selected.length > 0 && !allVisibleSelected",
    "doc": null,
-   "line": 246
+   "line": 261
   },
   {
    "name": "normColumns",
@@ -826,7 +866,7 @@
    "readonly": true,
    "default": ": _buildNormColumns()",
    "doc": null,
-   "line": 249
+   "line": 264
   },
   {
    "name": "_visibleNormColumns",
@@ -834,7 +874,7 @@
    "readonly": true,
    "default": ": _filterVisibleColumns()",
    "doc": null,
-   "line": 250
+   "line": 265
   },
   {
    "name": "_rowHeight",
@@ -842,7 +882,7 @@
    "readonly": true,
    "default": ": root.dense ? 32 : 44",
    "doc": null,
-   "line": 251
+   "line": 266
   },
   {
    "name": "_headerHeight",
@@ -850,7 +890,7 @@
    "readonly": true,
    "default": ": root.dense ? 32 : 44",
    "doc": null,
-   "line": 252
+   "line": 267
   },
   {
    "name": "_horizontalSeparator",
@@ -858,7 +898,7 @@
    "readonly": true,
    "default": ":",
    "doc": null,
-   "line": 253
+   "line": 268
   },
   {
    "name": "_verticalSeparator",
@@ -866,7 +906,7 @@
    "readonly": true,
    "default": ":",
    "doc": null,
-   "line": 255
+   "line": 270
   },
   {
    "name": "_filtered",
@@ -874,7 +914,7 @@
    "readonly": true,
    "default": ": String(root.filter).length > 0",
    "doc": null,
-   "line": 257
+   "line": 272
   },
   {
    "name": "_emptyText",
@@ -882,7 +922,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 258
+   "line": 273
   },
   {
    "name": "_columnOptions",
@@ -890,7 +930,7 @@
    "readonly": true,
    "default": ": _buildColumnOptions()",
    "doc": null,
-   "line": 263
+   "line": 278
   },
   {
    "name": "_pageSizeOptions",
@@ -898,7 +938,7 @@
    "readonly": true,
    "default": ": _buildPageSizeOptions()",
    "doc": null,
-   "line": 264
+   "line": 279
   },
   {
    "name": "paginationState",
@@ -906,7 +946,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 267
+   "line": 282
   },
   {
    "name": "selectionInfo",
@@ -914,7 +954,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 272
+   "line": 287
   },
   {
    "name": "_effectiveViewMode",
@@ -922,7 +962,7 @@
    "readonly": false,
    "default": ": root.viewMode",
    "doc": null,
-   "line": 276
+   "line": 291
   },
   {
    "name": "_columnMenuOpen",
@@ -930,7 +970,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 277
+   "line": 292
   },
   {
    "name": "_loadMoreArmed",
@@ -938,7 +978,7 @@
    "readonly": false,
    "default": ": true",
    "doc": null,
-   "line": 278
+   "line": 293
   },
   {
    "name": "_bodyViewport",
@@ -946,7 +986,7 @@
    "readonly": true,
    "default": ": Math.max(root._rowHeight,",
    "doc": null,
-   "line": 300
+   "line": 315
   },
   {
    "name": "virtualRowCount",
@@ -954,7 +994,7 @@
    "readonly": true,
    "default": ": virtualBody.count",
    "doc": null,
-   "line": 323
+   "line": 338
   },
   {
    "name": "virtualContentY",
@@ -962,7 +1002,7 @@
    "readonly": true,
    "default": ": virtualBody.contentY",
    "doc": null,
-   "line": 324
+   "line": 339
   },
   {
    "name": "virtualContentHeight",
@@ -970,7 +1010,7 @@
    "readonly": true,
    "default": ": virtualBody.contentHeight",
    "doc": null,
-   "line": 325
+   "line": 340
   },
   {
    "name": "_selectedKeys",
@@ -978,7 +1018,7 @@
    "readonly": true,
    "default": ": selected.map(function (r) { return _keyVal(r) })",
    "doc": null,
-   "line": 546
+   "line": 561
   },
   {
    "name": "_prevSelectedKeys",
@@ -986,7 +1026,7 @@
    "readonly": false,
    "default": ": []",
    "doc": null,
-   "line": 827
+   "line": 842
   },
   {
    "name": "rowData",
@@ -994,7 +1034,7 @@
    "readonly": false,
    "default": ": modelData",
    "doc": null,
-   "line": 885
+   "line": 900
   },
   {
    "name": "rowIdx",
@@ -1002,7 +1042,7 @@
    "readonly": false,
    "default": ": index",
    "doc": null,
-   "line": 886
+   "line": 901
   },
   {
    "name": "rowK",
@@ -1010,7 +1050,7 @@
    "readonly": false,
    "default": ": root._keyOf(modelData, index)",
    "doc": null,
-   "line": 887
+   "line": 902
   },
   {
    "name": "rowExpanded",
@@ -1018,7 +1058,7 @@
    "readonly": false,
    "default": ": root.expanded.indexOf(rowK) !== -1",
    "doc": null,
-   "line": 888
+   "line": 903
   },
   {
    "name": "rowSelected",
@@ -1026,7 +1066,7 @@
    "readonly": false,
    "default": ": root.isRowSelected(modelData)",
    "doc": null,
-   "line": 889
+   "line": 904
   },
   {
    "name": "_none",
@@ -1034,7 +1074,7 @@
    "readonly": true,
    "default": ": root.selectionMode === \"none\"",
    "doc": null,
-   "line": 933
+   "line": 948
   },
   {
    "name": "_custom",
@@ -1042,7 +1082,7 @@
    "readonly": true,
    "default": ":",
    "doc": null,
-   "line": 986
+   "line": 1001
   },
   {
    "name": "_none",
@@ -1050,7 +1090,7 @@
    "readonly": true,
    "default": ": root.selectionMode === \"none\"",
    "doc": null,
-   "line": 1243
+   "line": 1258
   },
   {
    "name": "_hCustom",
@@ -1058,7 +1098,7 @@
    "readonly": true,
    "default": ":",
    "doc": null,
-   "line": 1300
+   "line": 1315
   },
   {
    "name": "slotData",
@@ -1066,7 +1106,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": null,
-   "line": 1487
+   "line": 1502
   }
  ],
  "signals": [

@@ -1,0 +1,52 @@
+{
+  "schema": "nova-governance-baseline/1",
+  "task": "T44 / S4 治理链产品化",
+  "recorded_at": "2026-11-30T16:48:16+08:00",
+  "metrics": {
+    "name_coverage": 0.568783,
+    "usage_covered": 430,
+    "behavior_frozen_global": 0.058824,
+    "behavior_frozen_applicable": 1.0,
+    "behavior_explainability": 1.0,
+    "behavior_frozen_count": 6,
+    "test_frozen": 0.024945,
+    "p0_test_frozen": 0.080357,
+    "d1_explainability": 1.0,
+    "matrix_aligned": 45,
+    "matrix_mapped": 940,
+    "matrix_na": 237,
+    "zero_orphan_rate": 1.0,
+    "d1_semantic_equivalent": 115,
+    "d1_framework_exempt": 41,
+    "matrix_gap": 819,
+    "d1_true_gap": 109,
+    "behavior_no_render_target": 90,
+    "usage_true_gap_candidate": 1
+  },
+  "sets": {
+    "behavior_frozen_members": [
+      "borderlessMode",
+      "filledMode",
+      "loadingState",
+      "outlinedMode",
+      "squareBorders",
+      "standoutMode"
+    ]
+  },
+  "freeze": {
+    "version": "1.14.0",
+    "types": 155,
+    "fingerprint": "d26b3c2c84ab4da8"
+  },
+  "signatures": {
+    "usage_matrix": "e5648994e89efd49ccfd313d8db07d22839e52d8f97a37d526ede810dc266d33",
+    "matrix": "123b98f058a81f81c41961cdd51d82f797c896cc1feccb1ca2fadf3c6c686f67",
+    "behavior_matrix": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+    "d1_adjudication": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+    "usage_gaps": "e7964cd3ce9149b858781c443d5c23b6a753b4cd0495abebc9f493d420eb6473",
+    "breadth": "c29c2eeadd004fdac02fcccc4db7c80ef8988bf778edf7348d47e75cef455f66"
+  },
+  "signature": "233e6667bcff7f4921f5433c810685b7a47c80bd8aa12194549b2f9ac435efca",
+  "note": "棘轮基线本体：首轮 --apply 由现盘首轮现读值固化，此后不回改。口径变更须 CSA 明示 + calibration 注记，以独立议题更新；禁止为凑绿而改方向 / 删指标 / 改基线。",
+  "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 共 7 份历史基线，史料不回改。"
+}

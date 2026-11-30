@@ -4,25 +4,25 @@
   "observed_version": "2.36.0",
   "sources": {
     "matrix": "parity/matrix.json",
-    "matrix_signature": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+    "matrix_signature": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
     "upstream_manifest": "upstream/manifest-2.35.5.json",
     "upstream_manifest_signature": "694ec4f514deac837d25f86cbb07db2791669e1714d5180bc6c26665136c3cc9",
     "taxonomy": "parity/breadth_taxonomy.json",
-    "nova_freeze": "nova-api-1.12.0.json",
-    "nova_freeze_types": 147
+    "nova_freeze": "nova-api-1.14.0.json",
+    "nova_freeze_types": 155
   },
   "summary": {
     "upstream_entries": 156,
-    "expanded_member_items": 1932,
-    "unexpanded_member_items": 400,
-    "member_gap_items": 856,
-    "component_gap_entries": 53,
+    "expanded_member_items": 2041,
+    "unexpanded_member_items": 291,
+    "member_gap_items": 820,
+    "component_gap_entries": 45,
     "fallback_hits": 0,
     "by_state": {
       "ALIGNED": 45,
-      "GAP": 856,
-      "MAPPED": 814,
-      "N/A": 217
+      "GAP": 820,
+      "MAPPED": 939,
+      "N/A": 237
     },
     "by_layer": {
       "L1": 13,
@@ -46,10 +46,10 @@
       "表单输入": 21
     },
     "by_batch": {
-      "B0": 25,
+      "B0": 27,
       "B1": 12,
-      "B2": 66,
-      "B3": 53
+      "B2": 72,
+      "B3": 45
     },
     "zero_orphan_rate": 1.0
   },
@@ -72,10 +72,10 @@
       "in_dist_api": true,
       "scope": "Layout / Header / Footer / Drawer / Page / 容器 / 栅格",
       "entries": 13,
-      "expanded_member_items": 66,
-      "unexpanded_member_items": 30,
-      "gap_items": 42,
-      "component_gap_entries": 4,
+      "expanded_member_items": 95,
+      "unexpanded_member_items": 1,
+      "gap_items": 43,
+      "component_gap_entries": 1,
       "note": "面内 · 由 dist/api 条目逐条归属"
     },
     {
@@ -84,10 +84,10 @@
       "in_dist_api": true,
       "scope": "可视化控件（Btn / Card / Table / Select / Spinner…）",
       "entries": 110,
-      "expanded_member_items": 1799,
-      "unexpanded_member_items": 288,
-      "gap_items": 790,
-      "component_gap_entries": 33,
+      "expanded_member_items": 1879,
+      "unexpanded_member_items": 208,
+      "gap_items": 753,
+      "component_gap_entries": 28,
       "note": "面内 · 由 dist/api 条目逐条归属"
     },
     {
@@ -146,7 +146,7 @@
       "priority": "P1",
       "note": "D1 目标函数指向：适用域内 P0 100% 机检固化，是封版门禁前置。",
       "entries": 12,
-      "member_gap_items": 265,
+      "member_gap_items": 216,
       "component_gap_entries": 0
     },
     {
@@ -154,17 +154,17 @@
       "name": "组件级归属判定",
       "priority": "P2",
       "note": "53 条上游条目在冻结面 147 类型中无对应类型；先逐条判定「新增组件 / N/A 理由码」，再决定是否立项。",
-      "entries": 53,
+      "entries": 45,
       "member_gap_items": 0,
-      "component_gap_entries": 53
+      "component_gap_entries": 45
     },
     {
       "id": "B2",
       "name": "语义补登记与成员级欠账",
       "priority": "P2",
       "note": "含语义等价但未登记映射的项（variant 承接 square/rounded、主题令牌承接 *-color 等）。P2 只补登记、不放宽口径；GAP 是保守下界。",
-      "entries": 66,
-      "member_gap_items": 591,
+      "entries": 72,
+      "member_gap_items": 604,
       "component_gap_entries": 0
     },
     {
@@ -172,7 +172,7 @@
       "name": "已解释 · 维持",
       "priority": "—",
       "note": "无 GAP 的条目，维持现有归属判定即可。",
-      "entries": 25,
+      "entries": 27,
       "member_gap_items": 0,
       "component_gap_entries": 0
     }
@@ -823,11 +823,11 @@
       "expanded_member_items": 38,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 22,
-        "MAPPED": 10,
+        "GAP": 14,
+        "MAPPED": 18,
         "N/A": 6
       },
-      "gap_items": 22,
+      "gap_items": 14,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -976,11 +976,11 @@
       "expanded_member_items": 43,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 16,
-        "MAPPED": 25,
+        "GAP": 13,
+        "MAPPED": 28,
         "N/A": 2
       },
-      "gap_items": 16,
+      "gap_items": 13,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -1295,11 +1295,11 @@
       "expanded_member_items": 57,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 14,
-        "MAPPED": 41,
+        "GAP": 13,
+        "MAPPED": 42,
         "N/A": 2
       },
-      "gap_items": 14,
+      "gap_items": 13,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -1507,11 +1507,11 @@
       "expanded_member_items": 69,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 55,
-        "MAPPED": 10,
+        "GAP": 51,
+        "MAPPED": 14,
         "N/A": 4
       },
-      "gap_items": 55,
+      "gap_items": 51,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -1606,20 +1606,24 @@
     {
       "upstream": "QKnob.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
+      "state": "MAPPED",
+      "reason_code": null,
       "layer": "L2",
       "family": "表单输入",
       "fallback": false,
-      "expanded_member_items": 0,
-      "unexpanded_member_items": 25,
-      "by_state": {},
-      "gap_items": 0,
+      "expanded_member_items": 25,
+      "unexpanded_member_items": 0,
+      "by_state": {
+        "GAP": 3,
+        "MAPPED": 20,
+        "N/A": 2
+      },
+      "gap_items": 3,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
-      "batch": "B3"
+      "batch": "B2"
     },
     {
       "upstream": "QLayout.json",
@@ -1645,20 +1649,24 @@
     {
       "upstream": "QLinearProgress.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
+      "state": "MAPPED",
+      "reason_code": null,
       "layer": "L2",
       "family": "反馈进度",
       "fallback": false,
-      "expanded_member_items": 0,
-      "unexpanded_member_items": 14,
-      "by_state": {},
-      "gap_items": 0,
+      "expanded_member_items": 14,
+      "unexpanded_member_items": 0,
+      "by_state": {
+        "GAP": 1,
+        "MAPPED": 12,
+        "N/A": 1
+      },
+      "gap_items": 1,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
-      "batch": "B3"
+      "batch": "B2"
     },
     {
       "upstream": "QList.json",
@@ -1717,11 +1725,11 @@
       "expanded_member_items": 39,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 11,
-        "MAPPED": 25,
+        "GAP": 7,
+        "MAPPED": 29,
         "N/A": 3
       },
-      "gap_items": 11,
+      "gap_items": 7,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -1812,38 +1820,44 @@
     {
       "upstream": "QPageScroller.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageScroller",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
+      "state": "MAPPED",
+      "reason_code": null,
       "layer": "L1",
       "family": "布局骨架",
       "fallback": false,
-      "expanded_member_items": 0,
-      "unexpanded_member_items": 7,
-      "by_state": {},
+      "expanded_member_items": 7,
+      "unexpanded_member_items": 0,
+      "by_state": {
+        "MAPPED": 6,
+        "N/A": 1
+      },
       "gap_items": 0,
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "batch": "B3"
+      "priority": "—",
+      "milestone": "—",
+      "batch": "B0"
     },
     {
       "upstream": "QPageSticky.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageSticky",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
+      "state": "MAPPED",
+      "reason_code": null,
       "layer": "L1",
       "family": "布局骨架",
       "fallback": false,
-      "expanded_member_items": 0,
-      "unexpanded_member_items": 4,
-      "by_state": {},
+      "expanded_member_items": 4,
+      "unexpanded_member_items": 0,
+      "by_state": {
+        "MAPPED": 3,
+        "N/A": 1
+      },
       "gap_items": 0,
-      "priority": "P2",
-      "milestone": "P2 · 全生态广度台账",
-      "batch": "B3"
+      "priority": "—",
+      "milestone": "—",
+      "batch": "B0"
     },
     {
       "upstream": "QPagination.json",
@@ -2002,20 +2016,23 @@
     {
       "upstream": "QRating.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
+      "state": "MAPPED",
+      "reason_code": null,
       "layer": "L2",
       "family": "表单输入",
       "fallback": false,
-      "expanded_member_items": 0,
-      "unexpanded_member_items": 17,
-      "by_state": {},
-      "gap_items": 0,
+      "expanded_member_items": 17,
+      "unexpanded_member_items": 0,
+      "by_state": {
+        "GAP": 5,
+        "MAPPED": 12
+      },
+      "gap_items": 5,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
-      "batch": "B3"
+      "batch": "B2"
     },
     {
       "upstream": "QResizeObserver.json",
@@ -2061,20 +2078,24 @@
     {
       "upstream": "QRouteTab.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
+      "state": "MAPPED",
+      "reason_code": null,
       "layer": "L2",
       "family": "导航",
       "fallback": false,
-      "expanded_member_items": 0,
-      "unexpanded_member_items": 19,
-      "by_state": {},
-      "gap_items": 0,
+      "expanded_member_items": 19,
+      "unexpanded_member_items": 0,
+      "by_state": {
+        "GAP": 1,
+        "MAPPED": 9,
+        "N/A": 9
+      },
+      "gap_items": 1,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
-      "batch": "B3"
+      "batch": "B2"
     },
     {
       "upstream": "QScrollArea.json",
@@ -2132,11 +2153,11 @@
       "expanded_member_items": 144,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 110,
-        "MAPPED": 24,
+        "GAP": 93,
+        "MAPPED": 41,
         "N/A": 10
       },
-      "gap_items": 110,
+      "gap_items": 93,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -2219,11 +2240,11 @@
       "expanded_member_items": 41,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 14,
-        "MAPPED": 25,
+        "GAP": 6,
+        "MAPPED": 33,
         "N/A": 2
       },
-      "gap_items": 14,
+      "gap_items": 6,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -2231,20 +2252,24 @@
     {
       "upstream": "QSlideTransition.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSlideTransition",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
+      "state": "MAPPED",
+      "reason_code": null,
       "layer": "L2",
       "family": "容器列表",
       "fallback": false,
-      "expanded_member_items": 0,
-      "unexpanded_member_items": 5,
-      "by_state": {},
-      "gap_items": 0,
+      "expanded_member_items": 5,
+      "unexpanded_member_items": 0,
+      "by_state": {
+        "GAP": 2,
+        "MAPPED": 2,
+        "N/A": 1
+      },
+      "gap_items": 2,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
-      "batch": "B3"
+      "batch": "B2"
     },
     {
       "upstream": "QSpace.json",
@@ -2683,20 +2708,24 @@
     {
       "upstream": "QSplitter.json",
       "upstream_type": "component",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "p0": false,
-      "state": "GAP",
-      "reason_code": "NO_NOVA_COUNTERPART",
+      "state": "MAPPED",
+      "reason_code": null,
       "layer": "L1",
       "family": "布局骨架",
       "fallback": false,
-      "expanded_member_items": 0,
-      "unexpanded_member_items": 18,
-      "by_state": {},
-      "gap_items": 0,
+      "expanded_member_items": 18,
+      "unexpanded_member_items": 0,
+      "by_state": {
+        "GAP": 1,
+        "MAPPED": 12,
+        "N/A": 5
+      },
+      "gap_items": 1,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
-      "batch": "B3"
+      "batch": "B2"
     },
     {
       "upstream": "QStep.json",
@@ -2797,11 +2826,11 @@
       "unexpanded_member_items": 0,
       "by_state": {
         "ALIGNED": 45,
-        "GAP": 14,
-        "MAPPED": 41,
+        "GAP": 10,
+        "MAPPED": 45,
         "N/A": 14
       },
-      "gap_items": 14,
+      "gap_items": 10,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -3382,6 +3411,6 @@
       "batch": "B0"
     }
   ],
-  "signature": "1bef08cd9000b631e235321e47864b7c44aab64c685357ebafaa4568a5c0f437",
-  "generated_at": "2026-11-30T02:10:35+08:00"
+  "signature": "8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d",
+  "generated_at": "2026-11-30T17:01:36+08:00"
 }

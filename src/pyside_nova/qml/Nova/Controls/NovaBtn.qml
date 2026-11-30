@@ -13,7 +13,6 @@ import Nova.Behaviors
 Rectangle {
     id: root
 
-
     // ── T47 additive 成员注入块（生成物，禁手改）──
     property bool glossy: false   // glossy · T47-ADDITIVE · 可配置可观测
     property bool fab: false   // fab · T47-ADDITIVE · 可配置可观测

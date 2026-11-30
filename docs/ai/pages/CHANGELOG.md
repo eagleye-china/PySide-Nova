@@ -3,7 +3,36 @@
 All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
-## [1.12.0] - 2026-11-30 — T38 · Quasar Usage 逐项打磨（58 类型全部打磨 · additive minor 重签 · 本地完成，待 CSA 发布）⭐ 当前状态
+## [1.14.0] - 2026-11-30 — T49 · 8 个 `NEW_COMPONENT` 批落地（147 → 155 类型 · +106 props · 本地完成，待 CSA 发布）⭐ 当前状态
+
+> **版本说明**：**1.13.0 及更早为已发布基线**，史料正文逐字保留、不回改；本段接替「⭐ 当前状态」。
+> **CSA 指令（11-30 16:29）**：「8 项都按小诺建议来，进 A 阶段」——即 C 阶段 8 个拍板点全部按建议执行。
+>
+> **本轮交付（T49-A）**：
+> - **新增 8 个 `Nova.Controls` 类型**（93 → 101，全库 147 → 155）：`NovaKnob`（21 props，Canvas 弧 + atan2 角度映射，复用 NovaSlider 数值管道）、`NovaLinearProgress`（13 props，双轨 / 斜纹 Canvas / 循环与往返动画）、`NovaPageScroller`（6 props + `scrollRoot` 接线，复用 NovaScrollObserver + NovaIntersectionPool 唯一驱动源）、`NovaPageSticky`（3 props，六向象限定位）、`NovaRating`（15 props，NovaIcon 星形 + 半星量化 step 0.5）、`NovaRouteTab`（17 props，`route`/`exact` 真实参与 `isActive` 匹配）、`NovaSlideTransition`（薄壳，固定 `slide-right` 预设，转发 `entered`/`exited`）、`NovaSplitter`（13 props，SplitView 承载两面板 + 自定义分离条 + 受控 `modelValue`）。
+> - **零空壳**：90 个上游成员逐一落到真实引用点（渲染 / 几何 / 行为分支 / a11y 派生 / 状态镜像）；8 项 CSS class / Vue Router / HTML target 成员如实落 `PLATFORM`（收 + 标注 + 类型专属 `t49Caps<Type>` 状态镜像真实读取）。
+> - **a11y**：8 条契约登记，`interactive` 33 → **38**、`semantic` 29 → **30**、`decorative` 85 → **87**（38+30+87 = 155 ✓）。`NovaRating` 用 `Slider` 角色（Qt 无 `Rating`），`NovaKnob` 用 `Dial`，`NovaSplitter` 用 `Splitter`。
+> - **重签**：`1.13.0 → 1.14.0` minor，`api/nova-api-1.14.0.json`；147 类型零删除零改名，旧 `1.13.0` / `b50ae6613f707cbb` 归档为史料不回改。
+> - **测试**：新增 `tests/test_t49_new_components.py`（12 用例：实例化 / 槽位真实挂载 / 单位换算 / 角度管道 / 激活匹配 / 几何定位，全部为纯函数与静态口径）。**不模拟鼠标拖拽**。
+>
+> **诚实边界**：`NovaSplitter.modelValue` 是像素语义（`unit:"percent"` 换算在组件内完成，与 Quasar 的 CSS 计算语义不等价）；`NovaRouteTab` **不是路由器**，`route/exact` 只是标签激活匹配；`NovaRating` 用 `Slider` 角色（Qt 无 `Rating`）；`NovaKnob`/`NovaRating`/`NovaSplitter`/`NovaPageScroller` 的拖拽与滚动交互**离屏不可机检**（坑位 49）；`NovaSlideTransition` 是 NovaTransition 薄壳，不新增动画能力。**发布归 CSA，重签不等于发布**。
+
+## [1.13.0] - 2026-11-30 — T47 · T45-B/T46-B additive 级联重签（65 additive · 147 类型 / +58 props · 本地完成，待 CSA 发布）⭐ 当前状态
+
+> **版本说明**：**1.12.0 及更早为已发布基线**，史料正文逐字保留、不回改；本段接替「⭐ 当前状态」。
+> **CSA 指令（11-30）**：「T47、T45-B/T46-B 重签放行，CARF→C」+「8 项决策点按最稳妥拍，直接进 A 阶段」。
+>
+> **本轮交付（T47-A）**：
+> - 唯一手写法源 `parity/t47_inject_rules.json`（8 项决策点 / 类型映射 / DEFERRED 清单 / 继承撞名跳过 / 级联清册）+ 生成器 `scripts/gen_t47_inject.py`（幂等注入 + 五重 `--check`）→ `parity/t47_inject_plan.json` + `reports/T47_INJECT.md`；静态门禁 `check_t47_inject.py` 198/198 + `test_t47_inject.py` 10 tests + ruff 全净。
+> - **T45 51 项 `NEEDS_DESIGN` → 注入 50 项**：以 T38 已验证范式注入公共属性 + 类型专属 `t47Caps<Type>` 状态镜像逐项真实读取（8 个类型 / 50 能力位 + 8 状态镜像 = 58 props）。`NovaInput::itemAligned` 按法源 `inherit_collision_skip` 由基类 `NovaField` 继承（qmllint `property-override` 零新增，功能不丢失），可配置可观测、非空壳声明。
+> - **T46 15 个 `ADD_VARIANT`**：`NovaSpinner._variants` 扩至 23 形态，`onPaint` switch 加 15 个 phase 驱动的真实 Canvas 绘制分支（旋转弧 / 脉冲点 / 轨道卫星）。
+> - **19 个 `NEW_*` 如实 DEFERRED**：`QFormChildMixin`（Vue mixin）/ `QUploaderAddTrigger`（空 API 触发器）/ `QPageContainer`（容器壳）等在 Qt Quick 无对等形态，硬创建即公共 API 空壳，按决策点 D7 不注入、`status=proposed_not_applied`。
+> - **重签**：`1.12.0 → 1.13.0` additive minor，147 类型零删除、指纹 `bcfe4b9e5ea3e2c8` → `b50ae6613f707cbb`；props 2005 → 2063（+58 = 50 能力位 + 8 状态镜像），signals/methods 零变化。qmllint 回到历史基线 571 warning / 0 error。
+> - **章程 §7** 追加 T47 现行映射注记（史料原文不回改）；exact 锚 / 归档基线按 `calibration_rule` 校准（见 SESSION_HANDOFF T47 段）。
+>
+> **诚实边界**：本轮是「公共能力面可配置可观测」+ 变体绘制扩展，非像素级渲染复刻；名称机检 / 行为固化等五指标口径不混算；坑位 49 全库 pytest SIGSEGV 限制验收口径为「静态 + 子集」。**发布归 CSA，重签不等于发布**。
+
+## [1.12.0] - 2026-11-30 — T38 · Quasar Usage 逐项打磨（58 类型全部打磨 · additive minor 重签 · 本地完成，待 CSA 发布）
 
 > **版本说明**：**1.11.0 已由 CSA 发布**（tag `v1.11.0` → `596f304`；HEAD `2fe5e3c` docs-only 校准），
 > 属史料事实，正文不回改；下方 1.11.0 段标题的「⭐ 当前状态」由本段接替校准。

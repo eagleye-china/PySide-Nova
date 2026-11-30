@@ -1,0 +1,67 @@
+{
+ "name": "Nova.Controls.NovaSlideTransition",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaSlideTransition.qml",
+ "description": "NovaSlideTransition 横向滑动过渡薄壳：固定 slide-right 预设，转发 NovaTransition 的 entered/exited NovaSlideTransition —— 滑动过渡（对标 QSlideTransition）；**薄壳**，不新增任何动画能力 映射差异（如实标注）：Quasar 由 v-show 指令驱动，QML 无指令，必须显式绑定 show； appear 为真时首帧播进场（先以 show=false 建树，再翻真触发进场动画）。",
+ "properties": [
+  {
+   "name": "appear",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "appear · CAPABILITY · 创建完成即播进场",
+   "line": 15
+  },
+  {
+   "name": "show",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "v-show 等价状态位（QML 无指令，必须显式绑定）",
+   "line": 16
+  },
+  {
+   "name": "duration",
+   "type": "int",
+   "readonly": false,
+   "default": ": NovaMotion.duration(NovaMotion.transitionDuration)",
+   "doc": "duration · CAPABILITY · 透传 NovaTransition",
+   "line": 17
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": true,
+   "default": ": \"slide-right\"",
+   "doc": "固定预设（不可改，保持单一职责）",
+   "line": 18
+  },
+  {
+   "name": "t49CapsNovaSlideTransition",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 26
+  },
+  {
+   "name": "_armed",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 33
+  }
+ ],
+ "signals": [
+  {
+   "name": "entered",
+   "params": ""
+  },
+  {
+   "name": "exited",
+   "params": ""
+  }
+ ],
+ "methods": []
+}

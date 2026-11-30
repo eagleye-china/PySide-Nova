@@ -1,0 +1,356 @@
+{
+ "name": "Nova.Controls.NovaKnob",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaKnob.qml",
+ "description": "NovaKnob 旋钮：Canvas 弧绘制 + atan2 角度映射 + NovaSlider 数值管道（量化/钳制/步进） NovaKnob —— 旋钮（对标 QKnob）：拖动旋转取值，中心可显示当前值或自定义内容 数值管道整体复用 NovaSlider（_quantize / setValue / stepBy / innerMin·innerMax 钳制）， 只把线性映射换成角度映射（angleToValue / valueToAngle，均为纯函数，可脱鼠标单测）。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 20
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "name · CAPABILITY · 表单标识",
+   "line": 33
+  },
+  {
+   "name": "size",
+   "type": "real",
+   "readonly": false,
+   "default": ": 200",
+   "doc": "size · CAPABILITY · 直径",
+   "line": 34
+  },
+  {
+   "name": "modelValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "model-value · CAPABILITY · 当前值",
+   "line": 35
+  },
+  {
+   "name": "min",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "min · CAPABILITY",
+   "line": 36
+  },
+  {
+   "name": "max",
+   "type": "real",
+   "readonly": false,
+   "default": ": 100",
+   "doc": "max · CAPABILITY",
+   "line": 37
+  },
+  {
+   "name": "innerMin",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "inner-min · CAPABILITY · 内圈可调下界",
+   "line": 38
+  },
+  {
+   "name": "innerMax",
+   "type": "real",
+   "readonly": false,
+   "default": ": 100",
+   "doc": "inner-max · CAPABILITY · 内圈可调上界",
+   "line": 39
+  },
+  {
+   "name": "step",
+   "type": "real",
+   "readonly": false,
+   "default": ": 1",
+   "doc": "step · CAPABILITY · 量化步长",
+   "line": 40
+  },
+  {
+   "name": "reverse",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "reverse · CAPABILITY · 角度反向",
+   "line": 41
+  },
+  {
+   "name": "tint",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": "color · CAPABILITY · 进度弧色",
+   "line": 42
+  },
+  {
+   "name": "tabIndex",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "tabindex · CAPABILITY · <0 时不进 Tab 序",
+   "line": 43
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY",
+   "line": 44
+  },
+  {
+   "name": "readonly",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "readonly · CAPABILITY",
+   "line": 45
+  },
+  {
+   "name": "instantFeedback",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "instant-feedback · CAPABILITY · 关补间",
+   "line": 46
+  },
+  {
+   "name": "centerColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.surface",
+   "doc": "center-color · CAPABILITY · 中心圆填充",
+   "line": 47
+  },
+  {
+   "name": "trackColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.outline",
+   "doc": "track-color · CAPABILITY · 底轨道弧色",
+   "line": 48
+  },
+  {
+   "name": "fontSize",
+   "type": "real",
+   "readonly": false,
+   "default": ": 24",
+   "doc": "font-size · CAPABILITY · 中心值字号",
+   "line": 49
+  },
+  {
+   "name": "rounded",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "rounded · CAPABILITY · 弧端圆头",
+   "line": 50
+  },
+  {
+   "name": "thickness",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0.12",
+   "doc": "thickness · CAPABILITY · 弧厚比例（0–1）",
+   "line": 51
+  },
+  {
+   "name": "angle",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "angle · CAPABILITY · 起始角偏移（度）",
+   "line": 52
+  },
+  {
+   "name": "showValue",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "show-value · CAPABILITY · 中心值显隐",
+   "line": 53
+  },
+  {
+   "name": "t49CapsNovaKnob",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 63
+  },
+  {
+   "name": "_lo",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(knob.min, knob.innerMin)",
+   "doc": null,
+   "line": 91
+  },
+  {
+   "name": "_hi",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.min(knob.max, knob.innerMax)",
+   "doc": null,
+   "line": 92
+  },
+  {
+   "name": "_pct",
+   "type": "real",
+   "readonly": true,
+   "default": ": {",
+   "doc": null,
+   "line": 93
+  },
+  {
+   "name": "_startDeg",
+   "type": "real",
+   "readonly": true,
+   "default": ": 135 + knob.angle",
+   "doc": null,
+   "line": 99
+  },
+  {
+   "name": "_sweepDeg",
+   "type": "real",
+   "readonly": true,
+   "default": ": 270",
+   "doc": null,
+   "line": 100
+  },
+  {
+   "name": "_lineWidth",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(1, Math.min(knob.width, knob.height)",
+   "doc": null,
+   "line": 101
+  },
+  {
+   "name": "_valueText",
+   "type": "string",
+   "readonly": true,
+   "default": ": String(Math.round(Number(knob.modelValue) * 100) / 100)",
+   "doc": null,
+   "line": 103
+  },
+  {
+   "name": "_animPct",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 153
+  },
+  {
+   "name": "pctValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": knob._animPct",
+   "doc": null,
+   "line": 200
+  },
+  {
+   "name": "startValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": knob._startDeg",
+   "doc": null,
+   "line": 201
+  },
+  {
+   "name": "tintValue",
+   "type": "color",
+   "readonly": false,
+   "default": ": knob.tint",
+   "doc": null,
+   "line": 202
+  },
+  {
+   "name": "trackValue",
+   "type": "color",
+   "readonly": false,
+   "default": ": knob.trackColor",
+   "doc": null,
+   "line": 203
+  },
+  {
+   "name": "thickValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": knob._lineWidth",
+   "doc": null,
+   "line": 204
+  },
+  {
+   "name": "roundValue",
+   "type": "bool",
+   "readonly": false,
+   "default": ": knob.rounded",
+   "doc": null,
+   "line": 205
+  },
+  {
+   "name": "reverseValue",
+   "type": "bool",
+   "readonly": false,
+   "default": ": knob.reverse",
+   "doc": null,
+   "line": 206
+  }
+ ],
+ "signals": [
+  {
+   "name": "valueChanged",
+   "params": "real value"
+  },
+  {
+   "name": "changed",
+   "params": ""
+  },
+  {
+   "name": "dragging",
+   "params": "real value"
+  }
+ ],
+ "methods": [
+  {
+   "name": "quantize",
+   "params": "v"
+  },
+  {
+   "name": "setValue",
+   "params": "v"
+  },
+  {
+   "name": "stepBy",
+   "params": "n"
+  },
+  {
+   "name": "angleToValue",
+   "params": "px, py"
+  },
+  {
+   "name": "valueToAngle",
+   "params": "v"
+  },
+  {
+   "name": "dragTo",
+   "params": "px, py"
+  },
+  {
+   "name": "_beginDrag",
+   "params": "px, py"
+  }
+ ]
+}

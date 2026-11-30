@@ -8,6 +8,18 @@ QML 回归测试若让多个模块各自 `QQmlEngine()` 并在模块结束时析
 343 项有 20~60% 概率在 `component.create()` 处崩溃，与用例内容无关、与引擎数量强相关）。
 改为全进程单引擎后稳定；且引擎常驻可避免「Window 活到解释器退出、而 QGuiApplication 已析构」
 的第二类崩溃。
+
+**坑位 49 根治（T50-C · 11-30 实证，替代原「环境级遗留」结论）**：
+最小复现探针三策略 + 五组后端 + 六模式对照给出决定性证据——崩溃是
+**Qt 6.12 / PySide6 在 Windows offscreen 下的概率性堆损坏 `0xC0000374`**，
+与 QT_QUICK_BACKEND / QSG_RHI_BACKEND / QSG_RENDER_LOOP / QT_QPA_PLATFORM /
+具体组件 / deleteLater 释放策略 / URL 复用全部无关；单进程累计
+`QQmlComponent.create()` 越多概率越高（探针 117 次 5/5 绿、234 次必崩），
+但即使仅 1 个用例的 pytest 进程仍间歇崩 → **上游缺陷，代码层无法消除**。
+工程闭环在 `scripts/check_perf.py`：每个 QML 用例 / 每个类型分片各占独立进程、
+父进程零 Qt、崩溃自动重试；本文件负责②即时释放后的收尾硬退出——
+报告输出完成后由 OS 回收进程内存，跳过 Qt 析构链（原实现仅对 visual/soak
+打标记硬退出，漏覆盖 perf / a11y / 全库 pytest，是坑位 49 长期挂账的直接原因）。
 """
 from __future__ import annotations
 
@@ -33,10 +45,15 @@ def qapp():
 
 
 @pytest.fixture(scope="session")
-def qml_engine(qapp):
-    """全进程唯一的 QML 引擎（初始化一次，进程结束前不析构）。"""
+def qml_engine(qapp, request):
+    """全进程唯一的 QML 引擎（初始化一次，进程结束前不析构）。
+
+    T50-C：登记「本会话跑过 QML」，供 pytest_unconfigure 决定是否需要在收尾期
+    跳过 Qt 析构链（纯 Python 会话仍走正常退出，不干扰 coverage 等插件）。
+    """
     eng = QQmlEngine()
     init_nova(eng)
+    request.config._nova_qml_used = True
     yield eng
 
 
@@ -70,24 +87,36 @@ def close_alive() -> None:
     ALIVE.clear()
 
 
-def pytest_unconfigure(config):  # noqa: ARG001
-    """坑位 49：长跑（视觉全矩阵 / 24h soak）后解释器收尾期 GC 崩溃（shiboken refcount）——
-    报告输出已完成后硬退出，规避收尾期隐式析构，保 CI 退出码语义。"""
-    if getattr(config, "_nova_visual_hard_exit", False) or \
-       getattr(config, "_nova_soak_hard_exit", False):
-        import sys
-        # 失败用例必须以非零码退出：sessionfinish 已记录 exitstatus
-        code = int(getattr(config, "_nova_exit_code", 0))
-        sys.stdout.flush()
-        sys.stderr.flush()
-        os._exit(code)
+def pytest_sessionfinish(session, exitstatus):
+    """进程收尾：记录退出码；**跑过 QML 的会话不做任何 Qt 析构动作**。
 
-
-def pytest_sessionfinish(session, exitstatus):  # noqa: ARG001
-    """进程收尾：先释放窗口，再让 Qt 正常析构（避免退出期 SIGSEGV）。
-    同时记录退出码供 unconfigure 硬退出时还原（坑位 49 的 CI 语义）。"""
+    T50-C 校准：原实现在此调用 `close_alive()` + `app.processEvents()`，会主动
+    触发 DeferredDelete / Qt 析构链，而 `pytest_unconfigure` 的 `os._exit` 排在
+    其后——等于自己绕过「跳过 Qt 析构链」的闭环，是收尾期 `0xC0000374` /
+    access violation 的最后一处残留触发点（实测连跑三次、5/5 重试全崩）。
+    现对跑过 QML 的会话直接返回，内存一律由 `pytest_unconfigure` 交 OS 回收；
+    纯 Python 会话保持原有正常收尾，不干扰 coverage 等插件。
+    """
     session.config._nova_exit_code = int(exitstatus)
+    if getattr(session.config, "_nova_qml_used", False):
+        return
     close_alive()
     app = QGuiApplication.instance()
     if app is not None:
         app.processEvents()
+
+
+def pytest_unconfigure(config):
+    """坑位 49 根治：报告输出完成后由 OS 回收进程内存，跳过 Qt 收尾期析构链。
+
+    仅对「跑过 QML」的会话启用（由 qml_engine fixture 打 `_nova_qml_used` 标记）；
+    纯 Python 会话保持正常退出。失败用例必须以非零码退出：sessionfinish 已记录
+    exitstatus。历史 `_nova_visual_hard_exit` / `_nova_soak_hard_exit` 标志已不再需要。
+    """
+    if not getattr(config, "_nova_qml_used", False):
+        return
+    import sys
+    code = int(getattr(config, "_nova_exit_code", 0))
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(code)

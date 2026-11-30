@@ -104,7 +104,7 @@ def evaluate(root: Path = ROOT) -> dict:
 
     # 4. 冻结面三方一致（T47-A calibration）：matrix 是 1.12.0 时点史料快照，
     #    签名被 T47 归档基线锚定；冻结面锚定其自身记录，不要求跟随重签前移。
-    #    现盘最新冻结面由 check_api_freeze / ratchet 独立校验（147 类型 + 指纹实算）。
+    #    现盘最新冻结面由 check_api_freeze / ratchet 独立校验（类型数 + 指纹实算）。
     freeze_files = sorted((root / "api").glob("nova-api-*.json"),
                           key=lambda p: tuple(int(x) for x in p.stem.split("-")[-1].split(".")))
     latest = freeze_files[-1] if freeze_files else None
@@ -121,9 +121,18 @@ def evaluate(root: Path = ROOT) -> dict:
            bool(snapshot_name) and (root / "api" / snapshot_name).is_file()
            and latest is not None and _ver(snapshot_name) <= _ver(latest.name),
            "matrix 冻结面史料快照缺失或版本超前于现盘（T47 calibration：锁定史点时点，不要求最新）")
-    record("freeze_147_types",
-           len(freeze.get("types", {})) == 147 and freeze.get("counts", {}).get("total") == 147,
-           "冻结面类型数不是 147")
+    # 4 冻结面类型数自洽（T49 校准：原硬编码 147 会把每次 add minor 重签判红；
+    #   改为「现盘冻结面自身三方一致 + 与 governance 唯一锚点一致」，仍能抓出手改清单）
+    gov_path = root / "parity" / "governance_rules.json"
+    gov_anchor = json.loads(gov_path.read_text(encoding="utf-8"))["frozen_anchors"] if gov_path.is_file() else {}
+    n_types = len(freeze.get("types", {}))
+    record("freeze_types_count_consistent",
+           n_types == freeze.get("counts", {}).get("total")
+           == sum(freeze.get("counts", {}).get("modules", {}).values())
+           == gov_anchor.get("types"),
+           f"类型数不一致：types={n_types} counts.total={freeze.get('counts', {}).get('total')} "
+           f"modules求和={sum(freeze.get('counts', {}).get('modules', {}).values())} "
+           f"governance锚={gov_anchor.get('types')}（{snapshot_name} 为 matrix 史料快照，不参与本项）")
     # 内容指纹自洽（不硬编码具体指纹：升 minor 重签后自动跟随；防手改清单绕过门禁）
     import hashlib
     actual_fp = None

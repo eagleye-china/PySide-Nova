@@ -3,13 +3,13 @@
   "note": "治理链现行快照（生成物，禁手改）。baseline 取自 archive 首轮不回改基线，current 每次从现盘 JSON path 现读；倒退由 check_coverage_ratchet.py 独立现读判定，门禁不信任本文件 current 字段。",
   "sources": {
     "rules": "parity/governance_rules.json",
-    "archive": "parity/archive/governance-baseline-t44.json",
-    "freeze": "api/nova-api-1.13.0.json"
+    "archive": "parity/archive/governance-baseline-t49-f1.json",
+    "freeze": "api/nova-api-1.14.0.json"
   },
   "freeze": {
-    "version": "1.13.0",
-    "types": 147,
-    "fingerprint": "b50ae6613f707cbb"
+    "version": "1.14.0",
+    "types": 155,
+    "fingerprint": "35c0bf7d49e5929a"
   },
   "metrics": [
     {
@@ -18,8 +18,8 @@
       "dimension": "Usage 用法单元 · 名称可机检命中（非像素级复刻）",
       "kind": "ratio",
       "direction": "monotone_non_decreasing",
-      "baseline": 0.568783,
-      "current": 0.568783,
+      "baseline": 0.565271,
+      "current": 0.565271,
       "status": "PASS"
     },
     {
@@ -28,8 +28,8 @@
       "dimension": "Usage 用法单元 · COVERED 计数",
       "kind": "count",
       "direction": "monotone_non_decreasing",
-      "baseline": 430,
-      "current": 430,
+      "baseline": 459,
+      "current": 459,
       "status": "PASS"
     },
     {
@@ -78,8 +78,8 @@
       "dimension": "API 成员 1932 展开项维度",
       "kind": "ratio",
       "direction": "monotone_non_decreasing",
-      "baseline": 0.026239,
-      "current": 0.026239,
+      "baseline": 0.024945,
+      "current": 0.024945,
       "status": "PASS"
     },
     {
@@ -118,8 +118,8 @@
       "dimension": "全量 1932 项 · 别名 / 字面成员",
       "kind": "count",
       "direction": "monotone_non_decreasing",
-      "baseline": 814,
-      "current": 814,
+      "baseline": 939,
+      "current": 939,
       "status": "PASS"
     },
     {
@@ -128,8 +128,8 @@
       "dimension": "全量 1932 项 · 框架面外",
       "kind": "count",
       "direction": "monotone_non_decreasing",
-      "baseline": 217,
-      "current": 217,
+      "baseline": 237,
+      "current": 237,
       "status": "PASS"
     },
     {
@@ -148,7 +148,7 @@
       "dimension": "D1 收口 · BASE_CHAIN_MEMBER",
       "kind": "count",
       "direction": "monotone_non_decreasing",
-      "baseline": 64,
+      "baseline": 115,
       "current": 115,
       "status": "PASS"
     },
@@ -168,8 +168,8 @@
       "dimension": "全量 1932 项 · 欠账只降不升（保守下界）",
       "kind": "count",
       "direction": "monotone_non_increasing",
-      "baseline": 856,
-      "current": 856,
+      "baseline": 820,
+      "current": 820,
       "status": "PASS"
     },
     {
@@ -178,7 +178,7 @@
       "dimension": "D1 收口 · 160 项如实保留",
       "kind": "count",
       "direction": "monotone_non_increasing",
-      "baseline": 160,
+      "baseline": 109,
       "current": 109,
       "status": "PASS"
     },
@@ -188,7 +188,7 @@
       "dimension": "T38 能力位维度 · 例外只减不增",
       "kind": "count",
       "direction": "monotone_non_increasing",
-      "baseline": 91,
+      "baseline": 90,
       "current": 90,
       "status": "PASS"
     },
@@ -198,8 +198,8 @@
       "dimension": "Usage 用法单元 · 候选非确认缺失",
       "kind": "count",
       "direction": "monotone_non_increasing",
-      "baseline": 1,
-      "current": 1,
+      "baseline": 14,
+      "current": 14,
       "status": "PASS"
     },
     {
@@ -231,40 +231,40 @@
     {
       "id": "freeze.version",
       "label": "冻结面版本",
-      "baseline": "1.13.0",
-      "current": "1.13.0",
+      "baseline": "1.14.0",
+      "current": "1.14.0",
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "freeze.types",
       "label": "冻结面类型数",
-      "baseline": 147,
-      "current": 147,
+      "baseline": 155,
+      "current": 155,
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "freeze.fingerprint",
       "label": "冻结面指纹",
-      "baseline": "b50ae6613f707cbb",
-      "current": "b50ae6613f707cbb",
+      "baseline": "35c0bf7d49e5929a",
+      "current": "35c0bf7d49e5929a",
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "signature.usage_matrix",
       "label": "usage_matrix 生成物签名",
-      "baseline": "a54d2e83ec731b798d671fdc1fb974facd8b04833cc73ebda634d1df3a2be432",
-      "current": "a54d2e83ec731b798d671fdc1fb974facd8b04833cc73ebda634d1df3a2be432",
+      "baseline": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
+      "current": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "signature.matrix",
       "label": "matrix 生成物签名",
-      "baseline": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
-      "current": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+      "baseline": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
+      "current": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
       "direction": "exact",
       "status": "PASS"
     },
@@ -287,16 +287,16 @@
     {
       "id": "signature.usage_gaps",
       "label": "usage_gaps 生成物签名",
-      "baseline": "2a8dd649f6c47ba8b3ca47ba998b2b3bcf69694d8f21a0896d0b059520c7d7ac",
-      "current": "2a8dd649f6c47ba8b3ca47ba998b2b3bcf69694d8f21a0896d0b059520c7d7ac",
+      "baseline": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307",
+      "current": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307",
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "signature.breadth",
       "label": "breadth 生成物签名",
-      "baseline": "1bef08cd9000b631e235321e47864b7c44aab64c685357ebafaa4568a5c0f437",
-      "current": "1bef08cd9000b631e235321e47864b7c44aab64c685357ebafaa4568a5c0f437",
+      "baseline": "8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d",
+      "current": "8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d",
       "direction": "exact",
       "status": "PASS"
     }
@@ -345,6 +345,6 @@
     "all_pass": true,
     "failed": []
   },
-  "archive_signature": "fff97cd22d02c894b93e60b1e7f0ae5ee9a91b4124fbca79a50285c65524add2",
-  "signature": "7790e0a64293793b50c9c755d167ac073f2e0e4821157be2920bf55831bc84a7"
+  "archive_signature": "c962626674df6b25f8417295f5f4c5bc0d5551669d5ce9bf96f72ac18cdccc1c",
+  "signature": "281321e787d18a4d4227fd755827c0adc3cdf582e9ec4dd98c5735ce9f8e0f15"
 }

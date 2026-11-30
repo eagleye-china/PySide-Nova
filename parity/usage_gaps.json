@@ -1,8 +1,8 @@
 {
   "schema": "nova-usage-gap-review/1",
-  "usage_matrix_signature": "a54d2e83ec731b798d671fdc1fb974facd8b04833cc73ebda634d1df3a2be432",
+  "usage_matrix_signature": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
   "rules_signature": "24f054859cff3e4fbfa202445d053e09283b67e2ca06bca098486db419efb59b",
-  "api_freeze": "nova-api-1.12.0.json",
+  "api_freeze": "nova-api-1.14.0.json",
   "honesty_boundary": [
     "TRUE_GAP_CANDIDATE 仅是「有 Nova 类型、剔除框架差异与文档复用后、能力词仍未机检命中」的候选，不等于确认功能缺失；逐项打磨前须人工/源码核验，不虚报。",
     "FRAMEWORK_SPECIFIC 为 Vue/Quasar 框架特有机制（router/scoped slot/QItem 等），Qt Quick 无对等，属合理面外，不作为 Nova 缺口。",
@@ -14,17 +14,116 @@
   "summary": {
     "total_units": 941,
     "by_layer": {
-      "COVERED": 430,
-      "NO_COUNTERPART": 185,
+      "COVERED": 459,
+      "NO_COUNTERPART": 129,
       "DOC_SHARED": 183,
-      "FRAMEWORK_SPECIFIC": 29,
-      "NAME_GAP": 113,
-      "TRUE_GAP_CANDIDATE": 1
+      "FRAMEWORK_SPECIFIC": 31,
+      "NAME_GAP": 125,
+      "TRUE_GAP_CANDIDATE": 14
     },
-    "true_gap_candidate_types": 1,
+    "true_gap_candidate_types": 5,
     "note": "四层归因脚本计数；TRUE_GAP_CANDIDATE 为待核验候选非确认缺失。本层零源码改动、零指纹重签。"
   },
   "candidates": [
+    {
+      "nova": "Nova.Controls.NovaRouteTab",
+      "unit_count": 8,
+      "unique_titles": [
+        "Outside, inside and visible on mobile arrows",
+        "Vertical",
+        "Dense",
+        "Alignment",
+        "With dropdown",
+        "On QToolbar",
+        "Dynamic update",
+        "Along with QTabsPanel"
+      ],
+      "existing_caps_sample": [
+        "a11yLabel",
+        "activate",
+        "activeClass",
+        "activeRoute",
+        "alert",
+        "alertIcon",
+        "clicked",
+        "contentClass",
+        "disable",
+        "exact",
+        "exactActiveClass",
+        "href",
+        "icon",
+        "label",
+        "name",
+        "noCaps",
+        "replace",
+        "ripple",
+        "ro isActive",
+        "ro t49CapsNovaRouteTab",
+        "route",
+        "tabIndex",
+        "target"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaLinearProgress",
+      "unit_count": 2,
+      "unique_titles": [
+        "Determined state",
+        "Reversed"
+      ],
+      "existing_caps_sample": [
+        "a11yLabel",
+        "animationSpeed",
+        "buffer",
+        "dark",
+        "indeterminate",
+        "instantFeedback",
+        "modelValue",
+        "query",
+        "reverse",
+        "ro t49CapsNovaLinearProgress",
+        "rounded",
+        "size",
+        "stripe",
+        "tint",
+        "trackColor"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaSplitter",
+      "unit_count": 2,
+      "unique_titles": [
+        "Embedded",
+        "Keyboard navigation"
+      ],
+      "existing_caps_sample": [
+        "a11yLabel",
+        "after",
+        "afterClass",
+        "before",
+        "beforeClass",
+        "currentSize",
+        "dark",
+        "disable",
+        "emitImmediately",
+        "horizontal",
+        "limits",
+        "modelToPx",
+        "modelValue",
+        "pxToModel",
+        "resized",
+        "reverse",
+        "ro hoverState",
+        "ro pressedState",
+        "ro t49CapsNovaSplitter",
+        "separatorAriaLabel",
+        "separatorClass",
+        "separatorContent",
+        "separatorStyle",
+        "stepBy",
+        "unit"
+      ]
+    },
     {
       "nova": "Nova.Controls.NovaBtnDropdown",
       "unit_count": 1,
@@ -57,6 +156,40 @@
         "ro t38CapsNovaBtnDropdown",
         "show",
         "shown"
+      ]
+    },
+    {
+      "nova": "Nova.Controls.NovaRating",
+      "unit_count": 1,
+      "unique_titles": [
+        "Floating number"
+      ],
+      "existing_caps_sample": [
+        "a11yLabel",
+        "ariaOf",
+        "disable",
+        "halfColor",
+        "icon",
+        "iconAriaLabels",
+        "iconHalf",
+        "iconSelected",
+        "max",
+        "modelValue",
+        "name",
+        "noDimming",
+        "noReset",
+        "quantize",
+        "readonly",
+        "ro dimmed",
+        "ro fill",
+        "ro iconColor",
+        "ro iconName",
+        "ro spacing",
+        "ro step",
+        "ro t49CapsNovaRating",
+        "ro txt",
+        "selectedColor",
+        "setValue"
       ]
     }
   ],
@@ -4053,83 +4186,83 @@
     },
     {
       "upstream": "QKnob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
       "title": "Basic",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QKnob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
       "title": "Show value",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QKnob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
       "title": "Min and max",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QKnob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
       "title": "Inner min/max",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QKnob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
       "title": "Custom step",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QKnob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
       "title": "Offset angle",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QKnob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
       "title": "Disable and readonly",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QKnob",
-      "nova": null,
+      "nova": "Nova.Controls.NovaKnob",
       "docs_url": "https://v2.quasar.dev/vue-components/knob",
       "title": "Native form submit",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "FRAMEWORK_SPECIFIC",
+      "reason": "框架特有：native form"
     },
     {
       "upstream": "QLayout",
@@ -4153,63 +4286,63 @@
     },
     {
       "upstream": "QLinearProgress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
       "title": "Determined state",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QLinearProgress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
       "title": "Indeterminate state",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QLinearProgress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
       "title": "Reversed",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QLinearProgress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
       "title": "Style",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QLinearProgress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
       "title": "Buffer",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QLinearProgress",
-      "nova": null,
+      "nova": "Nova.Controls.NovaLinearProgress",
       "docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
       "title": "With a label",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QList",
@@ -4633,53 +4766,53 @@
     },
     {
       "upstream": "QPageScroller",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageScroller",
       "docs_url": "https://v2.quasar.dev/layout/page-scroller",
       "title": "Basic",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QPageScroller",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageScroller",
       "docs_url": "https://v2.quasar.dev/layout/page-scroller",
       "title": "Expanded",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QPageScroller",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageScroller",
       "docs_url": "https://v2.quasar.dev/layout/page-scroller",
       "title": "Reverse",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QPageSticky",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageSticky",
       "docs_url": "https://v2.quasar.dev/layout/page-sticky",
       "title": "Basic",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QPageSticky",
-      "nova": null,
+      "nova": "Nova.Controls.NovaPageSticky",
       "docs_url": "https://v2.quasar.dev/layout/page-sticky",
       "title": "Expanded",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QPagination",
@@ -5233,103 +5366,103 @@
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Basic",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Accessibility v2.25+",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Icons",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Colors",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Floating number",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "No dimming",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Tooltips",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Sizes",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Readonly and disable",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRating",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRating",
       "docs_url": "https://v2.quasar.dev/vue-components/rating",
       "title": "Native form submit",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "FRAMEWORK_SPECIFIC",
+      "reason": "框架特有：native form"
     },
     {
       "upstream": "QResizeObserver",
@@ -5383,163 +5516,163 @@
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Basic",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Accessibility v2.25+",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Outside, inside and visible on mobile arrows",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Vertical",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Dense",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Individual colors",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Ripple",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Custom indicator",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Tab notifications",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Alignment",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "With dropdown",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "On QToolbar",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Dynamic update",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Along with QTabsPanel",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Matching QRouteTab to current route",
       "group": "Connecting to Vue Router",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QRouteTab",
-      "nova": null,
+      "nova": "Nova.Controls.NovaRouteTab",
       "docs_url": "https://v2.quasar.dev/vue-components/tabs",
       "title": "Handling custom navigation",
       "group": "Connecting to Vue Router",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QScrollArea",
@@ -5943,13 +6076,13 @@
     },
     {
       "upstream": "QSlideTransition",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSlideTransition",
       "docs_url": "https://v2.quasar.dev/vue-components/slide-transition",
       "title": "Usage",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QSlider",
@@ -6343,103 +6476,103 @@
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Basic",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Horizontal",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Custom dragging limits",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Model units",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Reverse model",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Adding content to separator",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Dark design",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "COVERED",
+      "layer": "COVERED",
+      "reason": ""
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Embedded",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Fun examples",
       "group": "Usage",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "NAME_GAP",
+      "reason": "通用词/判定噪声，补同义词法源即可"
     },
     {
       "upstream": "QSplitter",
-      "nova": null,
+      "nova": "Nova.Controls.NovaSplitter",
       "docs_url": "https://v2.quasar.dev/vue-components/splitter",
       "title": "Keyboard navigation",
       "group": "Accessibility v2.25+",
-      "state": "NO_COUNTERPART",
-      "layer": "NO_COUNTERPART",
-      "reason": "matrix.nova 为空（directive/plugin/面外）"
+      "state": "REVIEW",
+      "layer": "TRUE_GAP_CANDIDATE",
+      "reason": "有 Nova 类型、能力词未机检命中，待人工核验"
     },
     {
       "upstream": "QStep",
@@ -9472,6 +9605,6 @@
       "reason": ""
     }
   ],
-  "generated_at": "2026-11-30T02:10:35+08:00",
-  "signature": "2a8dd649f6c47ba8b3ca47ba998b2b3bcf69694d8f21a0896d0b059520c7d7ac"
+  "generated_at": "2026-11-30T17:01:47+08:00",
+  "signature": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307"
 }
