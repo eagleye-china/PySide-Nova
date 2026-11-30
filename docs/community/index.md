@@ -13,7 +13,7 @@ pyside-nova **1.14.0 GA** 的社区入口。仓库、发布与议题讨论均在
 ## 参与
 
 - [贡献指南](contributing.md) · [行为准则](code-of-conduct.md) · [安全策略](security.md)
-- [赞助](sponsors.md) · [博客](blog.md) —— **入口预留，内容尚未设立，待 CSA 决策**
+- [赞助](sponsors.md)（请我喝杯咖啡，完全自愿） · [博客](blog.md)（入口预留）
 
 ## 文档站
 

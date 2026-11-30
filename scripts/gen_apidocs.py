@@ -579,6 +579,8 @@ def build_component_pages(project: Path) -> dict:
 # ---------------------------------------------------------------------------
 REPO_URL = "https://github.com/eagleye-china/pyside-nova"
 PYPI_URL = "https://pypi.org/project/pyside-nova/"
+# 轻量赞赏入口（CSA 11-30 定案：顺带、不招摇、不设档位/回报）；站点侧单一事实源。
+SPONSOR_URL = "https://ifdian.net/a/eagleye168600"
 GEN_BANNER = (
     "> 本页由 `scripts/gen_apidocs.py` 从冻结事实源自动生成，**禁止手工编辑**；"
     "重跑生成器即可同步。\n"
@@ -747,7 +749,7 @@ def build_site_experience(project: Path) -> dict:
         "## 参与", "",
         "- [贡献指南](contributing.md) · [行为准则](code-of-conduct.md) · "
         "[安全策略](security.md)",
-        "- [赞助](sponsors.md) · [博客](blog.md) —— **入口预留，内容尚未设立，待 CSA 决策**", "",
+        "- [赞助](sponsors.md)（请我喝杯咖啡，完全自愿） · [博客](blog.md)（入口预留）", "",
         "## 文档站", "",
         "- [文档首页](../index.md) · [在线工具](../tools/playground.md) · "
         "[English](../en/index.md)", "",
@@ -762,7 +764,11 @@ def build_site_experience(project: Path) -> dict:
     ]:
         _write(project, rel, _project_root_doc(project, root, title, note))
     for rel, title, body in [
-        ("community/sponsors.md", "赞助", "赞助计划**尚未设立**。本页为站点导航入口占位，待 CSA 决策后填充真实信息；当前不编造任何赞助渠道或链接。"),
+        ("community/sponsors.md", "赞助",
+         (f"如果 PySide-Nova 帮到你，欢迎 [请我喝杯咖啡]({SPONSOR_URL}) ☕ —— "
+          "完全自愿、不设任何回报，也不影响代码继续按 MIT 许可免费开放。\n\n"
+          "本项目由个人开发者业余维护、更新随缘；赞赏只是对开源分享的一点鼓励，"
+          "不含任何服务承诺或技术支持。")),
         ("community/blog.md", "博客", "官方博客**尚未设立**。本页为站点导航入口占位，待 CSA 决策后填充真实文章；当前不编造任何文章内容。"),
     ]:
         _write(project, rel, "\n".join([
@@ -828,7 +834,8 @@ def build_site_experience(project: Path) -> dict:
         f"- [PyPI]({PYPI_URL})",
         "- [Contributing guide](../community/contributing.md) (Chinese)",
         "- [Community home](../community/index.md) (Chinese)", "",
-        "Sponsorship and blog entries are reserved but not yet established.", "",
+        (f"Sponsorship: [buy me a coffee]({SPONSOR_URL}) — entirely optional, no tiers or rewards. "
+         "The blog entry is still reserved."), "",
         "- [Back to English home](index.md)", "",
     ]))
 

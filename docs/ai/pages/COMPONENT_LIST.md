@@ -1,6 +1,6 @@
 # pyside-nova 组件清单
 
-> 版本 **1.14.0** · 基线 **Quasar 2.35.5** · API 指纹 `d26b3c2c84ab4da8` · 共 **155** 个公共 QML 类型
+> 版本 **1.14.0** · 基线 **Quasar 2.35.5** · API 指纹 `35c0bf7d49e5929a` · 共 **155** 个公共 QML 类型
 >
 > 数据源：`api/nova-api-1.14.0.json`（权威，自动探测最新冻结面）+ `docs/ai/api/*.json`（描述）。本文件由 `scripts/gen_component_list.py` 生成，请勿手工编辑。
 >
@@ -103,7 +103,7 @@
 | 81 | **NovaTab** | 标签页单项：name/label/icon/alert + default 槽自定义内容 | QTab | interactive（交互） | 11/1/2 | `Nova/Controls/NovaTab.qml` |
 | 82 | **NovaTabPanel** | 标签页面板：name 寻址 / disable | QTabPanel | decorative（装饰） | 9/0/0 | `Nova/Controls/NovaTabPanel.qml` |
 | 83 | **NovaTabPanels** | 面板容器：受控 modelValue / animated / infinite / swipeable（DragHandler 被动抓取）/ vertical / transitionDuration | QTabPanels | decorative（装饰） | 8/3/3 | `Nova/Controls/NovaTabPanels.qml` |
-| 84 | **NovaTable** | 数据表格 v0.11.0 基础：列定义/排序/过滤/分页/多选/展开行/grid 模式 1.9.0：对标 Quasar QTable 收口 PARITY 留痕五项（column-sort-order / sort-m… | QTable | interactive（交互） | 119/18/26 | `Nova/Controls/NovaTable.qml` |
+| 84 | **NovaTable** | 数据表格 v0.11.0 基础：列定义/排序/过滤/分页/多选/展开行/grid 模式 1.9.0：对标 Quasar QTable 收口 PARITY 留痕五项（column-sort-order / sort-m… | QTable | interactive（交互） | 118/18/26 | `Nova/Controls/NovaTable.qml` |
 | 85 | **NovaTabs** | 标签页容器：受控 modelValue、横向滚动 + 溢出箭头 （outside-arrows/mobile-arrows）、align（left/center/right/justify）、breakpoint 自… | QTabs | interactive（交互） | 24/1/3 | `Nova/Controls/NovaTabs.qml` |
 | 86 | **NovaTd** | 单元格：文本/对齐/自定义内容 | QTd | decorative（装饰） | 3/0/0 | `Nova/Controls/NovaTd.qml` |
 | 87 | **NovaText** | 排版组件 | Quasar text-h1…caption + text-weight-* + text-muted/italic/strike/no-wrap 工具类 | semantic（语义） | 6/0/0 | `Nova/Controls/NovaText.qml` |

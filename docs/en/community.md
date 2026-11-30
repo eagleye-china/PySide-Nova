@@ -7,6 +7,6 @@
 - [Contributing guide](../community/contributing.md) (Chinese)
 - [Community home](../community/index.md) (Chinese)
 
-Sponsorship and blog entries are reserved but not yet established.
+Sponsorship: [buy me a coffee](https://ifdian.net/a/eagleye168600) — entirely optional, no tiers or rewards. The blog entry is still reserved.
 
 - [Back to English home](index.md)

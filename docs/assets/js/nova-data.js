@@ -2,7 +2,7 @@
    事实源：__about__.py + api/nova-api-<v>.json（自动探测） + QML + 60 张三态图 */
 window.NOVA_SITE = {
   "version": "1.14.0",
-  "fingerprint": "d26b3c2c84ab4da8",
+  "fingerprint": "35c0bf7d49e5929a",
   "typesTotal": 155,
   "repo": "https://github.com/eagleye-china/pyside-nova",
   "pypi": "https://pypi.org/project/pyside-nova/",

@@ -1,6 +1,6 @@
 # NovaAIReport · 智能报表工作台
 
-> **模块** `Nova.Composite.LayoutShell` · **分类** 智能报表工作台 · **pyside-nova 1.14.0** · API 冻结指纹 `d26b3c2c84ab4da8` · **21/21 天花板销号** · a11y `decorative`
+> **模块** `Nova.Composite.LayoutShell` · **分类** 智能报表工作台 · **pyside-nova 1.14.0** · API 冻结指纹 `35c0bf7d49e5929a` · **21/21 天花板销号** · a11y `decorative`
 > 本页由 `scripts/gen_apidocs.py` 从冻结事实源自动生成，**禁止手工编辑**；重跑生成器即可同步。
 
 ## 概览

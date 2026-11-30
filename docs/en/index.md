@@ -4,7 +4,7 @@
 
 **English coverage:** 5 pages (home, components, playground, layout builder, community). The remaining documentation is currently available in Chinese only; use the language switcher in the header to return to the Chinese site.
 
-pyside-nova **1.14.0 GA** is an enterprise PySide6 / QML component library with **155 exported types**, including **21 composite root containers** (21/21 CARF ceiling sign-off). Public API fingerprint `d26b3c2c84ab4da8` is frozen.
+pyside-nova **1.14.0 GA** is an enterprise PySide6 / QML component library with **155 exported types**, including **21 composite root containers** (21/21 CARF ceiling sign-off). Public API fingerprint `35c0bf7d49e5929a` is frozen.
 
 ## Quick start
 

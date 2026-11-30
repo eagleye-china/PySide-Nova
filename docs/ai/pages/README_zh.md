@@ -340,6 +340,8 @@ git push origin v1.0.0
 
 [MIT](https://github.com/eagleye-china/pyside-nova/blob/main/LICENSE)
 
+<p align="center"><sub>如果这个项目帮到你，欢迎 <a href="https://ifdian.net/a/eagleye168600">请我喝杯咖啡</a> ☕ —— 完全自愿，不设任何回报。</sub></p>
+
 ---
 
 <div align="center">

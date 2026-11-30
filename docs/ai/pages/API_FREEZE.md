@@ -2,7 +2,7 @@
 
 > **冻结日期**：2026-11-30　**包版本**：`1.14.0`　
 > **API 版本**：`1.14.0`　**对标基线**：Quasar 2.35.5
-> **内容指纹**：`d26b3c2c84ab4da8`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
+> **内容指纹**：`35c0bf7d49e5929a`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
 
 ## 1. 冻结口径
 
@@ -60,7 +60,7 @@ console.warn（不污染绑定、不刷屏）。1.0 封版时清单内**无废�
 - [ ] RC2：24 条验收清单（`docs/ECOSYSTEM_PARITY.md` §6）全勾后随 1.0.0 正式生效
 
 **签署结论**：自 2026-11-30 起，上表 155 个类型的公共面视为
-**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `d26b3c2c84ab4da8` → 新指纹）。
+**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `35c0bf7d49e5929a` → 新指纹）。
 
 ## 5. 已知偏差与例外（冻结保留，2.0 再谈）
 
@@ -198,7 +198,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaTab` | Nova.Controls | 组件 | interactive | 11 | 1 | 2 |
 | `NovaTabPanel` | Nova.Controls | 组件 | decorative | 9 | 0 | 0 |
 | `NovaTabPanels` | Nova.Controls | 组件 | decorative | 8 | 3 | 3 |
-| `NovaTable` | Nova.Controls | 组件 | interactive | 119 | 18 | 26 |
+| `NovaTable` | Nova.Controls | 组件 | interactive | 118 | 18 | 26 |
 | `NovaTabs` | Nova.Controls | 组件 | interactive | 24 | 1 | 3 |
 | `NovaTd` | Nova.Controls | 组件 | decorative | 3 | 0 | 0 |
 | `NovaText` | Nova.Controls | 组件 | semantic | 6 | 0 | 0 |
