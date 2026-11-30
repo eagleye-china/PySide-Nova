@@ -1,0 +1,102 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/stepper",
+  "example_total": 13,
+  "name": "QStepper",
+  "pinned_version": "2.35.5",
+  "section_count": 8,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--typehorizontal--horizontal"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "horizontal",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Horizontal"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--typevertical--vertical"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "vertical",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Vertical"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--responsive--vertical-below-the-md-breakpoint"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "responsive",
+      "summary": "The vertical prop can change at runtime. The steps and whatever they hold stay mounted across the switch, so a form the user is filling in keeps its state when the stepper adapts to the viewport. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Responsive"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--linearnavigation--linear-header-navigation",
+        "example--nonlinearnavigation--non-linear-header-navigation"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "header-navigation",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Header navigation"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "accessibility",
+      "summary": "The active step’s header carries aria-current=\"step\" so screen readers announce the user’s position in the process, and each step’s content renders as a group labeled with the step’s title . Navigable headers (see the header-nav prop) are e",
+      "title": "Accessibility v2.25+"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--alternativelabels--alternative-labels",
+        "example--contracted--contracted",
+        "example--steperror--signaling-step-error"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "header-options",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Header options"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--coloring--coloring",
+        "example--dark--force-dark-mode",
+        "example--headerclass--header-class",
+        "example--prefix--step-prefix"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "style",
+      "summary": "Play with coloring using the *-icon and *-color props (on QStepper or override on specific QStep). <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Style"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--messageslot--message-slot-with-fixed-height-steps"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "message-slot",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Message slot"
+    }
+  ]
+}

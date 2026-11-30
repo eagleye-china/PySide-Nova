@@ -1,0 +1,43 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/video",
+  "example_total": 3,
+  "name": "QVideo",
+  "pinned_version": "2.35.5",
+  "section_count": 3,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--ratio--with-aspect-ratio"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-aspect-ratio",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With aspect ratio"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--htmlmarkup--html-markup"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "markup-equivalent",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Markup equivalent"
+    }
+  ]
+}

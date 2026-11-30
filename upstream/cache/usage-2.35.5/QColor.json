@@ -1,0 +1,131 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/color-picker",
+  "example_total": 11,
+  "name": "QColor",
+  "pinned_version": "2.35.5",
+  "section_count": 11,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--input--input"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qinput",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QInput"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--noheaderfooter--no-header-footer"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "no-header-or-footer",
+      "summary": "You can choose if you don’t want to render the header and/or footer, like in example below: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "No header or footer"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customdefaultview--custom-default-view"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-default-view",
+      "summary": "You can also pick the default view, like in example below, where we also specify we don’t want to render the header and footer. The end result generates a nice color palette that the user can pick from: <h2 class=\"doc-card-title q-my-xs q-m",
+      "title": "Custom default view"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--custompalette--custom-palette"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-palette",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom palette"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--paletteslot--palette-slot"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "palette-slot",
+      "summary": "The palette slot replaces the default swatches of the palette view while keeping the Spectrum and Tune views and the view switcher. Its scope carries the colors ( palette ), a select(color) function and an editable flag, so you decide the l",
+      "title": "Palette slot v2.31+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "force-dark-mode",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Force dark mode"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--defaultvalue--default-value"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "default-value",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Default value"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--lazymodel--lazy-model"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "lazy-update",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Lazy update"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disablereadonly--disable-and-readonly"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable-and-readonly",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable and readonly"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QColor, otherwise formData will not contain it (if it should): <h2 class=\"doc-card-t",
+      "title": "Native form submit"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/touch-pan",
+  "example_total": 1,
+  "name": "TouchPan",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "handling-mouse-events",
+      "summary": "When you want to handle mouse events too, use the mouse modifier: <!-- directive will also be triggered by mouse actions --> <div v-touch-pan.mouse=\"userHasPanned\">...</div>",
+      "title": "Handling Mouse Events"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "preventing-scroll-on-touch-capable-devices",
+      "summary": "By default, the directive does not block page scrolling. If you want to prevent scrolling, then use the prevent modifier. <div v-touch-pan.prevent=\"userHasPanned\">...</div>",
+      "title": "Preventing Scroll (on touch capable devices)"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "inhibiting-touchpan",
+      "summary": "When you want to inhibit TouchPan, you can do so by stopping propagation of the touchstart / mousedown events from the inner content: <div v-touch-pan.mouse=\"userHasHold\"> <!-- ...content --> <div @touchstart.stop @mousedown.stop> <!-- Touc",
+      "title": "Inhibiting TouchPan"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--draggable--draggable"
+      ],
+      "group": "Example with FAB",
+      "group_id": "example-with-fab",
+      "id": "example-with-fab",
+      "summary": "",
+      "title": "Example with FAB"
+    }
+  ]
+}

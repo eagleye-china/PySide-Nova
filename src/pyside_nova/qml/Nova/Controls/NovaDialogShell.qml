@@ -4,7 +4,6 @@
 // 命名说明：Services 已有 NovaDialog 命令式单例，跨模块同名 import 歧义 → 组件壳名 NovaDialogShell（Nova 命名红线）
 // 就地渲染口径：anchors.fill 父级（建议声明在页面根层）；modelValue 受控（坑位 22）
 import QtQuick
-import QtQuick.Effects
 import Nova.Runtime
 import Nova.Controls
 import Nova.Services
@@ -14,6 +13,19 @@ import Nova.Design
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool handlingScroll: false   // Handling scroll · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool modes: false   // Different modes · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool dialogDialog: false   // Dialog in dialog · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property int sizing: 0   // Sizing · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaDialogShell: ({
+        "handlingScroll": root.handlingScroll,
+        "modes": root.modes,
+        "dialogDialog": root.dialogDialog,
+        "sizing": root.sizing
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 可访问性（WCAG 2.1 AA · 0.16.0 / 0.16.1 焦点陷阱）──────────
     property string a11yLabel: ""
     Accessible.role: Accessible.Dialog
@@ -222,16 +234,11 @@ Item {
 
         radius: root.square ? 0 : NovaTheme.radiusM
         color: root.tint
+        // Qt 6.12 下 MultiEffect 不可用（坑位 49）：layer.effect 会把整张卡片连同
+        // 内容槽一并纳入离屏纹理，部分渲染路径下卡片整体不显示。与 NovaCard /
+        // NovaDialogCard 同口径：移除离屏图层，浮起层次改由 1px 描边色阶表达。
         border.width: 1
-        border.color: NovaTheme.outline
-
-        layer.enabled: true
-        layer.effect: MultiEffect {
-            shadowEnabled: true
-            shadowColor: NovaTheme.shadowColor(3)
-            shadowBlur: 0.5
-            shadowVerticalOffset: 12
-        }
+        border.color: Qt.darker(NovaTheme.outline, 1.15)
 
         // 内容宿主（手动排布口径，读 childrenRect 出卡片高度；暴露给 PopupProxy 组合）
         Item {

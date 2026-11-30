@@ -1,0 +1,76 @@
+{
+  "docs_url": "https://v2.quasar.dev/layout/drawer",
+  "example_total": 9,
+  "name": "QDrawer",
+  "pinned_version": "2.35.5",
+  "section_count": 6,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 4,
+      "examples": [
+        "example--basic--basic",
+        "example--headerpicture--header-picture",
+        "example--menu--with-navigation-menu",
+        "example--menuseamless--seamless-menu"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "desktop-and-mobile-behavior",
+      "summary": "QDrawer runs in one of two behaviors, and a number of its props mean different things in each: “desktop” behavior “mobile” behavior Space on the layout occupies it, unless overlay is set never occupies it Backdrop none shown for as long as ",
+      "title": "Desktop and mobile behavior"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--miniclickevent--mini-mode-with-click-trigger",
+        "example--minimouseevents--mini-mode-with-mouseover-mouseout-trigger",
+        "example--minislot--mini-mode-with-slot",
+        "example--minitooverlay--mini-to-overlay"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "mini-mode",
+      "summary": "Drawer can operate in two modes: ‘normal’ and ‘mini’, and you can switch between them by using the Boolean mini property on QDrawer. NOTE Please note that mini mode does not apply when in mobile behavior. The transition played while switchi",
+      "title": "Mini-mode"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--overlaymode--overlay-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "overlay-mode",
+      "summary": "The overlay mode prevents the drawer from occupying space on the layout and rather hover over the page instead. This will always set your drawer with fixed position, regardless of your configuration from the view prop. On the example below,",
+      "title": "Overlay mode"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "keyboard-dismissal",
+      "summary": "While the drawer is in a dismissible state (below its breakpoint or shown in overlay mode), hitting the Escape key closes it, the keyboard counterpart of the backdrop click and the swipe gesture. The persistent prop opts out of it, and an e",
+      "title": "Keyboard dismissal"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "your-responsibilities",
+      "summary": "Be aware that in its overlay states the drawer only looks modal: it does not trap or move keyboard focus, so the page behind the backdrop remains keyboard-reachable and readable by screen readers. If your use case calls for it, move focus i",
+      "title": "Your responsibilities"
+    }
+  ]
+}

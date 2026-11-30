@@ -1,0 +1,46 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/bar",
+  "example_total": 7,
+  "name": "QBar",
+  "pinned_version": "2.35.5",
+  "section_count": 3,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 4,
+      "examples": [
+        "example--android--android-style",
+        "example--ios--ios-style",
+        "example--macos--macos-style",
+        "example--windows--windows-style"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "styling",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Styling"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--dialog--qdialog",
+        "example--header--qheader-with-qtoolbar",
+        "example--menu--qmenu"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-other-components",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With other components"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "frameless-electron-window",
+      "summary": "QBar component can come in really handy when developing Electron apps, especially if you choose to use a frameless window. Read more on Frameless Electron Window page.",
+      "title": "Frameless Electron Window"
+    }
+  ]
+}

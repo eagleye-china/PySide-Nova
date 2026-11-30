@@ -1,0 +1,24 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/button-group",
+  "example_total": 4,
+  "name": "QBtnGroup",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 4,
+      "examples": [
+        "example--group--various-groups",
+        "example--groupspread--spread-horizontally",
+        "example--vertical--vertical",
+        "example--withdropdown--with-qbtndropdown"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

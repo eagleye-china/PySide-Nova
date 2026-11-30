@@ -1,0 +1,97 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/tab-panels",
+  "example_total": 8,
+  "name": "QTabPanels",
+  "pinned_version": "2.35.5",
+  "section_count": 8,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "accessibility",
+      "summary": "Each QTabPanel renders with the tabpanel ARIA role and is focusable ( tabindex=\"0\" ), so keyboard and screen reader users can reach the panel content even when nothing inside it is focusable. Should your panel start with its own focusable c",
+      "title": "Accessibility v2.25+"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--withnestedqtabs--a-more-complex-example",
+        "example--withqtabs--with-qtabs"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qtabs",
+      "summary": "NOTE QTabPanels can be used as standalone too. They do not depend on the presence of a QTabs. Also, they can be placed anywhere within a page, not just near QTabs. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QTabs"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--coloring--coloring"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "coloring",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--tabsandsplitter--with-vertical-qtabs-and-qsplitter"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-vertical-qtabs-and-qsplitter",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With vertical QTabs and QSplitter"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--transition--custom-transition-examples"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-transitions",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom transitions"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--swipeable--swipeable-and-infinite"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "swipeable-and-infinite",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Swipeable and infinite"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--verticalswipeable--vertical-swipeable-and-infinite"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "vertical-swipeable-and-infinite",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Vertical swipeable and infinite"
+    }
+  ]
+}

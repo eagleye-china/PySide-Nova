@@ -1,0 +1,28 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/dark",
+  "example_total": 0,
+  "name": "Dark",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "inside-of-a-vue-file",
+      "summary": "import { useQuasar } from 'quasar' setup () { const $q = useQuasar() // get status console.log($q.dark.isActive) // true, false // get configured status console.log($q.dark.mode) // \"auto\", true, false // set status $q.dark.set(true) // or ",
+      "title": "Inside of a Vue file"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "outside-of-a-vue-file",
+      "summary": "// Warning! This method will not // work on SSR/SSG builds. import { Dark } from 'quasar' // get status console.log(Dark.isActive) // get configured status console.log(Dark.mode) // \"auto\", true, false // set status Dark.set(true) // or fal",
+      "title": "Outside of a Vue file"
+    }
+  ]
+}

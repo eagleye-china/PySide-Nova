@@ -1,0 +1,102 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/dialog",
+  "example_total": 12,
+  "name": "QDialog",
+  "pinned_version": "2.35.5",
+  "section_count": 8,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--backdropfilter--backdrop-filter-v2-14-8",
+        "example--style--styling"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "styling",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Styling"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--maximized--maximized",
+        "example--positioning--positions"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "positioning",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Positioning"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--layout--with-containerized-qlayout",
+        "example--variouscontent--various-content"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "various-content",
+      "summary": "Dialogs can contain any content. Some examples: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Various content"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--scrollable--scrollable-dialogs"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "handling-scroll",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Handling scroll"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--persistent--persistent",
+        "example--seamless--seamless"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "different-modes",
+      "summary": "User cannot dismiss the Dialog by pressing ESCAPE key or by clicking/tapping on its backdrop. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Different modes"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--inception--inception"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dialog-in-dialog",
+      "summary": "You are able to open dialogs on top of other dialogs, with infinite number of depth levels. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dialog in dialog"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--sizing--sizing-examples"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sizing",
+      "summary": "You are able to customize the size of the Dialogs. Notice we either tamper with the content’s style or we use full-width or full-height props: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Sizing"
+    }
+  ]
+}

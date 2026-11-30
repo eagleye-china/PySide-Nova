@@ -1,0 +1,141 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/option-group",
+  "example_total": 12,
+  "name": "QOptionGroup",
+  "pinned_version": "2.35.5",
+  "section_count": 12,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standard--standard"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "standard",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Standard"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--checkbox--with-checkboxes",
+        "example--toggle--with-toggles"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qcheckbox-or-qtoggle",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QCheckbox or QToggle"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--labelslots--label-slots"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "using-label-slots",
+      "summary": "There are two types of slots. A generic one ( label ) which applies to all options, unless a more specific index-based one is used ( label-N where N is the 0-based index of the option). Both types of slots receive the respective option as p",
+      "title": "Using label slots"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--label--with-option-labels-on-the-left-side"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-labels-on-left-side",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With labels on left side"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--inline--inline"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "inline",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Inline"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--denseinline--dense-and-inline"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dense",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dense"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disable--disabled"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disablecertainoptions--disable-certain-options"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable-certain-options",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable Certain Options"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customoptionprops--custom-label-value-and-disable-props"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-label-value-and-disable-props",
+      "summary": "By default, QOptionGroup looks at label , value , disable props of each option from the options array Objects. But you can override those: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom Label, Value and Disable props v2.17+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "force-dark-mode",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Force dark mode"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QOptionGroup, otherwise formData will not contain it (if it should) - all value are ",
+      "title": "Native form submit"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "keyboard-navigation",
+      "summary": "When type is radio (the default), QOptionGroup follows the WAI-ARIA radio group pattern : the whole group is a single Tab stop (pressing Tab moves focus into the group — onto the selected radio — and out of it), while the arrow keys move fo",
+      "title": "Keyboard navigation"
+    }
+  ]
+}

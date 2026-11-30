@@ -5,12 +5,36 @@
  "description": "NovaParallax 视差滚动容器（对标 QParallax）：媒体层随宿主滚动慢速位移（speed 因子）， scroll-target 缺省向上遍历找最近 Flickable（坑位 14：默认属性转交内部容器 parent 失真） a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
   {
+   "name": "videoBackground",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Video background · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 12
+  },
+  {
+   "name": "refreshing",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Refreshing v2.32+ · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 13
+  },
+  {
+   "name": "t38CapsNovaParallax",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 15
+  },
+  {
    "name": "src",
    "type": "url",
    "readonly": false,
    "default": null,
    "doc": "媒体图（mediaSlot 缺省时渲染）",
-   "line": 15
+   "line": 24
   },
   {
    "name": "speed",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": ": 1.0",
    "doc": "视差速度 0<speed<1（官方默认 1；越小球动越慢）",
-   "line": 16
+   "line": 25
   },
   {
    "name": "scrollTarget",
@@ -26,7 +50,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "滚动宿主（Flickable/ScrollView）；null 自动向上探测",
-   "line": 17
+   "line": 26
   },
   {
    "name": "mediaSlot",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 26
+   "line": 35
   },
   {
    "name": "_flick",
@@ -42,7 +66,7 @@
    "readonly": true,
    "default": ": scrollTarget !== null ? scrollTarget : _findFlick(root)",
    "doc": null,
-   "line": 33
+   "line": 42
   },
   {
    "name": "_topInContent",
@@ -50,7 +74,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 45
+   "line": 54
   },
   {
    "name": "progress",
@@ -58,7 +82,7 @@
    "readonly": true,
    "default": ": _flick === null ? 0",
    "doc": null,
-   "line": 63
+   "line": 72
   },
   {
    "name": "_speed",
@@ -66,7 +90,7 @@
    "readonly": true,
    "default": ": Math.min(1, Math.max(0, speed))",
    "doc": null,
-   "line": 83
+   "line": 92
   },
   {
    "name": "extra",
@@ -74,7 +98,7 @@
    "readonly": false,
    "default": ": root._speed * root.height",
    "doc": null,
-   "line": 90
+   "line": 99
   }
  ],
  "signals": [

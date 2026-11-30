@@ -1,0 +1,22 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/morph",
+  "example_total": 2,
+  "name": "Morph",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basicgroup--morph-between-multiple-elements-in-a-group",
+        "example--card--morph-a-button-into-a-card"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

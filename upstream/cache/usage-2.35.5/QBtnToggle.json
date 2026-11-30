@@ -1,0 +1,56 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/button-toggle",
+  "example_total": 6,
+  "name": "QBtnToggle",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 3,
+      "examples": [
+        "example--design--some-design-examples",
+        "example--spread--spread-horizontally",
+        "example--vertical--vertical"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "design",
+      "summary": "TIP Since QBtnToggle uses QBtn, you can use design related props of QBtn to style this component. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Design"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customcontent--custom-buttons-content"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-content",
+      "summary": "First QBtnToggle below has tooltips on each button. Second QBtnToggle has customized the content. Notice the slot prop in the options Object definition. When you use this slot prop, you don’t necessary need the label / icon props in options",
+      "title": "Custom content"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disablereadonly--disable-and-readonly"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable-and-readonly",
+      "summary": "You can either disable a QBtnToggle by providing a disable attribute, or disable an individual button by providing the property disable: true to its entry, in the options. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable and readonly"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QBtnToggle, otherwise formData will not contain it (if it should) - all value are co",
+      "title": "Native form submit"
+    }
+  ]
+}

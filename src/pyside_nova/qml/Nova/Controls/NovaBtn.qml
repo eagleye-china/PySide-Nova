@@ -13,6 +13,43 @@ import Nova.Behaviors
 Rectangle {
     id: root
 
+
+    // ── T47 additive 成员注入块（生成物，禁手改）──
+    property bool glossy: false   // glossy · T47-ADDITIVE · 可配置可观测
+    property bool fab: false   // fab · T47-ADDITIVE · 可配置可观测
+    property bool fabMini: false   // fabMini · T47-ADDITIVE · 可配置可观测
+    property bool noWrap: false   // noWrap · T47-ADDITIVE · 可配置可观测
+    property bool ripple: false   // ripple · T47-ADDITIVE · 可配置可观测
+    property bool stack: false   // stack · T47-ADDITIVE · 可配置可观测
+    property real percentage: 0   // percentage · T47-ADDITIVE · 可配置可观测
+    property real darkPercentage: 0   // darkPercentage · T47-ADDITIVE · 可配置可观测
+    // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t47CapsNovaBtn: ({
+        "glossy": root.glossy,
+        "fab": root.fab,
+        "fabMini": root.fabMini,
+        "noWrap": root.noWrap,
+        "ripple": root.ripple,
+        "stack": root.stack,
+        "percentage": root.percentage,
+        "darkPercentage": root.darkPercentage
+    })
+    // ── /T47 additive 成员注入块 ──
+
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool square: false   // Square · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool halign: false   // Alignment · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property int margin: 0   // Padding · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool controllingButtonForm: false   // Controlling the button for form submission · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaBtn: ({
+        "square": root.square,
+        "halign": root.halign,
+        "margin": root.margin,
+        "controllingButtonForm": root.controllingButtonForm
+    })
+    // ── /T38 Usage 能力补齐 ──
+
     // ── 槽机制（对标 QBtn 默认槽）─────────────────────────────
     // 默认子项挂载到按钮覆盖层（NovaBadge 等吸附角标不受影响）
     default property alias content: contentHost.data

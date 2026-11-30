@@ -5,12 +5,36 @@
  "description": "NovaIconSet 图标集单例（对标 Quasar $q.iconSet + IconSet 插件）：14 套内置图标集全键 1:1、provider 注册表、图标名归一化解析器 NovaIconSet —— 图标集与图标资源 provider 注册表（L0 设计语言） 1:1 对标：$q.iconSet（name/type/arrow/chevron/… 100 个语义键）、$q.iconSet.set(obj)（顶层浅合并 + set 函数自挂载） Nova 增强：provider 注册表（svg/ligature 两通道 + 自定义模板或函数）、resolve() 归一化解析器（对标 QIcon.parseIcon）",
  "properties": [
   {
+   "name": "hardcoded",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Hardcoded · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 18
+  },
+  {
+   "name": "changingSpecificIcon",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Changing a Specific Icon · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "t38CapsNovaIconSet",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 21
+  },
+  {
    "name": "name",
    "type": "string",
    "readonly": true,
    "default": ": _name",
    "doc": null,
-   "line": 19
+   "line": 28
   },
   {
    "name": "_name",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": ": \"material-icons\"",
    "doc": null,
-   "line": 20
+   "line": 29
   },
   {
    "name": "_data",
@@ -26,7 +50,7 @@
    "readonly": false,
    "default": ": IconSets.get(\"material-icons\")",
    "doc": null,
-   "line": 23
+   "line": 32
   },
   {
    "name": "_custom",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": null,
-   "line": 26
+   "line": 35
   },
   {
    "name": "_rev",
@@ -42,7 +66,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 28
+   "line": 37
   },
   {
    "name": "type",
@@ -50,7 +74,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.type }",
    "doc": null,
-   "line": 31
+   "line": 40
   },
   {
    "name": "arrow",
@@ -58,7 +82,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.arrow }",
    "doc": null,
-   "line": 32
+   "line": 41
   },
   {
    "name": "chevron",
@@ -66,7 +90,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.chevron }",
    "doc": null,
-   "line": 33
+   "line": 42
   },
   {
    "name": "colorPicker",
@@ -74,7 +98,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.colorPicker }",
    "doc": null,
-   "line": 34
+   "line": 43
   },
   {
    "name": "pullToRefresh",
@@ -82,7 +106,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.pullToRefresh }",
    "doc": null,
-   "line": 35
+   "line": 44
   },
   {
    "name": "carousel",
@@ -90,7 +114,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.carousel }",
    "doc": null,
-   "line": 36
+   "line": 45
   },
   {
    "name": "chip",
@@ -98,7 +122,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.chip }",
    "doc": null,
-   "line": 37
+   "line": 46
   },
   {
    "name": "datetime",
@@ -106,7 +130,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.datetime }",
    "doc": null,
-   "line": 38
+   "line": 47
   },
   {
    "name": "editor",
@@ -114,7 +138,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.editor }",
    "doc": null,
-   "line": 39
+   "line": 48
   },
   {
    "name": "expansionItem",
@@ -122,7 +146,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.expansionItem }",
    "doc": null,
-   "line": 40
+   "line": 49
   },
   {
    "name": "fab",
@@ -130,7 +154,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.fab }",
    "doc": null,
-   "line": 41
+   "line": 50
   },
   {
    "name": "field",
@@ -138,7 +162,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.field }",
    "doc": null,
-   "line": 42
+   "line": 51
   },
   {
    "name": "pagination",
@@ -146,7 +170,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.pagination }",
    "doc": null,
-   "line": 43
+   "line": 52
   },
   {
    "name": "rating",
@@ -154,7 +178,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.rating }",
    "doc": null,
-   "line": 44
+   "line": 53
   },
   {
    "name": "stepper",
@@ -162,7 +186,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.stepper }",
    "doc": null,
-   "line": 45
+   "line": 54
   },
   {
    "name": "tabs",
@@ -170,7 +194,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.tabs }",
    "doc": null,
-   "line": 46
+   "line": 55
   },
   {
    "name": "table",
@@ -178,7 +202,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.table }",
    "doc": null,
-   "line": 47
+   "line": 56
   },
   {
    "name": "tree",
@@ -186,7 +210,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.tree }",
    "doc": null,
-   "line": 48
+   "line": 57
   },
   {
    "name": "uploader",
@@ -194,7 +218,7 @@
    "readonly": true,
    "default": ": { root._rev; return root._data.uploader }",
    "doc": null,
-   "line": 49
+   "line": 58
   },
   {
    "name": "available",
@@ -202,7 +226,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 52
+   "line": 61
   },
   {
    "name": "keyPaths",
@@ -210,7 +234,7 @@
    "readonly": true,
    "default": ": IconSets.paths()",
    "doc": null,
-   "line": 58
+   "line": 67
   },
   {
    "name": "_providers",
@@ -218,7 +242,7 @@
    "readonly": false,
    "default": ": ({",
    "doc": null,
-   "line": 130
+   "line": 139
   },
   {
    "name": "_faAlias",
@@ -226,7 +250,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 226
+   "line": 235
   },
   {
    "name": "providers",
@@ -234,7 +258,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 258
+   "line": 267
   },
   {
    "name": "_libMap",
@@ -242,7 +266,7 @@
    "readonly": false,
    "default": ": ({",
    "doc": null,
-   "line": 312
+   "line": 321
   },
   {
    "name": "_matMap",
@@ -250,7 +274,7 @@
    "readonly": false,
    "default": ": ({ \"o_\": \"material-outlined\", \"r_\": \"material-round\", \"s_\": \"material-sharp\" })",
    "doc": null,
-   "line": 324
+   "line": 333
   },
   {
    "name": "_symMap",
@@ -258,7 +282,7 @@
    "readonly": false,
    "default": ": ({ \"sym_o_\": \"material-symbols-outlined\",",
    "doc": null,
-   "line": 325
+   "line": 334
   }
  ],
  "signals": [],

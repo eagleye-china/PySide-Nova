@@ -1,0 +1,37 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/touch-hold",
+  "example_total": 0,
+  "name": "TouchHold",
+  "pinned_version": "2.35.5",
+  "section_count": 3,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "handling-mouse-events",
+      "summary": "When you want to also handle mouse events too, use the mouse modifier: <div v-touch-hold.mouse=\"userHasHold\">...</div>",
+      "title": "Handling Mouse Events"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "inhibiting-touchhold",
+      "summary": "When you want to inhibit TouchHold, you can do so by stopping propagation of the touchstart / mousedown events from the inner content: <div v-touch-hold.mouse=\"userHasHold\"> <!-- ...content --> <div @touchstart.stop @mousedown.stop> <!-- To",
+      "title": "Inhibiting TouchHold"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "events-after-touchhold-triggers",
+      "summary": "Once the wait time is up and TouchHold triggers, the directive consumes the event that ends the gesture, so that a long press does not also count as a tap or as a click, be it on the element itself or on any of its parents. For touch events",
+      "title": "Events after TouchHold triggers"
+    }
+  ]
+}

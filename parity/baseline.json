@@ -1,0 +1,350 @@
+{
+  "schema": "nova-governance-snapshot/1",
+  "note": "治理链现行快照（生成物，禁手改）。baseline 取自 archive 首轮不回改基线，current 每次从现盘 JSON path 现读；倒退由 check_coverage_ratchet.py 独立现读判定，门禁不信任本文件 current 字段。",
+  "sources": {
+    "rules": "parity/governance_rules.json",
+    "archive": "parity/archive/governance-baseline-t44.json",
+    "freeze": "api/nova-api-1.13.0.json"
+  },
+  "freeze": {
+    "version": "1.13.0",
+    "types": 147,
+    "fingerprint": "b50ae6613f707cbb"
+  },
+  "metrics": [
+    {
+      "id": "name_coverage",
+      "label": "名称机检",
+      "dimension": "Usage 用法单元 · 名称可机检命中（非像素级复刻）",
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "baseline": 0.568783,
+      "current": 0.568783,
+      "status": "PASS"
+    },
+    {
+      "id": "usage_covered",
+      "label": "Usage COVERED 单元",
+      "dimension": "Usage 用法单元 · COVERED 计数",
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "baseline": 430,
+      "current": 430,
+      "status": "PASS"
+    },
+    {
+      "id": "behavior_frozen_global",
+      "label": "行为固化（全局）",
+      "dimension": "T38 能力位维度 · 全局 6/102 诚实大盘",
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "baseline": 0.058824,
+      "current": 0.058824,
+      "status": "PASS"
+    },
+    {
+      "id": "behavior_frozen_applicable",
+      "label": "行为固化（适用域）",
+      "dimension": "T38 能力位维度 · 可固化域 6/6",
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "baseline": 1.0,
+      "current": 1.0,
+      "status": "PASS"
+    },
+    {
+      "id": "behavior_explainability",
+      "label": "能力位全量可解释",
+      "dimension": "T38 能力位维度 · 102/102 逐位判定",
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "baseline": 1.0,
+      "current": 1.0,
+      "status": "PASS"
+    },
+    {
+      "id": "behavior_frozen_count",
+      "label": "真实行为固化位",
+      "dimension": "T38 能力位维度 · FROZEN 计数（棘轮集合另见 set_metrics）",
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "baseline": 6,
+      "current": 6,
+      "status": "PASS"
+    },
+    {
+      "id": "test_frozen",
+      "label": "机检固化",
+      "dimension": "API 成员 1932 展开项维度",
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "baseline": 0.026239,
+      "current": 0.026239,
+      "status": "PASS"
+    },
+    {
+      "id": "p0_test_frozen",
+      "label": "P0 机检固化",
+      "dimension": "矩阵 P0 适用项维度",
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "baseline": 0.080357,
+      "current": 0.080357,
+      "status": "PASS"
+    },
+    {
+      "id": "d1_explainability",
+      "label": "D1 收口可解释",
+      "dimension": "D1 收口 · 265 项逐条终局判定",
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "baseline": 1.0,
+      "current": 1.0,
+      "status": "PASS"
+    },
+    {
+      "id": "matrix_aligned",
+      "label": "五态 ALIGNED",
+      "dimension": "全量 1932 项 · 带真实 test_id",
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "baseline": 45,
+      "current": 45,
+      "status": "PASS"
+    },
+    {
+      "id": "matrix_mapped",
+      "label": "五态 MAPPED",
+      "dimension": "全量 1932 项 · 别名 / 字面成员",
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "baseline": 814,
+      "current": 814,
+      "status": "PASS"
+    },
+    {
+      "id": "matrix_na",
+      "label": "五态 N/A",
+      "dimension": "全量 1932 项 · 框架面外",
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "baseline": 217,
+      "current": 217,
+      "status": "PASS"
+    },
+    {
+      "id": "zero_orphan_rate",
+      "label": "零悬空率",
+      "dimension": "全量矩阵 · 孤儿项守恒",
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "baseline": 1.0,
+      "current": 1.0,
+      "status": "PASS"
+    },
+    {
+      "id": "d1_semantic_equivalent",
+      "label": "D1 语义等价",
+      "dimension": "D1 收口 · BASE_CHAIN_MEMBER",
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "baseline": 64,
+      "current": 115,
+      "status": "PASS"
+    },
+    {
+      "id": "d1_framework_exempt",
+      "label": "D1 框架豁免",
+      "dimension": "D1 收口 · VUE_ONLY / WEB_PLATFORM / QML_NO_DOM_CSS",
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "baseline": 41,
+      "current": 41,
+      "status": "PASS"
+    },
+    {
+      "id": "matrix_gap",
+      "label": "五态 GAP 欠账",
+      "dimension": "全量 1932 项 · 欠账只降不升（保守下界）",
+      "kind": "count",
+      "direction": "monotone_non_increasing",
+      "baseline": 856,
+      "current": 856,
+      "status": "PASS"
+    },
+    {
+      "id": "d1_true_gap",
+      "label": "D1 真缺失欠账",
+      "dimension": "D1 收口 · 160 项如实保留",
+      "kind": "count",
+      "direction": "monotone_non_increasing",
+      "baseline": 160,
+      "current": 109,
+      "status": "PASS"
+    },
+    {
+      "id": "behavior_no_render_target",
+      "label": "无渲染目标例外",
+      "dimension": "T38 能力位维度 · 例外只减不增",
+      "kind": "count",
+      "direction": "monotone_non_increasing",
+      "baseline": 91,
+      "current": 90,
+      "status": "PASS"
+    },
+    {
+      "id": "usage_true_gap_candidate",
+      "label": "Usage 真缺口候选",
+      "dimension": "Usage 用法单元 · 候选非确认缺失",
+      "kind": "count",
+      "direction": "monotone_non_increasing",
+      "baseline": 1,
+      "current": 1,
+      "status": "PASS"
+    },
+    {
+      "id": "behavior_frozen_members",
+      "label": "FROZEN 能力位集合",
+      "dimension": "S1 五位 ⊆ S2 六位 ⊆ 后续，只增不减",
+      "kind": "set",
+      "direction": "set_monotonic",
+      "baseline": [
+        "borderlessMode",
+        "filledMode",
+        "loadingState",
+        "outlinedMode",
+        "squareBorders",
+        "standoutMode"
+      ],
+      "current": [
+        "borderlessMode",
+        "filledMode",
+        "loadingState",
+        "outlinedMode",
+        "squareBorders",
+        "standoutMode"
+      ],
+      "status": "PASS"
+    }
+  ],
+  "anchors": [
+    {
+      "id": "freeze.version",
+      "label": "冻结面版本",
+      "baseline": "1.13.0",
+      "current": "1.13.0",
+      "direction": "exact",
+      "status": "PASS"
+    },
+    {
+      "id": "freeze.types",
+      "label": "冻结面类型数",
+      "baseline": 147,
+      "current": 147,
+      "direction": "exact",
+      "status": "PASS"
+    },
+    {
+      "id": "freeze.fingerprint",
+      "label": "冻结面指纹",
+      "baseline": "b50ae6613f707cbb",
+      "current": "b50ae6613f707cbb",
+      "direction": "exact",
+      "status": "PASS"
+    },
+    {
+      "id": "signature.usage_matrix",
+      "label": "usage_matrix 生成物签名",
+      "baseline": "a54d2e83ec731b798d671fdc1fb974facd8b04833cc73ebda634d1df3a2be432",
+      "current": "a54d2e83ec731b798d671fdc1fb974facd8b04833cc73ebda634d1df3a2be432",
+      "direction": "exact",
+      "status": "PASS"
+    },
+    {
+      "id": "signature.matrix",
+      "label": "matrix 生成物签名",
+      "baseline": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+      "current": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+      "direction": "exact",
+      "status": "PASS"
+    },
+    {
+      "id": "signature.behavior_matrix",
+      "label": "behavior_matrix 生成物签名",
+      "baseline": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+      "current": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+      "direction": "exact",
+      "status": "PASS"
+    },
+    {
+      "id": "signature.d1_adjudication",
+      "label": "d1_adjudication 生成物签名",
+      "baseline": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+      "current": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+      "direction": "exact",
+      "status": "PASS"
+    },
+    {
+      "id": "signature.usage_gaps",
+      "label": "usage_gaps 生成物签名",
+      "baseline": "2a8dd649f6c47ba8b3ca47ba998b2b3bcf69694d8f21a0896d0b059520c7d7ac",
+      "current": "2a8dd649f6c47ba8b3ca47ba998b2b3bcf69694d8f21a0896d0b059520c7d7ac",
+      "direction": "exact",
+      "status": "PASS"
+    },
+    {
+      "id": "signature.breadth",
+      "label": "breadth 生成物签名",
+      "baseline": "1bef08cd9000b631e235321e47864b7c44aab64c685357ebafaa4568a5c0f437",
+      "current": "1bef08cd9000b631e235321e47864b7c44aab64c685357ebafaa4568a5c0f437",
+      "direction": "exact",
+      "status": "PASS"
+    }
+  ],
+  "history": [
+    {
+      "id": "T37",
+      "label": "T37 Usage 基线",
+      "source": "parity/archive/usage_matrix-t37-baseline.json",
+      "values": {
+        "name_coverage": 0.321429,
+        "usage_covered": 243
+      }
+    },
+    {
+      "id": "T41",
+      "label": "T41 S1 棘轮基线",
+      "source": "parity/archive/behavior-baseline-t41.json",
+      "values": {
+        "frozen": 5,
+        "behavior_frozen_slice": 1.0
+      }
+    },
+    {
+      "id": "T42",
+      "label": "T42 S2 全量基线",
+      "source": "parity/archive/behavior-baseline-t42.json",
+      "values": {
+        "frozen": 6,
+        "behavior_frozen_global": 0.058824
+      }
+    },
+    {
+      "id": "T43",
+      "label": "T43 D1 收口基线",
+      "source": "parity/archive/d1-adjudication-baseline-t43.json",
+      "values": {
+        "d1_explainability": 1.0,
+        "total": 265
+      }
+    }
+  ],
+  "ratchet": {
+    "total": 29,
+    "passed": 29,
+    "all_pass": true,
+    "failed": []
+  },
+  "archive_signature": "fff97cd22d02c894b93e60b1e7f0ae5ee9a91b4124fbca79a50285c65524add2",
+  "signature": "7790e0a64293793b50c9c755d167ac073f2e0e4821157be2920bf55831bc84a7"
+}

@@ -1,0 +1,155 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/uploader",
+  "example_total": 12,
+  "name": "QUploader",
+  "pinned_version": "2.35.5",
+  "section_count": 14,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basic--basic",
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "design",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Design"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--multiple--multiple"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "uploading-multiple-files",
+      "summary": "By default, multiple files will be uploaded individually (one thread per file). Should you want all files to be uploaded in a single thread, use the batch property (second QUploader in the example below). <h2 class=\"doc-card-title q-my-xs q",
+      "title": "Uploading multiple files"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--restrictionbasic--basic-restrictions",
+        "example--restrictionfilter--filter"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "restricting-upload",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Restricting upload"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--headers--headers"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "adding-headers",
+      "summary": "Use headers for setting additional XHR headers to be sent along the upload request. Also check form-fields prop in the API, if you need additional fields to be embedded. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Adding headers"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--uploadauto--auto-upload-on-file-selection",
+        "example--uploadurl--custom-upload-url"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "handling-upload",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Handling upload"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--factoryimmediate--immediate-return-factory-function",
+        "example--factorypromise--promise-based-factory-function"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "factory-function",
+      "summary": "There is a factory prop you can use which must be a Function. This function can return either an Object or a Promise resolving with an Object. The @factory-failed event is emitted if the function throws, returns an invalid value, or returns",
+      "title": "Factory function"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--slotheader--custom-header",
+        "example--slotlist--custom-files-list"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "slots",
+      "summary": "In the example below we’re showing the equivalent of the default header. Also notice some Boolean scope properties that you can use: scope.canAddFiles , scope.canUpload , scope.isUploading . IMPORTANT Notice that you must install and use on",
+      "title": "Slots"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Server endpoint examples",
+      "group_id": "server-endpoint-examples",
+      "id": "node-js",
+      "summary": "Below is a basic server example written in Node.js. It does nothing other than receiving the files, so consider it as a starting point. import fs from 'node:fs' import path from 'node:path' import express from 'express' import formidable fr",
+      "title": "Node.js"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Server endpoint examples",
+      "group_id": "server-endpoint-examples",
+      "id": "asp-net-mvc-core",
+      "summary": "QUploader seamlessly integrates with a Microsoft ASP.NET MVC/Core 2.x Web API backend. In your Vue file, configure the QUploader component with the desired Web API endpoint: <q-uploader url=\"http://localhost:4444/fileuploader/upload\" label=",
+      "title": "ASP.NET MVC/Core"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Server endpoint examples",
+      "group_id": "server-endpoint-examples",
+      "id": "spring",
+      "summary": "Below is a Spring example. Attribute fieldName=\"file\" is mapping with @RequestPart(value = \"file\") . // java @RestController public class UploadRest { @PostMapping(\"/upload\") public void handleFileUpload(@RequestPart(value = \"file\") final M",
+      "title": "Spring"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Server endpoint examples",
+      "group_id": "server-endpoint-examples",
+      "id": "php-laravel",
+      "summary": "Below is a Laravel example. Attribute field-name=\"image\" is mapping with $request->file('image') , which also makes the file directly addressable in Laravel’s validation rules. // PHP (controller) class UploadController extends Controller {",
+      "title": "PHP/Laravel"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Server endpoint examples",
+      "group_id": "server-endpoint-examples",
+      "id": "python-flask",
+      "summary": "// python from flask import Flask, request from werkzeug import secure_filename from flask_cors import CORS import os app = Flask(__name__) # This is necessary because QUploader uses an AJAX request # to send the file cors = CORS() cors.ini",
+      "title": "Python/Flask"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Server endpoint examples",
+      "group_id": "server-endpoint-examples",
+      "id": "julia-genie",
+      "summary": "# Julia Genie using Genie, Genie.Requests, Genie.Renderer Genie.config.cors_headers[\"Access-Control-Allow-Origin\"] = \"*\" Genie.config.cors_headers[\"Access-Control-Allow-Headers\"] = \"Content-Type\" Genie.config.cors_headers[\"Access-Control-Al",
+      "title": "Julia/Genie"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Server endpoint examples",
+      "group_id": "server-endpoint-examples",
+      "id": "perl-mojolicious",
+      "summary": "# Perl use Mojolicious::Lite -signatures; # CORS app->hook(after_dispatch => sub { my $c = shift; $c->res->headers->header('Access-Control-Allow-Origin' => '*'); }); options '*' => sub ($c) { $c->res->headers->header('Access-Control-Allow-M",
+      "title": "Perl/Mojolicious"
+    }
+  ]
+}

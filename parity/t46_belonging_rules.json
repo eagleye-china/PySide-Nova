@@ -1,0 +1,140 @@
+{
+  "schema": "nova-t46-belonging/1",
+  "authored_at": "2026-11-30 13:xx",
+  "authored_by": "CSA 2026-11-30 明示立项「T46 / 超越 Quasar 组件级归属判定」；小诺按章程 docs/TRANSCEND_QUASAR.md §2/§3/§6/§7 与 B3 批次规则核定。本文件只定判定口径与二级细分规则，逐项结论与全部指标数值一律由生成器从现盘 breadth.json / QML / 上游 meta 现读，禁手写。",
+  "case": {
+    "id": "T46",
+    "phase": "S6 · 组件级归属判定（B3 批次 · 53 条 NO_NOVA_COUNTERPART）",
+    "directive_primary": "组件级归属判定：先立任务链，再做零改动实证勘察，53 条承接面必须由磁盘事实推导、不凭印象判",
+    "directive_final": "先用零残影探针验证判定规则闭合（53/53 守恒），再落盘法源",
+    "charter": "docs/TRANSCEND_QUASAR.md §2 诚实基线 / §3 三条红线 / §6 法源链纪律 / §7 边界",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md B3 批次「先逐条判定新增组件 / N/A 理由码」；parity/breadth_taxonomy.json::batch_rules B3",
+    "predecessor": "T41 S1 / T42 S2 / T43 S3 / T44 S4 / T45 S5 法源层（史料不回改）",
+    "scope_decision": "CSA 明示立项，本轮先落零改动法源层：53 条逐条归属判定 + 二级提案细分 + 账实校准；任何新增组件 / 新 variant / 新服务 / 新 Behavior 均属 additive 重签，触发全库级联，须 CSA 对 resign_chain 明示放行后由 T46-B 执行，不搭车、不虚报。"
+  },
+  "note": "breadth.json 的 53 条是「在冻结面 147 类型中无同名对应类型」，不等于功能缺失。承接面由三类磁盘事实推导：① QML 头部注释的显式「对标 X」声明（NovaApp/NovaTheme/NovaI18n/NovaStorage/NovaColorPicker/NovaPage/NovaResizeObserver/NovaScrollFire 等）；② NovaSpinner._variants 源码实扫的 shape 命中；③ 上游条目 internal 标记（Brand.json）。未被三类事实承接者如实落为新增提案，不凭印象判为「已有」。",
+  "relationship": "Inspired by Quasar (MIT). Public API metadata only. No source code reuse; no fork/port claim. 见 docs/QUASAR_ACKNOWLEDGEMENT.md。",
+
+  "sources": {
+    "breadth": "parity/breadth.json（B3 批次 53 条唯一机读靶面，逐项结论禁手写）",
+    "breadth_signature": "sources.upstream_manifest_signature / sources.matrix_signature 现读复验",
+    "taxonomy": "parity/breadth_taxonomy.json（B3 批次规则来源）",
+    "na_reason_codes": "parity/scope.json::na_reason_codes（8 码复用，本轮扩展组件级理由码）",
+    "upstream": "upstream/cache/api-2.35.5/*.json（type / internal 标记 / meta.docsUrl；desc 仅作 evidence，禁自动归类）",
+    "qml": "src/pyside_nova/qml/**/*.qml（头部注释显式对标 + NovaSpinner._variants 源码实扫）",
+    "freeze": "api/nova-api-*.json（自动探测最新，同 gen_parity_matrix.py）",
+    "governance": "parity/governance_rules.json（frozen_anchors / signature_anchors，本层引用不修改）"
+  },
+
+  "directive_scope": {
+    "primary_action": "对 breadth.json 中全部 NO_NOVA_COUNTERPART 逐条判定归属：N/A（已有语义承接 / 内部元数据）或 NEW_COMPONENT（须新增，含二级提案细分），结论零手写。",
+    "secondary_action": "对 NEW_COMPONENT 按磁盘事实做二级 proposal_kind 细分，区分 ADD_VARIANT / NEW_SERVICE / NEW_BEHAVIOR / NEW_COMPONENT，禁止把 15 个 spinner shape 与 13 个独立组件混为一类。",
+    "calibration": "勘察发现两项账实校准，按「账实不符必校准」如实登记：① 22 个 QSpinner* 中精确命中 NovaSpinner._variants 的只有 7 个，另 15 个未实现（旧表述「8 型承接 22 变体」不圆场、按现盘收紧为 7 命中 + 15 未实现，ring 为第 8 变体但上游无 QSpinnerRing.json）；② 治理周巡 G 档仍是「14 个生成器」硬清单，T45/T46 新增生成器未登记（本轮零回写不动 T44 法源，登记为独立议题）。",
+    "no_implementation_this_round": true,
+    "no_resign_this_round": true,
+    "resign_gate": "新增组件 / variant / 服务 / Behavior 均为 additive 重签，触发全库级联，须 CSA 对 resign_chain 明示放行后由 T46-B 执行；本轮零 QML / 零 api/ / 零版本号 / 零重签 / 零发布。"
+  },
+
+  "counterpart_anchors": {
+    "note": "显式对标承接表：每项须在对应 Nova QML 头部注释存在「对标 X」实证，由生成器现读校验（注释缺失即 FAIL、法源链不留悬空）。本表只列承接映射，不写逐条判定结论。",
+    "anchors": [
+      {"upstream": ["AppFullscreen", "AppVisibility", "Meta"], "nova": "NovaApp", "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaApp.qml", "evidence_keyword": "对标 AppFullscreen + AppVisibility + Meta"},
+      {"upstream": ["Brand", "Dark"], "nova": "NovaTheme", "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaTheme.qml", "evidence_keyword": "Dark 插件"},
+      {"upstream": ["Lang"], "nova": "NovaI18n", "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaI18n.qml", "evidence_keyword": "对标 Quasar Lang 插件"},
+      {"upstream": ["LocalStorage", "SessionStorage"], "nova": "NovaStorage", "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaStorage.qml", "evidence_keyword": "对标 LocalStorage / SessionStorage"},
+      {"upstream": ["QColor"], "nova": "NovaColorPicker", "evidence_file": "src/pyside_nova/qml/Nova/Controls/NovaColorPicker.qml", "evidence_keyword": "对标 Quasar QColor"},
+      {"upstream": ["QPageContainer"], "nova": "NovaPage", "evidence_file": "src/pyside_nova/qml/Nova/Controls/NovaPage.qml", "evidence_keyword": "QPageContainer"},
+      {"upstream": ["Resize"], "nova": "NovaResizeObserver", "evidence_file": "src/pyside_nova/qml/Nova/Controls/NovaResizeObserver.qml", "evidence_keyword": "QResizeObserver"},
+      {"upstream": ["Scroll"], "nova": "NovaScrollFire", "evidence_file": "src/pyside_nova/qml/Nova/Behaviors/NovaScrollFire.qml", "evidence_keyword": "v-scroll-fire"}
+    ]
+  },
+
+  "variant_anchor": {
+    "source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+    "field": "_variants",
+    "note": "源码 readonly property var _variants 实扫，禁止手写变体清单。shape = 上游 QSpinner<Shape>.json 去前缀小写；命中即 VARIANT_EQUIVALENT（N/A），未命中即 NO_VARIANT_IMPLEMENTATION（ADD_VARIANT 提案）。ring 为第 8 变体但上游无 QSpinnerRing.json，不计入 22 条命中。"
+  },
+
+  "internal_anchor": {
+    "source": "upstream/cache/api-2.35.5/*.json::internal",
+    "note": "上游 internal=true 标记为内部元数据，落 N/A / INTERNAL_META，不新增组件。现盘仅 Brand.json 命中；生成器现读，禁硬编码。"
+  },
+
+  "verdict_rules": [
+    {"id": "V1", "priority": 1, "verdict_state": "N/A", "reason_code": "INTERNAL_META",
+     "condition": "上游 json 的 internal == true",
+     "basis": "上游内部元数据标记，非公共组件 API；不新增。",
+     "outcome": "N/A · 内部元数据"},
+    {"id": "V2", "priority": 2, "verdict_state": "N/A", "reason_code": "SEMANTIC_EQUIVALENT",
+     "condition": "上游条目名命中 counterpart_anchors.anchors 且对应 QML 头部 evidence_keyword 现读命中",
+     "basis": "Nova 已有类型显式对标承接该上游条目（语义等价、非同名映射），属名称级无对应但功能已承接。",
+     "outcome": "N/A · 语义承接"},
+    {"id": "V3", "priority": 3, "verdict_state": "N/A", "reason_code": "VARIANT_EQUIVALENT",
+     "condition": "上游 QSpinner<Shape>.json 的 shape 命中 NovaSpinner._variants 源码实扫集合",
+     "basis": "NovaSpinner 单一类型以 variant 属性承接 QSpinner 族形态，无需独立类型。",
+     "outcome": "N/A · variant 承接"},
+    {"id": "V4", "priority": 4, "verdict_state": "NEW_COMPONENT", "reason_code": "NO_VARIANT_IMPLEMENTATION",
+     "condition": "upstream_type == component 且属于 QSpinner 族但 shape 未命中 NovaSpinner._variants",
+     "basis": "NovaSpinner 现盘无此 shape 实现；须在既有类型新增 variant 分支，属 additive 重签。",
+     "outcome": "提案 · ADD_VARIANT"},
+    {"id": "V5", "priority": 5, "verdict_state": "NEW_COMPONENT", "reason_code": "NO_SERVICE_COUNTERPART",
+     "condition": "upstream_type == plugin 且无显式对标承接、非 internal",
+     "basis": "冻结面无对应服务单例类型；须新增 Service，属 additive 重签。",
+     "outcome": "提案 · NEW_SERVICE"},
+    {"id": "V6", "priority": 6, "verdict_state": "NEW_COMPONENT", "reason_code": "NO_BEHAVIOR_COUNTERPART",
+     "condition": "upstream_type == directive 且无显式对标承接",
+     "basis": "冻结面无对应 Behavior 类型；须新增行为，属 additive 重签。",
+     "outcome": "提案 · NEW_BEHAVIOR"},
+    {"id": "V7", "priority": 7, "verdict_state": "NEW_COMPONENT", "reason_code": "NO_COMPONENT_COUNTERPART",
+     "condition": "upstream_type == component 且无显式对标承接、非 QSpinner 族",
+     "basis": "冻结面无对应组件类型；须新增组件，属 additive 重签。",
+     "outcome": "提案 · NEW_COMPONENT"}
+  ],
+
+  "proposal_kinds": {
+    "ADD_VARIANT": "扩展 NovaSpinner._variants + onPaint 分支（15 个未实现 shape）。",
+    "NEW_SERVICE": "新增 Services 层服务单例（4 条无承接 plugin）。",
+    "NEW_BEHAVIOR": "新增 Behaviors 层行为类型（2 条 directive）。",
+    "NEW_COMPONENT": "新增 Controls/LayoutShell 层组件类型（13 条独立 component，含 mixin / trigger / 布局壳形态如实标注）。",
+    "N/A": "已有语义承接或内部元数据，不新增。"
+  },
+
+  "member_shape_note": "NEW_COMPONENT 提案须如实标注上游成员形态（props/slots/events/methods 计数，由上游 json 现读），QFormChildMixin 为 Vue mixin（仅 methods）、QUploaderAddTrigger 为触发器（空 API）、QPageContainer 为布局容器壳（仅 slots）——不把 mixin / trigger 误判为完整组件。",
+
+  "honesty_boundary": [
+    "红线① 名称覆盖 ≠ 行为覆盖：53 条是「无同名对应类型」≠功能缺失；视图必须并列名称机检 / 行为固化 / 机检固化 / P0 机检固化 / D1 可解释 / T46 归属判定，禁止单列漂亮数字、禁止混算不同维度分母。",
+    "T46 本轮是「归属判定 + 提案细分」，不是覆盖率提升：零 QML / 零 api/ / 零版本号 / 零重签，全部既有指标相对 T45 零增量。",
+    "禁虚报：不把 15 个未实现 spinner shape 说成已承接、不把 19 条 N/A 说成新增组件、不把语义承接算作同名命中；ADD_VARIANT / NEW_* 均为待立项提案、status=proposed_not_applied。",
+    "账实不符必校准：22 QSpinner 命中数按源码实扫收紧为 7+15；G 档 14 生成器硬清单未登记 T45/T46 的账实差异如实登记为独立议题，不回写 T44 法源。",
+    "零回写：不修改 parity/scope.json / matrix.json / breadth.json / behavior_matrix.json / d1_adjudication.json / governance_rules.json / baseline.json / breadth_taxonomy.json / upstream/cadence.json / api/*。",
+    "史料不圆场：T41~T45 段、提案 §9~§13、章程 §7、T44/T45 归档基线逐字保留，不回改；现行状态以本轮新段落为准。",
+    "退场不留残影：临时探针 / 对照副本 / 缓存全部清理；零发布、四仓 HEAD 未动。"
+  ],
+
+  "zero_writeback": [
+    "parity/scope.json", "parity/matrix.json", "parity/breadth.json", "parity/breadth_taxonomy.json",
+    "parity/behavior_matrix.json", "parity/d1_adjudication.json", "parity/governance_rules.json",
+    "parity/baseline.json", "parity/t45_members.json", "parity/t45_member_rules.json",
+    "scripts/gen_parity_breadth.py", "docs/PARITY_BREADTH.md",
+    "upstream/cadence.json", "upstream/quasar-pin.json",
+    "api/*", "src/pyside_nova/__about__.py", "src/pyside_nova/qml/**/*.qml",
+    "CHANGELOG.md", "README.md", "README_zh.md", "docs/assets/brand/*.svg",
+    "parity/archive/governance-baseline-t44.json", "parity/archive/t45-members-baseline-t45.json"
+  ],
+
+  "resign_chain": {
+    "note": "任何 proposal_kind（ADD_VARIANT / NEW_SERVICE / NEW_BEHAVIOR / NEW_COMPONENT）落地均触发 additive 重签，级联清册引用 T45::resign_chain（本层不复制逐项清单，避免悬空）。",
+    "reference": "parity/t45_member_rules.json::resign_chain",
+    "status": "PENDING_CSA",
+    "charter_boundary": "docs/TRANSCEND_QUASAR.md §7 明定本立项不动任何 QML / api/ / 版本号 / 发布；T46-B 若执行须在该章程登记口径变更与 CSA 授权，法源链不留悬空。",
+    "release": "commit / push / tag / PyPI / 站点归 CSA，重签不等于发布。"
+  },
+
+  "cadence": {
+    "gate_tier": "dynamic",
+    "static_unchanged": "check_all.py --tier static 恒 3/3 不动；新增 t46 门挂 dynamic。",
+    "automation": false,
+    "cadence_note": "尊重 upstream/cadence.json::non_goals，不创建定时自动化任务、不挂 static、不升 pin、不联网、不发布。",
+    "g_tier_discrepancy": "治理周巡 G 档现为 14 个生成器硬清单（parity/governance_rules.json::cadence_plan.steps[G]），T45/T46 新增生成器未登记。本轮按零回写不动 T44 法源处理，登记为独立议题（须 CSA 明示是否扩 G 档为动态现读）。"
+  }
+}

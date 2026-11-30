@@ -5,12 +5,36 @@
  "description": "NovaTimeline 时间轴（对标 QTimeline）：tint 轴色 / side 左右停靠 / dense·comfortable·loose 三布局；default 槽为 NovaTimelineEntry 序列，条目经 _timelineRef 反向取宿主布局参数 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
   {
+   "name": "propsOnly",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Using props only · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 13
+  },
+  {
+   "name": "responsiveVariant",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Responsive · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "t38CapsNovaTimeline",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 16
+  },
+  {
    "name": "_isNovaTimeline",
    "type": "bool",
    "readonly": true,
    "default": ": true",
    "doc": null,
-   "line": 16
+   "line": 25
   },
   {
    "name": "tint",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 color（tint 命名红线）",
-   "line": 19
+   "line": 28
   },
   {
    "name": "side",
@@ -26,7 +50,7 @@
    "readonly": false,
    "default": ": \"left\"",
    "doc": "left/right（dense/comfortable 的停靠边）",
-   "line": 20
+   "line": 29
   },
   {
    "name": "layout",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": \"dense\"",
    "doc": "dense/comfortable/loose",
-   "line": 21
+   "line": 30
   },
   {
    "name": "_axisOnLeft",
@@ -42,7 +66,7 @@
    "readonly": true,
    "default": ": side === \"left\"",
    "doc": null,
-   "line": 37
+   "line": 46
   }
  ],
  "signals": [],

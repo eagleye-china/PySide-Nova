@@ -1,0 +1,302 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/select",
+  "example_total": 43,
+  "name": "QSelect",
+  "pinned_version": "2.35.5",
+  "section_count": 25,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--designoverview--design-overview"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "overview",
+      "summary": "NOTE For your QSelect you can use only one of the main designs ( filled , outlined , standout , borderless ). You cannot use multiple as they are self-exclusive. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Overview"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--decorators--decorators"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "decorators",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Decorators"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--coloring--coloring"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "coloring",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--clearable--clearable"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "clearable",
+      "summary": "As a helper, you can use clearable prop so user can reset model to null through an appended icon. The second QSelect in the example below is the equivalent of using clearable . <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Clearable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disablereadonly--disable-and-readonly"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "disable-and-readonly",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable and readonly"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Design",
+      "group_id": "design",
+      "id": "slots-with-qbtn-type-submit",
+      "summary": "IMPORTANT When placing a QBtn with type “submit” in one of the “before”, “after”, “prepend”, or “append” slots of a QField, QInput or QSelect, you should also add a @click listener on the QBtn in question. This listener should call the meth",
+      "title": "Slots with QBtn type “submit”"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--menutransitions--menu-transitions"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "menu-transitions",
+      "summary": "NOTE Please note that transitions do not work when using options-cover prop. In the example below there’s a few transitions showcased. For a full list of transitions available, go to Transitions . <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Menu transitions"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--behaviordialog--show-options-in-dialog",
+        "example--behaviormenu--show-options-in-menu"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "options-list-display-mode",
+      "summary": "By default QSelect shows the list of options as a menu on desktop and as a dialog on mobiles. You can force one behavior by using the behavior property. The dialog mode renders a “Close” button (label taken from the Quasar Language Pack ) i",
+      "title": "Options list display mode"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--hover--hover-to-open"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "hover-to-open",
+      "summary": "With the hover prop the options also open when the pointer hovers the select and close once the pointer has left both the select and its options menu. The hover-hide-delay prop controls the grace period in which the pointer can travel betwe",
+      "title": "Hover to open v2.28+"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--modelmultiplecounter--multiple-selection-counter-and-max-values",
+        "example--modelsinglemultiple--single-vs-multiple-selection"
+      ],
+      "group": "The model",
+      "group_id": "the-model",
+      "id": "the-model",
+      "summary": "",
+      "title": "The model"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--optionobject--object-options",
+        "example--optionstring--string-options"
+      ],
+      "group": "The options",
+      "group_id": "the-options",
+      "id": "options-type",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Options type"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--optionemitvalue--emit-value",
+        "example--optionmapoptions--map-options"
+      ],
+      "group": "The options",
+      "group_id": "the-options",
+      "id": "affecting-model",
+      "summary": "When emit-value is used, the model becomes the determined value from the specified selected option. Default is to emit the whole option. It makes sense to use it only when the options are of Object form. <h2 class=\"doc-card-title q-my-xs q-",
+      "title": "Affecting model"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--optioncustomprops--custom-label-value-and-disable-props"
+      ],
+      "group": "The options",
+      "group_id": "the-options",
+      "id": "custom-prop-names",
+      "summary": "By default, QSelect looks at label , value , disable and sanitize props of each option from the options array Objects. But you can override those: WARNING If you use functions for custom props always check if the option is null. These funct",
+      "title": "Custom prop names"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--optionnoneslot--no-options-slot",
+        "example--optionqtoggle--object-options",
+        "example--optionslot--options-slot"
+      ],
+      "group": "The options",
+      "group_id": "the-options",
+      "id": "customizing-menu-options",
+      "summary": "IMPORTANT The list of options is rendered using virtual scroll, so if you render more than one element for an option you must set a q-virtual-scroll--with-prev class on all elements except the first one. <h2 class=\"doc-card-title q-my-xs q-",
+      "title": "Customizing menu options"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--optionlazyload--lazy-load-options",
+        "example--optionsdynamic--dynamic-loading-options"
+      ],
+      "group": "The options",
+      "group_id": "the-options",
+      "id": "lazy-loading",
+      "summary": "The following example shows a glimpse of how you can play with lazy loading the options. This means, along with many other things, that options prop is not required on first render. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Lazy loading"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--optioncover--menu-covering-component"
+      ],
+      "group": "The options",
+      "group_id": "the-options",
+      "id": "cover-mode",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Cover mode"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disabletabselection--disable-tab-selection"
+      ],
+      "group": "The options",
+      "group_id": "the-options",
+      "id": "disable-tab-selection",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable TAB selection"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--displaychips--chips-as-display-value",
+        "example--displaychipsnoremove--chips-without-removal-v2-28",
+        "example--displaycustomvalue--custom-display-value",
+        "example--displayselecteditemslot--selected-item-slot"
+      ],
+      "group": "The display value",
+      "group_id": "the-display-value",
+      "id": "the-display-value",
+      "summary": "",
+      "title": "The display value"
+    },
+    {
+      "example_count": 6,
+      "examples": [
+        "example--basicfiltering--basic-filtering",
+        "example--inputfilterafter--selecting-option-after-filtering",
+        "example--inputfilterlazy--lazy-filtering",
+        "example--inputfiltermin--filtering-on-more-than-2-chars",
+        "example--inputfilteroptions--filtering-options",
+        "example--textautocomplete--text-autocomplete"
+      ],
+      "group": "Filtering and autocomplete",
+      "group_id": "filtering-and-autocomplete",
+      "id": "native-attributes-with-use-input",
+      "summary": "All the attributes set on QSelect that are not in the list of props in the API will be passed to the native input field used (please check use-input prop description first to understand what it does) for filtering / autocomplete / adding ne",
+      "title": "Native attributes with “use-input”"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--createnewvaluemode--new-value-mode"
+      ],
+      "group": "Create new values",
+      "group_id": "create-new-values",
+      "id": "the-new-value-mode-prop",
+      "summary": "The new-value-mode prop value specifies how the value should be added: add (adds a value, even if duplicate), add-unique (add only if NOT duplicate) or toggle (adds value if it’s not already in model, otherwise it removes it). By using this",
+      "title": "The new-value-mode prop"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--createlistener--listening-on-new-value",
+        "example--createlistenerunique--adding-only-unique-values"
+      ],
+      "group": "Create new values",
+      "group_id": "create-new-values",
+      "id": "the-new-value-event",
+      "summary": "The @new-value event is emitted with the value to be added and a done callback. The done callback has two optional parameters: the value to be added the behavior (same values of new-value-mode prop, and when it is specified it overrides tha",
+      "title": "The @new-value event"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--filteringaddmultiple--generating-multiple-values",
+        "example--filteringaddstomenu--filtering-and-adding-to-menu",
+        "example--filteringnoaddtomenu--filtering-without-adding-to-menu"
+      ],
+      "group": "Create new values",
+      "group_id": "create-new-values",
+      "id": "using-menu-and-filtering",
+      "summary": "Filtering and adding the new values to menu: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Using menu and filtering"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--htmldisplayvalue--display-value-in-html-form",
+        "example--htmloptions--options-in-html-form"
+      ],
+      "group": "Sanitization",
+      "group_id": "sanitization",
+      "id": "sanitization",
+      "summary": "",
+      "title": "Sanitization"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--renderperf--100k-options"
+      ],
+      "group": "Render performance",
+      "group_id": "render-performance",
+      "id": "render-performance",
+      "summary": "",
+      "title": "Render performance"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Native form submit",
+      "group_id": "native-form-submit",
+      "id": "native-form-submit",
+      "summary": "",
+      "title": "Native form submit"
+    }
+  ]
+}

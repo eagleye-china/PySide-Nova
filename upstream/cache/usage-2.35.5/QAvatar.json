@@ -1,0 +1,26 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/avatar",
+  "example_total": 6,
+  "name": "QAvatar",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 6,
+      "examples": [
+        "example--basic--basic",
+        "example--integrated--with-other-components",
+        "example--overlapping--overlapping-avatars",
+        "example--rounded--rounded",
+        "example--square--square",
+        "example--standardsizes--standard-sizes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/input",
+  "example_total": 32,
+  "name": "QInput",
+  "pinned_version": "2.35.5",
+  "section_count": 26,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--coloring--coloring"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "coloring",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--designstandard--standard"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "standard",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Standard"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--designfilled--filled"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "filled",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Filled"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--designoutlined--outlined"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "outlined",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Outlined"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--designstandout--standout",
+        "example--standouttoolbar--standout-in-qtoolbar"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "standout",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Standout"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--borderless--borderless"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "borderless",
+      "summary": "The borderless design allows you to seamlessly integrate your QInput into other components without QInput drawing a border around itself or changing its background color: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Borderless"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--rounded--rounded"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "rounded-design",
+      "summary": "The rounded prop only works along with Filled, Outlined and Standout designs, as showcased in the example below: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Rounded design"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--squareborders--square-borders"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "square-borders",
+      "summary": "The square prop only makes sense along with Filled, Outlined and Standout designs, as showcased in the example below: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Square borders"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "force-dark-mode",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Force dark mode"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "native-attributes",
+      "summary": "All the attributes set on QInput that are not in the list of props in the API will be passed to the native field ( input or textarea ). Some examples: autocomplete, placeholder. Please check these resources for more information about native",
+      "title": "Native attributes"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--clearable--clearable"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "clearable",
+      "summary": "As a helper, you can use clearable prop so user can reset model to null through an appended icon. The second QInput in the example below is the equivalent of using clearable . <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Clearable"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--inputtypefile--input-of-file-type",
+        "example--inputtypenumber--input-of-number-type",
+        "example--inputtypes--input-types"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "input-types",
+      "summary": "The following QInputs make use of the type prop in order to render native equivalent <input type=\"...\"> inside of them. NOTE Support and behavior is the subject entirely of the browser rendering the page and not Quasar’s core code. <h2 clas",
+      "title": "Input types"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--autogrow--autogrow",
+        "example--textarea--textarea"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "textarea",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Textarea"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--prefixsuffix--prefix-and-suffix"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "prefix-and-suffix",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Prefix and suffix"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customlabel--custom-label"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "custom-label",
+      "summary": "Using the label slot you can customize the aspect of the label or add special features as QTooltip . IMPORTANT Do not forget to set the label-slot property. If you want to interact with the content of the label (QTooltip) add the all-pointe",
+      "title": "Custom Label"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--shadowtext--shadow-text"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "shadow-text",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Shadow text"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "slots-with-qbtn-type-submit",
+      "summary": "IMPORTANT When placing a QBtn with type “submit” in one of the “before”, “after”, “prepend”, or “append” slots of a QField, QInput or QSelect, you should also add a @click listener on the QBtn in question. This listener should call the meth",
+      "title": "Slots with QBtn type “submit”"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--debouncing--debounce-model"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "debouncing-model",
+      "summary": "The role of debouncing is for times when you watch the model and do expensive operations on it. So you want to first let user type out before triggering the model update, rather than updating the model on each keystroke. <h2 class=\"doc-card",
+      "title": "Debouncing model"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--lazymodel--lazy-model"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "lazy-model-update",
+      "summary": "Use the v-model.lazy modifier when the model should be updated only after the user finishes editing (on the native change event or when the input loses focus) instead of on every keystroke, matching the modifier’s behavior on a native <inpu",
+      "title": "Lazy model update"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--loadingstate--loading-state"
+      ],
+      "group": "Basic features",
+      "group_id": "basic-features",
+      "id": "loading-state",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Loading state"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--maskmultiple--multiple-masks"
+      ],
+      "group": "Mask",
+      "group_id": "mask",
+      "id": "multiple-masks",
+      "summary": "When one field must accept several formats (a phone number with 8 or 9 local digits, for example), bind mask to a computed property that picks the format from the value’s length. Two details make the pattern reliable: use unmasked-value , s",
+      "title": "Multiple masks"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--maskcustomtokens--custom-tokens"
+      ],
+      "group": "Mask",
+      "group_id": "mask",
+      "id": "custom-mask-tokens",
+      "summary": "You can also define custom mask tokens on top of the default ones or even override some/all of the default ones . The custom mask tokens must have the same syntax as the default ones . Please note that the transform property is optional. <h",
+      "title": "Custom mask tokens v2.18.4+"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Mask",
+      "group_id": "mask",
+      "id": "using-third-party-mask-processors",
+      "summary": "You can easily use any third party mask processor by doing a few small adjustments to your QInput. Starting from a QInput like this: <q-input filled v-model=\"price\" label=\"Price with 2 decimals\" mask=\"#.##\" fill-mask=\"#\" reverse-fill-mask h",
+      "title": "Using third party mask processors"
+    },
+    {
+      "example_count": 5,
+      "examples": [
+        "example--validationasync--async-rules",
+        "example--validationform--form-validation",
+        "example--validationlazy--lazy-rules",
+        "example--validationmaxlength--maximum-length",
+        "example--validationrequired--validation-required"
+      ],
+      "group": "Validation",
+      "group_id": "validation",
+      "id": "internal-validation",
+      "summary": "You can validate QInput components with :rules prop. Specify array of embedded rules or your own validators. Your custom validator will be a function which returns true if validator succeeds or String with error message if it doesn’t succee",
+      "title": "Internal validation"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--validationexternal--external",
+        "example--validationslots--slot-for-error-message"
+      ],
+      "group": "Validation",
+      "group_id": "validation",
+      "id": "external-validation",
+      "summary": "You can also use external validation and only pass error and error-message (enable bottom-slots to display this error message). TIP Depending on your needs, you might connect Regle (our recommended approach) or some other validation library",
+      "title": "External validation"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Native form submit",
+      "group_id": "native-form-submit",
+      "id": "native-form-submit",
+      "summary": "",
+      "title": "Native form submit"
+    }
+  ]
+}

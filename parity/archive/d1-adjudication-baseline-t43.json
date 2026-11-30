@@ -1,0 +1,20 @@
+{
+  "schema": "nova-d1-adjudication-baseline/1",
+  "task": "T43 / S3 D1 收口",
+  "matrix_signature": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+  "d1_signature": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+  "total": 265,
+  "by_verdict": {
+    "FRAMEWORK_EXEMPT": 41,
+    "SEMANTIC_EQUIVALENT": 115,
+    "TRUE_GAP": 109
+  },
+  "metrics": {
+    "d1_explainability": 1.0,
+    "name_coverage": 0.568783,
+    "behavior_frozen_global": 0.058824,
+    "test_frozen": 0.026239,
+    "p0_test_frozen": 0.080357
+  },
+  "note": "棘轮基线：D1 可解释 265/265 只升不降；本层不回写既有矩阵，故 test_frozen 以现读值为基线（零增量）。"
+}

@@ -1,0 +1,80 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
+  "example_total": 10,
+  "name": "QLinearProgress",
+  "pinned_version": "2.35.5",
+  "section_count": 6,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--determinate--determined-state"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "determined-state",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Determined state"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--indeterminate--indeterminate-state",
+        "example--query--query-state"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "indeterminate-state",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Indeterminate state"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--reverse--reverse-progress-direction"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "reversed",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Reversed"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--customheight--custom-height",
+        "example--ondarkbackground--force-dark-mode",
+        "example--standardsizes--standard-sizes",
+        "example--stripe--stripe"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "style",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Style"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--buffering--buffer"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "buffer",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Buffer"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--label--with-a-label"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-a-label",
+      "summary": "To add a label to the progress bar you can use the default slot. Take care to: use a size big enough to allow showing the label set a text color for the label so that it is visible both on the filled and unfilled areas, or use text-shadow C",
+      "title": "With a label"
+    }
+  ]
+}

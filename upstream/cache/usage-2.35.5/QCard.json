@@ -1,0 +1,82 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/card",
+  "example_total": 12,
+  "name": "QCard",
+  "pinned_version": "2.35.5",
+  "section_count": 6,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic-cards"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--actions--cards-with-actions",
+        "example--actionsalignment--aligning-actions"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-actions",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With actions"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--media--cards-with-media-content",
+        "example--parallax--card-with-parallax",
+        "example--video--card-with-video"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "media-content",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Media content"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--horizontalbasic--basic-horizontal",
+        "example--horizontalmoreinvolved--more-involved-examples"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "horizontal",
+      "summary": "On the examples below, notice the QCardSection with horizontal prop on it that wraps other QCardSections. Also note that you can directly use col-* classes on children of horizontal QCardSection in order to control the size. It’s recommende",
+      "title": "Horizontal"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--table--table",
+        "example--tabs--tabs",
+        "example--variouscontent--various-content"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "various-content",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Various content"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--expandable--expandable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "expandable",
+      "summary": "On the example below, click on the round button on the bottom right to see the expansion in action. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Expandable"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/img",
+  "example_total": 10,
+  "name": "QImg",
+  "pinned_version": "2.35.5",
+  "section_count": 8,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--ratio--custom-aspect-ratio"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "aspect-ratio",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Aspect ratio"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--caption--captions"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "captions",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Captions"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customimagestyle--custom-image-style"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "image-style",
+      "summary": "In the example below, we add a blur and sepia effect. Furthermore, we make use of the rounded-borders CSS helper class. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Image style"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--fitmodes--fit-modes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "fit-mode",
+      "summary": "There are multiple ways in which the image can be displayed through the fit property: ‘cover’, ‘fill’ (default), ‘contain’, ‘none’, ‘scale-down’. It is basically the same thing as the CSS prop called object-fit . Some modes lead to empty sp",
+      "title": "Fit mode"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--errorstate--error-state",
+        "example--loadingstate--loading-state",
+        "example--placeholdersrc--placeholder-source"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "loading-states",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Loading states"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--responsive--responsive"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "responsive",
+      "summary": "NOTE To grasp the sizes and srcset properties, please read about native support on responsive images because QImg relies on that entirely . <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Responsive"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--contextmenu--native-context-menu"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "no-native-context-menu",
+      "summary": "In the example below we disable the native context menu on the images. IMPORTANT When you are using this option always take care to have the content of the default or error slots wrapped in a div element, or add a all-pointer-events class o",
+      "title": "No native context menu"
+    }
+  ]
+}

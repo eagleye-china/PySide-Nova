@@ -1,0 +1,32 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/inner-loading",
+  "example_total": 2,
+  "name": "QInnerLoading",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--labelprop--label-props"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "label",
+      "summary": "You can add a label when using the default slot, but you can also use the “label” props instead: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Label"
+    }
+  ]
+}

@@ -26,6 +26,13 @@ import Nova.Services
 Item {
     id: beh
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool disablingReArming: false   // Disabling and re-arming · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaScrollFire: ({
+        "disablingReArming": beh.disablingReArming
+    })
+    // ── /T38 Usage 能力补齐 ──
     property Item target: parent
     property Item root: null
     property real threshold: 0          // 0~1，需可见比例 ≥ 该值才触发

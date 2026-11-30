@@ -5,12 +5,36 @@
  "description": "NovaRange 双值范围滑杆：左右滑块、step 量化、min/maxRange 约束、markers、气泡 对标 Quasar QRange（20 props；Nova 收口核心 17 项，aria/img 类留痕见 PARITY） 契约统一：hint / error / readonly / disable",
  "properties": [
   {
+   "name": "lazyInput",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Lazy input · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "nullValues",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Null values · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "t38CapsNovaRange",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 17
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 14
+   "line": 23
   },
   {
    "name": "modelValue",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": ": ({ min: 0, max: 50 })",
    "doc": "{ min, max }",
-   "line": 24
+   "line": 33
   },
   {
    "name": "min",
@@ -26,7 +50,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 25
+   "line": 34
   },
   {
    "name": "max",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": 100",
    "doc": null,
-   "line": 26
+   "line": 35
   },
   {
    "name": "step",
@@ -42,7 +66,7 @@
    "readonly": false,
    "default": ": 1",
    "doc": null,
-   "line": 27
+   "line": 36
   },
   {
    "name": "snap",
@@ -50,7 +74,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 28
+   "line": 37
   },
   {
    "name": "reverse",
@@ -58,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 29
+   "line": 38
   },
   {
    "name": "vertical",
@@ -66,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 30
+   "line": 39
   },
   {
    "name": "minRange",
@@ -74,7 +98,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "两滑块最小间距",
-   "line": 31
+   "line": 40
   },
   {
    "name": "maxRange",
@@ -82,7 +106,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "0=不限制；>0 最大间距",
-   "line": 32
+   "line": 41
   },
   {
    "name": "dragRange",
@@ -90,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "整段拖动（Nova：拖右滑块同移）",
-   "line": 33
+   "line": 42
   },
   {
    "name": "tint",
@@ -98,7 +122,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": null,
-   "line": 36
+   "line": 45
   },
   {
    "name": "trackColor",
@@ -106,7 +130,7 @@
    "readonly": false,
    "default": ": NovaTheme.outline",
    "doc": null,
-   "line": 37
+   "line": 46
   },
   {
    "name": "selectionColor",
@@ -114,7 +138,7 @@
    "readonly": false,
    "default": ": tint",
    "doc": null,
-   "line": 38
+   "line": 47
   },
   {
    "name": "leftThumbColor",
@@ -122,7 +146,7 @@
    "readonly": false,
    "default": ": tint",
    "doc": "对标 left-thumb-color",
-   "line": 39
+   "line": 48
   },
   {
    "name": "rightThumbColor",
@@ -130,7 +154,7 @@
    "readonly": false,
    "default": ": tint",
    "doc": "对标 right-thumb-color",
-   "line": 40
+   "line": 49
   },
   {
    "name": "trackSize",
@@ -138,7 +162,7 @@
    "readonly": false,
    "default": ": dense ? 2 : 4",
    "doc": null,
-   "line": 41
+   "line": 50
   },
   {
    "name": "thumbSize",
@@ -146,7 +170,7 @@
    "readonly": false,
    "default": ": dense ? 14 : 20",
    "doc": null,
-   "line": 42
+   "line": 51
   },
   {
    "name": "_dim",
@@ -154,7 +178,7 @@
    "readonly": true,
    "default": ": Math.min(root.width, root.height)",
    "doc": null,
-   "line": 44
+   "line": 53
   },
   {
    "name": "_thumbSize",
@@ -162,7 +186,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.thumbSize, root._dim))",
    "doc": null,
-   "line": 45
+   "line": 54
   },
   {
    "name": "_trackSize",
@@ -170,7 +194,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.trackSize, root._dim))",
    "doc": null,
-   "line": 46
+   "line": 55
   },
   {
    "name": "dense",
@@ -178,7 +202,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 47
+   "line": 56
   },
   {
    "name": "dark",
@@ -186,7 +210,7 @@
    "readonly": false,
    "default": ": NovaTheme.isDark",
    "doc": null,
-   "line": 48
+   "line": 57
   },
   {
    "name": "label",
@@ -194,7 +218,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 51
+   "line": 60
   },
   {
    "name": "labelAlways",
@@ -202,7 +226,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 52
+   "line": 61
   },
   {
    "name": "leftLabelValue",
@@ -210,7 +234,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "对标 left-label-value",
-   "line": 53
+   "line": 62
   },
   {
    "name": "rightLabelValue",
@@ -218,7 +242,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 54
+   "line": 63
   },
   {
    "name": "markers",
@@ -226,7 +250,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 57
+   "line": 66
   },
   {
    "name": "markerLabels",
@@ -234,7 +258,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 58
+   "line": 67
   },
   {
    "name": "disable",
@@ -242,7 +266,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 61
+   "line": 70
   },
   {
    "name": "readonly",
@@ -250,7 +274,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 62
+   "line": 71
   },
   {
    "name": "activeTab",
@@ -258,7 +282,7 @@
    "readonly": false,
    "default": ": !disable",
    "doc": null,
-   "line": 63
+   "line": 72
   },
   {
    "name": "hint",
@@ -266,7 +290,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 64
+   "line": 73
   },
   {
    "name": "error",
@@ -274,7 +298,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 65
+   "line": 74
   },
   {
    "name": "errorMessage",
@@ -282,7 +306,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 66
+   "line": 75
   },
   {
    "name": "hasError",
@@ -290,7 +314,7 @@
    "readonly": true,
    "default": ": error || errorMessage !== \"\"",
    "doc": null,
-   "line": 68
+   "line": 77
   },
   {
    "name": "_lo",
@@ -298,7 +322,7 @@
    "readonly": true,
    "default": ": min",
    "doc": null,
-   "line": 74
+   "line": 83
   },
   {
    "name": "_hi",
@@ -306,7 +330,7 @@
    "readonly": true,
    "default": ": max",
    "doc": null,
-   "line": 75
+   "line": 84
   },
   {
    "name": "_left",
@@ -314,7 +338,7 @@
    "readonly": true,
    "default": ": Number(_norm.min)",
    "doc": null,
-   "line": 76
+   "line": 85
   },
   {
    "name": "_right",
@@ -322,7 +346,7 @@
    "readonly": true,
    "default": ": Number(_norm.max)",
    "doc": null,
-   "line": 77
+   "line": 86
   },
   {
    "name": "_norm",
@@ -330,7 +354,7 @@
    "readonly": true,
    "default": ": _normalize(modelValue)",
    "doc": null,
-   "line": 78
+   "line": 87
   },
   {
    "name": "updatingFromDrag",
@@ -338,7 +362,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 79
+   "line": 88
   },
   {
    "name": "_trackLen",
@@ -346,7 +370,7 @@
    "readonly": true,
    "default": ": (vertical ? height : width) - _thumbSize",
    "doc": null,
-   "line": 146
+   "line": 155
   },
   {
    "name": "_leftPos",
@@ -354,7 +378,7 @@
    "readonly": true,
    "default": ": _thumbSize / 2 + _pct(_left) * _trackLen",
    "doc": null,
-   "line": 151
+   "line": 160
   },
   {
    "name": "_rightPos",
@@ -362,7 +386,7 @@
    "readonly": true,
    "default": ": _thumbSize / 2 + _pct(_right) * _trackLen",
    "doc": null,
-   "line": 152
+   "line": 161
   },
   {
    "name": "_leftText",
@@ -370,7 +394,7 @@
    "readonly": true,
    "default": ": leftLabelValue !== \"\" ? leftLabelValue : String(_left)",
    "doc": null,
-   "line": 153
+   "line": 162
   },
   {
    "name": "_rightText",
@@ -378,7 +402,7 @@
    "readonly": true,
    "default": ": rightLabelValue !== \"\" ? rightLabelValue : String(_right)",
    "doc": null,
-   "line": 154
+   "line": 163
   },
   {
    "name": "_markerCount",
@@ -386,7 +410,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 181
+   "line": 190
   },
   {
    "name": "_markerEvery",
@@ -394,7 +418,7 @@
    "readonly": true,
    "default": ": typeof markers === \"number\" && markers > 1 ? markers : 1",
    "doc": null,
-   "line": 186
+   "line": 195
   },
   {
    "name": "t",
@@ -402,7 +426,7 @@
    "readonly": true,
    "default": ": index / (root._markerCount - 1)",
    "doc": null,
-   "line": 191
+   "line": 200
   },
   {
    "name": "p",
@@ -410,7 +434,7 @@
    "readonly": true,
    "default": ": root.reverse ? 1 - t : t",
    "doc": null,
-   "line": 192
+   "line": 201
   },
   {
    "name": "t",
@@ -418,7 +442,7 @@
    "readonly": true,
    "default": ": index / (root._markerCount - 1)",
    "doc": null,
-   "line": 206
+   "line": 215
   },
   {
    "name": "p",
@@ -426,7 +450,7 @@
    "readonly": true,
    "default": ": root.reverse ? 1 - t : t",
    "doc": null,
-   "line": 207
+   "line": 216
   },
   {
    "name": "txt",
@@ -434,7 +458,7 @@
    "readonly": true,
    "default": ": Array.isArray(root.markerLabels)",
    "doc": null,
-   "line": 208
+   "line": 217
   },
   {
    "name": "isLeft",
@@ -442,7 +466,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 223
+   "line": 232
   },
   {
    "name": "pos",
@@ -450,7 +474,7 @@
    "readonly": true,
    "default": ": isLeft ? root._leftPos : root._rightPos",
    "doc": null,
-   "line": 224
+   "line": 233
   },
   {
    "name": "dragging",
@@ -458,7 +482,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 260
+   "line": 269
   },
   {
    "name": "_dragging",
@@ -466,7 +490,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 273
+   "line": 282
   },
   {
    "name": "_dragLeft",
@@ -474,7 +498,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 274
+   "line": 283
   }
  ],
  "signals": [

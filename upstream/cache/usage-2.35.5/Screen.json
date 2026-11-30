@@ -1,0 +1,19 @@
+{
+  "docs_url": "https://v2.quasar.dev/options/screen-plugin",
+  "example_total": 0,
+  "name": "Screen",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Body classes",
+      "group_id": "body-classes",
+      "id": "how-to-enable-body-classes",
+      "summary": "In order to enable the behavior above, edit your /quasar.config file like below. Please note that this will increase a bit the time for First Meaningful Paint. /quasar.config file framework: { config: { screen: { bodyClasses: true // [!code",
+      "title": "How to enable body classes"
+    }
+  ]
+}

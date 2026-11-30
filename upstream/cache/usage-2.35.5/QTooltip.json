@@ -1,0 +1,56 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/tooltip",
+  "example_total": 6,
+  "name": "QTooltip",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 3,
+      "examples": [
+        "example--coloring--customize",
+        "example--offset--with-offset",
+        "example--onesecond--custom-delay-1-second"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "customize",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Customize"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customtransition--custom-transition"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "transitions",
+      "summary": "In the example below there’s a few transitions showcased. For a full list of transitions available, go to Transitions . <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Transitions"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--target--using-target"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "reusable",
+      "summary": "The example below shows how to create a re-usable tooltip that can be shared with different targets. The target can also change while the tooltip is shown, in which case the tooltip re-anchors to the new target. A target given as a CSS sele",
+      "title": "Reusable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--cursorposition--positioned-at-the-cursor"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "positioning",
+      "summary": "The position of QTooltip can be customized. It keeps account of the anchor and self optional props. The final position of QTooltip popup is calculated so that it will be displayed on the available screen real estate: when the requested plac",
+      "title": "Positioning"
+    }
+  ]
+}

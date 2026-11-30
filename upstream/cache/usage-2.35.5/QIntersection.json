@@ -1,0 +1,55 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/intersection",
+  "example_total": 5,
+  "name": "QIntersection",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--list--a-list-with-transition",
+        "example--transition--with-transition"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-transition",
+      "summary": "In the example below we used a Quasar transition. For a full list, please head to Transitions page. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With transition"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--once--triggering-only-once"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "only-once",
+      "summary": "Triggering only once means, however, that you lose the benefit of freeing up the DOM tree. The content will remain in DOM regardless of visibility. Setting once back to false later on (for example after editing the template with HMR) starts",
+      "title": "Only once"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--root--root-viewport"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-root",
+      "summary": "By default, visibility is judged against the browser viewport. The root property makes an ancestor element the viewport instead, which is what you want when margin should be measured from that element’s edges, or when the element is expecte",
+      "title": "Custom root"
+    }
+  ]
+}

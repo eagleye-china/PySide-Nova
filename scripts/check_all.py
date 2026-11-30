@@ -13,9 +13,9 @@
 用法::
 
     python scripts/check_all.py                          # 默认 static（秒级，交付前）
-    python scripts/check_all.py --tier dynamic            # perf + visual(smoke) + soak(冒烟) + hidpi
+    python scripts/check_all.py --tier dynamic            # perf + visual(smoke) + soak(冒烟) + hidpi + behavior + d1 + ratchet
     python scripts/check_all.py --tier supply             # cve（离线读缓存）
-    python scripts/check_all.py --tier all --brief        # 全部 8 道，摘要模式
+    python scripts/check_all.py --tier all --brief        # 全部 10 道，摘要模式
     python scripts/check_all.py --tier all --soak-24 --visual-full --cve-online
                                                          # 封版完全体（真 24h + 全矩阵 + 联网 CVE）
     python scripts/check_all.py --list                    # 列出门禁清单与分层
@@ -69,13 +69,18 @@ GATES: list[Gate] = [
     Gate("soak", "内存长跑", "dynamic",
          ["scripts/check_soak.py", "--hours", "0.02", "--interval", "3", "-q"]),
     Gate("hidpi", "HiDPI 矩阵", "dynamic", ["-m", "pytest", "tests/test_hidpi.py", "-q"]),
+    Gate("behavior", "能力位行为固化", "dynamic", ["scripts/check_behavior_binding.py"]),
+    Gate("d1", "D1 收口逐项判定", "dynamic", ["scripts/check_d1_adjudication.py", "--quiet"]),
+    Gate("ratchet", "覆盖率棘轮", "dynamic", ["scripts/check_coverage_ratchet.py", "--quiet"]),
+    Gate("t45", "T45 补成员可补域判定", "dynamic", ["scripts/check_t45_members.py", "--quiet"]),
+    Gate("t46", "T46 组件级归属判定", "dynamic", ["scripts/check_t46_belonging.py", "--quiet"]),
     Gate("cve", "CVE 周巡", "supply",
          ["scripts/check_cve.py", "--offline", "--fail-on", "high"], skip_code=2),
 ]
 
 TIER_KEYS: dict[str, list[str]] = {
     "static": ["a11y", "api", "qmllint"],
-    "dynamic": ["perf", "visual", "soak", "hidpi"],
+    "dynamic": ["perf", "visual", "soak", "hidpi", "behavior", "d1", "ratchet", "t45", "t46"],
     "supply": ["cve"],
 }
 TIER_KEYS["all"] = [g.key for g in GATES]
@@ -142,7 +147,7 @@ def print_list() -> None:
         print(f"  {g.tier:<10}{g.key:<10}{g.name:<16}{' '.join(g.cmd)}")
     print("\n分层场景：")
     print("  static   秒级   a11y / api_freeze / qmllint  —— 每次交付前（默认）")
-    print("  dynamic  分钟级 perf / visual(smoke) / soak(冒烟) / hidpi —— 功能回归")
+    print("  dynamic  分钟级 perf / visual(smoke) / soak(冒烟) / hidpi / behavior / d1 / ratchet —— 功能回归")
     print("  supply   秒级   cve 离线周巡")
     print("  all      全部   封版；加 --soak-24 --visual-full --cve-online 为完全体")
 

@@ -463,11 +463,17 @@ Item {
 
                                             Text {
                                                 id: cellBody
+                                                // 单元格文字垂直居中（11-29 15:04）：
+                                                // 旧写法只锚 top，短文本贴顶、长文本换行，
+                                                // 同行看起来错落「对不齐」；铺满上下 +
+                                                // AlignVCenter 后各行网格齐整。
                                                 anchors {
                                                     left: parent.left; right: parent.right
-                                                    top: parent.top
-                                                    leftMargin: 8; rightMargin: 8; topMargin: 6
+                                                    top: parent.top; bottom: parent.bottom
+                                                    leftMargin: 8; rightMargin: 8
+                                                    topMargin: 4; bottomMargin: 4
                                                 }
+                                                verticalAlignment: Text.AlignVCenter
                                                 text: String(cellRect.modelData)
                                                 textFormat: Text.MarkdownText
                                                 wrapMode: Text.WordWrap

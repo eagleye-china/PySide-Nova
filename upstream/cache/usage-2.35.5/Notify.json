@@ -1,0 +1,162 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/notify",
+  "example_total": 15,
+  "name": "Notify",
+  "pinned_version": "2.35.5",
+  "section_count": 14,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "Outside of a Vue file import { Notify } from 'quasar' Notify.create('Danger, Will Robinson! Danger!') // or with a config object: Notify.create({ message: 'Danger, Will Robinson! Danger!' }) Inside of a Vue file import { useQuasar } from 'q",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--caption--caption"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-caption",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With caption"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--avatar--with-avatar",
+        "example--icon--with-icon",
+        "example--spinner--with-spinner"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-icon-avatar-or-spinner",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With icon, avatar or spinner"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--actions--with-actions"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-actions",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With actions"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--multiline--multiline"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "multiline",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Multiline"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--positioning--positioning-and-different-options"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "positioning",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Positioning"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--grouping--grouping",
+        "example--groupingcustombadge--custom-badge"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "grouping",
+      "summary": "Each notification has an underlying unique group which is computed out of the message + caption + multiLine + actions labels + position. When multiple notifications get triggered with the same group, instead of showing all of them and flood",
+      "title": "Grouping"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--timeoutprogress--timeout-progress"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "timeout-progress",
+      "summary": "Should you wish, there is a way to tell the user when the notification will disappear from the screen. That’s for the cases when timeout is not set to 0. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Timeout progress"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--updatable--updatable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "updatable-notifications",
+      "summary": "Should you have an ongoing process and you want to inform the user of its progress without blocking what he is currently doing, then you can generate an updatable notification. It’s useful to also show a spinner while at it. Please note in ",
+      "title": "Updatable notifications"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--predefinedtypescustom--custom-type",
+        "example--predefinedtypesdefault--out-of-the-box-types"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "predefined-types",
+      "summary": "There are four predefined types out of the box that you can use: “positive”, “negative”, “warning” and “info”: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Predefined types"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--unsafehtml--unsafe-html-message"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "using-html",
+      "summary": "You can use HTML on message if you specify the html: true prop. Please note that this can lead to XSS attacks , so make sure that you sanitize the message by yourself. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Using HTML"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "setting-attributes",
+      "summary": "You can set custom HTML attributes on the notification itself by setting the attrs Object property. For individual notification actions, you can directly pass them just like any other prop. import { useQuasar } from 'quasar' setup () { cons",
+      "title": "Setting attributes"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "programmatically-closing",
+      "summary": "Notifications are meant to be dismissed only by the user, however for exceptional cases you can do it programmatically. Especially useful when you set indefinite timeout (0). const dismiss = $q.notify({...}) ... dismiss()",
+      "title": "Programmatically closing"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "setting-defaults",
+      "summary": "There are two ways of setting default configuration that will apply to all Notifications: through quasar.config file > framework > config > notify Object (see Installation section) or programmatically (see below). // quasar.config file fram",
+      "title": "Setting defaults"
+    }
+  ]
+}

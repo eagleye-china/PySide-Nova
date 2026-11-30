@@ -1,0 +1,57 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/responsive",
+  "example_total": 7,
+  "name": "QResponsive",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic-usage"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--flexrow--flex-row"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "flex-row",
+      "summary": "Note below that we are using a vertical alignment ( items-start ) other than the default ( stretch ), so that flexbox won’t force the height on each QResponsive component. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Flex row"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--card--on-qcard",
+        "example--cardsection--on-qcardsection",
+        "example--carousel--on-qcarousel",
+        "example--table--on-qtable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "on-some-components",
+      "summary": "Below are just a few examples. QResponsive is not restricted to only QCard and QCarousel. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "On some components"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--maxheight--max-height"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "maximum-height",
+      "summary": "Apply the max height (or max width, etc etc) directly on the QResponsive component through a CSS class or inline. Remember that it is still your responsibility to ensure that the content won’t overflow the container. <h2 class=\"doc-card-tit",
+      "title": "Maximum height"
+    }
+  ]
+}

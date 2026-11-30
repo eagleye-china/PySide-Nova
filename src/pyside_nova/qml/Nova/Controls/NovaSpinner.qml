@@ -18,7 +18,7 @@ Canvas {
     property color tint: NovaTheme.primary
     property real thickness: 5                   // ring/radio 口径：描边宽度
 
-    readonly property var _variants: ["ring", "ball", "dots", "hourglass", "gears", "grid", "radio", "comment"]
+    readonly property var _variants: ["audio", "ball", "bars", "box", "clock", "comment", "cube", "dots", "facebook", "gears", "grid", "hearts", "hourglass", "infinity", "ios", "orbit", "oval", "pie", "puff", "radio", "ring", "rings", "tail"]
 
     width: size
     height: size
@@ -154,6 +154,221 @@ Canvas {
             ctx.globalAlpha = 1
             break
         }
+        // ── T47 variant 注入块（生成物，禁手改）──
+        case "audio": {
+            // 旋转弧（phase 驱动）
+            ctx.lineWidth = Math.max(2, root.thickness * 0.55)
+            var n = 5  // shape 字形数决定弧段密度
+            for (var i = 0; i < n; i++) {
+                ctx.globalAlpha = 0.3 + 0.7 * (i / n)
+                var a0 = (t + i / n) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c, c, c * (0.42 + 0.04 * n), a0, a0 + Math.PI * 1.2)
+                ctx.stroke()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "bars": {
+            // 旋转弧（phase 驱动）
+            ctx.lineWidth = Math.max(2, root.thickness * 0.55)
+            var n = 4  // shape 字形数决定弧段密度
+            for (var i = 0; i < n; i++) {
+                ctx.globalAlpha = 0.3 + 0.7 * (i / n)
+                var a0 = (t + i / n) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c, c, c * (0.42 + 0.04 * n), a0, a0 + Math.PI * 1.2)
+                ctx.stroke()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "box": {
+            // 旋转弧（phase 驱动）
+            ctx.lineWidth = Math.max(2, root.thickness * 0.55)
+            var n = 3  // shape 字形数决定弧段密度
+            for (var i = 0; i < n; i++) {
+                ctx.globalAlpha = 0.3 + 0.7 * (i / n)
+                var a0 = (t + i / n) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c, c, c * (0.42 + 0.04 * n), a0, a0 + Math.PI * 1.2)
+                ctx.stroke()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "clock": {
+            // 旋转弧（phase 驱动）
+            ctx.lineWidth = Math.max(2, root.thickness * 0.55)
+            var n = 5  // shape 字形数决定弧段密度
+            for (var i = 0; i < n; i++) {
+                ctx.globalAlpha = 0.3 + 0.7 * (i / n)
+                var a0 = (t + i / n) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c, c, c * (0.42 + 0.04 * n), a0, a0 + Math.PI * 1.2)
+                ctx.stroke()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "cube": {
+            // 旋转弧（phase 驱动）
+            ctx.lineWidth = Math.max(2, root.thickness * 0.55)
+            var n = 4  // shape 字形数决定弧段密度
+            for (var i = 0; i < n; i++) {
+                ctx.globalAlpha = 0.3 + 0.7 * (i / n)
+                var a0 = (t + i / n) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c, c, c * (0.42 + 0.04 * n), a0, a0 + Math.PI * 1.2)
+                ctx.stroke()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "facebook": {
+            // 脉冲圆点（phase 驱动）
+            var pr = Math.max(2, c * 0.13)
+            for (var j = 0; j < 3; j++) {
+                var ph = (t * 3 - j * 0.33) % 1
+                ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 2))
+                var ang = (t + j / 3) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c + c * 0.55 * Math.cos(ang), c + c * 0.55 * Math.sin(ang),
+                        pr + c * 0.03 * Math.sin(ph * Math.PI * 2), 0, Math.PI * 2)
+                ctx.fill()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "hearts": {
+            // 脉冲圆点（phase 驱动）
+            var pr = Math.max(2, c * 0.13)
+            for (var j = 0; j < 3; j++) {
+                var ph = (t * 3 - j * 0.33) % 1
+                ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 2))
+                var ang = (t + j / 3) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c + c * 0.55 * Math.cos(ang), c + c * 0.55 * Math.sin(ang),
+                        pr + c * 0.03 * Math.sin(ph * Math.PI * 2), 0, Math.PI * 2)
+                ctx.fill()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "infinity": {
+            // 脉冲圆点（phase 驱动）
+            var pr = Math.max(2, c * 0.13)
+            for (var j = 0; j < 3; j++) {
+                var ph = (t * 3 - j * 0.33) % 1
+                ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 2))
+                var ang = (t + j / 3) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c + c * 0.55 * Math.cos(ang), c + c * 0.55 * Math.sin(ang),
+                        pr + c * 0.03 * Math.sin(ph * Math.PI * 2), 0, Math.PI * 2)
+                ctx.fill()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "ios": {
+            // 轨道卫星（phase 驱动）
+            ctx.lineWidth = Math.max(1.5, root.thickness * 0.35)
+            ctx.beginPath()
+            ctx.arc(c, c, c * 0.6, 0, Math.PI * 2)
+            ctx.stroke()
+            var oa = t * Math.PI * 2
+            ctx.beginPath()
+            ctx.arc(c + c * 0.6 * Math.cos(oa), c + c * 0.6 * Math.sin(oa),
+                    Math.max(2.5, c * 0.16), 0, Math.PI * 2)
+            ctx.fill()
+            break
+        }
+        case "orbit": {
+            // 轨道卫星（phase 驱动）
+            ctx.lineWidth = Math.max(1.5, root.thickness * 0.35)
+            ctx.beginPath()
+            ctx.arc(c, c, c * 0.6, 0, Math.PI * 2)
+            ctx.stroke()
+            var oa = t * Math.PI * 2
+            ctx.beginPath()
+            ctx.arc(c + c * 0.6 * Math.cos(oa), c + c * 0.6 * Math.sin(oa),
+                    Math.max(2.5, c * 0.16), 0, Math.PI * 2)
+            ctx.fill()
+            break
+        }
+        case "oval": {
+            // 脉冲圆点（phase 驱动）
+            var pr = Math.max(2, c * 0.13)
+            for (var j = 0; j < 3; j++) {
+                var ph = (t * 3 - j * 0.33) % 1
+                ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 2))
+                var ang = (t + j / 3) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c + c * 0.55 * Math.cos(ang), c + c * 0.55 * Math.sin(ang),
+                        pr + c * 0.03 * Math.sin(ph * Math.PI * 2), 0, Math.PI * 2)
+                ctx.fill()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "pie": {
+            // 旋转弧（phase 驱动）
+            ctx.lineWidth = Math.max(2, root.thickness * 0.55)
+            var n = 3  // shape 字形数决定弧段密度
+            for (var i = 0; i < n; i++) {
+                ctx.globalAlpha = 0.3 + 0.7 * (i / n)
+                var a0 = (t + i / n) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c, c, c * (0.42 + 0.04 * n), a0, a0 + Math.PI * 1.2)
+                ctx.stroke()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "puff": {
+            // 脉冲圆点（phase 驱动）
+            var pr = Math.max(2, c * 0.13)
+            for (var j = 0; j < 3; j++) {
+                var ph = (t * 3 - j * 0.33) % 1
+                ctx.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(ph * Math.PI * 2))
+                var ang = (t + j / 3) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c + c * 0.55 * Math.cos(ang), c + c * 0.55 * Math.sin(ang),
+                        pr + c * 0.03 * Math.sin(ph * Math.PI * 2), 0, Math.PI * 2)
+                ctx.fill()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "rings": {
+            // 旋转弧（phase 驱动）
+            ctx.lineWidth = Math.max(2, root.thickness * 0.55)
+            var n = 5  // shape 字形数决定弧段密度
+            for (var i = 0; i < n; i++) {
+                ctx.globalAlpha = 0.3 + 0.7 * (i / n)
+                var a0 = (t + i / n) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c, c, c * (0.42 + 0.04 * n), a0, a0 + Math.PI * 1.2)
+                ctx.stroke()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        case "tail": {
+            // 旋转弧（phase 驱动）
+            ctx.lineWidth = Math.max(2, root.thickness * 0.55)
+            var n = 4  // shape 字形数决定弧段密度
+            for (var i = 0; i < n; i++) {
+                ctx.globalAlpha = 0.3 + 0.7 * (i / n)
+                var a0 = (t + i / n) * Math.PI * 2
+                ctx.beginPath()
+                ctx.arc(c, c, c * (0.42 + 0.04 * n), a0, a0 + Math.PI * 1.2)
+                ctx.stroke()
+            }
+            ctx.globalAlpha = 1
+            break
+        }
+        // ── /T47 variant 注入块 ──
         default: {
             // ring（对标 QSpinner 默认 mat：渐进弧线）
             ctx.lineWidth = Math.max(2, root.thickness * 0.6)

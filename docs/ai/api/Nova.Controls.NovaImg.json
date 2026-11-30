@@ -5,12 +5,36 @@
  "description": "NovaImg 图片组件（对标 QImg）：占位/错误图 + 加载转圈（延时防闪）+ ratio 宽高比 + fit/position， slots：default 覆盖内容 / loadingSlot / errorSlot（对标 loading/error 插槽）",
  "properties": [
   {
+   "name": "captions",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Captions · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 11
+  },
+  {
+   "name": "responsive",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Responsive · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 12
+  },
+  {
+   "name": "t38CapsNovaImg",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 14
+  },
+  {
    "name": "src",
    "type": "url",
    "readonly": false,
    "default": null,
    "doc": null,
-   "line": 14
+   "line": 23
   },
   {
    "name": "placeholderSrc",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": null,
    "doc": "加载中占位图（对标 placeholder-src）",
-   "line": 15
+   "line": 24
   },
   {
    "name": "errorSrc",
@@ -26,7 +50,7 @@
    "readonly": false,
    "default": null,
    "doc": "加载失败错误图（对标 error-src）",
-   "line": 16
+   "line": 25
   },
   {
    "name": "ratio",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": ">0 强制宽高比 height = width / ratio",
-   "line": 19
+   "line": 28
   },
   {
    "name": "initialRatio",
@@ -42,7 +66,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "未指定 ratio 时的初始宽高比（避免加载期高度塌陷）",
-   "line": 20
+   "line": 29
   },
   {
    "name": "_effRatio",
@@ -50,7 +74,7 @@
    "readonly": true,
    "default": ": ratio > 0 ? ratio",
    "doc": null,
-   "line": 21
+   "line": 30
   },
   {
    "name": "fit",
@@ -58,7 +82,7 @@
    "readonly": false,
    "default": ": \"cover\"",
    "doc": "cover/fill/contain/none/scale-down",
-   "line": 25
+   "line": 34
   },
   {
    "name": "position",
@@ -66,7 +90,7 @@
    "readonly": false,
    "default": ": \"center\"",
    "doc": "对标 object-position（简化方位枚举）",
-   "line": 26
+   "line": 35
   },
   {
    "name": "spinnerTint",
@@ -74,7 +98,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 spinner-color（tint 命名红线）",
-   "line": 27
+   "line": 36
   },
   {
    "name": "spinnerSize",
@@ -82,7 +106,7 @@
    "readonly": false,
    "default": ": 42",
    "doc": "对标 spinner-size",
-   "line": 28
+   "line": 37
   },
   {
    "name": "_spinnerSize",
@@ -90,7 +114,7 @@
    "readonly": true,
    "default": ": Math.max(0, root.spinnerSize)",
    "doc": null,
-   "line": 30
+   "line": 39
   },
   {
    "name": "noSpinner",
@@ -98,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 31
+   "line": 40
   },
   {
    "name": "noTransition",
@@ -106,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 32
+   "line": 41
   },
   {
    "name": "loadingShowDelay",
@@ -114,7 +138,7 @@
    "readonly": false,
    "default": ": 400",
    "doc": "防缓存图闪 spinner（对标 loading-show-delay）",
-   "line": 33
+   "line": 42
   },
   {
    "name": "alt",
@@ -122,7 +146,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "无障碍语义（对标 alt 属性）",
-   "line": 34
+   "line": 43
   },
   {
    "name": "loadingSlot",
@@ -130,7 +154,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 46
+   "line": 55
   },
   {
    "name": "errorSlot",
@@ -138,7 +162,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 47
+   "line": 56
   },
   {
    "name": "status",
@@ -146,7 +170,7 @@
    "readonly": true,
    "default": ": img.status === Image.Ready ? \"loaded\"",
    "doc": null,
-   "line": 51
+   "line": 60
   },
   {
    "name": "busy",
@@ -154,7 +178,7 @@
    "readonly": true,
    "default": ": status === \"loading\"",
    "doc": null,
-   "line": 53
+   "line": 62
   },
   {
    "name": "elapsed",
@@ -162,7 +186,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 126
+   "line": 135
   }
  ],
  "signals": [

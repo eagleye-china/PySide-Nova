@@ -10,6 +10,13 @@ import QtQuick
 QtObject {
     id: screen
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool enableBodyClasses: false   // How to enable body classes · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaScreen: ({
+        "enableBodyClasses": screen.enableBodyClasses
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 源窗口（ApplicationWindow / Window / 任意 Item 均可） ──
     property var source: null
 

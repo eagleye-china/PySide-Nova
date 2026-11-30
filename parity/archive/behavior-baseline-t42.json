@@ -1,0 +1,17 @@
+{
+  "case": "T42-S2-FULL",
+  "recorded_at": "2026-11-30T06:03:02",
+  "mode": "set_monotonic",
+  "frozen": 6,
+  "frozen_members": [
+    "borderlessMode",
+    "filledMode",
+    "loadingState",
+    "outlinedMode",
+    "squareBorders",
+    "standoutMode"
+  ],
+  "behavior_frozen_global": 0.058824,
+  "explainability": 1.0,
+  "note": "S2 全量口径棘轮基线；S1 的 5 位 FROZEN 集合须为其子集。首轮写入后不回改。"
+}

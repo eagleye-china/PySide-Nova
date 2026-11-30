@@ -5,12 +5,36 @@
  "description": "NovaLoadingBar 命令式顶部进度服务单例：start/increment/stop（对标 LoadingBar 插件） 懒创建内部 NovaAjaxBar 挂 NovaOverlayHost（zTop 层）；无窗口时降级 no-op a11y: decorative —— QtObject 单例（非视觉节点），语义经 NovaA11y.notice 播报",
  "properties": [
   {
+   "name": "settingUpDefaults",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Setting Up Defaults · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 13
+  },
+  {
+   "name": "ajax",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Using an Ajax filter · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "t38CapsNovaLoadingBar",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 16
+  },
+  {
    "name": "_bar",
    "type": "var",
    "readonly": false,
    "default": ": null",
    "doc": "懒创建的 NovaAjaxBar 实例",
-   "line": 12
+   "line": 21
   }
  ],
  "signals": [],

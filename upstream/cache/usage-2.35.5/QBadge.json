@@ -1,0 +1,27 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/badge",
+  "example_total": 7,
+  "name": "QBadge",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 7,
+      "examples": [
+        "example--align--aligned",
+        "example--basic--basic",
+        "example--floating--floating",
+        "example--indicators--indicators",
+        "example--outline--outline-design",
+        "example--rounded--rounded",
+        "example--transparent--transparent"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

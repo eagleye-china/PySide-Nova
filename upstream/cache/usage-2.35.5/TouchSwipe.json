@@ -1,0 +1,37 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/touch-swipe",
+  "example_total": 0,
+  "name": "TouchSwipe",
+  "pinned_version": "2.35.5",
+  "section_count": 3,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "handling-mouse-events",
+      "summary": "When you want to handle mouse events too, use the mouse modifier: <div v-touch-swipe.mouse=\"userHasSwiped\">...</div>",
+      "title": "Handling Mouse Events"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "inhibiting-touchswipe",
+      "summary": "When you want to inhibit TouchSwipe, you can do so by stopping propagation of the touchstart / mousedown events from the inner content: <div v-touch-swipe.mouse=\"userSwiped\"> <!-- ...content --> <div @touchstart.stop @mousedown.stop> <!-- T",
+      "title": "Inhibiting TouchSwipe"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "events-after-touchswipe-triggers",
+      "summary": "Once a swipe is recognized, the directive consumes the events that follow it, so that a swipe does not also count as a tap or as a click, be it on the element itself or on any of its parents. It stops every subsequent touchmove / mousemove ",
+      "title": "Events after TouchSwipe triggers"
+    }
+  ]
+}

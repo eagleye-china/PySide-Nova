@@ -1,0 +1,27 @@
+{
+  "schema": "nova-usage-gap-review/1",
+  "note": "REVIEW/NO_COUNTERPART 分层复核的唯一手写法源。四类归因全部由脚本按规则计数，禁手写逐项结论。目的是从 513 REVIEW 中剥离框架差异/文档复用虚高/命名差异，剩下的才是需 CSA 确认的真缺口候选。",
+  "honesty_boundary": [
+    "TRUE_GAP_CANDIDATE 仅是「有 Nova 类型、剔除框架差异与文档复用后、能力词仍未机检命中」的候选，不等于确认功能缺失；逐项打磨前须人工/源码核验，不虚报。",
+    "FRAMEWORK_SPECIFIC 为 Vue/Quasar 框架特有机制（router/scoped slot/QItem 等），Qt Quick 无对等，属合理面外，不作为 Nova 缺口。",
+    "DOC_SHARED 为 Quasar 同一文档页覆盖组件族（如 23 个 QSpinner），用法单元重复计数，按 docs_url 去重只保留一次。",
+    "NAME_GAP 为能力疑似已在、仅同义词未覆盖的判定噪声，补法源即可提升机检，不动 QML 源码。",
+    "NO_COUNTERPART 为 matrix.nova 为空者，多为 directive/plugin/面外生态层，如实标注、不强行造组件。",
+    "本层零源码改动、零指纹重签；是否动 147 冻结面由 CSA 依本清单确认后另行授权。"
+  ],
+  "framework_markers": [
+    "vue-router", "vue router", "router", "routerlink", "scoped slot", "slot of",
+    "q-item", "with qitem", "qitemsection", "qitemlabel", "native form", "native attributes",
+    "v-model", "vmodel", "vue", "inject", "provide", "composition api", "options api",
+    "pinia", "vuex", "codepen", "jsfiddle", "umd", "cdn", "quasar cli", "boot file",
+    "ssr", " capacitor", "cordova", "electron", "browser", "dom ", "html", "web component",
+    "connecting to", "script setup", "typescript", "ts ", "javascript", "sfc"
+  ],
+  "name_gap_hints": [
+    "standard", "basic", "usage", "overview", "examples", "example", "introduction",
+    "design", "styling", "style", "coloring", "color", "custom", "more involved",
+    "types of", "variants", "options", "general", "quick", "getting started"
+  ],
+  "doc_shared_note": "按 docs_url 分组，单元标题集合相同的项视为文档复用；同一 (docs_url, unit.title) 只计一次，重复项标注 mirrored_from。",
+  "true_gap_note": "剩余未命中项按 Nova 类型聚合，作为待 CSA 确认的打磨候选；每项附 Quasar 用法标题与该 Nova 类型已有的能力词，供人工核验。"
+}

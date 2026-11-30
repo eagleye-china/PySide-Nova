@@ -1,0 +1,29 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/chip",
+  "example_total": 9,
+  "name": "QChip",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 9,
+      "examples": [
+        "example--basic--basic",
+        "example--clickable--clickable",
+        "example--dense--dense",
+        "example--longlabel--long-label-truncation",
+        "example--outline--outline",
+        "example--removable--removable",
+        "example--selected--selected",
+        "example--sizes--custom-size",
+        "example--square--square"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

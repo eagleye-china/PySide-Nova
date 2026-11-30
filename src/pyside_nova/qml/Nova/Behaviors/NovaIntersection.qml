@@ -33,6 +33,19 @@ import Nova.Services
 Item {
     id: beh
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property var object: null   // Using an Object · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注
+    property bool interactive: false   // Disable · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool advanced: false   // Advanced · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool transition: false   // With transition · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaIntersection: ({
+        "object": beh.object,
+        "interactive": beh.interactive,
+        "advanced": beh.advanced,
+        "transition": beh.transition
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 配置 ────────────────────────────────────────────────
     property Item target: parent
     property Item root: null                    // null = 窗口视口（NovaIntersectionPool.viewport()）

@@ -1,0 +1,146 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/floating-action-button",
+  "example_total": 16,
+  "name": "QFabAction",
+  "pinned_version": "2.35.5",
+  "section_count": 12,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nonexpandable--non-expandable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "non-expandable",
+      "summary": "If you want a non-expandable FAB, all you need is a round button – wrapped in QPageSticky if used on a QLayout. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Non-Expandable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--expandable--expandable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "expandable",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Expandable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--hover--hover"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "hover",
+      "summary": "With the hover prop the FAB also opens when the pointer hovers it and closes once the pointer has left both the main button and the actions. The hover-hide-delay prop controls the grace period in which the pointer can travel between the two",
+      "title": "Hover v2.27+"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--internallabel--internal-label",
+        "example--internallabeltoggling--toggling-internal-label",
+        "example--verticalactionsalignment--vertical-actions-alignment"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "internal-labels",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Internal labels"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--externallabel--external-label",
+        "example--externallabelstyled--custom-styled-external-label",
+        "example--externallabeltoggling--toggling-external-label"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "external-labels",
+      "summary": "By default, when the label is external on the main QFab (not the sub-actions), it gets shown only when QFab is opened. However, you can override that by setting a Boolean value for hide-label prop. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "External labels"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--hideicon--hide-icon"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "hide-icons",
+      "summary": "If we hide the icon (through specific prop), we should at least use an internal label: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Hide icons"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--padding--playing-with-padding"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "padding",
+      "summary": "The default padding for QFab is “md” and for QFabAction is “sm”. However, you can use padding prop to customize it (accepts CSS units too): <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Padding"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--squarestyle--square-style"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "square-style",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Square style"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--staggeredactions--staggered-actions"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "animating-the-actions",
+      "summary": "The sub-actions stay in the DOM at all times. Opening the FAB toggles an --opened / --closed state class on their container and each action fades and scales into place from there, one after the other. The stagger prop sets how many millisec",
+      "title": "Animating the actions v2.30+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--fabslots--slots-icon-active-icon-and-label"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "slots",
+      "summary": "Notice the slots for QFab and the slots for QFabAction below: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Slots"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--pagesticky--with-qpagesticky"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qpagesticky",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QPageSticky"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--draggable--draggable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "draggable",
+      "summary": "Below is a nice example of using TouchPan for making the QFab draggable across the screen. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Draggable"
+    }
+  ]
+}

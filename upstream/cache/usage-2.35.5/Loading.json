@@ -1,0 +1,66 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/loading",
+  "example_total": 7,
+  "name": "Loading",
+  "pinned_version": "2.35.5",
+  "section_count": 5,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--default--default-options"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "default-options",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Default options"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--customized--customized",
+        "example--showandchange--show-and-change",
+        "example--withbox--with-customized-box",
+        "example--withmessage--with-message"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "customization",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Customization"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withmessagesanitized--with-unsafe-message-but-sanitized"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "content-sanitization",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Content sanitization"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--multiplegroups--multiple-groups"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "multiple-groups-in-parallel",
+      "summary": "TIP When you have multiple processes that occur in parallel then you can group Loading instances so that you can manage the Loading state per group (individually). Specify the group property when spawning each of your Loading instances and ",
+      "title": "Multiple groups in parallel"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "setting-up-defaults",
+      "summary": "Should you wish to set up some defaults, rather than specifying them each time, you can do so by using quasar.config file > framework > config > loading: {…} or by calling Loading.setDefaults({...}) or $q.loading.setDefaults({...}) . // qua",
+      "title": "Setting Up Defaults"
+    }
+  ]
+}

@@ -1,0 +1,316 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/table",
+  "example_total": 46,
+  "name": "QTable",
+  "pinned_version": "2.35.5",
+  "section_count": 26,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 3,
+      "examples": [
+        "example--basic--basic",
+        "example--dark--force-dark-mode",
+        "example--dense--dense"
+      ],
+      "group": "Basic usage",
+      "group_id": "basic-usage",
+      "id": "basic-usage",
+      "summary": "",
+      "title": "Basic usage"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--infercolumns--infering-columns-from-data"
+      ],
+      "group": "Omitting columns definition",
+      "group_id": "omitting-columns-definition",
+      "id": "omitting-columns-definition",
+      "summary": "",
+      "title": "Omitting columns definition"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--stickycolumn--sticky-first-column",
+        "example--stickyfooter--sticky-footer-v2-26",
+        "example--stickyheader--sticky-header",
+        "example--stickyheaderandcolumn--sticky-header-and-column"
+      ],
+      "group": "Sticky header/column",
+      "group_id": "sticky-header-column",
+      "id": "sticky-header-column",
+      "summary": "",
+      "title": "Sticky header/column"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--separators--separators"
+      ],
+      "group": "Separators",
+      "group_id": "separators",
+      "id": "separators",
+      "summary": "",
+      "title": "Separators"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--customcolor--custom-coloring",
+        "example--customcolumn--custom-column"
+      ],
+      "group": "Styling",
+      "group_id": "styling",
+      "id": "styling",
+      "summary": "",
+      "title": "Styling"
+    },
+    {
+      "example_count": 5,
+      "examples": [
+        "example--virtscrollbasic--basic-virtual-scroll",
+        "example--virtscrolldynamic--dynamic-loading-virtual-scroll",
+        "example--virtscrollmultiplerows--virtual-scroll-with-multiple-rows-for-a-data-row",
+        "example--virtscrollsticky--virtual-scroll-with-sticky-header",
+        "example--virtscrollstickycolumn--virtual-scroll-with-sticky-header-and-column"
+      ],
+      "group": "Virtual scrolling",
+      "group_id": "virtual-scrolling",
+      "id": "virtual-scrolling",
+      "summary": "",
+      "title": "Virtual scrolling"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--customselection--custom-multiple-selection",
+        "example--multipleselection--multiple-selection",
+        "example--selectionslotsrange--selection-cell-slots-with-range-selection",
+        "example--singleselection--single-selection"
+      ],
+      "group": "Selection",
+      "group_id": "selection",
+      "id": "selection",
+      "summary": "",
+      "title": "Selection"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--visiblecolumns--visible-columns-custom-top-and-fullscreen"
+      ],
+      "group": "Visible columns, custom top, fullscreen",
+      "group_id": "visible-columns-custom-top-fullscreen",
+      "id": "visible-columns-custom-top-fullscreen",
+      "summary": "",
+      "title": "Visible columns, custom top, fullscreen"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--popupediting--popup-editing"
+      ],
+      "group": "Popup editing",
+      "group_id": "popup-editing",
+      "id": "popup-editing",
+      "summary": "",
+      "title": "Popup editing"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--inputediting--input-editing"
+      ],
+      "group": "Editing with an input",
+      "group_id": "editing-with-an-input",
+      "id": "editing-with-an-input",
+      "summary": "",
+      "title": "Editing with an input"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--gridmasonry--masonry-like-grid",
+        "example--gridstyle--grid-style",
+        "example--gridstylecolored--colored-grid-style",
+        "example--gridstyleslot--grid-style-with-slot"
+      ],
+      "group": "Grid style",
+      "group_id": "grid-style",
+      "id": "grid-style",
+      "summary": "",
+      "title": "Grid style"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--expandedrowinternal--expansion-in-the-body-slot",
+        "example--expandedrowslot--expansion-slot"
+      ],
+      "group": "Expanding rows",
+      "group_id": "expanding-rows",
+      "id": "expanding-rows",
+      "summary": "",
+      "title": "Expanding rows"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--beforeafterheaderfooter--before-after-slots-header-footer"
+      ],
+      "group": "Before/after slots",
+      "group_id": "before-after-slots",
+      "id": "before-after-slots",
+      "summary": "",
+      "title": "Before/after slots"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--paginationsync--synchronized-pagination"
+      ],
+      "group": "Pagination",
+      "group_id": "pagination",
+      "id": "pagination",
+      "summary": "",
+      "title": "Pagination"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--paginationslot--pagination-slot"
+      ],
+      "group": "Pagination slot",
+      "group_id": "pagination-slot",
+      "id": "pagination-slot",
+      "summary": "",
+      "title": "Pagination slot"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--customloading--custom-loading-state",
+        "example--loading--default-loading"
+      ],
+      "group": "Loading state",
+      "group_id": "loading-state",
+      "id": "loading-state",
+      "summary": "",
+      "title": "Loading state"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customtop--custom-top-with-add-remove-row"
+      ],
+      "group": "Custom top",
+      "group_id": "custom-top",
+      "id": "custom-top",
+      "summary": "",
+      "title": "Custom top"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--slotbody--body-slot",
+        "example--slotbodycell--body-cell-slot"
+      ],
+      "group": "Body slots",
+      "group_id": "body-slots",
+      "id": "body-slots",
+      "summary": "",
+      "title": "Body slots"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--slotheader--header-slot",
+        "example--slotheadercell--header-cell-slot"
+      ],
+      "group": "Header slots",
+      "group_id": "header-slots",
+      "id": "header-slots",
+      "summary": "",
+      "title": "Header slots"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nodataslot--no-data-slot"
+      ],
+      "group": "No data",
+      "group_id": "no-data",
+      "id": "no-data",
+      "summary": "",
+      "title": "No data"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--hidebottom--hiding-bottom-layer"
+      ],
+      "group": "Handling bottom layer",
+      "group_id": "handling-bottom-layer",
+      "id": "handling-bottom-layer",
+      "summary": "",
+      "title": "Handling bottom layer"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customsorting--custom-sorting"
+      ],
+      "group": "Custom sorting",
+      "group_id": "custom-sorting",
+      "id": "custom-sorting",
+      "summary": "",
+      "title": "Custom sorting"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--responsivegrid--using-grid-prop"
+      ],
+      "group": "Responsive tables",
+      "group_id": "responsive-tables",
+      "id": "responsive-tables",
+      "summary": "",
+      "title": "Responsive tables"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--synchronizing--synchronizing-with-server"
+      ],
+      "group": "Server side pagination, filter and sorting",
+      "group_id": "server-side-pagination-filter-and-sorting",
+      "id": "server-side-pagination-filter-and-sorting",
+      "summary": "",
+      "title": "Server side pagination, filter and sorting"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--exportcsv--export-to-csv"
+      ],
+      "group": "Exporting data",
+      "group_id": "exporting-data",
+      "id": "exporting-data",
+      "summary": "",
+      "title": "Exporting data"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--keyboardnavigation--keyboard-navigation"
+      ],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "keyboard-navigation",
+      "summary": "Below is an example of keyboard navigation in the table using selected row. Use Arrow Up , Arrow Down , Page Up , Page Down , Home and End keys to navigate. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Keyboard navigation"
+    }
+  ]
+}

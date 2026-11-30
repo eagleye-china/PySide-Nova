@@ -5,12 +5,36 @@
  "description": "NovaTouchRepeat 按住连发行为：按序列延迟重复触发、可接键盘按键（对标 Quasar v-touch-repeat） NovaTouchRepeat —— 按住连发（L3 行为层） 用法（数字键盘 / 长按加速滚动都靠它）：",
  "properties": [
   {
+   "name": "handlingMouse",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Handling Mouse Events · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 29
+  },
+  {
+   "name": "inhibitingTouchrepeat",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Inhibiting TouchRepeat · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 30
+  },
+  {
+   "name": "t38CapsNovaTouchRepeat",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 32
+  },
+  {
    "name": "target",
    "type": "Item",
    "readonly": false,
    "default": ": parent",
    "doc": null,
-   "line": 28
+   "line": 37
   },
   {
    "name": "delays",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": ": \"0:600:300\"",
    "doc": null,
-   "line": 31
+   "line": 40
   },
   {
    "name": "keyRepeat",
@@ -26,7 +50,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true = 键盘也参与连发",
-   "line": 32
+   "line": 41
   },
   {
    "name": "keys",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "空 = 默认 Space / Enter",
-   "line": 33
+   "line": 42
   },
   {
    "name": "pressed",
@@ -42,7 +66,7 @@
    "readonly": true,
    "default": ": core.pressed",
    "doc": null,
-   "line": 35
+   "line": 44
   },
   {
    "name": "repeating",
@@ -50,7 +74,7 @@
    "readonly": true,
    "default": ": rep.running && _active",
    "doc": null,
-   "line": 36
+   "line": 45
   },
   {
    "name": "repeatCount",
@@ -58,7 +82,7 @@
    "readonly": true,
    "default": ": _count",
    "doc": null,
-   "line": 37
+   "line": 46
   },
   {
    "name": "_active",
@@ -66,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 39
+   "line": 48
   },
   {
    "name": "_count",
@@ -74,7 +98,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 40
+   "line": 49
   },
   {
    "name": "_startTime",
@@ -82,7 +106,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 41
+   "line": 50
   },
   {
    "name": "_kb",
@@ -90,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "本次连发的通道（timer 接力时不能丢）",
-   "line": 42
+   "line": 51
   },
   {
    "name": "_keyCode",
@@ -98,7 +122,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 43
+   "line": 52
   }
  ],
  "signals": [

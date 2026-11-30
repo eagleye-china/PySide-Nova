@@ -5,12 +5,76 @@
  "description": "NovaEditor 轻量富文本编辑器（对标 QEditor · 基线 2.35.5 语义） 工具栏配置 toolbar（数组的数组，分组渲染）+ execCmd() 格式化命令 + modelValue 受控 ── 实现口径留痕（PARITY 对账）── QEditor 基于 DOM contenteditable，QML TextEdit 无富文本选区格式化 API；",
  "properties": [
   {
+   "name": "openingDropdownsHover",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Opening dropdowns on hover v2.30+ · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "helpDialog",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Help dialog · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 20
+  },
+  {
+   "name": "autocorrectSpellcheck",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Autocorrect & spellcheck · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 21
+  },
+  {
+   "name": "images",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Images · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 22
+  },
+  {
+   "name": "plaintextPasting",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Plaintext pasting · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 23
+  },
+  {
+   "name": "printing",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Printing · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 24
+  },
+  {
+   "name": "internationalization",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Internationalization · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 25
+  },
+  {
+   "name": "t38CapsNovaEditor",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 27
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 19
+   "line": 38
   },
   {
    "name": "modelValue",
@@ -18,7 +82,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "编辑器内容（标记文本；对标 modelValue）",
-   "line": 27
+   "line": 46
   },
   {
    "name": "toolbar",
@@ -26,7 +90,7 @@
    "readonly": false,
    "default": ": [",
    "doc": "工具栏配置（分组的命令名数组；对标 QEditor toolbar）",
-   "line": 28
+   "line": 47
   },
   {
    "name": "placeholder",
@@ -34,7 +98,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 35
+   "line": 54
   },
   {
    "name": "flat",
@@ -42,7 +106,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "无边框模式（对标 flat）",
-   "line": 36
+   "line": 55
   },
   {
    "name": "minHeight",
@@ -50,7 +114,7 @@
    "readonly": false,
    "default": ": 96",
    "doc": "内容区最小高度（Nova 增强）",
-   "line": 37
+   "line": 56
   },
   {
    "name": "_minHeight",
@@ -58,7 +122,7 @@
    "readonly": true,
    "default": ": Math.max(0, root.minHeight)",
    "doc": null,
-   "line": 39
+   "line": 58
   },
   {
    "name": "disable",
@@ -66,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 40
+   "line": 59
   },
   {
    "name": "readonly",
@@ -74,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "只读（对标 QEditor readonly）",
-   "line": 41
+   "line": 60
   },
   {
    "name": "_commands",
@@ -82,7 +146,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": "命令 → 行内包裹标记（null = 行前缀型命令，见 _commands2）",
-   "line": 50
+   "line": 69
   },
   {
    "name": "_commands2",
@@ -90,7 +154,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": "行前缀型命令 → 每行前缀（对标 QEditor 命令名 1:1）",
-   "line": 53
+   "line": 72
   },
   {
    "name": "_labels",
@@ -98,7 +162,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": "工具栏按钮标签（无 DOM 字体图标，用语义缩写）",
-   "line": 57
+   "line": 76
   },
   {
    "name": "_text",
@@ -106,7 +170,7 @@
    "readonly": true,
    "default": ": area.text",
    "doc": null,
-   "line": 64
+   "line": 83
   },
   {
    "name": "buttonCount",
@@ -114,7 +178,7 @@
    "readonly": true,
    "default": ": toolRepeater.count",
    "doc": "工具栏命令按钮数（不含 separator）",
-   "line": 65
+   "line": 84
   },
   {
    "name": "_syncing",
@@ -122,7 +186,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "guard 防回环（NovaInput 同款）",
-   "line": 66
+   "line": 85
   },
   {
    "name": "isSep",
@@ -130,7 +194,7 @@
    "readonly": true,
    "default": ": modelData === \"separator\"",
    "doc": null,
-   "line": 111
+   "line": 130
   }
  ],
  "signals": [

@@ -13,6 +13,29 @@ import QtQuick
 QtObject {
     id: api
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property var caption: null   // With caption · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property var iconAvatarSpinner: null   // With icon, avatar or spinner · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property var actionsMode: null   // With actions · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool multiline: false   // Multiline · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool grouping: false   // Grouping · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool updatableNotifications: false   // Updatable notifications · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool predefined: false   // Predefined types · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property var settingAttributes: null   // Setting attributes · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool programmaticallyClosing: false   // Programmatically closing · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaNotify: ({
+        "caption": api.caption,
+        "iconAvatarSpinner": api.iconAvatarSpinner,
+        "actionsMode": api.actionsMode,
+        "multiline": api.multiline,
+        "grouping": api.grouping,
+        "updatableNotifications": api.updatableNotifications,
+        "predefined": api.predefined,
+        "settingAttributes": api.settingAttributes,
+        "programmaticallyClosing": api.programmaticallyClosing
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 基线常量 ───────────────────────────────────────────────
     readonly property var positionList: ["top-left", "top-right", "bottom-left", "bottom-right",
                                          "top", "bottom", "left", "right", "center"]

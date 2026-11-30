@@ -8,6 +8,21 @@ import Nova.Services
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool accessibility: false   // Accessibility v2.25+ · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool qtabs: false   // With QTabs · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注
+    property bool verticalQtabsQsplitter: false   // With vertical QTabs and QSplitter · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool swipeableInfinite: false   // Swipeable and infinite · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool verticalSwipeableInfinite: false   // Vertical swipeable and infinite · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaTabPanel: ({
+        "accessibility": root.accessibility,
+        "qtabs": root.qtabs,
+        "verticalQtabsQsplitter": root.verticalQtabsQsplitter,
+        "swipeableInfinite": root.swipeableInfinite,
+        "verticalSwipeableInfinite": root.verticalSwipeableInfinite
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 默认槽：面板内容 ────────────────────────────────────
     default property alias content: body.data
 

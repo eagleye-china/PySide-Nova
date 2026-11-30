@@ -32,7 +32,7 @@
 | 10 | **NovaBtnDropdown** | 下拉按钮：NovaBtn 主钮 + 内嵌 NovaMenu、split 分体、cover/persistent/auto-close 受控契约：modelValue（菜单开合，坑位 22） | QBtnDropdown | interactive（交互） | 18/6/5 | `Nova/Controls/NovaBtnDropdown.qml` |
 | 11 | **NovaBtnGroup** | 按钮组样式壳：spread/vertical、outline/flat/push 形态统一下发 子项为 NovaBtn；组内间距归零（并接）；vertical 切换时槽内容 reparent 到对应布局容器 | QBtnGroup | semantic（语义） | 6/0/0 | `Nova/Controls/NovaBtnGroup.qml` |
 | 12 | **NovaBtnToggle** | 按钮组切换：options 单/多值、clearable、active 着色、spread/vertical 对标 Quasar QBtnToggle（31 props；Nova 收口核心 22 项，glossy/s… | Quasar QBtnToggle | interactive（交互） | 28/1/2 | `Nova/Controls/NovaBtnToggle.qml` |
-| 13 | **NovaCard** | 卡片容器：flat/elevated/bordered、elevation 0~5 级 MultiEffect 真实阴影 | QCard | decorative（装饰） | 4/0/0 | `Nova/Controls/NovaCard.qml` |
+| 13 | **NovaCard** | 卡片容器：flat/elevated/bordered、elevation 0~5 级描边色阶层级 | QCard | decorative（装饰） | 4/0/0 | `Nova/Controls/NovaCard.qml` |
 | 14 | **NovaCardActions** | 卡片操作区：align 左/中/右对齐 | QCardActions | decorative（装饰） | 1/0/0 | `Nova/Controls/NovaCardActions.qml` |
 | 15 | **NovaCardSection** | 卡片内容区：默认内容槽，padding 取 NovaTheme.spacingL | QCardSection | decorative（装饰） | 1/0/0 | `Nova/Controls/NovaCardSection.qml` |
 | 16 | **NovaCarousel** | 轮播：受控 modelValue / arrows / navigation / thumbnails / autoplay / infinite / swipeable(DragHandler 被动抓取不吞子内容点… | QCarousel | interactive（交互） | 27/3/3 | `Nova/Controls/NovaCarousel.qml` |

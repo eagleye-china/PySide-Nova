@@ -1,0 +1,56 @@
+{
+  "docs_url": "https://v2.quasar.dev/layout/header-and-footer",
+  "example_total": 6,
+  "name": "QFooter",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 3,
+      "examples": [
+        "example--breadcrumbs--playing-with-qbreadcrumb",
+        "example--extended--playing-with-qtoolbar",
+        "example--tabs--playing-with-qtabs"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "various-content",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Various content"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--reveal--reveal"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "reveal-property",
+      "summary": "In the example below, scroll the page to see the QHeader and QFooter behavior. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Reveal property"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--lookingios--ios-like"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "ios-look-and-feel",
+      "summary": "In the example below, you could use Ionicons icons (v4) with ion-ios- prefix for QTabs, which would perfectly match the iOS look and feel. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "iOS look and feel"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--applike--desktop-app-like"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "desktop-app-look-and-feel",
+      "summary": "The example below is especially useful if you build an Electron app and you hide the default app frame. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Desktop app look and feel"
+    }
+  ]
+}

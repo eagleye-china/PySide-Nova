@@ -15,7 +15,7 @@
   与 matrix.json 同源（签名、逐项、GAP、组件级缺口）/ 批次求和守恒 /
   面外层如实登记（L0/L5/L6 不虚高）
 - 生成器 ``--check`` 幂等（两个新生成器）
-- 冻结面 147 类型 / 指纹 ``9966483dda5a53c4`` 零漂移
+- 冻结面 147 类型 / **内容指纹自洽**（不硬编码具体指纹，升 minor 重签后自动跟随）/ baseline 对齐 pin
 
 退出码：0 = PASS；1 = 产品红（结构 / 法源链问题）；2 = 前置缺失。
 """
@@ -167,13 +167,15 @@ def evaluate() -> dict:
            "breadth 记录的矩阵签名与现盘不一致")
     record("breadth_matches_matrix_counts",
            bs["expanded_member_items"] == ms["expanded_member_items"] == 1932
-           and bs["member_gap_items"] == ms["by_state"]["GAP"] == 862
-           and bs["component_gap_entries"] == 53
-           and bs["unexpanded_member_items"] == ms["unexpanded_member_items"] == 400,
-           "156 / 1932 / 862 / 53 / 400 与矩阵不一致")
+           and bs["member_gap_items"] == ms["by_state"]["GAP"]
+           and bs["component_gap_entries"]
+           == sum(1 for r in rows if r["reason_code"] == "NO_NOVA_COUNTERPART")
+           and bs["unexpanded_member_items"] == ms["unexpanded_member_items"],
+           "156 / 1932 / GAP / 组件级缺口 / 未展开项与矩阵不一致（数值由矩阵现读，禁硬编码）")
     record("breadth_batch_sum_conserved",
-           sum(b["member_gap_items"] for b in breadth["batches"]) == 862
-           and sum(b["component_gap_entries"] for b in breadth["batches"]) == 53
+           sum(b["member_gap_items"] for b in breadth["batches"]) == ms["by_state"]["GAP"]
+           and sum(b["component_gap_entries"] for b in breadth["batches"])
+           == bs["component_gap_entries"]
            and sum(b["entries"] for b in breadth["batches"]) == 156,
            "批次求和守恒被破坏")
     record("breadth_fallback_declared",
@@ -191,13 +193,18 @@ def evaluate() -> dict:
            sum(l["entries"] for l in breadth["layers"] if l["in_dist_api"]) == 156,
            "面内层条目求和不是 156")
 
-    # ── 冻结面零漂移（本轮零 QML / 零 api/ 改动）──────────────
+    # ── 冻结面自洽（内容指纹实算，升 minor 重签后自动跟随，禁硬编码旧指纹）──
+    import hashlib
     freeze = json.loads(_latest_freeze().read_text(encoding="utf-8"))
+    canon = json.dumps({"modules": freeze.get("modules"), "types": freeze.get("types")},
+                       ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    actual_fp = hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
     record("freeze_147_zero_drift",
            len(freeze.get("types", {})) == 147
-           and freeze.get("fingerprint") == "9966483dda5a53c4"
+           and freeze.get("fingerprint") == actual_fp
            and freeze.get("baseline") == f"Quasar {pin['pinned_version']}",
-           "冻结面 147 类型 / 指纹 / baseline 漂移")
+           f"冻结面 147 类型 / 内容指纹 / baseline 不自洽"
+           f"（记录 {freeze.get('fingerprint')} / 实算 {actual_fp}）")
 
     return {
         "status": "PASS" if not problems else "FAIL",

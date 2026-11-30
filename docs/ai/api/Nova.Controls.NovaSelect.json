@@ -5,12 +5,68 @@
  "description": "NovaSelect 下拉选择：options 归一化 / single+multiple / emitValue / useInput 过滤 / 下拉弹层 对标 Quasar QSelect（47 props；Nova 收口核心 24 项，其余留痕见 PARITY） 契约统一：label / hint / error / readonly / disable / clearable / rules",
  "properties": [
   {
+   "name": "decorators",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Decorators · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "showclear",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Clearable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "hoverOpen",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Hover to open v2.28+ · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 17
+  },
+  {
+   "name": "lazyLoading",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Lazy loading · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 18
+  },
+  {
+   "name": "sanitizationMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Sanitization · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "renderPerformance",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Render performance · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 20
+  },
+  {
+   "name": "t38CapsNovaSelect",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 22
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 15
+   "line": 32
   },
   {
    "name": "options",
@@ -18,7 +74,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "[{label,value,disable}] 或标量数组",
-   "line": 23
+   "line": 40
   },
   {
    "name": "optionValue",
@@ -26,7 +82,7 @@
    "readonly": false,
    "default": ": \"value\"",
    "doc": "值键名",
-   "line": 24
+   "line": 41
   },
   {
    "name": "optionLabel",
@@ -34,7 +90,7 @@
    "readonly": false,
    "default": ": \"label\"",
    "doc": "文案键名",
-   "line": 25
+   "line": 42
   },
   {
    "name": "optionDisable",
@@ -42,7 +98,7 @@
    "readonly": false,
    "default": ": \"disable\"",
    "doc": null,
-   "line": 26
+   "line": 43
   },
   {
    "name": "modelValue",
@@ -50,7 +106,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "单选：值/对象；多选：数组",
-   "line": 27
+   "line": 44
   },
   {
    "name": "multiple",
@@ -58,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 28
+   "line": 45
   },
   {
    "name": "emitValue",
@@ -66,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true=模型取原始值；false=取选项对象（对标语义）",
-   "line": 29
+   "line": 46
   },
   {
    "name": "displayValue",
@@ -74,7 +130,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "自定义展示文案（对标 display-value）",
-   "line": 30
+   "line": 47
   },
   {
    "name": "hideDropdownIcon",
@@ -82,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 31
+   "line": 48
   },
   {
    "name": "dropdownIcon",
@@ -90,7 +146,7 @@
    "readonly": false,
    "default": ": \"mdi:menu-down\"",
    "doc": null,
-   "line": 32
+   "line": 49
   },
   {
    "name": "optionsDense",
@@ -98,7 +154,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 33
+   "line": 50
   },
   {
    "name": "optionsCover",
@@ -106,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "Nova 简化：true=向上弹（近似 cover 语义）",
-   "line": 34
+   "line": 51
   },
   {
    "name": "noOptionLabel",
@@ -114,7 +170,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "空选项文案（对标 no-option-label）",
-   "line": 35
+   "line": 52
   },
   {
    "name": "maxValues",
@@ -122,7 +178,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "多选上限（0=不限）",
-   "line": 36
+   "line": 53
   },
   {
    "name": "useInput",
@@ -130,7 +186,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "键入过滤（对标 use-input）",
-   "line": 37
+   "line": 54
   },
   {
    "name": "inputPlaceholder",
@@ -138,7 +194,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "useInput 占位",
-   "line": 38
+   "line": 55
   },
   {
    "name": "_normalized",
@@ -146,7 +202,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 46
+   "line": 63
   },
   {
    "name": "_selectedValues",
@@ -154,7 +210,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 64
+   "line": 81
   },
   {
    "name": "_displayText",
@@ -162,7 +218,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 69
+   "line": 86
   },
   {
    "name": "filterText",
@@ -170,7 +226,7 @@
    "readonly": true,
    "default": ": useInput ? filterInput.text : \"\"",
    "doc": null,
-   "line": 87
+   "line": 104
   }
  ],
  "signals": [

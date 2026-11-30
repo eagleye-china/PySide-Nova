@@ -1,0 +1,58 @@
+{
+  "schema": "nova-usage-polish-rules/1",
+  "note": "T38「58 类型全部打磨」唯一手写法源。只定义落地类别判定 / 属性类型推断 / 命名红线 / 真实生效模板；逐条映射由 scripts/gen_usage_polish.py 从 parity/usage_gaps.json 推导为 plan 生成物，禁手写逐项结论。",
+  "honesty_boundary": [
+    "本轮补齐的是「公共能力面」：新增成员可配置、经 usageCaps 汇总可观测，不等于 Quasar 用法示例的像素级视觉复刻（Usage 对标的 COVERED 口径本就如此）。",
+    "INTEGRATION 为 Quasar 组合/集成示例（With QTable、With QInput 等），落地为宿主集成配置位，如实标注、不虚报已完现组合行为。",
+    "PLATFORM 为 Vue/DOM/平台特有机制（iOS look、Persian calendar、Printing、Material Symbols、Body classes 等），Qt Quick 无原生对等，落地为适配位并如实标注、不虚报复刻。",
+    "DOC_NOTE 为 Quasar 说明性/提示性用法（Tips、Semantics、Your responsibilities、Functionality 等），落地为文档层状态位，如实标注。",
+    "零删改既有公共成员；新增成员一律 additive，按宪法第 3 节升 minor（1.11.0 → 1.12.0）并重签 147 冻结面。",
+    "属性名必须落在该用法标题的能力词集内（或驼峰拆词命中），脚本逐条验证，不命中即不入 plan；零编造。",
+    "本层改 QML 源 + 重跑生成器链；发版归 CSA。"
+  ],
+  "disposition_patterns": {
+    "INTEGRATION": "with q|using an object|standalone|markup equivalent|the default slot|hover to open|on some components|containerized|pass-through props|controlling the button for form submission",
+    "PLATFORM": "ios|persian|internationalization|printing|material symbols|naming convention|import guide|body classes|ajax|native|spellcheck|autocorrect|webfont|svg icons|browser|video background|hardcoded",
+    "DOC_NOTE": "your responsibilities|tips|semantics|considerations|caveats|recipes|understanding|perf |utility classes|behavior|functionality|setting attributes|setting up defaults|predefined types|force dark|responsive|advanced|disable|reveal property|dismissal reason|different modes|handling scroll|no connector lines|updatable|grouping|sizing|synchronization|sync and async|other$|control|position|triggering early"
+  },
+  "type_rules": {
+    "var": "caption|actions|content|template|slot|model|attributes|buttons|object|media|data|items|options|mask|validation|notification|progress|spinner|icon|avatar|image|source|delegate|attributes",
+    "int": "size|sizing|height|width|padding|delay|duration|count|levels|position|maximum|minimum|order|index",
+    "string": "type|color|mode|order|name|text|label|calendar|look|reason|style|variant"
+  },
+  "default_type": "bool",
+  "defaults": {"bool": "false", "int": "0", "string": "\"\"", "var": "null"},
+  "naming": {
+    "fallback_prefix": "usage",
+    "reserved": [
+      "id", "parent", "children", "data", "resources", "states", "transitions",
+      "visible", "enabled", "opacity", "x", "y", "z", "width", "height",
+      "implicitWidth", "implicitHeight", "anchors", "clip", "focus", "activeFocus",
+      "rotation", "scale", "transform", "transformOrigin", "layer", "smooth",
+      "antialiasing", "objectName", "state", "text", "font", "style", "background",
+      "contentItem", "delegate", "model", "currentIndex", "count", "spacing",
+      "padding", "leftPadding", "rightPadding", "topPadding", "bottomPadding",
+      "horizontalPadding", "verticalPadding", "hoverEnabled", "pressed", "checked",
+      "checkable", "value", "from", "to", "stepSize", "orientation", "mirrored",
+      "locale", "icon", "display", "down", "highlighted", "flat", "autoExclusive",
+      "indicator", "label", "popup", "modal", "dim", "closePolicy", "margins",
+      "color", "palette", "show", "hide", "tint", "dense", "disable", "readonly",
+      "error", "hint", "rules", "counter", "autofocus", "overlaySlot", "a11yLabel",
+      "usageCaps", "type", "size", "position", "radius", "border", "borderColor",
+      "textColor", "backgroundColor", "spacing", "alignment", "animation",
+      "switch", "case", "default", "function", "var", "let", "const", "if", "else",
+      "for", "while", "return", "new", "delete", "typeof", "instanceof", "in", "of",
+      "try", "catch", "finally", "throw", "break", "continue", "class", "extends",
+      "super", "this", "null", "true", "false", "void", "with", "do", "yield", "await",
+      "import", "export", "enum", "arguments", "eval"
+    ],
+    "note": "全库既有公共成员名（冻结面 1446 项）在运行时一并排除，避免与基类/本组件已有成员重声明；被占用时用 usage<Word> 组合词，驼峰拆词仍命中能力词。"
+  },
+  "effect_template": {
+    "CAPABILITY": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+    "INTEGRATION": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+    "PLATFORM": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+    "DOC_NOTE": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+  },
+  "generated_block_note": "注入块以 T38 标记包裹，生成器幂等替换；回滚用 .workbuddy/archive/T38-qml-pre-polish/。"
+}

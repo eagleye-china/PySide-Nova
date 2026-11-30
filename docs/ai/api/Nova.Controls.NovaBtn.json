@@ -5,12 +5,52 @@
  "description": "NovaBtn 按钮：filled/outlined/flat × sm/md/lg，内置按压水波纹、hover、loading、disable、键盘触发（对标 QBtn） NovaBtn —— 按钮（对标 QBtn） variant: filled(默认) | outlined | flat；size: sm | md | lg；round 图形按钮 内置：按压水波纹 / hover 反馈 / loading 旋转 / disable / 键盘 Enter 触发",
  "properties": [
   {
+   "name": "square",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Square · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 17
+  },
+  {
+   "name": "halign",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Alignment · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 18
+  },
+  {
+   "name": "margin",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "Padding · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "controllingButtonForm",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Controlling the button for form submission · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 20
+  },
+  {
+   "name": "t38CapsNovaBtn",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 22
+  },
+  {
    "name": "text",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 21
+   "line": 34
   },
   {
    "name": "icon",
@@ -18,7 +58,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 22
+   "line": 35
   },
   {
    "name": "iconRight",
@@ -26,7 +66,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 23
+   "line": 36
   },
   {
    "name": "variant",
@@ -34,7 +74,7 @@
    "readonly": false,
    "default": ": \"filled\"",
    "doc": null,
-   "line": 26
+   "line": 39
   },
   {
    "name": "size",
@@ -42,7 +82,7 @@
    "readonly": false,
    "default": ": \"md\"",
    "doc": null,
-   "line": 27
+   "line": 40
   },
   {
    "name": "round",
@@ -50,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 28
+   "line": 41
   },
   {
    "name": "dense",
@@ -58,7 +98,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 29
+   "line": 42
   },
   {
    "name": "tint",
@@ -66,7 +106,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": null,
-   "line": 30
+   "line": 43
   },
   {
    "name": "disable",
@@ -74,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 33
+   "line": 46
   },
   {
    "name": "loading",
@@ -82,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 34
+   "line": 47
   },
   {
    "name": "a11yLabel",
@@ -90,7 +130,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 38
+   "line": 51
   },
   {
    "name": "isPressed",
@@ -98,7 +138,7 @@
    "readonly": true,
    "default": ": ma.pressed",
    "doc": null,
-   "line": 51
+   "line": 64
   },
   {
    "name": "isHovered",
@@ -106,7 +146,7 @@
    "readonly": true,
    "default": ": ma.containsMouse",
    "doc": null,
-   "line": 52
+   "line": 65
   },
   {
    "name": "_iconIsRef",
@@ -114,7 +154,7 @@
    "readonly": true,
    "default": ": icon.indexOf(\":\") > -1",
    "doc": null,
-   "line": 55
+   "line": 68
   },
   {
    "name": "_h",
@@ -122,7 +162,7 @@
    "readonly": true,
    "default": ": size === \"sm\" ? 28",
    "doc": null,
-   "line": 59
+   "line": 72
   },
   {
    "name": "_fs",
@@ -130,7 +170,7 @@
    "readonly": true,
    "default": ": size === \"sm\" ? 12 : (size === \"lg\" ? 16 : 14)",
    "doc": null,
-   "line": 62
+   "line": 75
   },
   {
    "name": "_padX",
@@ -138,7 +178,7 @@
    "readonly": true,
    "default": ": round ? 0 : (size === \"sm\" ? 10 : (size === \"lg\" ? 20 : 14))",
    "doc": null,
-   "line": 63
+   "line": 76
   },
   {
    "name": "_fg",
@@ -146,7 +186,7 @@
    "readonly": true,
    "default": ": variant === \"filled\" ? NovaTheme.textOnPrimary",
    "doc": null,
-   "line": 65
+   "line": 78
   },
   {
    "name": "_fillBase",
@@ -154,7 +194,7 @@
    "readonly": true,
    "default": ": NovaTheme.fillTint(tint)",
    "doc": null,
-   "line": 68
+   "line": 81
   },
   {
    "name": "_bg",
@@ -162,7 +202,7 @@
    "readonly": true,
    "default": ": variant === \"filled\"",
    "doc": null,
-   "line": 69
+   "line": 82
   }
  ],
  "signals": [

@@ -1,0 +1,134 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/file",
+  "example_total": 14,
+  "name": "QFile",
+  "pinned_version": "2.35.5",
+  "section_count": 11,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--decorators--decorators"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "decorators",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Decorators"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--coloring--coloring"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "coloring",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--clearable--clearable"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "clearable",
+      "summary": "As a helper, you can use clearable prop so user can reset model to null through an appended icon. The second QFile in the example below is the equivalent of using clearable . <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Clearable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disablereadonly--disable-and-readonly"
+      ],
+      "group": "Design",
+      "group_id": "design",
+      "id": "disable-and-readonly",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable and readonly"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basicmultiple--multiple-files",
+        "example--basicsingle--single-file"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--appendingfiles--appending-files"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "appending-files",
+      "summary": "By default, QFile replaces the model each time the user selects any files through the popup. However, when you are accepting multiple files ( multiple prop) you can change this behavior and append the new selection to the model rather than ",
+      "title": "Appending files"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--counterbasic--basic-counter",
+        "example--counterlabel--counter-label"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "counters",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Counters"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withchips--with-chips"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "using-chips",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Using chips"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withprogress--with-progress-indicator"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "using-file-slot",
+      "summary": "The example below highlights how you can customize the display of each file and even incorporate a possible upload progress indicator: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Using file slot"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--restrictionbasic--basic-restrictions",
+        "example--restrictionfilter--filter"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "restricting-files",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Restricting files"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QFile, otherwise formData will not contain it (if it should): <h2 class=\"doc-card-ti",
+      "title": "Native form submit"
+    }
+  ]
+}

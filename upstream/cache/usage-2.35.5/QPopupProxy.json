@@ -1,0 +1,54 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/popup-proxy",
+  "example_total": 4,
+  "name": "QPopupProxy",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standard--standard"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "standard",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Standard"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--contextmenu--context-menu-right-click-long-tap"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "context-menu",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Context menu"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--breakpoint--breakpoint-600px"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "breakpoint",
+      "summary": "On the example below, click on the icon in the input. The QInput stays focused for as long as the popup is open, whichever of the two components got rendered. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Breakpoint"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--passthrough--props-from-qmenu-or-qdialog"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "pass-through-props",
+      "summary": "Keep in mind that all props from both QMenu and QDialog are passed through via this component. So props like offset or transition-show (as a mere example) can be used in conjunction with QPopupProxy. The only exception is separate-close-pop",
+      "title": "Pass-through props"
+    }
+  ]
+}

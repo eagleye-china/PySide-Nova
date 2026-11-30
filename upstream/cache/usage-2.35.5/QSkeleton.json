@@ -1,0 +1,73 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/skeleton",
+  "example_total": 13,
+  "name": "QSkeleton",
+  "pinned_version": "2.35.5",
+  "section_count": 5,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--types--qskeleton-types"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "predefined-types",
+      "summary": "Below you can see the predefined types. There are some basic types (text, rect, circle) and also some special convenience types that accurately respect Quasar components size and border radius. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Predefined types"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--animations--animations"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "animations",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Animations"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--sizing--sizing"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sizing",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Sizing"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--stylingbordered--bordered",
+        "example--stylingcolor--custom-color",
+        "example--stylingcustomborder--custom-border",
+        "example--stylingsquare--square-borders"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "styling",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Styling"
+    },
+    {
+      "example_count": 6,
+      "examples": [
+        "example--recipefacebook--facebook",
+        "example--recipelist--list",
+        "example--recipetable--table",
+        "example--recipetwitch--twitch",
+        "example--recipetwitter--twitter",
+        "example--recipeyoutube--youtube"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "recipes",
+      "summary": "Enjoy some pre-made recipes. Your imagination is the only limit. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Recipes"
+    }
+  ]
+}

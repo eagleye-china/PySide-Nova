@@ -1,0 +1,32 @@
+{
+  "docs_url": "https://v2.quasar.dev/layout/page-sticky",
+  "example_total": 2,
+  "name": "QPageSticky",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "In the example below, click on the menu buttons to show/hide Drawers, scroll the inner page, and resize the browser window so that the enclosing QLayout hits the Drawer’s 700px and 500px breakpoints. <h2 class=\"doc-card-title q-my-xs q-mr-s",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--expanded--expanded"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "expanded",
+      "summary": "In the example below, click on the menu buttons to show/hide Drawers, scroll the inner page, and resize the browser window so that the enclosing QLayout hits the Drawer’s 700px and 500px breakpoints. By using expanded QPageSticky you can, f",
+      "title": "Expanded"
+    }
+  ]
+}

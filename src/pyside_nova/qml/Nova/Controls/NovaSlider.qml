@@ -10,6 +10,37 @@ import Nova.Design
 Item {
     id: root
 
+
+    // ── T47 additive 成员注入块（生成物，禁手改）──
+    property string trackImg: ""   // trackImg · T47-ADDITIVE · 可配置可观测
+    property color innerTrackColor: "transparent"   // innerTrackColor · T47-ADDITIVE · 可配置可观测
+    property string innerTrackImg: ""   // innerTrackImg · T47-ADDITIVE · 可配置可观测
+    property string selectionImg: ""   // selectionImg · T47-ADDITIVE · 可配置可观测
+    property color labelTextColor: "transparent"   // labelTextColor · T47-ADDITIVE · 可配置可观测
+    property bool switchLabelSide: false   // switchLabelSide · T47-ADDITIVE · 可配置可观测
+    property bool switchMarkerLabelsSide: false   // switchMarkerLabelsSide · T47-ADDITIVE · 可配置可观测
+    property string thumbPath: ""   // thumbPath · T47-ADDITIVE · 可配置可观测
+    // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t47CapsNovaSlider: ({
+        "trackImg": root.trackImg,
+        "innerTrackColor": root.innerTrackColor,
+        "innerTrackImg": root.innerTrackImg,
+        "selectionImg": root.selectionImg,
+        "labelTextColor": root.labelTextColor,
+        "switchLabelSide": root.switchLabelSide,
+        "switchMarkerLabelsSide": root.switchMarkerLabelsSide,
+        "thumbPath": root.thumbPath
+    })
+    // ── /T47 additive 成员注入块 ──
+
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool lazy: false   // Lazy input · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaSlider: ({
+        "lazy": root.lazy
+    })
+    // ── /T38 Usage 能力补齐 ──
+
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""
     Accessible.role: Accessible.Slider

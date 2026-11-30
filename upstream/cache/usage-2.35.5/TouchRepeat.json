@@ -1,0 +1,46 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/touch-repeat",
+  "example_total": 0,
+  "name": "TouchRepeat",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "handling-mouse-events",
+      "summary": "When you want to handle mouse events too, use the mouse modifier: <div v-touch-repeat.mouse=\"myHandler\">...</div>",
+      "title": "Handling Mouse Events"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "handling-key-events",
+      "summary": "When you want to handle key events too, use keycodes as modifiers: <div v-touch-repeat.65.70=\"myHandler\">...</div> For common keys, you can use the named modifiers esc , tab , enter , space , up , left , right , down , and delete instead of",
+      "title": "Handling Key Events"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "inhibiting-touchrepeat",
+      "summary": "When you want to inhibit TouchRepeat, you can do so by stopping propagation of the touchstart / mousedown / keydown events from the inner content: <div v-touch-repeat.mouse.enter=\"userHasHold\"> <!-- ...content --> <div @touchstart.stop @mou",
+      "title": "Inhibiting TouchRepeat"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "events-after-touchrepeat-triggers",
+      "summary": "Once at least one repetition has fired, the directive consumes the event that ends the gesture, so that a press and hold does not also count as a tap, as a click or as a key press, be it on the element itself or on any of its parents. For t",
+      "title": "Events after TouchRepeat triggers"
+    }
+  ]
+}

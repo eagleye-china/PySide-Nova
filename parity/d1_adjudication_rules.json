@@ -1,0 +1,97 @@
+{
+  "schema": "nova-d1-adjudication/1",
+  "authored_at": "2026-11-30",
+  "authored_by": "CSA 2026-11-30 06:16 下令「S3 先做，把 265 个 NO_MEMBER 收口」；小诺逐条实证后核定，禁手写逐项结论。",
+  "note": "D1 收口唯一手写法源。对 parity/matrix.json::p0_gaps 的 265 个 P0 NO_MEMBER 逐条给出终局 verdict + reason_code + evidence，实现「全量 265/265 可机检判定、零悬空」，并如实标注语义等价 / 框架豁免 / 真缺失。三条判据全部由磁盘事实推导，逐项结论禁手写。",
+  "relationship": "Inspired by Quasar (MIT). Public API metadata only. No source code reuse; no fork/port claim. 见 docs/QUASAR_ACKNOWLEDGEMENT.md。",
+
+  "sources": {
+    "p0_gaps": "parity/matrix.json::p0_gaps（265 项，逐项含 upstream/nova/facet/name/priority/milestone）",
+    "nova_freeze": "api/nova-api-1.12.0.json::types（147 类型，自动探测最新冻结面）",
+    "qml_inheritance": "src/pyside_nova/qml/**/*.qml 根类型 → 基类链（与 T42 同一解析逻辑）",
+    "upstream_api": "upstream/cache/api-2.35.5/*.json::(facet).(name).desc（evidence 依据）",
+    "framework_markers": "parity/gap_review_rules.json::framework_markers（T37 法源，本层只引用作诚实边界声明，不用于自动归类）",
+    "direction": "docs/TRANSCEND_QUASAR.md §5 P0 · D1 收口",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md §2.2 B 轨 / §4 S3"
+  },
+
+  "honesty_boundary": [
+    "红线① 名称覆盖 ≠ 行为覆盖：本层是「逐条可解释判定」，不是「265 项全部机检固化」。ALIGNED 必须带真实 test_id 且 test 真实存在；真缺失项没有 Nova 成员可测，硬做成 ALIGNED 即虚报，本层明令禁止。",
+    "提案 §4 S3 终点「P0 test_frozen 100%」经实证不成立：265 项中只有一部分能由冻结面 + 基类链精确命中（语义等价）、一部分为 Web/Vue/DOM 框架专有（应 N/A）、其余为真缺失（三类实数由生成器逐项推导，见 parity/d1_adjudication.json::summary.by_verdict，禁手写）；让真缺失项 ALIGNED 须新增公共成员 + 真实测试 → 触发 additive 重签，属独立议题、须 CSA 明示。故 test_frozen 与 P0 test_frozen 本轮零增量（现读值如实登记）。",
+    "收口 = 把 265 个悬空 NO_MEMBER 变成逐条带 verdict + reason_code + evidence 的可解释账本（100% 可解释、零悬空），不是把 matrix.json 的 GAP 数改成 0。",
+    "零回写：本层不修改 parity/scope.json / parity/matrix.json / scripts/gen_parity_matrix.py / docs/PARITY_MATRIX.md / parity/breadth.json 等既有生成物与法源。原因：改判定器或 scope.json 会使 matrix.json 全量 1932 项重算、签名 14fdbe6517577af9… 漂移，连锁牵动 breadth.json、PARITY_MATRIX.md、check_parity（19 项）、check_parity_ops（22 项）、test_parity_matrix、test_parity_breadth、gen_usage_matrix、gen_usage_gaps、gen_behavior_matrix，动摇 T31/T37/T38 历史基线，违反「史料不圆场 / 法源链不留悬空」。该回写以 scope_patch_proposal 形式如实给出，须 CSA 明示方可执行。",
+    "语义等价判定采用「冻结面 + QML 基类链 norm 精确命中」，slots 只认 <name>Delegate（Vue 内容插槽 ≠ 同名字符串属性）。禁模糊正则、禁 desc 关键词自动归类：v1/v2 探针已实证 ^to 会误伤 toggleFullscreen/touch-position/toggleOption、'ts ' 会命中 events/attributes、'cdn' 会误伤图标名，均属把真缺失洗成豁免的虚报。",
+    "命名差异项（label↔text、click↔clicked、focus↔focused 等）保守归入 TRUE_GAP，不做别名猜测；如需补 alias_map 收口属独立议题，不搭车。",
+    "本层零 QML / 零 api/ / 零版本号 / 零重签 / 零发布；1.12.0 / 147 / bcfe4b9e5ea3e2c8 零漂移。commit / push / tag / PyPI / 站点归 CSA。"
+  ],
+
+  "verdict_definitions": {
+    "SEMANTIC_EQUIVALENT": "该项上游成员名在「配对 Nova 类型自身 + QML 基类链」的冻结面成员池里 norm 精确命中 → 语义等价，判定器未展开基类链导致的误判，非真缺失。",
+    "FRAMEWORK_EXEMPT": "该项名命中显式框架豁免清单/前缀 → Vue/Web/DOM 运行时专有，Qt Quick 无对等物，应判 N/A，非 Nova 缺口。",
+    "TRUE_GAP": "以上都不命中 → 冻结面 + 基类链全池无对应成员、且非框架专有，如实保留 P1 GAP 欠账，带 priority + milestone。"
+  },
+
+  "inherited_rule": {
+    "facet_to_nova_side": {"props": "props", "slots": "props", "events": "signals", "methods": "methods"},
+    "candidate_rule": "props/methods/events 候选 = {norm(camel(name)), norm(name)}；slots 候选 = {norm(camel(name) + 'Delegate')}（严格，不认同名字符串属性）",
+    "pool_rule": "配对类型自身冻结面成员 + 基类链每个类型的对应 side 成员（递归去重）",
+    "evidence_fields": ["base_chain", "matched", "matched_in", "searched_pool_size"],
+    "note": "与 scripts/gen_parity_matrix.py::nova_member_sets 的唯一差异：本层展开 QML 基类链；这正是 64 项误判的根因，如实登记为独立议题而非擅自回改既有生成器。"
+  },
+
+  "framework_exempt_members": {
+    "keep-alive": {"reason_code": "VUE_ONLY", "basis": "Vue <KeepAlive> 组件缓存机制；QML 无该运行时"},
+    "keep-alive-include": {"reason_code": "VUE_ONLY", "basis": "Vue <KeepAlive> include 白名单"},
+    "keep-alive-exclude": {"reason_code": "VUE_ONLY", "basis": "Vue <KeepAlive> exclude 黑名单"},
+    "keep-alive-max": {"reason_code": "VUE_ONLY", "basis": "Vue <KeepAlive> max 缓存上限"},
+    "transition-prev": {"reason_code": "VUE_ONLY", "basis": "Vue <Transition> 过渡名封装"},
+    "transition-next": {"reason_code": "VUE_ONLY", "basis": "Vue <Transition> 过渡名封装"},
+    "transition-show": {"reason_code": "VUE_ONLY", "basis": "Vue <Transition> 过渡名封装"},
+    "transition-hide": {"reason_code": "VUE_ONLY", "basis": "Vue <Transition> 过渡名封装"},
+    "virtual-scroll": {"reason_code": "VUE_ONLY", "basis": "Vue 虚拟滚动运行时事件（Web DOM 复用）"},
+    "type": {"reason_code": "WEB_PLATFORM", "basis": "上游 desc：'Define the button native type attribute (submit, reset, button)' — HTML form button type"},
+    "stretch": {"reason_code": "WEB_PLATFORM", "basis": "上游 desc：'When used on flexbox parent' — CSS flexbox 布局"},
+    "popup-no-route-dismiss": {"reason_code": "WEB_PLATFORM", "basis": "vue-router 路由跳转时关闭弹层"},
+    "no-parent-event": {"reason_code": "WEB_PLATFORM", "basis": "上游 desc：'Skips attaching events to the target DOM element'"},
+    "tag": {"reason_code": "QML_NO_DOM_CSS", "basis": "上游 desc：'HTML tag to use'（'div' / 'label'）；QML 无 HTML 标签"},
+    "getnativeelement": {"reason_code": "QML_NO_DOM_CSS", "basis": "返回 DOM 原生元素；QML 无 DOM"},
+    "table-colspan": {"reason_code": "QML_NO_DOM_CSS", "basis": "HTML colspan 表格属性；QML 由列模型承接"}
+  },
+  "framework_exempt_prefixes": [
+    {"prefix": "update:", "reason_code": "VUE_ONLY", "basis": "Vue v-model / update:* 事件语法；QML 由属性绑定 + 信号承接"},
+    {"prefix": "virtual-scroll-", "reason_code": "VUE_ONLY", "basis": "Vue 虚拟滚动运行时切片参数（Web DOM 复用）"},
+    {"prefix": "no-route-", "reason_code": "WEB_PLATFORM", "basis": "vue-router 路由相关"}
+  ],
+  "framework_exempt_note": "显式清单逐条带依据，禁用子串正则与 desc 关键词自动归类。reason_code 复用 parity/scope.json::na_reason_codes（VUE_ONLY / WEB_PLATFORM / QML_NO_DOM_CSS）。",
+
+  "reason_codes": {
+    "BASE_CHAIN_MEMBER": "语义等价 · 冻结面 + QML 基类链精确命中（本层新增）",
+    "VUE_ONLY": "Vue 特有语义，QML 无对应运行时（复用 scope.json）",
+    "WEB_PLATFORM": "浏览器 / 路由 / SSR 专属能力（复用 scope.json）",
+    "QML_NO_DOM_CSS": "QML 无 DOM/CSS 通道（复用 scope.json）",
+    "NO_MEMBER": "成员级真实缺口，如实保留 P1 GAP（复用 scope.json）"
+  },
+
+  "metrics": {
+    "d1_explainability": {"numerator": "带 verdict + reason_code + evidence 的项", "denominator": "全量 265 项", "dimension": "D1 收口 · 逐条可解释（本轮新增）", "note": "目标 265/265 = 100%，零悬空；这是收口的实质指标"},
+    "name_coverage": {"source": "parity/usage_matrix.json::summary.coverage_of_applicable", "dimension": "名称机检（不动）"},
+    "behavior_frozen_global": {"source": "parity/behavior_matrix.json::summary.metrics.behavior_frozen_global", "dimension": "行为固化（不动，S2 结论）"},
+    "test_frozen": {"source": "parity/matrix.json::summary.coverage.test_frozen", "dimension": "机检固化（不动，零增量）"},
+    "p0_test_frozen": {"source": "parity/matrix.json::summary.p0.coverage.test_frozen", "dimension": "P0 机检固化（不动，零增量，如实说明为何不涨）"},
+    "note": "四指标并列、口径不同、禁止混算、禁止单列漂亮数字（章程 §3 红线①）。数值一律现读，禁硬编码。"
+  },
+
+  "conservation": {
+    "total": 265,
+    "rule": "SEMANTIC_EQUIVALENT + FRAMEWORK_EXEMPT + TRUE_GAP == 265；逐项 verdict ∈ 三集合且唯一；evidence 非空；零悬空。",
+    "ratchet": "集合单调：本层只新增可解释判定，不减少既有 ALIGNED/MAPPED/N/A；不回写既有矩阵故无倒退。"
+  },
+
+  "scope_patch_proposal": {
+    "status": "proposed_not_applied",
+    "generator_fix_note": "64 项 SEMANTIC_EQUIVALENT 的根因是 scripts/gen_parity_matrix.py::nova_member_sets 只取配对类型自身、未展开 QML 基类链。修正判定器（非 alias_map）即可让这 64 项由 GAP 转 MAPPED。此改动会使 matrix.json 全量 1932 项重算、签名漂移，连锁牵动 breadth.json / PARITY_MATRIX.md / check_parity / check_parity_ops / test_parity_matrix / test_parity_breadth / gen_usage_matrix / gen_usage_gaps / gen_behavior_matrix，属全链重签独立议题，须 CSA 明示。",
+    "na_pattern_candidates_note": "全部 FRAMEWORK_EXEMPT 项可转写为 scope.json::na_patterns 的精确 name_regex（逐条由生成器产出，不手写，实数现读 parity/d1_adjudication.json::scope_patch_proposal.na_pattern_count）。",
+    "alias_map_candidates_note": "不做别名猜测：命名差异项保守留 TRUE_GAP，避免虚报；如需补 alias_map 属独立议题。",
+    "why_not_applied": "本轮 S3 的授权范围是「把 265 个 NO_MEMBER 收口」（逐条判定），不含改既有 parity 法源/生成物导致的全链重签。零回写是「史料不圆场 / 法源链不留悬空」的必然要求。"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "case": "T41-S1-MVP",
+  "recorded_at": "2026-11-30T05:28:25",
+  "frozen": 5,
+  "behavior_frozen": 1.0,
+  "note": "S1 首轮棘轮基线（覆盖率只升不降）；由 gen_behavior_matrix.py --apply 首次写入，此后不回改。"
+}

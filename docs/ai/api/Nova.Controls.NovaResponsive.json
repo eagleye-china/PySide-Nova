@@ -5,12 +5,44 @@
  "description": "NovaResponsive 等比例容器（对标 QResponsive）：ratio > 0 时强制 height = width / ratio， 内容铺满容器（use-ratio 组合函数 1:1；ratio 缺省时高度交给宿主/内容自定） a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
   {
+   "name": "flexRow",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Flex row · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 12
+  },
+  {
+   "name": "someComponents",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "On some components · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 13
+  },
+  {
+   "name": "maximumHeight",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "Maximum height · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "t38CapsNovaResponsive",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 16
+  },
+  {
    "name": "ratio",
    "type": "real",
    "readonly": false,
    "default": ": 0",
    "doc": ">0 生效：height = width / ratio",
-   "line": 15
+   "line": 26
   }
  ],
  "signals": [],

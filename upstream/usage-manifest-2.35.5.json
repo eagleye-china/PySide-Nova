@@ -1,0 +1,956 @@
+{
+  "schema": "nova-usage-baseline/1",
+  "pinned_version": "2.35.5",
+  "source": "https://quasar.dev (docs pages, Usage sections)",
+  "api_manifest_signature": "694ec4f514deac837d25f86cbb07db2791669e1714d5180bc6c26665136c3cc9",
+  "license_note": "Inspired by Quasar (MIT). Usage section titles/anchors + summaries only, no source code copied.",
+  "totals": {
+    "items": 156,
+    "sections": 941,
+    "examples": 1337,
+    "no_usage_items": 1
+  },
+  "no_usage_items": [
+    "AddressbarColor"
+  ],
+  "files": [
+    {
+      "file": "AddressbarColor.json",
+      "sha256": "07a8f1f12d34cc0343e7bfe15ce7096d62fda855888b2d12b880408a27045fe4",
+      "sections": 0,
+      "examples": 0
+    },
+    {
+      "file": "AppFullscreen.json",
+      "sha256": "c2047d956b42904a21211dae4a89d3250edc491ad31d1467a7e8b73b62bbfc90",
+      "sections": 1,
+      "examples": 2
+    },
+    {
+      "file": "AppNetwork.json",
+      "sha256": "10c6728ab7e8710c95ffa2e32c9c15473994f1034aa61bab01c3af4576dff834",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "AppVisibility.json",
+      "sha256": "ce0827af48c48602c33990431730dedb0deb298d6d80ac90995cf0fbc7b1c383",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "AppWakeLock.json",
+      "sha256": "70efc9842e3a1ddf5311ca2f9e90146c6b569d4b4110d460eed93b8b62215c01",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "BottomSheet.json",
+      "sha256": "e741decfe8f234443fdeae6ca010a6e4198ac79dd9c2af47c9c7365cb9a53529",
+      "sections": 1,
+      "examples": 2
+    },
+    {
+      "file": "Brand.json",
+      "sha256": "01de06bf652110061ac61243a5920b0d3faa2b2aaab409b8b7a27dd904d82213",
+      "sections": 4,
+      "examples": 0
+    },
+    {
+      "file": "ClosePopup.json",
+      "sha256": "c35a92f81dd2f20f754f73e1bd7d39a97d216570f573c3fc7b0ff3e74591d515",
+      "sections": 2,
+      "examples": 5
+    },
+    {
+      "file": "Cookies.json",
+      "sha256": "c203c72ca810df9201ae4d2e688ddb5a2c8741aa4598bee7aebe948c06b992f0",
+      "sections": 12,
+      "examples": 1
+    },
+    {
+      "file": "Dark.json",
+      "sha256": "1b108f78ba3876cda8aef99a4c2d02a02585a398e9470e1e38d233187ae97789",
+      "sections": 2,
+      "examples": 0
+    },
+    {
+      "file": "Dialog.json",
+      "sha256": "19a92d605952ea3ac1e73a979580b321b41b8d1197436caa3ac89bbd83b09782",
+      "sections": 9,
+      "examples": 10
+    },
+    {
+      "file": "DropZone.json",
+      "sha256": "741c1fc35db971d333433d0cd932262e7d59d99be9837e9f91905b1e59c0bead",
+      "sections": 4,
+      "examples": 4
+    },
+    {
+      "file": "IconSet.json",
+      "sha256": "d0494ce1b421b38de46d35f771780b2711844a3cbff9370b5fb16cf97356ff8c",
+      "sections": 5,
+      "examples": 0
+    },
+    {
+      "file": "Intersection.json",
+      "sha256": "62834b914fc6d2e4a2d2cd4ed1c520854f1cdd9eb3e05ec876ae90543685fc76",
+      "sections": 5,
+      "examples": 6
+    },
+    {
+      "file": "Lang.json",
+      "sha256": "98531da9a4ebe77fe083b8a196d4f7eb1cdc48ca4e0246a6a7c786d3891281ef",
+      "sections": 5,
+      "examples": 0
+    },
+    {
+      "file": "Loading.json",
+      "sha256": "dd7186ca61cf71678fe86fb90a8d78f6134e78959f06136d71803a6f45d6d3d5",
+      "sections": 5,
+      "examples": 7
+    },
+    {
+      "file": "LoadingBar.json",
+      "sha256": "d65e11637eff68fefc87af8cb16d01492de4ea5abd2e23f45e39932da5a4ed68",
+      "sections": 2,
+      "examples": 0
+    },
+    {
+      "file": "LocalStorage.json",
+      "sha256": "8181b9b550332a7d3d5d3a274f8275f4e1bfa03043c7fb180896793b253fb2a0",
+      "sections": 4,
+      "examples": 3
+    },
+    {
+      "file": "Meta.json",
+      "sha256": "71a060fc5f278ed99cfb66cb7c57366a0c0ebd0bb4a2ba2ebf9b92d86997b8d9",
+      "sections": 5,
+      "examples": 0
+    },
+    {
+      "file": "Morph.json",
+      "sha256": "e5c6da7dc33650d92df3bf1259d39687f0e6c3fd80b6f3b18a9758de5e5bb4df",
+      "sections": 1,
+      "examples": 2
+    },
+    {
+      "file": "Mutation.json",
+      "sha256": "cceee670dfae2908a96d2ada4f884f6e423386cd3560140e67bac4729a26e067",
+      "sections": 4,
+      "examples": 4
+    },
+    {
+      "file": "Notify.json",
+      "sha256": "1c8d83e570af8780469197c62c964bc10cdf536c0a2ee646abbfa7975c563526",
+      "sections": 14,
+      "examples": 15
+    },
+    {
+      "file": "Platform.json",
+      "sha256": "44825931c4013447b1864762e80165d39e9943ac3ccbde1aa7b12c2700bc9340",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "QAjaxBar.json",
+      "sha256": "9512fba482925462e36f5e01288272de9408eea37877fb05c2f21f5adae38f91",
+      "sections": 2,
+      "examples": 1
+    },
+    {
+      "file": "QAvatar.json",
+      "sha256": "13e537a713f950c25dd8968a51f013c133e7576bce041687fba3ed6d645e744d",
+      "sections": 1,
+      "examples": 6
+    },
+    {
+      "file": "QBadge.json",
+      "sha256": "fc7f14593d3448bfc76527ffc880da86a387595f107da5b56a253a4e31dbc767",
+      "sections": 1,
+      "examples": 7
+    },
+    {
+      "file": "QBanner.json",
+      "sha256": "e1524539c1806c1e63e8404e85b725921bf254a007c74b72e3f7483b0174ba90",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QBar.json",
+      "sha256": "dab2426e2b0061cf10129a6bb47e816d8366b42b01d9c8827de961be35a0203e",
+      "sections": 3,
+      "examples": 7
+    },
+    {
+      "file": "QBreadcrumbs.json",
+      "sha256": "59b2248e2b6c83605d133d97ef272bef742b4ed31429906b421509f1711aff38",
+      "sections": 3,
+      "examples": 7
+    },
+    {
+      "file": "QBreadcrumbsEl.json",
+      "sha256": "430ff56d9591421a00b40d4e82f34fdb8b23101d3d2227e34bd6803b3505db3a",
+      "sections": 3,
+      "examples": 7
+    },
+    {
+      "file": "QBtn.json",
+      "sha256": "99cf40331a40dd1a7b49855b5934dde7bf8129b917eacbe8aac00a83b97a41a1",
+      "sections": 16,
+      "examples": 20
+    },
+    {
+      "file": "QBtnDropdown.json",
+      "sha256": "a9e0d96677744cba24e1d4c6dc98597c786a20fdded5369a40049b65bb7a5b1c",
+      "sections": 5,
+      "examples": 11
+    },
+    {
+      "file": "QBtnGroup.json",
+      "sha256": "7bfc19d2a8fd5d9ce90a7dda3a5f5389ba8ac2660f943c8c3f0f9ea3d2511723",
+      "sections": 1,
+      "examples": 4
+    },
+    {
+      "file": "QBtnToggle.json",
+      "sha256": "736e77a68fade4bddd6ee197b6b3bd1460e12088a910380fd3907d051162d9b2",
+      "sections": 4,
+      "examples": 6
+    },
+    {
+      "file": "QCard.json",
+      "sha256": "d3c1206aa46104eae35549a51ec7b5d18fadd0aabbb6d106de40f7c190625bc5",
+      "sections": 6,
+      "examples": 12
+    },
+    {
+      "file": "QCardActions.json",
+      "sha256": "0561f3ffd5554cefbd38cbd19fc41c080ba85e6d3ddcf0022966976f2741ba54",
+      "sections": 6,
+      "examples": 12
+    },
+    {
+      "file": "QCardSection.json",
+      "sha256": "d903658e27a9487bec8f99bafde5e26e3f74ece7672447ae36d0dfbdee94ce18",
+      "sections": 6,
+      "examples": 12
+    },
+    {
+      "file": "QCarousel.json",
+      "sha256": "c9b50f511551136a77ef0de38211515587365f2cfba354025da54f8b3b7af731",
+      "sections": 13,
+      "examples": 17
+    },
+    {
+      "file": "QCarouselControl.json",
+      "sha256": "4dccf59ea824c4807ec375a69d47a9ef593a4b5ca2efccdc0ee5edddbf9b71ec",
+      "sections": 13,
+      "examples": 17
+    },
+    {
+      "file": "QCarouselSlide.json",
+      "sha256": "3ab9fb8d7b20d2a044c56ac6e1ab90e829a915cdff679d0ea838df8158c7ab23",
+      "sections": 13,
+      "examples": 17
+    },
+    {
+      "file": "QChatMessage.json",
+      "sha256": "fe9ae14d7de73afa3cbdeb85453bcd5222a5349f1f20418d2366bac4dfea6b84",
+      "sections": 4,
+      "examples": 10
+    },
+    {
+      "file": "QCheckbox.json",
+      "sha256": "1d67648a9089f05fc07c12781072891d1f4c6fc307341282360c70f23fc9ed93",
+      "sections": 15,
+      "examples": 15
+    },
+    {
+      "file": "QChip.json",
+      "sha256": "d7b8535988a94551bcf345862ea4560c464c733f053ad3580494044af52922d7",
+      "sections": 1,
+      "examples": 9
+    },
+    {
+      "file": "QCircularProgress.json",
+      "sha256": "29e687fff7bfe7ccaf9df97203232763bac337f393eef7001c42a9ae3c9b6622",
+      "sections": 1,
+      "examples": 8
+    },
+    {
+      "file": "QColor.json",
+      "sha256": "12c6896bfa5da0dac21a3cf96605bb5b06a15db71eb92e907d5488f19634a2ce",
+      "sections": 11,
+      "examples": 11
+    },
+    {
+      "file": "QDate.json",
+      "sha256": "00a11faeb65fa5e6b67f5ff36a4ea201c18cfae7cf809e16b2e05466da6bcc99",
+      "sections": 17,
+      "examples": 27
+    },
+    {
+      "file": "QDialog.json",
+      "sha256": "04098dc5ba79f145b438e19630def65fc0c96ed001f08eca6fa802649137a3c7",
+      "sections": 8,
+      "examples": 12
+    },
+    {
+      "file": "QDrawer.json",
+      "sha256": "355f06be711855f07e51afe4c1c0e0b2d861d1200f0dde1463601ef2fd01837f",
+      "sections": 6,
+      "examples": 9
+    },
+    {
+      "file": "QEditor.json",
+      "sha256": "ec8e3efe5dc47ce716ccf43bfa2578582afb73c6c03f48cfa07b1aeb61c637dc",
+      "sections": 12,
+      "examples": 9
+    },
+    {
+      "file": "QExpansionItem.json",
+      "sha256": "ed9bc10e63b765764ffaa852c2dcbf2f325bb60e5617ddeb6b015c96f0f1b4b2",
+      "sections": 5,
+      "examples": 11
+    },
+    {
+      "file": "QFab.json",
+      "sha256": "9e791040be4669316c4339fb0730bafd5a0d4351885e3829aa54614c29601024",
+      "sections": 12,
+      "examples": 16
+    },
+    {
+      "file": "QFabAction.json",
+      "sha256": "9048d1ef21c70b9249754bf52c879c66733e25cc1ad609b6c9e6648d37266653",
+      "sections": 12,
+      "examples": 16
+    },
+    {
+      "file": "QField.json",
+      "sha256": "5a6d3daca48cf2804662d43dda91ad9ff25e8179ba481424a855809ca564a583",
+      "sections": 18,
+      "examples": 22
+    },
+    {
+      "file": "QFile.json",
+      "sha256": "485b5d54131bc82097e23bb60cff7f78e237a1e19e7dca77a36cd4bec5a6fe2d",
+      "sections": 11,
+      "examples": 14
+    },
+    {
+      "file": "QFooter.json",
+      "sha256": "38709bfb9848c0adc05d5e0e359edcccec3c945b55608e0ec5bc79b63fb4b224",
+      "sections": 4,
+      "examples": 6
+    },
+    {
+      "file": "QForm.json",
+      "sha256": "bf3c5fa21e59e565f8b388981b1f1a8278bbd38716d10a63eca156dffa1d2b84",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "QFormChildMixin.json",
+      "sha256": "3cbdb7c0a1268edcfaa5d3f5c4d7ead5ccd07d99bde632afd090c1e6feb162d0",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "QHeader.json",
+      "sha256": "99f49d478b28caee4b81f800a092bb48e54c8c934c9368adf9195eae613c1bea",
+      "sections": 4,
+      "examples": 6
+    },
+    {
+      "file": "QIcon.json",
+      "sha256": "eb0321790543b880cdd979376c3df251b0032d2a5b9545ba814e1e2e0b63e80c",
+      "sections": 10,
+      "examples": 3
+    },
+    {
+      "file": "QImg.json",
+      "sha256": "e41103063219408788c8822d6e0dcd429d3378cd16ef234d9f7c53d090a69532",
+      "sections": 8,
+      "examples": 10
+    },
+    {
+      "file": "QInfiniteScroll.json",
+      "sha256": "6ab25b7a667eae51eb963f99e15a762348bcb3fbd9d6b38430226dd4a733ab2c",
+      "sections": 2,
+      "examples": 5
+    },
+    {
+      "file": "QInnerLoading.json",
+      "sha256": "62b9275ccccb108dc0ce8a352e332fefa8d7a5c5989b641e98cc4f435c130153",
+      "sections": 2,
+      "examples": 2
+    },
+    {
+      "file": "QInput.json",
+      "sha256": "9b99bf70cd3b4041dcfc8b871d458e5618814df55e48f2fe05ef420f10c55ecf",
+      "sections": 26,
+      "examples": 32
+    },
+    {
+      "file": "QIntersection.json",
+      "sha256": "9f8a655a084a0b4f98b655e7401f6a5d9034e804bc378c30037735ec9de8908f",
+      "sections": 4,
+      "examples": 5
+    },
+    {
+      "file": "QItem.json",
+      "sha256": "cc57113195accd482bf71ca96d1da94909776bf077e8acdb6a99c0c62491ea30",
+      "sections": 6,
+      "examples": 14
+    },
+    {
+      "file": "QItemLabel.json",
+      "sha256": "a86fd6172bff4d7046cd2dfac8b93c2ce928678d3eb669c08e6bff0d7fd271fe",
+      "sections": 6,
+      "examples": 14
+    },
+    {
+      "file": "QItemSection.json",
+      "sha256": "c86c35cb3c0a8811e4f8f57c55cd5d93f8c63ee0fc06fd9074d8554c8f82fdc9",
+      "sections": 6,
+      "examples": 14
+    },
+    {
+      "file": "QKnob.json",
+      "sha256": "0ecab17458fb734a0c26ac866e73f19060141af0616bc621eff4eb5745c0d3b7",
+      "sections": 8,
+      "examples": 8
+    },
+    {
+      "file": "QLayout.json",
+      "sha256": "50bf3e13ea0e64bc3a0ed83b537a163be87ebc352e81b9f928e09344722d693a",
+      "sections": 2,
+      "examples": 2
+    },
+    {
+      "file": "QLinearProgress.json",
+      "sha256": "3907c1133afaaebd41858bc66b14c58e462e9cdbabd8b1eb4f30ce9cdb94b308",
+      "sections": 6,
+      "examples": 10
+    },
+    {
+      "file": "QList.json",
+      "sha256": "4be88591f1f8359c657e5ba503e54be6c28eeebb45629488b1efa422c563bb7c",
+      "sections": 6,
+      "examples": 14
+    },
+    {
+      "file": "QMarkupTable.json",
+      "sha256": "b6f57c3401e8cdecd2117f04c79c4658ee285aea6447e13e3239c2dde5a3f9db",
+      "sections": 1,
+      "examples": 4
+    },
+    {
+      "file": "QMenu.json",
+      "sha256": "b63c8cc2c30d3fd2a94f8167b206c5172f73c75f658a4719dd633fc4adfe04d3",
+      "sections": 12,
+      "examples": 12
+    },
+    {
+      "file": "QNoSsr.json",
+      "sha256": "88886a818b92cf8883b4a8da131375fd7b41e6bc67f30cfd2cef3716d525800c",
+      "sections": 7,
+      "examples": 0
+    },
+    {
+      "file": "QOptionGroup.json",
+      "sha256": "721c024d3b6ca6f01ddb1833f4980fc2d33fc32b06d53bdc8e9e94b54829b2af",
+      "sections": 12,
+      "examples": 12
+    },
+    {
+      "file": "QPage.json",
+      "sha256": "36ff1085d3cad58e9a9dc7d91e903ff3d83c2c48059da2518fcdfcd60d561ac8",
+      "sections": 2,
+      "examples": 1
+    },
+    {
+      "file": "QPageContainer.json",
+      "sha256": "fd71e5f6532136412338a904d2128c0282f63394c8d950a59d4fef0ac2efddef",
+      "sections": 2,
+      "examples": 1
+    },
+    {
+      "file": "QPageScroller.json",
+      "sha256": "5333acb7642fbe299991133ebce817059fb1359a27455b2b4bca9b3ea384f461",
+      "sections": 3,
+      "examples": 3
+    },
+    {
+      "file": "QPageSticky.json",
+      "sha256": "e6023de91e91424001ac0431facd7ffdf98eca8c1fa5cb845f691ba683b12e37",
+      "sections": 2,
+      "examples": 2
+    },
+    {
+      "file": "QPagination.json",
+      "sha256": "4d21d53aae52b3ec0c002d6ca473c93c30ed54723119f08e05f8869412fe8087",
+      "sections": 7,
+      "examples": 12
+    },
+    {
+      "file": "QParallax.json",
+      "sha256": "4f5108e84c830e98b38ea7210e6b3dcb64e9bdc0718397c1cd68a9f59375ce1a",
+      "sections": 5,
+      "examples": 4
+    },
+    {
+      "file": "QPopupEdit.json",
+      "sha256": "b8e3770c6277e07d42b203eee77f2de80ae8580a9aaf55091f139600b81d62d9",
+      "sections": 7,
+      "examples": 8
+    },
+    {
+      "file": "QPopupProxy.json",
+      "sha256": "a6d14df2813fed60830bc552837636ec8b56b896c885ad14b4cd50ff4e57c824",
+      "sections": 4,
+      "examples": 4
+    },
+    {
+      "file": "QPullToRefresh.json",
+      "sha256": "504e9e40a1ff4b07510c60f6c308d6702cf0e4a25f05b32d57a981f323bd2011",
+      "sections": 4,
+      "examples": 4
+    },
+    {
+      "file": "QRadio.json",
+      "sha256": "d6ec2eb11581d7ad766cc07318bc71f45ed4f1f48d82754ed583601ef7ea98ca",
+      "sections": 11,
+      "examples": 11
+    },
+    {
+      "file": "QRange.json",
+      "sha256": "00c4197d14485d05d94a7bc9dee7d5fcd750ae076756a8e6585cc1b6e4144415",
+      "sections": 17,
+      "examples": 30
+    },
+    {
+      "file": "QRating.json",
+      "sha256": "bd9698d8bc7da11dd0dfb7d4e5a8aaa9f2fdc4482dd4aafaeef4515e8a2b38b1",
+      "sections": 10,
+      "examples": 12
+    },
+    {
+      "file": "QResizeObserver.json",
+      "sha256": "9601db15668711a09012fbe85c9b0a760bcb420ddb674e8cdf4246a5a06346ec",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "QResponsive.json",
+      "sha256": "523ca97ecdc6e97a724f77749cae36e66216732dc5160e31fb4118c7e5f356ec",
+      "sections": 4,
+      "examples": 7
+    },
+    {
+      "file": "QRouteTab.json",
+      "sha256": "a3544def0ea072599239057463a7659e06a9af0b03539606ca5d0ced875f0792",
+      "sections": 16,
+      "examples": 13
+    },
+    {
+      "file": "QScrollArea.json",
+      "sha256": "f3e32cfc2107e7c07bb789c5ba6814a7fff5b876e00ce2079a4baa8c8e77cbc7",
+      "sections": 7,
+      "examples": 10
+    },
+    {
+      "file": "QScrollObserver.json",
+      "sha256": "ef32e476f330446c327dd90d8a980d70a264f8616981a8c910ee335c9adf8d68",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "QSelect.json",
+      "sha256": "4a767fc04b9c95350de8648bf3d29337b99b775c51399ece348c949530f2684e",
+      "sections": 25,
+      "examples": 43
+    },
+    {
+      "file": "QSeparator.json",
+      "sha256": "730a31687056d29b8531e35ccf3d4c2c0d0c403a4f6956e619dde57c7c031b1f",
+      "sections": 1,
+      "examples": 4
+    },
+    {
+      "file": "QSkeleton.json",
+      "sha256": "285dff179b9e1af6e6e9763735b906871b931d3fb342f2c2944f09added90756",
+      "sections": 5,
+      "examples": 13
+    },
+    {
+      "file": "QSlideItem.json",
+      "sha256": "842d2c9b75e2f29cc1c8f3db8f3f12474b26a0fba7fac60ce921d63659637507",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSlideTransition.json",
+      "sha256": "ae36d7ae269c5be3fece6232003b395492e9f296b7dca06f71b32fd583a9c3d2",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "QSlider.json",
+      "sha256": "aae73f585599bbe35ec0e462595eaeb58e520bfba72703af0dd1aa8539e7f2fd",
+      "sections": 15,
+      "examples": 25
+    },
+    {
+      "file": "QSpace.json",
+      "sha256": "aad50c501195b9a9fe09a92e251d26f1e41adf6a94205740a1ffbebbe0b4d1bb",
+      "sections": 1,
+      "examples": 1
+    },
+    {
+      "file": "QSpinner.json",
+      "sha256": "93db4ab207c062afdfbc8bb5cac12b7a5b76ff13721e3dd105bd551fc2fbe0a8",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerAudio.json",
+      "sha256": "b233c8ed8e8cc23355d1915870667f2b4d229cef3154cd5dbf0b4483e9bc730e",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerBall.json",
+      "sha256": "c3bd531de84440f22101c02c0166de6f5d4b16c7ca70558d69e3845f441849f3",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerBars.json",
+      "sha256": "3250382eec2c6d4ea90e35eb0d9e0dcd84e6d0826a75f34bdfaa38c40ca24438",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerBox.json",
+      "sha256": "0c96eaec3bd5d1e00841589110b1bd04313ecaa822f1c975d3371a786d4112f9",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerClock.json",
+      "sha256": "211da575705a41910be10d8e0f1fbcf126a1ca43476ae7e32aa1eb754e93a965",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerComment.json",
+      "sha256": "c4e9a9d38701023e20e33c67d604d318ce3a84d18a4c8014d2b7868ae03e112e",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerCube.json",
+      "sha256": "dfbed73f0f238dd050e16fe7d0dee472006b95bbb7063d7181df30b28dc6f84c",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerDots.json",
+      "sha256": "6cf6214f72a323065d3f260306d2ab528dee546b0ab3b76fb1066041915de794",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerFacebook.json",
+      "sha256": "9619e497d70035e021eacc73a59913980244aca2fd6f25b5e9751737091ca9e8",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerGears.json",
+      "sha256": "31438cd121ef61abd9591b27c35de1a52956555429eae8777236adc39a65b95d",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerGrid.json",
+      "sha256": "589e64e6a54a95db22303f9ed16cf80961dde72630725016e0de4a7395f627a3",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerHearts.json",
+      "sha256": "504ffe033ff4672b3ded50baea8d706c0b98fe80578f5d876fc2384656b09d8c",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerHourglass.json",
+      "sha256": "1dcb7eada525525af7d81e15a63dce1d38bf8b287ab3fcedde8d2ed59dda6f12",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerInfinity.json",
+      "sha256": "8abfa16dc9b61ed923f5f2188857e6d1f51b0ef1803049f921761a72936909c5",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerIos.json",
+      "sha256": "e6ede3312241decdc7d1b29b6d6b403dbe44729ac54e57859fad4a9aeeb40f43",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerOrbit.json",
+      "sha256": "abc54680659ea914212af6091d2c0d850d6e4b5d33f838693c27a2a5b5f75fbd",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerOval.json",
+      "sha256": "2942ab1549d5c5913cd132f1b7af276166910920511eaab64c9a11e573b21ce2",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerPie.json",
+      "sha256": "9183663e98e07dc3ce8c8e90df7ddd4201c33bb3e4f6792bcf4eda589e8967c0",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerPuff.json",
+      "sha256": "c030994b5ade7bc7378846884c04896e8501ac268b63b5548b1c26d75fb77c45",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerRadio.json",
+      "sha256": "56d67c5af7190f4421ab1c21143741e76a4cabea72e897bb1a0f9f401c7821fa",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerRings.json",
+      "sha256": "cedd655043597d8e2108e41e1f9c304e598e76685c8ddce3e3dbccef3a37248b",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSpinnerTail.json",
+      "sha256": "8dd037a5b9fb6803330a1616cd3b9cd20cffd0e3885154846e8388012ceea5cc",
+      "sections": 1,
+      "examples": 5
+    },
+    {
+      "file": "QSplitter.json",
+      "sha256": "126295d805e358f80d34886af365117c2f2c36ef8e233d54bd375a04d104fd6f",
+      "sections": 10,
+      "examples": 10
+    },
+    {
+      "file": "QStep.json",
+      "sha256": "ee8b1f888651276acdc204dcf87aef490535472598f2563f814b5e1d3642ef92",
+      "sections": 8,
+      "examples": 13
+    },
+    {
+      "file": "QStepper.json",
+      "sha256": "a7deac40e714b89e531b739ab87c6b6b583899f931d0af43bc3d6dc6a5fac533",
+      "sections": 8,
+      "examples": 13
+    },
+    {
+      "file": "QStepperNavigation.json",
+      "sha256": "c52ba2bbb69d2590337b100b2fb5994641c60295566a193fcf60189dda336019",
+      "sections": 8,
+      "examples": 13
+    },
+    {
+      "file": "QTab.json",
+      "sha256": "34a95f5d35a1090ed84654ea9477b960ac2bbcf30dc18605b2ca5de2fcba23ad",
+      "sections": 16,
+      "examples": 13
+    },
+    {
+      "file": "QTabPanel.json",
+      "sha256": "9234699483a7e7db1a3a8acd1e40ccc8a949c7a882bba2fda598be8d356ace1d",
+      "sections": 8,
+      "examples": 8
+    },
+    {
+      "file": "QTabPanels.json",
+      "sha256": "c166137bc6a99fabeb6cb65b8d9d6fb44c8305270a7e61a7277d9dc3c37be2ea",
+      "sections": 8,
+      "examples": 8
+    },
+    {
+      "file": "QTable.json",
+      "sha256": "10ff4a8d5998782e775d20ff6dcf5bccb1415b9f0592f214d5cc6f64ee02ee22",
+      "sections": 26,
+      "examples": 46
+    },
+    {
+      "file": "QTabs.json",
+      "sha256": "6040987d03f7d8820ed4b019bf215b4afcfb54bf5c5cfd5d78ebf7f306f99d75",
+      "sections": 16,
+      "examples": 13
+    },
+    {
+      "file": "QTd.json",
+      "sha256": "d7570b3c4fcdb5c8e7cc0bb4cf8deaa93298c6f111ec69cd188cb3cdaad40c6e",
+      "sections": 26,
+      "examples": 46
+    },
+    {
+      "file": "QTh.json",
+      "sha256": "d5e83ea92f1d9701233437ccbd1af7c6f20273cff6aff5b158e0ac440f2e5d31",
+      "sections": 26,
+      "examples": 46
+    },
+    {
+      "file": "QTime.json",
+      "sha256": "a169d5a07961e90e185d4b47d89cdfef242c1e201443cc984a25008681a46c21",
+      "sections": 10,
+      "examples": 16
+    },
+    {
+      "file": "QTimeline.json",
+      "sha256": "2c7ffea2a119781f78a346142e3ec69647df57bb83fe4e3b7b12ac64ed68f64f",
+      "sections": 6,
+      "examples": 6
+    },
+    {
+      "file": "QTimelineEntry.json",
+      "sha256": "1ba25d4efb54b12998331bd50b90fbee74d2a0985f7293ecc8e2a9ba29cfc92d",
+      "sections": 6,
+      "examples": 6
+    },
+    {
+      "file": "QToggle.json",
+      "sha256": "16e3539c3917048b05599943c247676c9ad8cd9ae38f72ef03964a789ac9e514",
+      "sections": 14,
+      "examples": 14
+    },
+    {
+      "file": "QToolbar.json",
+      "sha256": "9663bb2c8d3fb09ca1327fd87d6750a607374600dcc77e7c64e6b0d733bf7719",
+      "sections": 1,
+      "examples": 8
+    },
+    {
+      "file": "QToolbarTitle.json",
+      "sha256": "bf6c303313c41d09af99e1574cce49488833877342e70748e2820232184423a6",
+      "sections": 1,
+      "examples": 8
+    },
+    {
+      "file": "QTooltip.json",
+      "sha256": "3bbdb09f2ab3d9e3ae47f1c3a959368cdd1efb1f42511a36cf327646f11a778c",
+      "sections": 4,
+      "examples": 6
+    },
+    {
+      "file": "QTr.json",
+      "sha256": "57d623d3b6a8d53d9da05e59e35a9ed02b20a34f79ee0235d260ea88cd962899",
+      "sections": 26,
+      "examples": 46
+    },
+    {
+      "file": "QTree.json",
+      "sha256": "acf45cb7e5d702ebbcb42cb07de2ec9f67103d582782c62b6bb793c58d812a15",
+      "sections": 15,
+      "examples": 16
+    },
+    {
+      "file": "QUploader.json",
+      "sha256": "e100f11a55bafc35b2655283a9b024c4d4190c4c327d580d054e0a2cbc020946",
+      "sections": 14,
+      "examples": 12
+    },
+    {
+      "file": "QUploaderAddTrigger.json",
+      "sha256": "3493c127395616d5a5d787dcbd52e721e23a7154775f890580367af62bb6ca00",
+      "sections": 14,
+      "examples": 12
+    },
+    {
+      "file": "QVideo.json",
+      "sha256": "f21e38ce17bdc631bf86894ead75e6a029ea01e804d74b01b9bf331f55d44fbf",
+      "sections": 3,
+      "examples": 3
+    },
+    {
+      "file": "QVirtualScroll.json",
+      "sha256": "96a2e055f80bf8ddfb168a1f9f3451d1ceaad6aeb393f5dc584d256ac7e86cc3",
+      "sections": 8,
+      "examples": 15
+    },
+    {
+      "file": "Resize.json",
+      "sha256": "7db06504a639333ecb9395bb27cc0682876c9b5f09a390adc7e7a5210522e447",
+      "sections": 4,
+      "examples": 3
+    },
+    {
+      "file": "Ripple.json",
+      "sha256": "a1d195b0bf80ce55e207f80b712c2af0ae291c409aff0ead7d294ab3e0ae8d1b",
+      "sections": 5,
+      "examples": 5
+    },
+    {
+      "file": "Screen.json",
+      "sha256": "807cbfa4153f5bc1df63021d4fd7fc984186aebf9f1cb81d5f4f0a1c3af9b5f6",
+      "sections": 1,
+      "examples": 0
+    },
+    {
+      "file": "Scroll.json",
+      "sha256": "c6ee400309dfec6ba31383bbfac9cd39146da15a53f9c14dd875e5a12cb23511",
+      "sections": 1,
+      "examples": 0
+    },
+    {
+      "file": "ScrollFire.json",
+      "sha256": "27169b9bf8110f69b7fb0210e3ff7fdf3d5a7880310b41eec5f45c780c2ef3bf",
+      "sections": 2,
+      "examples": 0
+    },
+    {
+      "file": "SessionStorage.json",
+      "sha256": "984d07af8b25d2e3af057913250dce723f7e891576dffb5288a1313aa0bcb03a",
+      "sections": 4,
+      "examples": 3
+    },
+    {
+      "file": "TouchHold.json",
+      "sha256": "efd549e95f6639b2483c2400b522e6f81db2c4911263c31ff3cd329bdd3e62c4",
+      "sections": 3,
+      "examples": 0
+    },
+    {
+      "file": "TouchPan.json",
+      "sha256": "15937f0ad638c74fc62876cc7ba9d0faf3c5663ed00f75a7709cf90f509dec32",
+      "sections": 4,
+      "examples": 1
+    },
+    {
+      "file": "TouchRepeat.json",
+      "sha256": "b05de38d0d6019445916da6a2646c841a623f480e8c6d0597b922d02b225885b",
+      "sections": 4,
+      "examples": 0
+    },
+    {
+      "file": "TouchSwipe.json",
+      "sha256": "ef43177c8fd602fc333b65710ebbaca825a05ef7c79c1a3bcfff77d2b0308387",
+      "sections": 3,
+      "examples": 0
+    }
+  ],
+  "generated_at": "2026-11-30T00:55:54+08:00",
+  "signature": "d32d76b2d9577427977e2700b06a38d7094ba6bf771a3c1c7c4c929c7d74fb3c"
+}

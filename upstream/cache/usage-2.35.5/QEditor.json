@@ -1,0 +1,131 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/editor",
+  "example_total": 9,
+  "name": "QEditor",
+  "pinned_version": "2.35.5",
+  "section_count": 12,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 6,
+      "examples": [
+        "example--basic--default-editor",
+        "example--custom--custom-style",
+        "example--kitchensink--kitchen-sink",
+        "example--newbold--redefine-bold-command",
+        "example--newcommands--add-new-commands",
+        "example--toolbarslot--using-toolbar-slots"
+      ],
+      "group": "Examples",
+      "group_id": "examples",
+      "id": "examples",
+      "summary": "",
+      "title": "Examples"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Dropdowns",
+      "group_id": "dropdowns",
+      "id": "types-of-dropdowns",
+      "summary": "<q-editor v-model=\"model\" :toolbar=\"[ [ { label: 'Icons & Label', icon: 'filter_1', fixedLabel: true, fixedIcon: true, options: ['bold', 'italic', 'strike', 'underline'] } ], [ { label: 'Only label', icon: 'filter_2', fixedLabel: true, fixe",
+      "title": "Types of dropdowns"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Dropdowns",
+      "group_id": "dropdowns",
+      "id": "dropdowns-with-exclusive-options",
+      "summary": "User can pick only one option from each dropdown. First has icon and label changing based on current selection Second has fixed label but dynamic icon Third has fixed icon but dynamic label <q-editor v-model=\"model\" :toolbar=\"[ [ { label: '",
+      "title": "Dropdowns with exclusive options"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dropdownhover--dropdowns-on-hover"
+      ],
+      "group": "Dropdowns",
+      "group_id": "dropdowns",
+      "id": "opening-dropdowns-on-hover",
+      "summary": "The dropdown-hover prop also opens a toolbar dropdown when the pointer hovers its button, and closes it once the pointer leaves both the button and the menu. Click, tap and keyboard interactions keep toggling as usual, and touch devices fal",
+      "title": "Opening dropdowns on hover v2.30+"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "keyboard-navigation",
+      "summary": "Following the WAI-ARIA toolbar pattern , the toolbar is a single Tab stop: pressing Tab moves focus into the toolbar (onto the last used button, or the first enabled one) and a second press moves it on to the editing area, rather than walki",
+      "title": "Keyboard navigation"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "labeling",
+      "summary": "The editing area is exposed as a multiline textbox and the toolbar carries a localized aria-label from the Quasar Language Pack . It also mirrors its own props onto that role: a placeholder becomes aria-placeholder , while readonly and disa",
+      "title": "Labeling"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--helpdialog--help-dialog"
+      ],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "help-dialog",
+      "summary": "Some WYSIWYG editors offer a dialog listing the available keyboard commands. QEditor does not ship one built in, but a custom toolbar slot gets you there: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Help dialog"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Caveats",
+      "group_id": "caveats",
+      "id": "autocorrect-and-spellcheck",
+      "summary": "There may be occasions where you want to turn off the integrated autocorrect, autocomplete, autocapitalization and spelling correction “features” that many modern browsers offer. To do this, simply wrap the <q-editor> component in a <form> ",
+      "title": "Autocorrect & spellcheck"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Caveats",
+      "group_id": "caveats",
+      "id": "images",
+      "summary": "Pasting from the buffer and drag & dropping images into the editor is unfortunately different across browsers - and also highly dependent upon how the image got into the buffer in the first place. In fact, up until very recently, you could ",
+      "title": "Images"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--pasting--paste-event-override"
+      ],
+      "group": "Caveats",
+      "group_id": "caveats",
+      "id": "plaintext-pasting",
+      "summary": "If the paste event content type is text and depending on the source of text, there may already be a great deal of markup that the contentEditable automatically parses. If you want to paste only “clean, markup-free” text, then you can use th",
+      "title": "Plaintext pasting"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Caveats",
+      "group_id": "caveats",
+      "id": "printing",
+      "summary": "If you don’t set a font (or the user doesn’t choose one), the print dialogue will default to the system font, which can vary depending on browser and underlying operating system. Make sure to take this into consideration.",
+      "title": "Printing"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Caveats",
+      "group_id": "caveats",
+      "id": "internationalization",
+      "summary": "The tooltips content of QEditor are translated by the Quasar Language Pack , so merely changing the language will also change the interface. If your desired language pack is missing - or you find an error, please consider providing the upda",
+      "title": "Internationalization"
+    }
+  ]
+}

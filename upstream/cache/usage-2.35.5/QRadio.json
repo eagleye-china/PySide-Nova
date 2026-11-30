@@ -1,0 +1,131 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/radio",
+  "example_total": 11,
+  "name": "QRadio",
+  "pinned_version": "2.35.5",
+  "section_count": 11,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standard--standard"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "standard",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Standard"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withicons--with-icons"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-custom-icons",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With custom icons"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dense--dense"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dense",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dense"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--coloring--coloring"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "coloring",
+      "summary": "In the second row in the example below, the property keep-color is being used to retain the passed in color when the radio button is not in a toggled state. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--ondarkbackground--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "force-dark-mode",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Force dark mode"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disable--disable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--labelposition--label-on-left-side"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "label-on-left-side",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Label on left-side"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standardsizes--standard-sizes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sizes",
+      "summary": "Apart from the standard sizes below, you can define your own through the size property (last one is a custom size). <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Sizes"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--optiongroup--usage-with-qoptiongroup"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qoptiongroup",
+      "summary": "TIP You can also use QOptionGroup , which simplifies the usage when you have groups of radios, like in example below. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QOptionGroup"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--inalist--with-qitem"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qitem",
+      "summary": "In the example below, we are rendering a <label> tag (notice tag=\"label\" ) so the QRadio will respond to clicks on QItems to change toggle state. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QItem"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QRadio, otherwise formData will not contain it (if it should) - all value are conver",
+      "title": "Native form submit"
+    }
+  ]
+}

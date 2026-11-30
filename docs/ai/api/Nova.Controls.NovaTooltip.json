@@ -5,12 +5,36 @@
  "description": "NovaTooltip 工具提示：target 悬停（delay/hideDelay）、anchor/self/offset 定位、text 便捷或 default 槽（对标 QTooltip） 就地渲染口径：z 提升于声明处（PARITY §0.14 留痕：非 portal，建议声明在页面根层）",
  "properties": [
   {
+   "name": "transitionsMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Transitions · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 11
+  },
+  {
+   "name": "reusableMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Reusable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 12
+  },
+  {
+   "name": "t38CapsNovaTooltip",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 14
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": "可读名覆盖（aria-label 等价）",
-   "line": 11
+   "line": 20
   },
   {
    "name": "text",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "Nova 增强：单行便捷文案",
-   "line": 18
+   "line": 27
   },
   {
    "name": "_useText",
@@ -26,7 +50,7 @@
    "readonly": true,
    "default": ": text !== \"\" && bubbleContent.children.length === 0",
    "doc": null,
-   "line": 19
+   "line": 28
   },
   {
    "name": "target",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "null = 声明父项",
-   "line": 22
+   "line": 31
   },
   {
    "name": "delay",
@@ -42,7 +66,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "显示延迟 ms",
-   "line": 23
+   "line": 32
   },
   {
    "name": "hideDelay",
@@ -50,7 +74,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "消失延迟 ms",
-   "line": 24
+   "line": 33
   },
   {
    "name": "offset",
@@ -58,7 +82,7 @@
    "readonly": false,
    "default": ": [14, 14]",
    "doc": "对标默认 [14, 14]",
-   "line": 25
+   "line": 34
   },
   {
    "name": "anchor",
@@ -66,7 +90,7 @@
    "readonly": false,
    "default": ": \"bottom middle\"",
    "doc": "target 锚点",
-   "line": 26
+   "line": 35
   },
   {
    "name": "self",
@@ -74,7 +98,7 @@
    "readonly": false,
    "default": ": \"top middle\"",
    "doc": "气泡对齐点",
-   "line": 27
+   "line": 36
   },
   {
    "name": "maxWidth",
@@ -82,7 +106,7 @@
    "readonly": false,
    "default": ": 280",
    "doc": null,
-   "line": 30
+   "line": 39
   },
   {
    "name": "tint",
@@ -90,7 +114,7 @@
    "readonly": false,
    "default": ": isDark ? \"#3A3A44\" : \"#2A2A32\"",
    "doc": null,
-   "line": 31
+   "line": 40
   },
   {
    "name": "isDark",
@@ -98,7 +122,7 @@
    "readonly": false,
    "default": ": NovaTheme.isDark",
    "doc": null,
-   "line": 32
+   "line": 41
   },
   {
    "name": "modelValue",
@@ -106,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 35
+   "line": 44
   },
   {
    "name": "_open",
@@ -114,7 +138,7 @@
    "readonly": true,
    "default": ": modelValue",
    "doc": null,
-   "line": 42
+   "line": 51
   },
   {
    "name": "_tgt",
@@ -122,7 +146,7 @@
    "readonly": true,
    "default": ": target !== null ? target : parent",
    "doc": null,
-   "line": 47
+   "line": 56
   },
   {
    "name": "pendingShow",
@@ -130,7 +154,7 @@
    "readonly": false,
    "default": ": true",
    "doc": null,
-   "line": 64
+   "line": 73
   }
  ],
  "signals": [

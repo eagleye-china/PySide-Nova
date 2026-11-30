@@ -1,0 +1,125 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/time",
+  "example_total": 16,
+  "name": "QTime",
+  "pinned_version": "2.35.5",
+  "section_count": 10,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basic--basic",
+        "example--landscape--landscape"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "accessibility",
+      "summary": "The header’s hour, minute and second sections are exposed as role=\"spinbutton\" elements per the WAI-ARIA spinbutton pattern , each with a localized aria-label from the Quasar Language Pack and aria-valuemin / aria-valuemax / aria-valuenow r",
+      "title": "Accessibility v2.25+"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--disablereadonly--disable-and-readonly",
+        "example--format24h--24h-format",
+        "example--nowbtn--now-button"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "functionality",
+      "summary": "The 24 hour format is applied depending on the Quasar Language Pack that you’ve set, but you can also force it, like in the example below. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Functionality"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--maskdatetime--qdate-and-qtime-on-same-model",
+        "example--maskescape--mask-with-escaped-characters",
+        "example--masksimple--simple-mask"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "model-mask",
+      "summary": "The default model mask is HH:mm (or HH:mm:ss when using with-seconds prop), however you can use custom masks too. The mask prop tokens can be found at Quasar Utils > Date utils . Note on SSR/SSG Using x or X (timestamps) in the mask may cau",
+      "title": "Model mask"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customlocale--custom-ad-hoc-locale"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-ad-hoc-locale",
+      "summary": "If, for some reason, you need to use a custom ad-hoc locale rather than the current Quasar Language Pack that has been set, you can use the locale prop: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom ad-hoc locale"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--color--coloring",
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "coloring",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--options--options"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "limiting-options",
+      "summary": "You can use the hour-options , minute-options and second-options props to limit user selection to certain times. Alternatively, for a more in-depth way of limiting options, you can also supply a function (second and third example below) to ",
+      "title": "Limiting options"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--input--input",
+        "example--inputfull--qdate-and-qtime-with-qinput"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qinput",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QInput"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--additionalbuttons--with-additional-buttons"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-additional-buttons",
+      "summary": "You can use the default slot for adding buttons: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With additional buttons"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QTime, otherwise formData will not contain it (if it should): <h2 class=\"doc-card-ti",
+      "title": "Native form submit"
+    }
+  ]
+}

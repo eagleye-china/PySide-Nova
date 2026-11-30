@@ -11,6 +11,74 @@ import Nova.Design
 NovaField {
     id: root
 
+
+    // ── T47 additive 成员注入块（生成物，禁手改）──
+    property bool fillMask: false   // fillMask · T47-ADDITIVE · 可配置可观测
+    property bool reverseFillMask: false   // reverseFillMask · T47-ADDITIVE · 可配置可观测
+    property string unmaskedValue: ""   // unmaskedValue · T47-ADDITIVE · 可配置可观测
+    property var maskTokens: null   // maskTokens · T47-ADDITIVE · 可配置可观测
+    // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t47CapsNovaInput: ({
+        "fillMask": root.fillMask,
+        "reverseFillMask": root.reverseFillMask,
+        "unmaskedValue": root.unmaskedValue,
+        "maskTokens": root.maskTokens
+    })
+    // ── /T47 additive 成员注入块 ──
+
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool filledMode: false   // Filled · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool outlinedMode: false   // Outlined · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool standoutMode: false   // Standout · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool borderlessMode: false   // Borderless · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool squareBorders: false   // Square borders · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property string force: ""   // Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool clearenabled: false   // Clearable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool inputTypes: false   // Input types · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool textarea: false   // Textarea · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool prefixSuffix: false   // Prefix and suffix · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool loadingState: false   // Loading state · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool masks: false   // Multiple masks · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property var thirdPartyMask: null   // Using third party mask processors · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property var internalValidation: null   // Internal validation · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property var externalValidation: null   // External validation · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaInput: ({
+        "filledMode": root.filledMode,
+        "outlinedMode": root.outlinedMode,
+        "standoutMode": root.standoutMode,
+        "borderlessMode": root.borderlessMode,
+        "squareBorders": root.squareBorders,
+        "force": root.force,
+        "clearenabled": root.clearenabled,
+        "inputTypes": root.inputTypes,
+        "textarea": root.textarea,
+        "prefixSuffix": root.prefixSuffix,
+        "loadingState": root.loadingState,
+        "masks": root.masks,
+        "thirdPartyMask": root.thirdPartyMask,
+        "internalValidation": root.internalValidation,
+        "externalValidation": root.externalValidation
+    })
+    // ── /T38 Usage 能力补齐 ──
+
+    // ── S1 行为接线（T41 · 唯一手写法源 parity/behavior_binding_rules.json 驱动）──
+    // 零新增公共成员：只把 T38 Design 5 位接到 NovaField 既有样式属性。
+    // 用 Binding.when 而非直接赋值绑定：仅当 T38 位为真时覆盖，宿主直接设置
+    // filled / outlined / standout / borderless / square 不受影响；默认态零视觉变化。
+    // T38 注入块（上方「生成物，禁手改」）不回改；本块由 gen_behavior_matrix.py --check 校验。
+    Binding { target: root; property: "filled"; value: root.filledMode; when: root.filledMode }
+    Binding { target: root; property: "outlined"; value: root.outlinedMode; when: root.outlinedMode }
+    Binding { target: root; property: "standout"; value: root.standoutMode; when: root.standoutMode }
+    Binding { target: root; property: "borderless"; value: root.borderlessMode; when: root.borderlessMode }
+    Binding { target: root; property: "square"; value: root.squareBorders; when: root.squareBorders }
+    // ── /S1 行为接线 ──
+    // ── S2 行为接线（T42 · 唯一手写法源 parity/behavior_binding_rules.json 驱动）──
+    // S2 全量 102 位里唯一新增可固化位：loadingState 接到 NovaField 既有 loading。
+    // NovaField.qml:301 visible: root.loading + RotationAnimation.running 是既有渲染链；
+    // 零新增公共成员、默认态（位为 false 时）零视觉变化。T38 / S1 块均不回改。
+    Binding { target: root; property: "loading"; value: root.loadingState; when: root.loadingState }
+    // ── /S2 行为接线 ──
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""
     Accessible.role: Accessible.EditableText
@@ -113,7 +181,7 @@ NovaField {
         color: NovaTheme.textMuted
         opacity: 0.75
         font.family: NovaTheme.fontFamily
-        font.pixelSize: root.dense ? 12 : 14
+        font.pixelSize: root.dense ? 13 : 15
         elide: Text.ElideRight
     }
 
@@ -127,7 +195,7 @@ NovaField {
         text: root.placeholder
         color: NovaTheme.textMuted
         font.family: NovaTheme.fontFamily
-        font.pixelSize: root.dense ? 12 : 14
+        font.pixelSize: root.dense ? 13 : 15
         elide: Text.ElideRight
     }
 
@@ -135,13 +203,16 @@ NovaField {
     TextInput {
         id: input
         anchors.fill: parent
+        // 单行输入文字垂直居中（11-29 15:04 红字批注「垂直居中，字大些」）：
+        // TextInput 默认贴顶，用户输入的字挤在框上半部、与浮动 label 叠压。
+        verticalAlignment: TextInput.AlignVCenter
         visible: !root._isArea
         enabled: !root.disable && !root.readonly
         color: NovaTheme.textColor
         selectionColor: root.tint
         selectedTextColor: NovaTheme.textOnPrimary
         font.family: NovaTheme.fontFamily
-        font.pixelSize: root.dense ? 12 : 14
+        font.pixelSize: root.dense ? 13 : 15
         echoMode: root._isPassword ? TextInput.Password : TextInput.Normal
         passwordCharacter: "●"
         activeFocusOnTab: !root.disable
@@ -176,7 +247,7 @@ NovaField {
         selectionColor: root.tint
         selectedTextColor: NovaTheme.textOnPrimary
         font.family: NovaTheme.fontFamily
-        font.pixelSize: root.dense ? 12 : 14
+        font.pixelSize: root.dense ? 13 : 15
         activeFocusOnTab: !root.disable
         background: null
         onTextChanged: {

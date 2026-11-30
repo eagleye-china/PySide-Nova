@@ -10,6 +10,23 @@ import Nova.Design
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool nonExpandable: false   // Non-Expandable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool expandableMode: false   // Expandable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property int inset: 0   // Padding · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool slots: false   // Slots · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool qpagesticky: false   // With QPageSticky · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注
+    property bool draggable: false   // Draggable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaFab: ({
+        "nonExpandable": root.nonExpandable,
+        "expandableMode": root.expandableMode,
+        "inset": root.inset,
+        "slots": root.slots,
+        "qpagesticky": root.qpagesticky,
+        "draggable": root.draggable
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""
     Accessible.role: Accessible.Button

@@ -5,12 +5,28 @@
  "description": "NovaScreen 屏幕断点单例：xs/sm/md/lg/xl（600/1024/1440/1920），is/lt/gt 语义 1:1 对标 Quasar Screen 插件 NovaScreen —— 屏幕断点单例（对标 Quasar Screen 插件） 用法：在 ApplicationWindow 中绑定一次源窗口：NovaScreen.source: window 断点阈值（对标 Quasar 默认值）：xs < 600 · sm < 1024 · md < 1440 · lg < 1920 · xl >= 1920",
  "properties": [
   {
+   "name": "enableBodyClasses",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "How to enable body classes · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "t38CapsNovaScreen",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 16
+  },
+  {
    "name": "source",
    "type": "var",
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 14
+   "line": 21
   },
   {
    "name": "width",
@@ -18,7 +34,7 @@
    "readonly": true,
    "default": ": source ? source.width : 0",
    "doc": null,
-   "line": 16
+   "line": 23
   },
   {
    "name": "height",
@@ -26,7 +42,7 @@
    "readonly": true,
    "default": ": source ? source.height : 0",
    "doc": null,
-   "line": 17
+   "line": 24
   },
   {
    "name": "thresholds",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": ({ \"xs\": 600, \"sm\": 1024, \"md\": 1440, \"lg\": 1920 })",
    "doc": null,
-   "line": 20
+   "line": 27
   },
   {
    "name": "name",
@@ -42,7 +58,7 @@
    "readonly": true,
    "default": ": width >= thresholds.lg ? \"xl\"",
    "doc": null,
-   "line": 28
+   "line": 35
   },
   {
    "name": "isXs",
@@ -50,7 +66,7 @@
    "readonly": true,
    "default": ": name === \"xs\"",
    "doc": null,
-   "line": 34
+   "line": 41
   },
   {
    "name": "isSm",
@@ -58,7 +74,7 @@
    "readonly": true,
    "default": ": name === \"sm\"",
    "doc": null,
-   "line": 35
+   "line": 42
   },
   {
    "name": "isMd",
@@ -66,7 +82,7 @@
    "readonly": true,
    "default": ": name === \"md\"",
    "doc": null,
-   "line": 36
+   "line": 43
   },
   {
    "name": "isLg",
@@ -74,7 +90,7 @@
    "readonly": true,
    "default": ": name === \"lg\"",
    "doc": null,
-   "line": 37
+   "line": 44
   },
   {
    "name": "isXl",
@@ -82,7 +98,7 @@
    "readonly": true,
    "default": ": name === \"xl\"",
    "doc": null,
-   "line": 38
+   "line": 45
   },
   {
    "name": "ltSm",
@@ -90,7 +106,7 @@
    "readonly": true,
    "default": ": width < thresholds.sm",
    "doc": null,
-   "line": 41
+   "line": 48
   },
   {
    "name": "ltMd",
@@ -98,7 +114,7 @@
    "readonly": true,
    "default": ": width < thresholds.md",
    "doc": null,
-   "line": 42
+   "line": 49
   },
   {
    "name": "ltLg",
@@ -106,7 +122,7 @@
    "readonly": true,
    "default": ": width < thresholds.lg",
    "doc": null,
-   "line": 43
+   "line": 50
   },
   {
    "name": "gtXs",
@@ -114,7 +130,7 @@
    "readonly": true,
    "default": ": width >= thresholds.xs",
    "doc": null,
-   "line": 46
+   "line": 53
   },
   {
    "name": "gtSm",
@@ -122,7 +138,7 @@
    "readonly": true,
    "default": ": width >= thresholds.sm",
    "doc": null,
-   "line": 47
+   "line": 54
   },
   {
    "name": "gtMd",
@@ -130,7 +146,7 @@
    "readonly": true,
    "default": ": width >= thresholds.md",
    "doc": null,
-   "line": 48
+   "line": 55
   },
   {
    "name": "gtLg",
@@ -138,7 +154,7 @@
    "readonly": true,
    "default": ": width >= thresholds.lg",
    "doc": null,
-   "line": 49
+   "line": 56
   },
   {
    "name": "isMobile",
@@ -146,7 +162,7 @@
    "readonly": true,
    "default": ": ltSm",
    "doc": null,
-   "line": 52
+   "line": 59
   }
  ],
  "signals": [],

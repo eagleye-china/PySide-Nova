@@ -4,24 +4,24 @@
   "observed_version": "2.36.0",
   "sources": {
     "matrix": "parity/matrix.json",
-    "matrix_signature": "35548a2652c9dd6371eb42fa041fe0759027fd62190e76c1762f24b64308c128",
+    "matrix_signature": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
     "upstream_manifest": "upstream/manifest-2.35.5.json",
     "upstream_manifest_signature": "694ec4f514deac837d25f86cbb07db2791669e1714d5180bc6c26665136c3cc9",
     "taxonomy": "parity/breadth_taxonomy.json",
-    "nova_freeze": "nova-api-1.11.0.json",
+    "nova_freeze": "nova-api-1.12.0.json",
     "nova_freeze_types": 147
   },
   "summary": {
     "upstream_entries": 156,
     "expanded_member_items": 1932,
     "unexpanded_member_items": 400,
-    "member_gap_items": 862,
+    "member_gap_items": 856,
     "component_gap_entries": 53,
     "fallback_hits": 0,
     "by_state": {
       "ALIGNED": 45,
-      "GAP": 862,
-      "MAPPED": 808,
+      "GAP": 856,
+      "MAPPED": 814,
       "N/A": 217
     },
     "by_layer": {
@@ -86,7 +86,7 @@
       "entries": 110,
       "expanded_member_items": 1799,
       "unexpanded_member_items": 288,
-      "gap_items": 796,
+      "gap_items": 790,
       "component_gap_entries": 33,
       "note": "面内 · 由 dist/api 条目逐条归属"
     },
@@ -146,7 +146,7 @@
       "priority": "P1",
       "note": "D1 目标函数指向：适用域内 P0 100% 机检固化，是封版门禁前置。",
       "entries": 12,
-      "member_gap_items": 267,
+      "member_gap_items": 265,
       "component_gap_entries": 0
     },
     {
@@ -164,7 +164,7 @@
       "priority": "P2",
       "note": "含语义等价但未登记映射的项（variant 承接 square/rounded、主题令牌承接 *-color 等）。P2 只补登记、不放宽口径；GAP 是保守下界。",
       "entries": 66,
-      "member_gap_items": 595,
+      "member_gap_items": 591,
       "component_gap_entries": 0
     },
     {
@@ -823,11 +823,11 @@
       "expanded_member_items": 38,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 23,
-        "MAPPED": 9,
+        "GAP": 22,
+        "MAPPED": 10,
         "N/A": 6
       },
-      "gap_items": 23,
+      "gap_items": 22,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -845,11 +845,11 @@
       "expanded_member_items": 70,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 38,
-        "MAPPED": 23,
+        "GAP": 37,
+        "MAPPED": 24,
         "N/A": 9
       },
-      "gap_items": 38,
+      "gap_items": 37,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
       "batch": "B2"
@@ -976,11 +976,11 @@
       "expanded_member_items": 43,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 17,
-        "MAPPED": 24,
+        "GAP": 16,
+        "MAPPED": 25,
         "N/A": 2
       },
-      "gap_items": 17,
+      "gap_items": 16,
       "priority": "P1",
       "milestone": "P2 · P0 集欠账清零（封版门禁前置）",
       "batch": "B1"
@@ -1529,11 +1529,11 @@
       "expanded_member_items": 12,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 8,
-        "MAPPED": 3,
+        "GAP": 7,
+        "MAPPED": 4,
         "N/A": 1
       },
-      "gap_items": 8,
+      "gap_items": 7,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
       "batch": "B2"
@@ -2089,11 +2089,11 @@
       "expanded_member_items": 22,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 11,
-        "MAPPED": 1,
+        "GAP": 10,
+        "MAPPED": 2,
         "N/A": 10
       },
-      "gap_items": 11,
+      "gap_items": 10,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
       "batch": "B2"
@@ -3098,10 +3098,10 @@
       "expanded_member_items": 58,
       "unexpanded_member_items": 0,
       "by_state": {
-        "GAP": 34,
-        "MAPPED": 24
+        "GAP": 33,
+        "MAPPED": 25
       },
-      "gap_items": 34,
+      "gap_items": 33,
       "priority": "P2",
       "milestone": "P2 · 全生态广度台账",
       "batch": "B2"
@@ -3382,6 +3382,6 @@
       "batch": "B0"
     }
   ],
-  "signature": "943ef27d61f6919e8def1f02a13b5cf921084c169f9f17cc5b9782b732ee8384",
-  "generated_at": "2026-11-28T12:38:53+08:00"
+  "signature": "1bef08cd9000b631e235321e47864b7c44aab64c685357ebafaa4568a5c0f437",
+  "generated_at": "2026-11-30T02:10:35+08:00"
 }

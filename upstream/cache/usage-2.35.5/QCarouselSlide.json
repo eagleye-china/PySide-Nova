@@ -1,0 +1,156 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/carousel",
+  "example_total": 17,
+  "name": "QCarouselSlide",
+  "pinned_version": "2.35.5",
+  "section_count": 13,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "Below is an almost stripped down basic Carousel (it is just animated and only has custom transitions specified) with no navigation embedded. For this reason, we are controlling the current slide through the model. <h2 class=\"doc-card-title ",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--transitions--transitions-bottom-navigation-arrows-and-auto-padding"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "transitions",
+      "summary": "In the example below: There are just a few transitions demoed. For a complete list of transitions, head to the Transitions page. You can also swipe with your finger (or swiping with the mouse – clicking and quickly dragging to left/right th",
+      "title": "Transitions"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--vertical--vertical-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "vertical",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Vertical"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--controltype--control-type"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "control-type",
+      "summary": "The notion of “control” here refers to the arrows and navigation buttons. Since they are buttons, you can also pick their type to better match your design. You also benefit from the control-color and control-text-color props. <h2 class=\"doc",
+      "title": "Control type"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--navigationposition--navigation-position"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "navigation-position",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Navigation position"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customnavigation--custom-navigation"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-navigation",
+      "summary": "For a full list of properties of the navigation-icon slot, please consult the API card. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom navigation"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "accessibility",
+      "summary": "The navigation buttons (or thumbnails) render as a tablist with aria-orientation matching the carousel direction; each of them is a tab with a roving tabindex, aria-selected and its slide’s name as accessible name, while each slide is a tab",
+      "title": "Accessibility v2.25+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--autopadding--padding"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "auto-padding",
+      "summary": "Below is an example with which you can play with different QCarousel settings so you can see the padding (or lack of) in action: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Auto padding"
+    },
+    {
+      "example_count": 5,
+      "examples": [
+        "example--captions--captions",
+        "example--imageslides--image-slides",
+        "example--multiimageslides--multi-image-slides",
+        "example--thumbnails--thumbnails",
+        "example--videoslides--video-slides"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "media-content",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Media content"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--infiniteautoplay--autoplay"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "infinite-and-autoplay",
+      "summary": "You can pause autoplay when the pointer is over the carousel or over a region of interest. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Infinite and autoplay"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--controls--controls"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "controls",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Controls"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--withscrollareafull--with-qscrollarea-on-whole-slide",
+        "example--withscrollareapadding--with-qscrollarea-and-padding"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qscrollarea",
+      "summary": "Please note how QScrollArea is used in the two examples below. Also note the q-carousel--padding CSS helper class in the second example. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QScrollArea"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--fullscreen--fullscreen"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "fullscreen",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Fullscreen"
+    }
+  ]
+}

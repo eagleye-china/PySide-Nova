@@ -1,0 +1,65 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/material-ripples",
+  "example_total": 5,
+  "name": "Ripple",
+  "pinned_version": "2.35.5",
+  "section_count": 5,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--colored--colored"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "coloring",
+      "summary": "The Material Ripple takes the CSS color of text by default, but you can configure it: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--positioning--positioning"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "positioning",
+      "summary": "You can also configure if the ripple should always start from center or not, regardless of the touch point: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Positioning"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--early--triggering-immediately"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "triggering-early",
+      "summary": "By default, the Ripple directive is triggered on click or keyup. However, you can change that and make it trigger earlier, on the first user interaction (pointerdown, keydown). In most situations there is no difference in user perception (t",
+      "title": "Triggering early"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disable--disable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable",
+      "summary": "If for some reason you have a scenario where the ripples need to be disabled, then you can assign a Boolean as value for the directive: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable"
+    }
+  ]
+}

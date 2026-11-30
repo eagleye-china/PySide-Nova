@@ -1,0 +1,43 @@
+{
+  "docs_url": "https://v2.quasar.dev/layout/page-scroller",
+  "example_total": 3,
+  "name": "QPageScroller",
+  "pinned_version": "2.35.5",
+  "section_count": 3,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--expanded--expanded"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "expanded",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Expanded"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--reverse--reverse"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "reverse",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Reverse"
+    }
+  ]
+}

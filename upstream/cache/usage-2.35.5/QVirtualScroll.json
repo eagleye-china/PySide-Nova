@@ -1,0 +1,105 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/virtual-scroll",
+  "example_total": 15,
+  "name": "QVirtualScroll",
+  "pinned_version": "2.35.5",
+  "section_count": 8,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basichorizontal--horizontal"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "horizontal",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Horizontal"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--variouscontent--different-templates-for-items",
+        "example--variouscontenthorizontal--different-templates-for-horizontal-items"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "different-templates",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Different templates"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--tablebasic--basic-table",
+        "example--tablebasicheader--table-with-scrolling-header-footer",
+        "example--tablesticky--sticky-headers-table",
+        "example--tablesticky2--playing-with-sticky-headers"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "table-type",
+      "summary": "Notice the type=\"table\" property. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Table type"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--scrollarea--using-qscrollarea",
+        "example--scrolltargetid--custom-scroll-target-by-id",
+        "example--scrolltargetref--custom-scroll-target-by-ref"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "scroll-target",
+      "summary": "If you need to specify the scroll target (because the auto detected one is not the desired one) pass a CSS selector (as string), the DOM element or a Vue component reference (which stands for its root element) to the scroll-target prop. If ",
+      "title": "Scroll target"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--scrollto--scroll-to-position"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "scroll-to-position",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Scroll to position"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--generateitems--generate-items-on-the-fly"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sync-and-async",
+      "summary": "You can also generate the items to be displayed on the list by using the items-fn prop. IMPORTANT Make sure to use a synchronous function that returns the list of items to be displayed. If you need async data use a component that retrieves ",
+      "title": "Sync and async"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--virtscrollexpandedrow--virtual-scroll-with-expansion-model",
+        "example--virtscrollmultiplerows--virtual-scroll-with-multiple-rows-for-a-data-row"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "utility-classes",
+      "summary": "There are two CSS classes that you can use (should you need to) to control VirtualScroll size calculation: Use q-virtual-scroll--with-prev class on an element rendered by the VirtualScroll to indicate the element should be grouped with the ",
+      "title": "Utility classes"
+    }
+  ]
+}

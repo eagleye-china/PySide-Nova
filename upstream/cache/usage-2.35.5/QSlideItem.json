@@ -1,0 +1,25 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/slide-item",
+  "example_total": 5,
+  "name": "QSlideItem",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 5,
+      "examples": [
+        "example--basic--basic",
+        "example--customcolors--custom-colors",
+        "example--customizeslide--customize-while-sliding",
+        "example--onesided--one-sided-or-no-sides",
+        "example--vertical--vertical"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

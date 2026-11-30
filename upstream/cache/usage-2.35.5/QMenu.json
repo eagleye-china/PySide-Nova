@@ -1,0 +1,139 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/menu",
+  "example_total": 12,
+  "name": "QMenu",
+  "pinned_version": "2.35.5",
+  "section_count": 12,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 3,
+      "examples": [
+        "example--basic--basic",
+        "example--variouscontent--idea-for-content",
+        "example--vmodel--toggle-through-v-model"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--hover--hover"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "hover",
+      "summary": "With the hover prop the menu also opens when the pointer hovers its target and closes once the pointer has left both the target and the menu. The hover-hide-delay prop controls the grace period in which the pointer can travel between the tw",
+      "title": "Hover v2.26+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--menuinmenu--menus-in-menus"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "submenus",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Submenus"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--sizing--sizing",
+        "example--style--style"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sizing-and-styling",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Sizing and styling"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--contextmenu--context-menu"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "context-menu",
+      "summary": "You can also set QMenu to act as a context menu. A right click on the parent target triggers it, and so does a long press on touch-capable devices. A context menu opens on those interactions only, so the hover prop has no effect on it. <h2 ",
+      "title": "Context menu"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--persistent--persistent"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "persistent",
+      "summary": "If you want the QMenu to not close if app route changes or if hitting ESCAPE key or if clicking/tapping outside of the menu, then use persistent prop: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Persistent"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--transitions--transition-examples"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "transitions",
+      "summary": "In the example below there’s a few transitions showcased. For a full list of transitions available, go to Transitions . <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Transitions"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--target--using-target"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "reusable",
+      "summary": "The example below shows how to create a re-usable menu that can be shared with different targets. The target can also change while the menu is shown, in which case the menu re-anchors to the new target. A target given as a CSS selector is l",
+      "title": "Reusable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--positions--position-examples"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "positioning",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Positioning"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "semantics",
+      "summary": "QMenu renders as a plain positioned container, deliberately claiming no ARIA role of its own: it can host any kind of content, while the WAI-ARIA menu role permits nothing but menu items as children — a form, a date picker or a list would a",
+      "title": "Semantics"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "anchor-semantics",
+      "summary": "The anchor is your own markup, yet it is the control that opens the popup, so QMenu maintains the trigger’s ARIA on it from the outside: aria-expanded follows the open state, and a role declared on the QMenu container itself is mirrored ont",
+      "title": "Anchor semantics"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "keyboard-navigation",
+      "summary": "Since the menu renders next to the end of the page, letting Tab walk past its last focusable element (or Shift + Tab before its first one) would drop keyboard focus out of the page. Following the WAI-ARIA APG , the menu instead closes and f",
+      "title": "Keyboard navigation"
+    }
+  ]
+}

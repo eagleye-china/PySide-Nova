@@ -1,0 +1,166 @@
+{
+  "schema": "nova-t45-members/1",
+  "authored_at": "2026-11-30 09:xx",
+  "authored_by": "CSA 2026-11-30 下令「T45 先补成员，96 位 NO_RENDER_TARGET 先列出来」；小诺依章程 docs/TRANSCEND_QUASAR.md §2/§3/§6/§7 与提案 §12 核定。本文件只定判定口径与重签连锁面，逐项结论与全部指标数值一律由生成器从现盘矩阵现读，禁手写。",
+  "case": {
+    "id": "T45",
+    "phase": "S5 · 补成员可补域判定 + 例外清单全量列出",
+    "directive_primary": "T45 先补成员",
+    "directive_secondary": "96 位 NO_RENDER_TARGET 先列出来",
+    "charter": "docs/TRANSCEND_QUASAR.md §2 诚实基线 / §3 三条红线 / §6 法源链纪律 / §7 边界",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md §12（S4 完现后列出的独立议题：为 160 项 TRUE_GAP 补公共成员 / 为 96 位 NO_RENDER_TARGET 新增渲染实现 → additive 重签）",
+    "predecessor": "T41 S1-MVP / T42 S2-FULL / T43 S3 D1 收口 / T44 S4 治理链产品化（史料不回改）",
+    "scope_decision": "CSA 已选「完整重签」；勘察后发现 QML 内建撞名 / 跨 facet 同名 / Vue 范式差异 / 全库级联重算四项 CSA 拍板时未知的账实事实，按「账实不符必校准」本轮先落零改动法源层与可执行注入计划，级联重签执行层（T45-B）待 CSA 放行，不搭车、不虚报。"
+  },
+  "note": "T43 判定的 TRUE_GAP 是「名称级」缺口：判定器 gen_parity_matrix.py::classify_item() 只按 norm(camel(name)) 对配对类型自身 + 基类链成员池精确命中，未命中即 NO_MEMBER。它不等于「功能缺失」——Quasar 的 props / slots / events / methods 是 Vue 组件实例的 API 形态，Qt Quick 用属性绑定 / delegate / model / signal 承接。硬补同名公共成员会撞 QML 内建、跨 facet 同名，或产出无 emit 点 / 无实现 / 无 Loader 的空壳，违反章程 §3 红线①（名称覆盖 ≠ 行为覆盖）与红线②（新增能力必须带行为级机检）。",
+  "relationship": "Inspired by Quasar (MIT). Public API metadata + release notes only. No source code reuse; no fork/port claim. 见 docs/QUASAR_ACKNOWLEDGEMENT.md。",
+
+  "sources": {
+    "charter": "docs/TRANSCEND_QUASAR.md",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md",
+    "d1_matrix": "parity/d1_adjudication.json（160 项 TRUE_GAP 唯一机读靶面，逐项结论禁手写）",
+    "behavior_matrix": "parity/behavior_matrix.json（例外位唯一机读靶面，含 verdict / evidence / type_file）",
+    "freeze": "api/nova-api-*.json（自动探测最新，与 gen_parity_matrix.py / gen_d1_adjudication.py 同一口径）",
+    "qml": "src/pyside_nova/qml/**/*.qml（root_type → 基类链，与 T42/T43 同一解析逻辑）",
+    "upstream": "upstream/cache/api-2.35.5/*.json（上游 desc 仅作 evidence，禁自动归类）",
+    "naming_gate": "scripts/check_api_freeze.py::ON_PREFIX_RE / BASE_MEMBER_CONFLICT",
+    "hit_rule": "scripts/gen_parity_matrix.py::camel() / norm() / FACET_TO_NOVA",
+    "governance": "parity/governance_rules.json（frozen_anchors / signature_anchors / ratchet_policy，本层引用不修改）",
+    "cadence": "upstream/cadence.json（本层引用 non_goals，不修改）"
+  },
+
+  "directive_scope": {
+    "primary_action": "对 d1_adjudication.json 中全部 TRUE_GAP 逐项判定「能否诚实补为公共成员」，给出 verdict / reason_code / evidence / 是否触发 additive 重签；结论零手写。",
+    "secondary_action": "把 behavior_matrix.json 中全部非 FROZEN 例外位全量列出（零节选），逐位带 member / type_file / verdict / target_property / evidence.why / upstream / title。",
+    "calibration": "CSA 指令中的「96 位 NO_RENDER_TARGET」按现盘逐位 verdict 如实拆分：严格 NO_RENDER_TARGET 与其它四类例外并列列出，不合并、不改名、不省略；账实不符以现盘为准，视图显式标注口径校准。",
+    "no_render_implementation_this_round": true,
+    "no_resign_this_round": true,
+    "resign_gate": "additive 重签为不可逆动作，须 CSA 对 resign_chain 明示放行后由 T45-B 执行；本轮零 QML / 零 api/ / 零版本号 / 零重签 / 零发布。"
+  },
+
+  "hit_rule": {
+    "camel": "gen_parity_matrix.py::camel()：re.split(r'[-_:]', name)，首段原样、余段首字母大写拼接；kebab-case 上游名由此转为 QML 合法标识符。",
+    "norm": "gen_parity_matrix.py::norm()：re.sub(r'[^a-z0-9]', '', name.lower())。",
+    "facet_to_nova": {"props": "props", "slots": "props", "events": "signals", "methods": "methods"},
+    "slots_target": "slots 只认 <camel(name)>Delegate（property Component），不认同名字符串属性（T43 探针 v1 已证同名字符串命中属虚报）。",
+    "name_that_hits": "要让 classify_item() 从 GAP/NO_MEMBER 变为 MAPPED/LITERAL_MEMBER，补入的成员名必须能被上述 camel + norm 精确命中；加前缀规避撞名会使补入无效，故撞名者只能如实排除。"
+  },
+
+  "naming": {
+    "on_prefix": {"source": "scripts/check_api_freeze.py::ON_PREFIX_RE", "pattern": "^on[A-Z]", "basis": "坑位 1：整模块加载失败"},
+    "base_member_conflict": {"source": "scripts/check_api_freeze.py::BASE_MEMBER_CONFLICT", "basis": "坑位 2/25：与 QML 根类型内建成员撞名；基调色用 tint"},
+    "qml_builtin_reserved": {
+      "note": "Qt Quick 公共 API 面静态权威清单；按 QML 文件 root_type + 基类链判定。注入执行前须由 qmllint property-override / missing-property 复核。本清单只用于排除，不用于自动归类。",
+      "*": ["x", "y", "width", "height", "z", "opacity", "visible", "enabled", "clip", "focus", "activeFocus", "rotation", "scale", "transform", "transformOrigin", "anchors", "states", "transitions", "children", "data", "resources", "parent", "objectName", "layer", "smooth", "antialiasing", "baselineOffset", "implicitWidth", "implicitHeight", "state", "activeFocusOnTab"],
+      "Control": ["hovered", "pressed", "down", "checked", "checkable", "highlighted", "flat", "autoExclusive", "background", "contentItem", "font", "icon", "palette", "spacing", "mirrored", "display", "wheelEnabled", "focusPolicy", "locale", "availableWidth", "availableHeight", "padding", "topPadding", "leftPadding", "rightPadding", "bottomPadding", "horizontalPadding", "verticalPadding", "contentWidth", "contentHeight"],
+      "Text": ["text", "color", "font", "horizontalAlignment", "verticalAlignment", "wrapMode", "elide", "maximumLineCount", "lineHeight", "style", "styleColor"],
+      "TextInput": ["text", "color", "font", "selectByMouse", "selectedText", "selectionStart", "selectionEnd", "cursorPosition", "readOnly", "validator", "inputMethodHints", "echoMode", "passwordCharacter", "displayText", "acceptableInput", "select", "selectAll", "selectWord", "deselect", "cut", "copy", "paste", "undo", "redo", "clear", "insert", "getText", "positionAt", "positionToRectangle"],
+      "TextEdit": ["text", "color", "font", "selectByMouse", "selectedText", "selectionStart", "selectionEnd", "cursorPosition", "readOnly", "select", "selectAll", "selectWord", "deselect", "cut", "copy", "paste", "undo", "redo", "clear", "insert", "getText"],
+      "Popup": ["show", "hide", "open", "close", "visible", "modal", "dim", "margins", "closePolicy", "opened", "closed", "aboutToShow", "aboutToHide", "contentItem", "background", "parent", "width", "height", "x", "y"],
+      "Window": ["show", "hide", "close", "visible", "width", "height", "x", "y", "title", "color", "opacity", "modality", "flags"],
+      "Dialog": ["show", "hide", "open", "close", "visible", "modal", "dim", "margins", "closePolicy", "opened", "closed", "contentItem", "background"],
+      "Loader": ["source", "sourceComponent", "item", "status", "progress", "active", "asynchronous", "setSource"],
+      "Repeater": ["model", "delegate", "count", "itemAt"],
+      "ListView": ["model", "delegate", "count", "currentIndex", "currentItem", "highlight", "spacing", "cacheBuffer", "positionViewAtIndex", "itemAt"],
+      "QtObject": ["objectName"]
+    },
+    "cross_facet": "同一 nova 类型内，同名成员跨两个及以上 facet 时 QML 不允许共存（signal 与 function / property 同名冲突；events 与 methods 同名是 Quasar 的「事件 + 触发方法」双形态），必须如实排除或改名；改名则无法被 hit_rule 命中。"
+  },
+
+  "facet_paradigm": {
+    "props": "Quasar 配置属性；Qt Quick 由 property + 属性绑定承接。补入须带真实状态读取或渲染配置语义 + pytest 断言，空 property 不计可补域。",
+    "slots": "Vue 具名插槽；Qt Quick 由 property Component <name>Delegate + Loader / delegate 渲染位承接。组件内无对应渲染位时补 Component 属性是空壳，不计可补域。",
+    "events": "Vue emit 事件；Qt Quick 由 signal + 真实 emit 点承接。组件内无触发点时补 signal 是空壳，不计可补域。",
+    "methods": "Vue 组件实例运行时方法；Qt Quick 由 function + 真实函数体承接，多数语义由 model / delegate / 属性绑定替代。无对等实现时补 function 是空壳，不计可补域。"
+  },
+
+  "verdict_rules": [
+    {"id": "V1", "priority": 1, "verdict": "QML_BUILTIN_CONFLICT", "requires_additive": false,
+     "condition": "目标名命中 naming.qml_builtin_reserved（按 root_type + 基类链）或 naming.on_prefix / naming.base_member_conflict",
+     "basis": "声明即 qmllint error / property-override / 整模块加载失败；且改名后无法被 hit_rule 精确命中，补入无意义",
+     "outcome": "硬不可补，如实登记"},
+    {"id": "V2", "priority": 2, "verdict": "CROSS_FACET_CONFLICT", "requires_additive": false,
+     "condition": "同一 nova 类型内该 name 跨两个及以上 facet 出现（events ↔ methods / props ↔ methods 等）",
+     "basis": "QML 单类型内不允许 signal 与 function / property 同名共存；改名则失去 hit_rule 命中",
+     "outcome": "硬不可补，如实登记"},
+    {"id": "V3", "priority": 3, "verdict": "VUE_PARADIGM_MISMATCH", "requires_additive": false,
+     "condition": "facet ∈ {slots, events, methods} 且组件内无对应 Loader 渲染位 / emit 点 / 真实函数体",
+     "basis": "Vue 插槽 / emit / 实例方法形态，Qt Quick 无同名对等实现；补入即空壳，违反章程 §3 红线①②",
+     "outcome": "范式差异，非功能缺失；需独立设计，不计可补域"},
+    {"id": "V4", "priority": 4, "verdict": "ALIAS_CANDIDATE", "requires_additive": false,
+     "condition": "facet == props 且目标名在 Nova 同模块其他类型的冻结面成员池精确命中",
+     "basis": "Nova 用别名 / 统一属性表达同一能力，应走 parity/scope.json::alias_map 或既有属性接线收口，零重签即可让 classify_item() 命中",
+     "outcome": "可零重签收口，登记为 scope_patch_proposal 候选（status: proposed_not_applied）"},
+    {"id": "V5", "priority": 5, "verdict": "NEEDS_DESIGN", "requires_additive": true,
+     "condition": "facet == props 且命名安全、同模块无别名、组件内无可直接接线的既有渲染/状态属性",
+     "basis": "补入须新增公共 property + 真实状态读取 / 渲染语义 + 行为级机检，属独立设计议题，触发 additive 重签",
+     "outcome": "列入 T45-B 注入计划，须 CSA 放行 + 逐个设计，不搭车"},
+    {"id": "V6", "priority": 6, "verdict": "WIRABLE_ADDITIVE", "requires_additive": true,
+     "condition": "命名安全、且组件内存在可绑定的既有渲染/状态属性可零空壳接线（与 T42 WIRABLE 同口径）",
+     "basis": "唯一可诚实补入并立即带行为机检的类别；若现盘无命中则如实为 0，禁止凑数",
+     "outcome": "列入 T45-B 注入计划，须带 pytest 断言"}
+  ],
+
+  "injection_contract": {
+    "status": "planned_not_applied",
+    "note": "本契约只定义 T45-B 若获放行时的执行形态，本轮不注入任何 QML。",
+    "marker": "// ── T45 补成员注入块（生成物，禁手改）── / // ── /T45 补成员注入块 ──",
+    "idempotent": "生成器按标记块幂等替换；回滚用 .workbuddy/archive/T45-qml-pre-inject/ 全量备份。",
+    "no_shell": "每个补入成员必须带真实实现：props → 状态读取或渲染配置绑定；events → 真实 emit 点；methods → 真实函数体；slots → 真实 Loader / delegate 渲染位。空 property / 空 signal / 空 function / 空 Component 一律禁止。",
+    "test_binding": "每个补入成员必须带 pytest 断言（子进程单引擎探针，避开坑位 42/48/49），否则不计入可补域、不得进入注入块。",
+    "naming": "严格按 hit_rule.camel + norm 命名，V1/V2 命中者一律不注入。",
+    "qmllint": "注入后 qmllint 0 error、warning 类别不新增。",
+    "resign": "按 resign_chain 完整执行，不得只改 QML 而漏版本链 / 生成物 / 基线校准。"
+  },
+
+  "resign_chain": {
+    "note": "additive 重签必然触发全库级联重算：gen_parity_matrix.py 自动探测最新冻结面 → nova_member_sets 变化 → matrix.json 全量重算、签名漂移 → 连锁下游生成器 / 门禁 / 测试。以下清册由生成器从 governance_rules.json / check_all.py / 现盘文件现读校验，禁手写结论。",
+    "generators_must_rerun": [
+      "scripts/gen_api_freeze.py", "scripts/gen_apidocs.py", "scripts/gen_component_list.py",
+      "scripts/gen_parity_matrix.py", "scripts/gen_usage_matrix.py", "scripts/gen_usage_gaps.py",
+      "scripts/gen_parity_breadth.py", "scripts/gen_d1_adjudication.py", "scripts/gen_behavior_matrix.py",
+      "scripts/gen_governance_baseline.py", "scripts/gen_usage_polish.py", "scripts/gen_prompt.py",
+      "scripts/gen_upstream_baseline.py", "scripts/gen_upstream_manifest.py", "scripts/gen_parity_cadence.py"
+    ],
+    "handwritten_version_chain": [
+      "src/pyside_nova/__about__.py", "CHANGELOG.md", "README.md", "README_zh.md",
+      "docs/assets/brand/pyside-nova-logo-sealed.svg", "docs/assets/brand/pyside-nova-logo.svg",
+      "docs/assets/js/nova-data.js", "docs/API_FREEZE.md"
+    ],
+    "generated_outputs": ["api/nova-api-<new>.json", "docs/components/*.md", "docs/ai/api/*.json", "docs/ai/index.json", "docs/ai/pages/*", "docs/COMPONENT_LIST.md", "docs/USAGE_PARITY.md", "docs/USAGE_GAP_REVIEW.md", "docs/PARITY_MATRIX.md", "docs/PARITY_BREADTH.md", "parity/*.json", "reports/*.md", "reports/parity_dashboard.html"],
+    "exact_anchors": "parity/governance_rules.json::frozen_anchors（freeze_file / version / types / fingerprint）+ signature_anchors（6 份生成物签名）——全部 exact 锚会 FAIL，须按 ratchet_policy.calibration_rule 登记 calibration 并经 CSA 明示。",
+    "archive_baselines": "parity/archive/governance-baseline-t44.json / d1-adjudication-baseline-t43.json / behavior-baseline-t42.json / behavior-baseline-t41.json 首轮写入后不回改；按 calibration 新增 T45 基线，旧基线保留为史料。",
+    "gate_recalibration": ["scripts/check_api_freeze.py", "scripts/check_parity.py", "scripts/check_parity_ops.py", "scripts/check_version_imprint.py", "scripts/check_coverage_ratchet.py", "scripts/check_behavior_binding.py", "scripts/check_d1_adjudication.py", "scripts/check_all.py"],
+    "charter_boundary": "docs/TRANSCEND_QUASAR.md §7 明定「本立项不动任何 QML / api/ / 版本号 / 发布」；T45-B 若执行须在该章程登记口径变更与 CSA 授权，法源链不留悬空。",
+    "governance_addendum": "parity/governance_rules.json::honesty_boundary / zero_writeback / cadence_plan.known_deferred 中「零 QML / 零重签 / TRUE_GAP / NO_RENDER_TARGET DEFERRED」为 T44 时点史料，按「史料不圆场」逐字保留 + 加注现行映射，不回改。",
+    "release": "commit / push / tag / PyPI / 站点归 CSA，重签不等于发布。"
+  },
+
+  "honesty_boundary": [
+    "红线① 名称覆盖 ≠ 行为覆盖：视图必须并列名称机检 / 行为固化 / 机检固化 / P0 机检固化 / D1 可解释 / 本轮可补域，禁止单列漂亮数字、禁止混算不同维度分母。",
+    "T45 本轮是「可补域判定 + 例外清单」，不是「覆盖率提升」：零 QML / 零 api/ / 零版本号 / 零重签；全部既有指标相对 T44 零增量，如实登记。",
+    "禁虚报：不把 160 项硬做成 ALIGNED、不把 96 位例外硬做成 FROZEN、不把空壳成员算作「已补」；WIRABLE_ADDITIVE 若为 0 即如实为 0。",
+    "账实不符必校准：CSA 指令中的 96 位按现盘 verdict 如实拆分；跨 facet 同名与 QML 内建撞名按现盘实证排除，不圆场、不静默跳过。",
+    "零回写：不修改 parity/scope.json / matrix.json / gen_parity_matrix.py / PARITY_MATRIX.md / breadth.json / behavior_matrix.json / d1_adjudication.json / governance_rules.json / upstream/cadence.json / upstream/quasar-pin.json / api/*；T43 scope_patch_proposal.status 保持 proposed_not_applied。",
+    "史料不圆场：T41~T44 段、提案 §9~§12、章程 §7、T44 归档基线逐字保留，不回改；现行状态以本轮新段落为准。",
+    "退场不留残影：临时探针 / 对照副本 / 缓存全部清理；零发布、四仓 HEAD 未动。"
+  ],
+
+  "zero_writeback": [
+    "parity/scope.json", "parity/matrix.json", "parity/breadth.json", "parity/behavior_matrix.json",
+    "parity/d1_adjudication.json", "parity/governance_rules.json", "parity/baseline.json",
+    "scripts/gen_parity_matrix.py", "docs/PARITY_MATRIX.md",
+    "upstream/cadence.json", "upstream/quasar-pin.json",
+    "api/*", "src/pyside_nova/__about__.py", "src/pyside_nova/qml/**/*.qml",
+    "CHANGELOG.md", "README.md", "README_zh.md", "docs/assets/brand/*.svg",
+    "parity/d1_adjudication.json::scope_patch_proposal.status",
+    "parity/archive/governance-baseline-t44.json"
+  ],
+
+  "cadence": {
+    "gate_tier": "dynamic",
+    "static_unchanged": "check_all.py --tier static 恒 3/3 不动；新增 t45 门挂 dynamic。",
+    "automation": false,
+    "cadence_note": "尊重 upstream/cadence.json::non_goals，不创建定时自动化任务、不挂 static、不升 pin、不联网、不发布。"
+  }
+}

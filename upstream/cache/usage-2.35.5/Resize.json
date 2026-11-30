@@ -1,0 +1,52 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/resize",
+  "example_total": 3,
+  "name": "Resize",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--debounce--debounce"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "debouncing",
+      "summary": "The directive’s argument is a debounce in milliseconds (ex: v-resize:100 ). With it, the element gets measured at most once per window of that many milliseconds: a continuous resize (dragging a handle, animating a width) reports periodicall",
+      "title": "Debouncing"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "trigger-once",
+      "summary": "The directive can be used with the once modifier (ex: v-resize.once ). The handler Function is called with the initial size of the element and the observing stops right there, which makes it a cheap way of reading an element’s rendered size",
+      "title": "Trigger once"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disable--disable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable",
+      "summary": "Passing in false or null (or undefined ) instead of a Function disables the directive: the element stops being observed until a handler is supplied again, at which point the current size is reported if it changed meanwhile. The DOM element ",
+      "title": "Disable"
+    }
+  ]
+}

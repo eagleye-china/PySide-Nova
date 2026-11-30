@@ -5,12 +5,28 @@
  "description": "NovaLoading 全局加载服务单例：引用计数并发、delay 防闪烁、局部/全屏、超时保护、三种 spinner（对标 Loading 插件） NovaLoading —— 命令式加载遮罩（对标 Quasar Loading 插件；契约见 docs/PARITY.md NovaLoading 审计节） 基线事实（npm quasar@2.35.5 dist/api/Loading.json 逐项核实）： 11 项配置：delay / message / group / html / boxClass / spinnerSize / spinnerColor /",
  "properties": [
   {
+   "name": "contentSanitization",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Content sanitization · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 25
+  },
+  {
+   "name": "t38CapsNovaLoading",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 27
+  },
+  {
    "name": "defaultGroup",
    "type": "string",
    "readonly": true,
    "default": ": \"__default_quasar_group__\"",
    "doc": null,
-   "line": 25
+   "line": 32
   },
   {
    "name": "spinnerModels",
@@ -18,7 +34,7 @@
    "readonly": true,
    "default": ": [\"ring\", \"dots\", \"pulse\"]",
    "doc": null,
-   "line": 26
+   "line": 33
   },
   {
    "name": "zLayer",
@@ -26,7 +42,7 @@
    "readonly": true,
    "default": ": NovaTheme.zTop",
    "doc": null,
-   "line": 27
+   "line": 34
   },
   {
    "name": "_defaults",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": null,
-   "line": 30
+   "line": 37
   },
   {
    "name": "_entries",
@@ -42,7 +58,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "活动组：[{ group, count, item, dead }]",
-   "line": 31
+   "line": 38
   },
   {
    "name": "overlayComp",
@@ -50,7 +66,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 253
+   "line": 260
   },
   {
    "name": "handleComp",
@@ -58,7 +74,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 257
+   "line": 264
   },
   {
    "name": "entryComp",
@@ -66,7 +82,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 263
+   "line": 270
   },
   {
    "name": "group",
@@ -74,7 +90,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 265
+   "line": 272
   },
   {
    "name": "count",
@@ -82,7 +98,7 @@
    "readonly": false,
    "default": ": 1",
    "doc": null,
-   "line": 266
+   "line": 273
   },
   {
    "name": "item",
@@ -90,7 +106,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 267
+   "line": 274
   },
   {
    "name": "dead",
@@ -98,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 268
+   "line": 275
   }
  ],
  "signals": [],

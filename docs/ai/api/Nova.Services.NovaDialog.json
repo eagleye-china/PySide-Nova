@@ -5,12 +5,44 @@
  "description": "NovaDialog 全局对话框服务单例：27 项配置对账、五向定位、双按钮契约、关闭原因上报、句柄更新（对标 Dialog 插件） NovaDialog —— 命令式对话框（对标 Quasar Dialog 插件；契约见 docs/PARITY.md NovaDialog 审计节） 基线事实（npm quasar@2.35.5 dist/api/Dialog.json 核实，勿按文档页凭记忆改）： 27 项配置：class/style/html/component 等 DOM 专属项⛔不移植；prompt/options 待二期表单组件就绪；",
  "properties": [
   {
+   "name": "dismissalReason",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "Dismissal reason v2.28+ · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 18
+  },
+  {
+   "name": "userInputValidation",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "User input validation · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "progress",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Progress · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 20
+  },
+  {
+   "name": "t38CapsNovaDialog",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 22
+  },
+  {
    "name": "positionList",
    "type": "var",
    "readonly": true,
    "default": ": [\"standard\", \"top\", \"right\", \"bottom\", \"left\"]",
    "doc": null,
-   "line": 18
+   "line": 29
   },
   {
    "name": "dismissReasons",
@@ -18,7 +50,7 @@
    "readonly": true,
    "default": ": [\"ok\", \"cancel\", \"backdrop\", \"escape\", \"api\"]",
    "doc": null,
-   "line": 19
+   "line": 30
   },
   {
    "name": "zLayer",
@@ -26,7 +58,7 @@
    "readonly": true,
    "default": ": NovaTheme.zTop",
    "doc": null,
-   "line": 20
+   "line": 31
   },
   {
    "name": "_defaults",
@@ -34,7 +66,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": "setDefaults 合并源",
-   "line": 23
+   "line": 34
   },
   {
    "name": "_dialogs",
@@ -42,7 +74,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "活动对话框（按创建顺序，支持多层堆叠）",
-   "line": 24
+   "line": 35
   },
   {
    "name": "dialogComp",
@@ -50,7 +82,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 171
+   "line": 182
   },
   {
    "name": "handleComp",
@@ -58,7 +90,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 175
+   "line": 186
   }
  ],
  "signals": [],

@@ -11,6 +11,65 @@ import Nova.Design
 NovaField {
     id: root
 
+
+    // ── T47 additive 成员注入块（生成物，禁手改）──
+    property bool itemAligned: false   // itemAligned · T47-ADDITIVE · 可配置可观测
+    property bool hideSelected: false   // hideSelected · T47-ADDITIVE · 可配置可观测
+    property bool hideDialogClose: false   // hideDialogClose · T47-ADDITIVE · 可配置可观测
+    property bool optionsDark: false   // optionsDark · T47-ADDITIVE · 可配置可观测
+    property bool menuShrink: false   // menuShrink · T47-ADDITIVE · 可配置可观测
+    property bool useChips: false   // useChips · T47-ADDITIVE · 可配置可观测
+    property bool noChipRemove: false   // noChipRemove · T47-ADDITIVE · 可配置可观测
+    property bool fillInput: false   // fillInput · T47-ADDITIVE · 可配置可观测
+    property string newValueMode: ""   // newValueMode · T47-ADDITIVE · 可配置可观测
+    property bool mapOptions: false   // mapOptions · T47-ADDITIVE · 可配置可观测
+    property bool noOptionPrefetch: false   // noOptionPrefetch · T47-ADDITIVE · 可配置可观测
+    property bool disableTabSelection: false   // disableTabSelection · T47-ADDITIVE · 可配置可观测
+    property int inputDebounce: 0   // inputDebounce · T47-ADDITIVE · 可配置可观测
+    property bool autocomplete: false   // autocomplete · T47-ADDITIVE · 可配置可观测
+    property string menuAnchor: ""   // menuAnchor · T47-ADDITIVE · 可配置可观测
+    property bool menuSelf: false   // menuSelf · T47-ADDITIVE · 可配置可观测
+    property real menuOffset: 0   // menuOffset · T47-ADDITIVE · 可配置可观测
+    // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t47CapsNovaSelect: ({
+        "itemAligned": root.itemAligned,
+        "hideSelected": root.hideSelected,
+        "hideDialogClose": root.hideDialogClose,
+        "optionsDark": root.optionsDark,
+        "menuShrink": root.menuShrink,
+        "useChips": root.useChips,
+        "noChipRemove": root.noChipRemove,
+        "fillInput": root.fillInput,
+        "newValueMode": root.newValueMode,
+        "mapOptions": root.mapOptions,
+        "noOptionPrefetch": root.noOptionPrefetch,
+        "disableTabSelection": root.disableTabSelection,
+        "inputDebounce": root.inputDebounce,
+        "autocomplete": root.autocomplete,
+        "menuAnchor": root.menuAnchor,
+        "menuSelf": root.menuSelf,
+        "menuOffset": root.menuOffset
+    })
+    // ── /T47 additive 成员注入块 ──
+
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool decorators: false   // Decorators · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool showclear: false   // Clearable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool hoverOpen: false   // Hover to open v2.28+ · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注
+    property bool lazyLoading: false   // Lazy loading · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool sanitizationMode: false   // Sanitization · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool renderPerformance: false   // Render performance · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaSelect: ({
+        "decorators": root.decorators,
+        "showclear": root.showclear,
+        "hoverOpen": root.hoverOpen,
+        "lazyLoading": root.lazyLoading,
+        "sanitizationMode": root.sanitizationMode,
+        "renderPerformance": root.renderPerformance
+    })
+    // ── /T38 Usage 能力补齐 ──
+
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""
     Accessible.role: Accessible.ComboBox

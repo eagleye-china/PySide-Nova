@@ -1,0 +1,28 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/toolbar",
+  "example_total": 8,
+  "name": "QToolbar",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 8,
+      "examples": [
+        "example--avatar--with-avatar",
+        "example--basic--basic",
+        "example--glossy--glossy",
+        "example--groupedhorizontally--grouped-horizontally",
+        "example--groupedvertically--grouped-vertically",
+        "example--withbtntoggle--with-button-toggle",
+        "example--withdropdown--with-button-dropdown",
+        "example--withtabs--with-tabs"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

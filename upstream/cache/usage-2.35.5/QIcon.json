@@ -1,0 +1,105 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/icon",
+  "example_total": 3,
+  "name": "QIcon",
+  "pinned_version": "2.35.5",
+  "section_count": 10,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basic--basic",
+        "example--standardsizes--standard-sizes"
+      ],
+      "group": "Size & colors",
+      "group_id": "size-and-colors",
+      "id": "size-and-colors",
+      "summary": "",
+      "title": "Size & colors"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Webfont icons",
+      "group_id": "webfont-icons",
+      "id": "webfont-usage",
+      "summary": "<q-icon name=\"...\" /> Quasar IconSet name Name prefix Examples Notes material-icons None thumb_up Notice the underline character instead of dash or space material-icons-outlined o_ o_thumb_up Notice the underline character instead of dash o",
+      "title": "Webfont usage"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Webfont icons",
+      "group_id": "webfont-icons",
+      "id": "material-symbols-variations",
+      "summary": "Material Symbols does not have a separate filled font. Its Outlined, Rounded, and Sharp fonts each expose variable axes for fill ( FILL ), weight ( wght ), grade ( GRAD ), and optical size ( opsz ). The Material Symbols webfonts supplied by",
+      "title": "Material Symbols variations"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Webfont icons",
+      "group_id": "webfont-icons",
+      "id": "naming-convention",
+      "summary": "Material Icons (Google) Icon names are always in snake_case. Go to Material Icons and Symbols , look for your desired icon. Remember its name (eg. “all_inbox”) and use it. MDI (Material Design Icons) Icon names are in hyphen-separated case ",
+      "title": "Naming convention"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Svg icons",
+      "group_id": "svg-icons",
+      "id": "svg-usage",
+      "summary": "A .vue file <template> <div> <q-icon :name=\"matMenu\" /> <q-icon :name=\"fasFont\" /> <q-btn :icon=\"mdiAbTesting\" /> </div> </template> <script setup> import { matMenu } from '@quasar/extras/material-icons' import { mdiAbTesting } from '@quasa",
+      "title": "Svg usage"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Svg icons",
+      "group_id": "svg-icons",
+      "id": "import-guide",
+      "summary": "Svg icons are supplied by @quasar/extras (although you can supply your own svg icons too!). Here’s the ins and outs of the import syntax: SVG Material Icons (Google) Icon names are in camel-case and always begin with “mat” prefix. Go to Mat",
+      "title": "Import guide"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Svg icons",
+      "group_id": "svg-icons",
+      "id": "svg-icon-format",
+      "summary": "You can also supply your own svg icons. An svg icon is essentially a String with the following syntax: Syntax: \"<path>&&<path>&&...|<viewBox>\" P P V (optional) (optional) (default: 0 0 24 24) P is a path tag with following syntax (each are ",
+      "title": "Svg icon format"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Image icons",
+      "group_id": "image-icons",
+      "id": "public-folder-images",
+      "summary": "Images placed in your /public folder are served as-is, so point to them with a root-relative URL (leading / ). Avoid bare relative URLs such as img:icons/my.svg : the browser resolves those against the current page URL, so they break on nes",
+      "title": "Public folder images"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Image icons",
+      "group_id": "image-icons",
+      "id": "bundled-images",
+      "summary": "The ~ and @ prefixes that work on <img src> or QImg src do not work inside an icon prop. Vite (through the Vue compiler) only rewrites an attribute into an import when the whole value starts with . , ~ or @ , and the img: prefix in front pr",
+      "title": "Bundled images"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dynamicsvg--dynamic-svg"
+      ],
+      "group": "Image icons",
+      "group_id": "image-icons",
+      "id": "inline-images",
+      "summary": "It is also possible to inline the image (svg, png, jpeg, gif…) and dynamically change its style (svg): <q-icon name=\"img:data:image/svg+xml;charset=utf8,<svg xmlns='http://www.w3.org/2000/svg' height='140' width='500'><ellipse cx='200' cy='",
+      "title": "Inline images"
+    }
+  ]
+}

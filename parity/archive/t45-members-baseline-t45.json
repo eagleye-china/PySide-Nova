@@ -1,0 +1,45 @@
+{
+  "case_id": "T45",
+  "metrics": {
+    "behavior_explainability": 1.0,
+    "behavior_frozen_applicable": 1.0,
+    "behavior_frozen_global": 0.058824,
+    "d1_explainability": 1.0,
+    "name_coverage": 0.568783,
+    "p0_test_frozen": 0.080357,
+    "test_frozen": 0.026239
+  },
+  "note": "首轮 --apply 写入后不回改；口径变更须登记 calibration 并经 CSA 明示，以独立议题新增基线。",
+  "rules_sha": "05d6d988e208d0a5830709cf0c4bcec4fcd6fec11b1fc2658877a0ef3692d4fe",
+  "schema": "nova-t45-baseline/1",
+  "signature": "0919e87453ab8a6229cdadc3e9c552eeae7bdf9ca0873c229d851ef464eced6d",
+  "sources": {
+    "behavior_signature": "6ecd0b656b274b6eda4857ce24acb5a2f9aa1664719a9b0de8d90bac0fdcf80b",
+    "d1_signature": "01795ec353dbd9851d3e7367b05200410d57ffc27650dfb6815dd3a9a8295e1d",
+    "freeze_file": "nova-api-1.12.0.json",
+    "freeze_fingerprint": "bcfe4b9e5ea3e2c8",
+    "freeze_types": 147,
+    "freeze_version": "1.12.0"
+  },
+  "summary": {
+    "by_verdict": {
+      "ALIAS_CANDIDATE": 23,
+      "CROSS_FACET_CONFLICT": 12,
+      "NEEDS_DESIGN": 51,
+      "QML_BUILTIN_CONFLICT": 8,
+      "VUE_PARADIGM_MISMATCH": 66
+    },
+    "exception_by_verdict": {
+      "COINCIDENTAL_SUBSTRING": 2,
+      "DEFAULT_ALIAS": 1,
+      "NO_RENDER_TARGET": 91,
+      "READONLY_TARGET": 1,
+      "TYPE_MISMATCH": 1
+    },
+    "exception_total": 96,
+    "explainability": 1.0,
+    "no_render_target_strict": 91,
+    "true_gap_total": 160,
+    "wirable_additive": 0
+  }
+}

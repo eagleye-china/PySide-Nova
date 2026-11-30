@@ -1,0 +1,25 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/banner",
+  "example_total": 5,
+  "name": "QBanner",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 5,
+      "examples": [
+        "example--basic--basic",
+        "example--dense--dense",
+        "example--image--with-an-image",
+        "example--inline--inline-actions",
+        "example--rounded--rounded-border"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

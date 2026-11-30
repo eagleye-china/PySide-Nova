@@ -1,0 +1,120 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/cookies",
+  "example_total": 1,
+  "name": "Cookies",
+  "pinned_version": "2.35.5",
+  "section_count": 12,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--cookie-ref"
+      ],
+      "group": "Cookie refs (useCookie) v2.34+",
+      "group_id": "cookie-refs-usecookie",
+      "id": "example",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Example"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Cookie refs (useCookie) v2.34+",
+      "group_id": "cookie-refs-usecookie",
+      "id": "defaults",
+      "summary": "A cookie with a default always holds a value. While a ref with a default is attached to it, removing the cookie ( remove() , assigning null , another tab) stores the default again, so every reader agrees on what the cookie holds. A ref with",
+      "title": "Defaults"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Cookie refs (useCookie) v2.34+",
+      "group_id": "cookie-refs-usecookie",
+      "id": "objects-and-arrays",
+      "summary": "An Object or Array is stored as JSON, like set() does, and read back as a fresh copy: nested changes are tracked when made through the ref ( settings.value.notifications = false ), on plain Objects and Arrays only, and every one of them wri",
+      "title": "Objects and Arrays"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Cookie refs (useCookie) v2.34+",
+      "group_id": "cookie-refs-usecookie",
+      "id": "typed-cookies",
+      "summary": "A ref is typed as a String or an Object, or after what its default returns when one is given (a String default types it as a String). Declare your cookies once to have every useCookie() call checked against them, defaults and unions include",
+      "title": "Typed cookies"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Cookie refs (useCookie) v2.34+",
+      "group_id": "cookie-refs-usecookie",
+      "id": "on-the-server",
+      "summary": "On the server side of SSR/SSG builds, $q.cookies.useCookie() reads the request cookie, so the ref renders the real value and the client matches it on hydration. Outside of a component there, use Cookies.parseSSR(ssrContext).useCookie() , as",
+      "title": "On the server"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Write a Cookie",
+      "group_id": "write-a-cookie",
+      "id": "option-expires",
+      "summary": "expires: 10 // in 10 days expires: -1 // yesterday expires: 'Mon, 06 Jan 2020 12:52:55 GMT' expires: new Date() // some JS Date Object expires: '1d 3h 5m' // in 1 day, 3 hours, 5 minutes expires: '2d' // in 2 days expires: '15m 10s' // in 1",
+      "title": "Option: expires"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Write a Cookie",
+      "group_id": "write-a-cookie",
+      "id": "option-path",
+      "summary": "path: '/' Define the path where the cookie is valid. By default the path of the cookie is the path of the page where the cookie was created (standard browser behavior). If you want to make it available for instance across the entire domain ",
+      "title": "Option: path"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Write a Cookie",
+      "group_id": "write-a-cookie",
+      "id": "option-domain",
+      "summary": "domain: 'quasar.dev' Define the domain where the cookie is valid. Default: domain of page where the cookie was created.",
+      "title": "Option: domain"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Write a Cookie",
+      "group_id": "write-a-cookie",
+      "id": "option-samesite",
+      "summary": "sameSite: 'Strict' // or sameSite: 'Lax' SameSite cookies let servers require that a cookie shouldn’t be sent with cross-site (where Site is defined by the registrable domain) requests, which provides some protection against cross-site requ",
+      "title": "Option: sameSite"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Write a Cookie",
+      "group_id": "write-a-cookie",
+      "id": "option-httponly",
+      "summary": "httpOnly: true To help mitigate cross-site scripting (XSS) attacks, HttpOnly cookies are inaccessible to JavaScript’s Document.cookie API; they are only sent to the server. For example, cookies that persist server-side sessions don’t need t",
+      "title": "Option: httpOnly"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Write a Cookie",
+      "group_id": "write-a-cookie",
+      "id": "option-secure",
+      "summary": "secure: true If true, the cookie transmission requires a secure protocol (HTTPS) and will NOT be sent over HTTP. Default value is false . TIP If using Quasar CLI and on dev mode, you can enable HTTPS through quasar.config file > devServer >",
+      "title": "Option: secure"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Write a Cookie",
+      "group_id": "write-a-cookie",
+      "id": "option-other",
+      "summary": "other: 'SomeNewProp' Raw string for other cookie options. To be used as a last resort for possible newer props that are currently not yet implemented in Quasar.",
+      "title": "Option: other"
+    }
+  ]
+}

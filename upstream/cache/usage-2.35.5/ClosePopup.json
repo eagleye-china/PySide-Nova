@@ -1,0 +1,35 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/close-popup",
+  "example_total": 5,
+  "name": "ClosePopup",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--dialog--with-a-qdialog",
+        "example--menu--with-a-qmenu"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--dialogindialog--dialog-in-dialog",
+        "example--dialogmenu--dialog-with-menu",
+        "example--menutree--menu-tree"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "closing-multiple-levels",
+      "summary": "You can also close multiple levels of popups by supplying a level number to the directive: <... v-close-popup=\"3\"> If value is 0 or boolean false then directive is disabled If value is < 0 then it closes all popups in the chain If value is ",
+      "title": "Closing multiple levels"
+    }
+  ]
+}

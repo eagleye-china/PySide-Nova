@@ -1,0 +1,21 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/scroll-observer",
+  "example_total": 1,
+  "name": "QScrollObserver",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

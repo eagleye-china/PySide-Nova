@@ -5,12 +5,28 @@
  "description": "NovaTouchHold 长按行为：按住时长阈值、触摸/鼠标各自灵敏度、位移即取消（对标 Quasar v-touch-hold） NovaTouchHold —— 长按（L3 行为层） 用法：",
  "properties": [
   {
+   "name": "inhibitingTouchhold",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Inhibiting TouchHold · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 28
+  },
+  {
+   "name": "t38CapsNovaTouchHold",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 30
+  },
+  {
    "name": "target",
    "type": "Item",
    "readonly": false,
    "default": ": parent",
    "doc": null,
-   "line": 27
+   "line": 34
   },
   {
    "name": "duration",
@@ -18,7 +34,7 @@
    "readonly": false,
    "default": ": 600",
    "doc": null,
-   "line": 29
+   "line": 36
   },
   {
    "name": "touchSensitivity",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": 5",
    "doc": null,
-   "line": 30
+   "line": 37
   },
   {
    "name": "mouseSensitivity",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": 7",
    "doc": null,
-   "line": 31
+   "line": 38
   },
   {
    "name": "preventStealing",
@@ -42,7 +58,7 @@
    "readonly": false,
    "default": ": true",
    "doc": null,
-   "line": 32
+   "line": 39
   },
   {
    "name": "pressed",
@@ -50,7 +66,7 @@
    "readonly": true,
    "default": ": core.pressed",
    "doc": null,
-   "line": 34
+   "line": 41
   },
   {
    "name": "held",
@@ -58,7 +74,7 @@
    "readonly": true,
    "default": ": _held",
    "doc": null,
-   "line": 35
+   "line": 42
   },
   {
    "name": "holding",
@@ -66,7 +82,7 @@
    "readonly": true,
    "default": ": holder.running",
    "doc": "正在计时中（可用于进度指示的起点）",
-   "line": 36
+   "line": 43
   },
   {
    "name": "_held",
@@ -74,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 38
+   "line": 45
   }
  ],
  "signals": [

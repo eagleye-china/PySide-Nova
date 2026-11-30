@@ -5,12 +5,28 @@
  "description": "NovaTouchSwipe 快速滑动行为：速度阈值、触摸/鼠标各自最小距离、方向过滤（对标 Quasar v-touch-swipe） NovaTouchSwipe —— 快速滑动（L3 行为层） 用法：",
  "properties": [
   {
+   "name": "inhibitingTouchswipe",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Inhibiting TouchSwipe · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 31
+  },
+  {
+   "name": "t38CapsNovaTouchSwipe",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 33
+  },
+  {
    "name": "target",
    "type": "Item",
    "readonly": false,
    "default": ": parent",
    "doc": null,
-   "line": 30
+   "line": 37
   },
   {
    "name": "minVelocity",
@@ -18,7 +34,7 @@
    "readonly": false,
    "default": ": 0.06",
    "doc": "px/ms",
-   "line": 32
+   "line": 39
   },
   {
    "name": "touchMinDistance",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": 6",
    "doc": null,
-   "line": 33
+   "line": 40
   },
   {
    "name": "mouseMinDistance",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": 50",
    "doc": null,
-   "line": 34
+   "line": 41
   },
   {
    "name": "horizontal",
@@ -42,7 +58,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 35
+   "line": 42
   },
   {
    "name": "vertical",
@@ -50,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 36
+   "line": 43
   },
   {
    "name": "directions",
@@ -58,7 +74,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "空 = 全向",
-   "line": 37
+   "line": 44
   },
   {
    "name": "_fired",
@@ -66,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 39
+   "line": 46
   }
  ],
  "signals": [

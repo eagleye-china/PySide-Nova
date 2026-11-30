@@ -1,0 +1,54 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/drop-zone",
+  "example_total": 4,
+  "name": "DropZone",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "Only the first dropped file is handed over by default. With the multiple modifier (ex: v-drop-zone.multiple ), the handler receives every dropped file: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--styled--custom-hover-style"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "styling",
+      "summary": "The default feedback is a dashed currentColor outline. To change it for every drop zone of your app, restyle .q-drop-zone--over in your global CSS. For one element, hand over your own class through the activeClass option of the Object form ",
+      "title": "Styling"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--validation--validating-the-dropped-files"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "validation",
+      "summary": "The Object form carries the handler next to the validation options of QFile : accept , maxFileSize , maxTotalSize , maxFiles (per drop) and filter , plus multiple (which takes precedence over the modifier). Only the files that pass are hand",
+      "title": "Validation"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disable--disable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable",
+      "summary": "Passing in false or null instead of a Function (any value that is not a handler, in fact, an Object without a handler included) disables the directive: the element stops accepting drops (the browser’s default handling of a drop applies agai",
+      "title": "Disable"
+    }
+  ]
+}

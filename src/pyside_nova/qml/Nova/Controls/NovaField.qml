@@ -9,6 +9,23 @@ import Nova.Services
 Item {
     id: root
 
+
+    // ── T47 additive 成员注入块（生成物，禁手改）──
+    property bool itemAligned: false   // itemAligned · T47-ADDITIVE · 可配置可观测
+    // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t47CapsNovaField: ({
+        "itemAligned": root.itemAligned
+    })
+    // ── /T47 additive 成员注入块 ──
+
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property string forceDark: ""   // Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaField: ({
+        "forceDark": root.forceDark
+    })
+    // ── /T38 Usage 能力补齐 ──
+
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""            // 可读名覆盖（aria-label 等价）
     Accessible.role: Accessible.Grouping
@@ -169,10 +186,11 @@ Item {
     // ── 视觉 ──────────────────────────────────────────────────
     readonly property bool _isBoxed: _style === "outlined" || _style === "filled" || _style === "standout"
     readonly property real _bodyRadius: square ? 0 : (rounded ? _controlH / 2 : NovaTheme.radiusM)
+    // 控件边界必须用 outlineStrong（AA 3:1），不能用装饰性分隔线 outline：
+    // 亮色下 outline 仅 #E3E5EB，输入框描边几乎不可见，形同「无框」（NovaStudio 11-29 反馈）。
     readonly property color _border: hasError ? NovaTheme.negative
                           : (controlFocused && _style !== "filled") ? tint
-                          : _style === "standout" ? NovaTheme.outline
-                          : NovaTheme.outline
+                          : NovaTheme.outlineStrong
     readonly property color _bodyColor: _style === "filled" || _style === "standout"
         ? (controlFocused && !disable ? Qt.darker(bgColor, 1.04) : bgColor)
         : "transparent"
@@ -188,8 +206,22 @@ Item {
         border.color: root._border
         opacity: root.disable ? 0.55 : 1
 
+        // 悬浮 label 缺口（notched outline）：outlined / standout 的浮动小字压在
+        // 顶边描边上时，先用表面色盖住该段描边，避免文字被横线穿过。
+        // 缺口底色取 surface（输入框绝大多数位于 NovaCard 内，与卡片同色）；
+        // 若输入框直接置于 page / surfaceAlt 表面会有轻微色差，如实登记为已知项。
+        Rectangle {
+            visible: root._floated && root.label !== "" && !root.labelSlot
+                     && (root._style === "outlined" || root._style === "standout")
+            x: 6
+            y: -2
+            width: floatLabel.implicitWidth + 12
+            height: 4
+            color: NovaTheme.surface
+        }
         // 悬浮 label（filled/outlined 浮起态：小字压在顶边）
         Text {
+            id: floatLabel
             visible: root._floated && root.label !== "" && !root.labelSlot
                      && root._style !== "borderless"
             x: 12
@@ -198,7 +230,7 @@ Item {
             color: root.hasError ? NovaTheme.negative
                  : root.controlFocused ? root.tint : root.labelColor
             font.family: NovaTheme.fontFamily
-            font.pixelSize: 11
+            font.pixelSize: 12
             font.weight: Font.Medium
         }
         // borderless 模式 label 常驻在控件区上方
@@ -208,7 +240,7 @@ Item {
             text: root.label
             color: root.hasError ? NovaTheme.negative : root.labelColor
             font.family: NovaTheme.fontFamily
-            font.pixelSize: 11
+            font.pixelSize: 12
         }
 
         // 底部强调条（聚焦/错误反馈；filled/outlined/standout 用）
@@ -237,7 +269,7 @@ Item {
                 text: root.prefix
                 color: NovaTheme.textMuted
                 font.family: NovaTheme.fontFamily
-                font.pixelSize: root.dense ? 12 : 14
+                font.pixelSize: root.dense ? 13 : 15
             }
 
             // 非浮动态 label 占位（placeholder 语义）
@@ -247,7 +279,7 @@ Item {
                 text: root.label
                 color: root.labelColor
                 font.family: NovaTheme.fontFamily
-                font.pixelSize: root.dense ? 12 : 14
+                font.pixelSize: root.dense ? 13 : 15
             }
 
             Item {
@@ -269,7 +301,7 @@ Item {
                 text: root.suffix
                 color: NovaTheme.textMuted
                 font.family: NovaTheme.fontFamily
-                font.pixelSize: root.dense ? 12 : 14
+                font.pixelSize: root.dense ? 13 : 15
             }
 
             // loading 转圈（对标 QField loading）

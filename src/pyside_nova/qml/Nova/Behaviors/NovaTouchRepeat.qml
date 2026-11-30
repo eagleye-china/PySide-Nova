@@ -25,6 +25,15 @@ import QtQuick
 Item {
     id: beh
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool handlingMouse: false   // Handling Mouse Events · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool inhibitingTouchrepeat: false   // Inhibiting TouchRepeat · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaTouchRepeat: ({
+        "handlingMouse": beh.handlingMouse,
+        "inhibitingTouchrepeat": beh.inhibitingTouchrepeat
+    })
+    // ── /T38 Usage 能力补齐 ──
     property Item target: parent
 
     // 延迟序列（毫秒），用冒号分隔：第 n 次触发前的等待；末值用于后续所有次

@@ -1,0 +1,35 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/infinite-scroll",
+  "example_total": 5,
+  "name": "QInfiniteScroll",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 4,
+      "examples": [
+        "example--basic--basic",
+        "example--container--custom-scroll-target-container",
+        "example--horizontal--horizontal",
+        "example--reverse--reverse-messenger-style"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--menu--usage-in-qmenu"
+      ],
+      "group": "Tips",
+      "group_id": "tips",
+      "id": "tips",
+      "summary": "",
+      "title": "Tips"
+    }
+  ]
+}

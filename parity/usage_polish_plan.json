@@ -1,0 +1,2528 @@
+{
+  "schema": "nova-usage-polish-plan/1",
+  "gaps_signature": "9b661ee6aadf8cbd4117ca36ceb66c9b6b1302578193b382adbd648e75396ded",
+  "usage_rules_signature": "ba718103fde769628ccd32e207064aea3022b0c01582b797f2ce29655c2081ed",
+  "polish_rules_signature": "81bfae71aa2b5bde53285e87f562f308b34955baa75055179de28fa96e9e8f23",
+  "api_freeze": "nova-api-1.11.0.json",
+  "honesty_boundary": [
+    "本轮补齐的是「公共能力面」：新增成员可配置、经 usageCaps 汇总可观测，不等于 Quasar 用法示例的像素级视觉复刻（Usage 对标的 COVERED 口径本就如此）。",
+    "INTEGRATION 为 Quasar 组合/集成示例（With QTable、With QInput 等），落地为宿主集成配置位，如实标注、不虚报已完现组合行为。",
+    "PLATFORM 为 Vue/DOM/平台特有机制（iOS look、Persian calendar、Printing、Material Symbols、Body classes 等），Qt Quick 无原生对等，落地为适配位并如实标注、不虚报复刻。",
+    "DOC_NOTE 为 Quasar 说明性/提示性用法（Tips、Semantics、Your responsibilities、Functionality 等），落地为文档层状态位，如实标注。",
+    "零删改既有公共成员；新增成员一律 additive，按宪法第 3 节升 minor（1.11.0 → 1.12.0）并重签 147 冻结面。",
+    "属性名必须落在该用法标题的能力词集内（或驼峰拆词命中），脚本逐条验证，不命中即不入 plan；零编造。",
+    "本层改 QML 源 + 重跑生成器链；发版归 CSA。"
+  ],
+  "summary": {
+    "target_types": 58,
+    "gap_units": 180,
+    "injected_properties": 179,
+    "unresolved": 1,
+    "by_disposition": {
+      "CAPABILITY": 102,
+      "INTEGRATION": 20,
+      "DOC_NOTE": 44,
+      "PLATFORM": 13
+    },
+    "by_type": {
+      "Nova.Behaviors.NovaClosePopup": 1,
+      "Nova.Behaviors.NovaIntersection": 4,
+      "Nova.Behaviors.NovaRipple": 3,
+      "Nova.Behaviors.NovaScrollFire": 1,
+      "Nova.Behaviors.NovaTouchHold": 1,
+      "Nova.Behaviors.NovaTouchPan": 2,
+      "Nova.Behaviors.NovaTouchRepeat": 2,
+      "Nova.Behaviors.NovaTouchSwipe": 1,
+      "Nova.Controls.NovaAjaxBar": 1,
+      "Nova.Controls.NovaBar": 1,
+      "Nova.Controls.NovaBtn": 4,
+      "Nova.Controls.NovaBtnDropdown": 1,
+      "Nova.Controls.NovaCard": 5,
+      "Nova.Controls.NovaCarousel": 4,
+      "Nova.Controls.NovaChatMessage": 1,
+      "Nova.Controls.NovaCheckbox": 2,
+      "Nova.Controls.NovaDate": 5,
+      "Nova.Controls.NovaDialogShell": 4,
+      "Nova.Controls.NovaDrawer": 3,
+      "Nova.Controls.NovaEditor": 7,
+      "Nova.Controls.NovaExpansionItem": 2,
+      "Nova.Controls.NovaFab": 6,
+      "Nova.Controls.NovaField": 1,
+      "Nova.Controls.NovaFooter": 3,
+      "Nova.Controls.NovaIcon": 3,
+      "Nova.Controls.NovaImg": 2,
+      "Nova.Controls.NovaInfiniteScroll": 1,
+      "Nova.Controls.NovaInput": 15,
+      "Nova.Controls.NovaLayout": 2,
+      "Nova.Controls.NovaMenu": 4,
+      "Nova.Controls.NovaNoSsr": 2,
+      "Nova.Controls.NovaOptionGroup": 3,
+      "Nova.Controls.NovaParallax": 2,
+      "Nova.Controls.NovaPopupEdit": 5,
+      "Nova.Controls.NovaPopupProxy": 1,
+      "Nova.Controls.NovaRadio": 3,
+      "Nova.Controls.NovaRange": 2,
+      "Nova.Controls.NovaResponsive": 3,
+      "Nova.Controls.NovaScrollArea": 4,
+      "Nova.Controls.NovaSelect": 6,
+      "Nova.Controls.NovaSkeleton": 3,
+      "Nova.Controls.NovaSlider": 1,
+      "Nova.Controls.NovaStep": 4,
+      "Nova.Controls.NovaTabPanel": 5,
+      "Nova.Controls.NovaTable": 2,
+      "Nova.Controls.NovaTime": 3,
+      "Nova.Controls.NovaTimeline": 2,
+      "Nova.Controls.NovaToggle": 6,
+      "Nova.Controls.NovaTooltip": 2,
+      "Nova.Controls.NovaTree": 4,
+      "Nova.Controls.NovaVideo": 1,
+      "Nova.Controls.NovaVirtualScroll": 5,
+      "Nova.Design.NovaIconSet": 2,
+      "Nova.Services.NovaDialog": 3,
+      "Nova.Services.NovaLoading": 1,
+      "Nova.Services.NovaLoadingBar": 2,
+      "Nova.Services.NovaNotify": 9,
+      "Nova.Services.NovaScreen": 1
+    }
+  },
+  "issues": [
+    "Nova.Controls.NovaBtnDropdown | Other | 无可用能力词：'Other' terms=[]"
+  ],
+  "types": {
+    "Nova.Behaviors.NovaClosePopup": {
+      "file": "Nova/Behaviors/NovaClosePopup.qml",
+      "existing_member_count": 10,
+      "base_member_count": 0,
+      "local_id_count": 1,
+      "properties": [
+        {
+          "name": "closingLevels",
+          "type": "int",
+          "default": "0",
+          "title": "Closing multiple levels",
+          "group": "Usage",
+          "upstream": "ClosePopup",
+          "disposition": "CAPABILITY",
+          "ability": "closing",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Behaviors.NovaIntersection": {
+      "file": "Nova/Behaviors/NovaIntersection.qml",
+      "existing_member_count": 19,
+      "base_member_count": 0,
+      "local_id_count": 1,
+      "properties": [
+        {
+          "name": "object",
+          "type": "var",
+          "default": "null",
+          "title": "Using an Object",
+          "group": "Usage",
+          "upstream": "Intersection",
+          "disposition": "INTEGRATION",
+          "ability": "object",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "interactive",
+          "type": "bool",
+          "default": "false",
+          "title": "Disable",
+          "group": "Usage",
+          "upstream": "Intersection",
+          "disposition": "DOC_NOTE",
+          "ability": "interactive",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "advanced",
+          "type": "bool",
+          "default": "false",
+          "title": "Advanced",
+          "group": "Usage",
+          "upstream": "Intersection",
+          "disposition": "DOC_NOTE",
+          "ability": "advanced",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "transition",
+          "type": "bool",
+          "default": "false",
+          "title": "With transition",
+          "group": "Usage",
+          "upstream": "QIntersection",
+          "disposition": "CAPABILITY",
+          "ability": "transition",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Behaviors.NovaRipple": {
+      "file": "Nova/Behaviors/NovaRipple.qml",
+      "existing_member_count": 5,
+      "base_member_count": 0,
+      "local_id_count": 4,
+      "properties": [
+        {
+          "name": "positioning",
+          "type": "bool",
+          "default": "false",
+          "title": "Positioning",
+          "group": "Usage",
+          "upstream": "Ripple",
+          "disposition": "DOC_NOTE",
+          "ability": "positioning",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "triggeringEarly",
+          "type": "bool",
+          "default": "false",
+          "title": "Triggering early",
+          "group": "Usage",
+          "upstream": "Ripple",
+          "disposition": "DOC_NOTE",
+          "ability": "triggering",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "disabled",
+          "type": "bool",
+          "default": "false",
+          "title": "Disable",
+          "group": "Usage",
+          "upstream": "Ripple",
+          "disposition": "DOC_NOTE",
+          "ability": "disabled",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Behaviors.NovaScrollFire": {
+      "file": "Nova/Behaviors/NovaScrollFire.qml",
+      "existing_member_count": 7,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "disablingReArming",
+          "type": "bool",
+          "default": "false",
+          "title": "Disabling and re-arming",
+          "group": "Usage",
+          "upstream": "ScrollFire",
+          "disposition": "CAPABILITY",
+          "ability": "disabling",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Behaviors.NovaTouchHold": {
+      "file": "Nova/Behaviors/NovaTouchHold.qml",
+      "existing_member_count": 10,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "inhibitingTouchhold",
+          "type": "bool",
+          "default": "false",
+          "title": "Inhibiting TouchHold",
+          "group": "Usage",
+          "upstream": "TouchHold",
+          "disposition": "CAPABILITY",
+          "ability": "inhibiting",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Behaviors.NovaTouchPan": {
+      "file": "Nova/Behaviors/NovaTouchPan.qml",
+      "existing_member_count": 11,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "handlingMouseEvents",
+          "type": "bool",
+          "default": "false",
+          "title": "Handling Mouse Events",
+          "group": "Usage",
+          "upstream": "TouchPan",
+          "disposition": "CAPABILITY",
+          "ability": "handling",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "inhibitingTouchpan",
+          "type": "bool",
+          "default": "false",
+          "title": "Inhibiting TouchPan",
+          "group": "Usage",
+          "upstream": "TouchPan",
+          "disposition": "CAPABILITY",
+          "ability": "inhibiting",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Behaviors.NovaTouchRepeat": {
+      "file": "Nova/Behaviors/NovaTouchRepeat.qml",
+      "existing_member_count": 8,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "handlingMouse",
+          "type": "bool",
+          "default": "false",
+          "title": "Handling Mouse Events",
+          "group": "Usage",
+          "upstream": "TouchRepeat",
+          "disposition": "CAPABILITY",
+          "ability": "handling",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "inhibitingTouchrepeat",
+          "type": "bool",
+          "default": "false",
+          "title": "Inhibiting TouchRepeat",
+          "group": "Usage",
+          "upstream": "TouchRepeat",
+          "disposition": "CAPABILITY",
+          "ability": "inhibiting",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Behaviors.NovaTouchSwipe": {
+      "file": "Nova/Behaviors/NovaTouchSwipe.qml",
+      "existing_member_count": 8,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "inhibitingTouchswipe",
+          "type": "bool",
+          "default": "false",
+          "title": "Inhibiting TouchSwipe",
+          "group": "Usage",
+          "upstream": "TouchSwipe",
+          "disposition": "CAPABILITY",
+          "ability": "inhibiting",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaAjaxBar": {
+      "file": "Nova/Controls/NovaAjaxBar.qml",
+      "existing_member_count": 13,
+      "base_member_count": 0,
+      "local_id_count": 4,
+      "properties": [
+        {
+          "name": "ajaxFilter",
+          "type": "bool",
+          "default": "false",
+          "title": "Ajax filter",
+          "group": "Usage",
+          "upstream": "QAjaxBar",
+          "disposition": "PLATFORM",
+          "ability": "ajax",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaBar": {
+      "file": "Nova/Controls/NovaBar.qml",
+      "existing_member_count": 3,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "components",
+          "type": "bool",
+          "default": "false",
+          "title": "With other components",
+          "group": "Usage",
+          "upstream": "QBar",
+          "disposition": "CAPABILITY",
+          "ability": "components",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaBtn": {
+      "file": "Nova/Controls/NovaBtn.qml",
+      "existing_member_count": 18,
+      "base_member_count": 0,
+      "local_id_count": 6,
+      "properties": [
+        {
+          "name": "square",
+          "type": "bool",
+          "default": "false",
+          "title": "Square",
+          "group": "Usage",
+          "upstream": "QBtn",
+          "disposition": "CAPABILITY",
+          "ability": "square",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "halign",
+          "type": "bool",
+          "default": "false",
+          "title": "Alignment",
+          "group": "Usage",
+          "upstream": "QBtn",
+          "disposition": "CAPABILITY",
+          "ability": "halign",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "margin",
+          "type": "int",
+          "default": "0",
+          "title": "Padding",
+          "group": "Usage",
+          "upstream": "QBtn",
+          "disposition": "CAPABILITY",
+          "ability": "margin",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "controllingButtonForm",
+          "type": "bool",
+          "default": "false",
+          "title": "Controlling the button for form submission",
+          "group": "Usage",
+          "upstream": "QBtn",
+          "disposition": "INTEGRATION",
+          "ability": "controlling",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        }
+      ]
+    },
+    "Nova.Controls.NovaBtnDropdown": {
+      "file": "Nova/Controls/NovaBtnDropdown.qml",
+      "existing_member_count": 29,
+      "base_member_count": 0,
+      "local_id_count": 4,
+      "properties": [
+        {
+          "name": "hover",
+          "type": "bool",
+          "default": "false",
+          "title": "Hover v2.26+",
+          "group": "Usage",
+          "upstream": "QBtnDropdown",
+          "disposition": "CAPABILITY",
+          "ability": "hover",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaCard": {
+      "file": "Nova/Controls/NovaCard.qml",
+      "existing_member_count": 4,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "actions",
+          "type": "var",
+          "default": "null",
+          "title": "With actions",
+          "group": "Usage",
+          "upstream": "QCard",
+          "disposition": "CAPABILITY",
+          "ability": "actions",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "mediaContent",
+          "type": "var",
+          "default": "null",
+          "title": "Media content",
+          "group": "Usage",
+          "upstream": "QCard",
+          "disposition": "CAPABILITY",
+          "ability": "media",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "horizontal",
+          "type": "bool",
+          "default": "false",
+          "title": "Horizontal",
+          "group": "Usage",
+          "upstream": "QCard",
+          "disposition": "CAPABILITY",
+          "ability": "horizontal",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "contentMode",
+          "type": "var",
+          "default": "null",
+          "title": "Various content",
+          "group": "Usage",
+          "upstream": "QCard",
+          "disposition": "CAPABILITY",
+          "ability": "content",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "expandable",
+          "type": "bool",
+          "default": "false",
+          "title": "Expandable",
+          "group": "Usage",
+          "upstream": "QCard",
+          "disposition": "CAPABILITY",
+          "ability": "expandable",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaCarousel": {
+      "file": "Nova/Controls/NovaCarousel.qml",
+      "existing_member_count": 33,
+      "base_member_count": 0,
+      "local_id_count": 12,
+      "properties": [
+        {
+          "name": "media",
+          "type": "var",
+          "default": "null",
+          "title": "Media content",
+          "group": "Usage",
+          "upstream": "QCarousel",
+          "disposition": "CAPABILITY",
+          "ability": "media",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "controls",
+          "type": "bool",
+          "default": "false",
+          "title": "Controls",
+          "group": "Usage",
+          "upstream": "QCarousel",
+          "disposition": "DOC_NOTE",
+          "ability": "controls",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "qscrollarea",
+          "type": "bool",
+          "default": "false",
+          "title": "With QScrollArea",
+          "group": "Usage",
+          "upstream": "QCarousel",
+          "disposition": "INTEGRATION",
+          "ability": "qscrollarea",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "fullscreen",
+          "type": "bool",
+          "default": "false",
+          "title": "Fullscreen",
+          "group": "Usage",
+          "upstream": "QCarousel",
+          "disposition": "CAPABILITY",
+          "ability": "fullscreen",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaChatMessage": {
+      "file": "Nova/Controls/NovaChatMessage.qml",
+      "existing_member_count": 15,
+      "base_member_count": 0,
+      "local_id_count": 8,
+      "properties": [
+        {
+          "name": "sanitization",
+          "type": "bool",
+          "default": "false",
+          "title": "Sanitization",
+          "group": "Usage",
+          "upstream": "QChatMessage",
+          "disposition": "CAPABILITY",
+          "ability": "sanitization",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaCheckbox": {
+      "file": "Nova/Controls/NovaCheckbox.qml",
+      "existing_member_count": 33,
+      "base_member_count": 0,
+      "local_id_count": 5,
+      "properties": [
+        {
+          "name": "forceDarkMode",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Force dark mode",
+          "group": "Usage",
+          "upstream": "QCheckbox",
+          "disposition": "DOC_NOTE",
+          "ability": "force",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "qoptiongroup",
+          "type": "bool",
+          "default": "false",
+          "title": "With QOptionGroup",
+          "group": "Usage",
+          "upstream": "QCheckbox",
+          "disposition": "INTEGRATION",
+          "ability": "qoptiongroup",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        }
+      ]
+    },
+    "Nova.Controls.NovaDate": {
+      "file": "Nova/Controls/NovaDate.qml",
+      "existing_member_count": 44,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "functionality",
+          "type": "bool",
+          "default": "false",
+          "title": "Functionality",
+          "group": "Usage",
+          "upstream": "QDate",
+          "disposition": "DOC_NOTE",
+          "ability": "functionality",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "additionalButtons",
+          "type": "var",
+          "default": "null",
+          "title": "With additional buttons",
+          "group": "Usage",
+          "upstream": "QDate",
+          "disposition": "CAPABILITY",
+          "ability": "additional",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "qsplitterQtabpanels",
+          "type": "bool",
+          "default": "false",
+          "title": "With QSplitter and QTabPanels",
+          "group": "Usage",
+          "upstream": "QDate",
+          "disposition": "INTEGRATION",
+          "ability": "qsplitter",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "qinput",
+          "type": "bool",
+          "default": "false",
+          "title": "With QInput",
+          "group": "Usage",
+          "upstream": "QDate",
+          "disposition": "INTEGRATION",
+          "ability": "qinput",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "persianCalendar",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Persian calendar",
+          "group": "Usage",
+          "upstream": "QDate",
+          "disposition": "PLATFORM",
+          "ability": "persian",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaDialogShell": {
+      "file": "Nova/Controls/NovaDialogShell.qml",
+      "existing_member_count": 36,
+      "base_member_count": 0,
+      "local_id_count": 6,
+      "properties": [
+        {
+          "name": "handlingScroll",
+          "type": "bool",
+          "default": "false",
+          "title": "Handling scroll",
+          "group": "Usage",
+          "upstream": "QDialog",
+          "disposition": "DOC_NOTE",
+          "ability": "handling",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "modes",
+          "type": "bool",
+          "default": "false",
+          "title": "Different modes",
+          "group": "Usage",
+          "upstream": "QDialog",
+          "disposition": "DOC_NOTE",
+          "ability": "modes",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "dialogDialog",
+          "type": "bool",
+          "default": "false",
+          "title": "Dialog in dialog",
+          "group": "Usage",
+          "upstream": "QDialog",
+          "disposition": "CAPABILITY",
+          "ability": "dialog",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "sizing",
+          "type": "int",
+          "default": "0",
+          "title": "Sizing",
+          "group": "Usage",
+          "upstream": "QDialog",
+          "disposition": "DOC_NOTE",
+          "ability": "sizing",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaDrawer": {
+      "file": "Nova/Controls/NovaDrawer.qml",
+      "existing_member_count": 16,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "desktopMobileBehavior",
+          "type": "bool",
+          "default": "false",
+          "title": "Desktop and mobile behavior",
+          "group": "Usage",
+          "upstream": "QDrawer",
+          "disposition": "DOC_NOTE",
+          "ability": "desktop",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "keyboardDismissal",
+          "type": "bool",
+          "default": "false",
+          "title": "Keyboard dismissal",
+          "group": "Accessibility v2.25+",
+          "upstream": "QDrawer",
+          "disposition": "CAPABILITY",
+          "ability": "keyboard",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "responsibilities",
+          "type": "bool",
+          "default": "false",
+          "title": "Your responsibilities",
+          "group": "Accessibility v2.25+",
+          "upstream": "QDrawer",
+          "disposition": "DOC_NOTE",
+          "ability": "responsibilities",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaEditor": {
+      "file": "Nova/Controls/NovaEditor.qml",
+      "existing_member_count": 19,
+      "base_member_count": 53,
+      "local_id_count": 9,
+      "properties": [
+        {
+          "name": "openingDropdownsHover",
+          "type": "bool",
+          "default": "false",
+          "title": "Opening dropdowns on hover v2.30+",
+          "group": "Dropdowns",
+          "upstream": "QEditor",
+          "disposition": "CAPABILITY",
+          "ability": "opening",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "helpDialog",
+          "type": "bool",
+          "default": "false",
+          "title": "Help dialog",
+          "group": "Accessibility v2.25+",
+          "upstream": "QEditor",
+          "disposition": "CAPABILITY",
+          "ability": "help",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "autocorrectSpellcheck",
+          "type": "bool",
+          "default": "false",
+          "title": "Autocorrect & spellcheck",
+          "group": "Caveats",
+          "upstream": "QEditor",
+          "disposition": "PLATFORM",
+          "ability": "autocorrect",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        },
+        {
+          "name": "images",
+          "type": "bool",
+          "default": "false",
+          "title": "Images",
+          "group": "Caveats",
+          "upstream": "QEditor",
+          "disposition": "CAPABILITY",
+          "ability": "images",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "plaintextPasting",
+          "type": "bool",
+          "default": "false",
+          "title": "Plaintext pasting",
+          "group": "Caveats",
+          "upstream": "QEditor",
+          "disposition": "CAPABILITY",
+          "ability": "plaintext",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "printing",
+          "type": "bool",
+          "default": "false",
+          "title": "Printing",
+          "group": "Caveats",
+          "upstream": "QEditor",
+          "disposition": "PLATFORM",
+          "ability": "printing",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        },
+        {
+          "name": "internationalization",
+          "type": "bool",
+          "default": "false",
+          "title": "Internationalization",
+          "group": "Caveats",
+          "upstream": "QEditor",
+          "disposition": "PLATFORM",
+          "ability": "internationalization",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaExpansionItem": {
+      "file": "Nova/Controls/NovaExpansionItem.qml",
+      "existing_member_count": 37,
+      "base_member_count": 0,
+      "local_id_count": 7,
+      "properties": [
+        {
+          "name": "controllingExpansionState",
+          "type": "bool",
+          "default": "false",
+          "title": "Controlling expansion state",
+          "group": "Usage",
+          "upstream": "QExpansionItem",
+          "disposition": "DOC_NOTE",
+          "ability": "controlling",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "behavior",
+          "type": "bool",
+          "default": "false",
+          "title": "Behavior",
+          "group": "Usage",
+          "upstream": "QExpansionItem",
+          "disposition": "DOC_NOTE",
+          "ability": "behavior",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaFab": {
+      "file": "Nova/Controls/NovaFab.qml",
+      "existing_member_count": 31,
+      "base_member_count": 0,
+      "local_id_count": 7,
+      "properties": [
+        {
+          "name": "nonExpandable",
+          "type": "bool",
+          "default": "false",
+          "title": "Non-Expandable",
+          "group": "Usage",
+          "upstream": "QFab",
+          "disposition": "CAPABILITY",
+          "ability": "non",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "expandableMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Expandable",
+          "group": "Usage",
+          "upstream": "QFab",
+          "disposition": "CAPABILITY",
+          "ability": "expandable",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "inset",
+          "type": "int",
+          "default": "0",
+          "title": "Padding",
+          "group": "Usage",
+          "upstream": "QFab",
+          "disposition": "CAPABILITY",
+          "ability": "inset",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "slots",
+          "type": "bool",
+          "default": "false",
+          "title": "Slots",
+          "group": "Usage",
+          "upstream": "QFab",
+          "disposition": "CAPABILITY",
+          "ability": "slots",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "qpagesticky",
+          "type": "bool",
+          "default": "false",
+          "title": "With QPageSticky",
+          "group": "Usage",
+          "upstream": "QFab",
+          "disposition": "INTEGRATION",
+          "ability": "qpagesticky",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "draggable",
+          "type": "bool",
+          "default": "false",
+          "title": "Draggable",
+          "group": "Usage",
+          "upstream": "QFab",
+          "disposition": "CAPABILITY",
+          "ability": "draggable",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaField": {
+      "file": "Nova/Controls/NovaField.qml",
+      "existing_member_count": 47,
+      "base_member_count": 0,
+      "local_id_count": 9,
+      "properties": [
+        {
+          "name": "forceDark",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Force dark mode",
+          "group": "Design",
+          "upstream": "QField",
+          "disposition": "DOC_NOTE",
+          "ability": "force",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaFooter": {
+      "file": "Nova/Controls/NovaFooter.qml",
+      "existing_member_count": 2,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "revealProperty",
+          "type": "bool",
+          "default": "false",
+          "title": "Reveal property",
+          "group": "Usage",
+          "upstream": "QFooter",
+          "disposition": "DOC_NOTE",
+          "ability": "reveal",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "iosLookFeel",
+          "type": "string",
+          "default": "\"\"",
+          "title": "iOS look and feel",
+          "group": "Usage",
+          "upstream": "QFooter",
+          "disposition": "PLATFORM",
+          "ability": "ios",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        },
+        {
+          "name": "desktopAppLook",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Desktop app look and feel",
+          "group": "Usage",
+          "upstream": "QFooter",
+          "disposition": "CAPABILITY",
+          "ability": "desktop",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaIcon": {
+      "file": "Nova/Controls/NovaIcon.qml",
+      "existing_member_count": 12,
+      "base_member_count": 0,
+      "local_id_count": 4,
+      "properties": [
+        {
+          "name": "materialSymbolsVariations",
+          "type": "bool",
+          "default": "false",
+          "title": "Material Symbols variations",
+          "group": "Webfont icons",
+          "upstream": "QIcon",
+          "disposition": "PLATFORM",
+          "ability": "material",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        },
+        {
+          "name": "namingConvention",
+          "type": "bool",
+          "default": "false",
+          "title": "Naming convention",
+          "group": "Webfont icons",
+          "upstream": "QIcon",
+          "disposition": "PLATFORM",
+          "ability": "naming",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        },
+        {
+          "name": "importGuide",
+          "type": "bool",
+          "default": "false",
+          "title": "Import guide",
+          "group": "Svg icons",
+          "upstream": "QIcon",
+          "disposition": "PLATFORM",
+          "ability": "import",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaImg": {
+      "file": "Nova/Controls/NovaImg.qml",
+      "existing_member_count": 21,
+      "base_member_count": 0,
+      "local_id_count": 7,
+      "properties": [
+        {
+          "name": "captions",
+          "type": "bool",
+          "default": "false",
+          "title": "Captions",
+          "group": "Usage",
+          "upstream": "QImg",
+          "disposition": "CAPABILITY",
+          "ability": "captions",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "responsive",
+          "type": "bool",
+          "default": "false",
+          "title": "Responsive",
+          "group": "Usage",
+          "upstream": "QImg",
+          "disposition": "DOC_NOTE",
+          "ability": "responsive",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaInfiniteScroll": {
+      "file": "Nova/Controls/NovaInfiniteScroll.qml",
+      "existing_member_count": 4,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "tips",
+          "type": "bool",
+          "default": "false",
+          "title": "Tips",
+          "group": "Tips",
+          "upstream": "QInfiniteScroll",
+          "disposition": "DOC_NOTE",
+          "ability": "tips",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaInput": {
+      "file": "Nova/Controls/NovaInput.qml",
+      "existing_member_count": 13,
+      "base_member_count": 61,
+      "local_id_count": 4,
+      "properties": [
+        {
+          "name": "filledMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Filled",
+          "group": "Design",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "filled",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "outlinedMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Outlined",
+          "group": "Design",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "outlined",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "standoutMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Standout",
+          "group": "Design",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "standout",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "borderlessMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Borderless",
+          "group": "Design",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "borderless",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "squareBorders",
+          "type": "bool",
+          "default": "false",
+          "title": "Square borders",
+          "group": "Design",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "square",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "force",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Force dark mode",
+          "group": "Design",
+          "upstream": "QInput",
+          "disposition": "DOC_NOTE",
+          "ability": "force",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "clearenabled",
+          "type": "bool",
+          "default": "false",
+          "title": "Clearable",
+          "group": "Basic features",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "clearenabled",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "inputTypes",
+          "type": "bool",
+          "default": "false",
+          "title": "Input types",
+          "group": "Basic features",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "input",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "textarea",
+          "type": "bool",
+          "default": "false",
+          "title": "Textarea",
+          "group": "Basic features",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "textarea",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "prefixSuffix",
+          "type": "bool",
+          "default": "false",
+          "title": "Prefix and suffix",
+          "group": "Basic features",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "prefix",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "loadingState",
+          "type": "bool",
+          "default": "false",
+          "title": "Loading state",
+          "group": "Basic features",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "loading",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "masks",
+          "type": "bool",
+          "default": "false",
+          "title": "Multiple masks",
+          "group": "Mask",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "masks",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "thirdPartyMask",
+          "type": "var",
+          "default": "null",
+          "title": "Using third party mask processors",
+          "group": "Mask",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "third",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "internalValidation",
+          "type": "var",
+          "default": "null",
+          "title": "Internal validation",
+          "group": "Validation",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "internal",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "externalValidation",
+          "type": "var",
+          "default": "null",
+          "title": "External validation",
+          "group": "Validation",
+          "upstream": "QInput",
+          "disposition": "CAPABILITY",
+          "ability": "external",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaLayout": {
+      "file": "Nova/Controls/NovaLayout.qml",
+      "existing_member_count": 11,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "understandingViewProp",
+          "type": "bool",
+          "default": "false",
+          "title": "Understanding the “view” prop",
+          "group": "Usage",
+          "upstream": "QLayout",
+          "disposition": "DOC_NOTE",
+          "ability": "understanding",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "containerizedQlayout",
+          "type": "bool",
+          "default": "false",
+          "title": "Containerized QLayout",
+          "group": "Usage",
+          "upstream": "QLayout",
+          "disposition": "INTEGRATION",
+          "ability": "containerized",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        }
+      ]
+    },
+    "Nova.Controls.NovaMenu": {
+      "file": "Nova/Controls/NovaMenu.qml",
+      "existing_member_count": 35,
+      "base_member_count": 0,
+      "local_id_count": 5,
+      "properties": [
+        {
+          "name": "submenus",
+          "type": "bool",
+          "default": "false",
+          "title": "Submenus",
+          "group": "Usage",
+          "upstream": "QMenu",
+          "disposition": "CAPABILITY",
+          "ability": "submenus",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "animated",
+          "type": "bool",
+          "default": "false",
+          "title": "Transitions",
+          "group": "Usage",
+          "upstream": "QMenu",
+          "disposition": "CAPABILITY",
+          "ability": "animated",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "reusable",
+          "type": "bool",
+          "default": "false",
+          "title": "Reusable",
+          "group": "Usage",
+          "upstream": "QMenu",
+          "disposition": "CAPABILITY",
+          "ability": "reusable",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "semantics",
+          "type": "bool",
+          "default": "false",
+          "title": "Semantics",
+          "group": "Accessibility v2.25+",
+          "upstream": "QMenu",
+          "disposition": "DOC_NOTE",
+          "ability": "semantics",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaNoSsr": {
+      "file": "Nova/Controls/NovaNoSsr.qml",
+      "existing_member_count": 4,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "clientNodes",
+          "type": "bool",
+          "default": "false",
+          "title": "Multiple client nodes",
+          "group": "Usage",
+          "upstream": "QNoSsr",
+          "disposition": "CAPABILITY",
+          "ability": "client",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "clientNodesTag",
+          "type": "bool",
+          "default": "false",
+          "title": "Multiple client nodes with tag prop",
+          "group": "Usage",
+          "upstream": "QNoSsr",
+          "disposition": "CAPABILITY",
+          "ability": "client",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaOptionGroup": {
+      "file": "Nova/Controls/NovaOptionGroup.qml",
+      "existing_member_count": 24,
+      "base_member_count": 0,
+      "local_id_count": 8,
+      "properties": [
+        {
+          "name": "qcheckboxQtoggle",
+          "type": "bool",
+          "default": "false",
+          "title": "With QCheckbox or QToggle",
+          "group": "Usage",
+          "upstream": "QOptionGroup",
+          "disposition": "INTEGRATION",
+          "ability": "qcheckbox",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "thememode",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Force dark mode",
+          "group": "Usage",
+          "upstream": "QOptionGroup",
+          "disposition": "DOC_NOTE",
+          "ability": "thememode",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "keyboardNavigation",
+          "type": "bool",
+          "default": "false",
+          "title": "Keyboard navigation",
+          "group": "Accessibility v2.25+",
+          "upstream": "QOptionGroup",
+          "disposition": "CAPABILITY",
+          "ability": "keyboard",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaParallax": {
+      "file": "Nova/Controls/NovaParallax.qml",
+      "existing_member_count": 8,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "videoBackground",
+          "type": "bool",
+          "default": "false",
+          "title": "Video background",
+          "group": "Usage",
+          "upstream": "QParallax",
+          "disposition": "PLATFORM",
+          "ability": "video",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        },
+        {
+          "name": "refreshing",
+          "type": "bool",
+          "default": "false",
+          "title": "Refreshing v2.32+",
+          "group": "Usage",
+          "upstream": "QParallax",
+          "disposition": "CAPABILITY",
+          "ability": "refreshing",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaPopupEdit": {
+      "file": "Nova/Controls/NovaPopupEdit.qml",
+      "existing_member_count": 22,
+      "base_member_count": 0,
+      "local_id_count": 5,
+      "properties": [
+        {
+          "name": "standalone",
+          "type": "bool",
+          "default": "false",
+          "title": "Standalone",
+          "group": "Usage",
+          "upstream": "QPopupEdit",
+          "disposition": "INTEGRATION",
+          "ability": "standalone",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "qtable",
+          "type": "bool",
+          "default": "false",
+          "title": "With QTable",
+          "group": "Usage",
+          "upstream": "QPopupEdit",
+          "disposition": "INTEGRATION",
+          "ability": "qtable",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "slot",
+          "type": "var",
+          "default": "null",
+          "title": "The default slot",
+          "group": "Usage",
+          "upstream": "QPopupEdit",
+          "disposition": "INTEGRATION",
+          "ability": "slot",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "textareaQeditor",
+          "type": "bool",
+          "default": "false",
+          "title": "Textarea / QEditor",
+          "group": "Usage",
+          "upstream": "QPopupEdit",
+          "disposition": "CAPABILITY",
+          "ability": "textarea",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "validation",
+          "type": "var",
+          "default": "null",
+          "title": "Validation",
+          "group": "Usage",
+          "upstream": "QPopupEdit",
+          "disposition": "CAPABILITY",
+          "ability": "validation",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaPopupProxy": {
+      "file": "Nova/Controls/NovaPopupProxy.qml",
+      "existing_member_count": 28,
+      "base_member_count": 0,
+      "local_id_count": 4,
+      "properties": [
+        {
+          "name": "passThroughProps",
+          "type": "bool",
+          "default": "false",
+          "title": "Pass-through props",
+          "group": "Usage",
+          "upstream": "QPopupProxy",
+          "disposition": "INTEGRATION",
+          "ability": "pass",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        }
+      ]
+    },
+    "Nova.Controls.NovaRadio": {
+      "file": "Nova/Controls/NovaRadio.qml",
+      "existing_member_count": 21,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "darkmode",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Force dark mode",
+          "group": "Usage",
+          "upstream": "QRadio",
+          "disposition": "DOC_NOTE",
+          "ability": "darkmode",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "sizes",
+          "type": "bool",
+          "default": "false",
+          "title": "Sizes",
+          "group": "Usage",
+          "upstream": "QRadio",
+          "disposition": "CAPABILITY",
+          "ability": "sizes",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "qoptiongroupMode",
+          "type": "bool",
+          "default": "false",
+          "title": "With QOptionGroup",
+          "group": "Usage",
+          "upstream": "QRadio",
+          "disposition": "INTEGRATION",
+          "ability": "qoptiongroup",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        }
+      ]
+    },
+    "Nova.Controls.NovaRange": {
+      "file": "Nova/Controls/NovaRange.qml",
+      "existing_member_count": 46,
+      "base_member_count": 0,
+      "local_id_count": 5,
+      "properties": [
+        {
+          "name": "lazyInput",
+          "type": "bool",
+          "default": "false",
+          "title": "Lazy input",
+          "group": "Usage",
+          "upstream": "QRange",
+          "disposition": "CAPABILITY",
+          "ability": "lazy",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "nullValues",
+          "type": "bool",
+          "default": "false",
+          "title": "Null values",
+          "group": "Usage",
+          "upstream": "QRange",
+          "disposition": "CAPABILITY",
+          "ability": "null",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaResponsive": {
+      "file": "Nova/Controls/NovaResponsive.qml",
+      "existing_member_count": 1,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "flexRow",
+          "type": "bool",
+          "default": "false",
+          "title": "Flex row",
+          "group": "Usage",
+          "upstream": "QResponsive",
+          "disposition": "CAPABILITY",
+          "ability": "flex",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "someComponents",
+          "type": "bool",
+          "default": "false",
+          "title": "On some components",
+          "group": "Usage",
+          "upstream": "QResponsive",
+          "disposition": "INTEGRATION",
+          "ability": "some",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "maximumHeight",
+          "type": "int",
+          "default": "0",
+          "title": "Maximum height",
+          "group": "Usage",
+          "upstream": "QResponsive",
+          "disposition": "CAPABILITY",
+          "ability": "maximum",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaScrollArea": {
+      "file": "Nova/Controls/NovaScrollArea.qml",
+      "existing_member_count": 0,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "controllingScrollbarVisibility",
+          "type": "bool",
+          "default": "false",
+          "title": "Controlling scrollbar visibility",
+          "group": "Usage",
+          "upstream": "QScrollArea",
+          "disposition": "DOC_NOTE",
+          "ability": "controlling",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "delay",
+          "type": "int",
+          "default": "0",
+          "title": "Delay",
+          "group": "Usage",
+          "upstream": "QScrollArea",
+          "disposition": "CAPABILITY",
+          "ability": "delay",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "scrollPosition",
+          "type": "int",
+          "default": "0",
+          "title": "Scroll position",
+          "group": "Usage",
+          "upstream": "QScrollArea",
+          "disposition": "DOC_NOTE",
+          "ability": "scroll",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "scrollEvent",
+          "type": "bool",
+          "default": "false",
+          "title": "Scroll event",
+          "group": "Usage",
+          "upstream": "QScrollArea",
+          "disposition": "CAPABILITY",
+          "ability": "scroll",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaSelect": {
+      "file": "Nova/Controls/NovaSelect.qml",
+      "existing_member_count": 24,
+      "base_member_count": 80,
+      "local_id_count": 5,
+      "properties": [
+        {
+          "name": "decorators",
+          "type": "bool",
+          "default": "false",
+          "title": "Decorators",
+          "group": "Design",
+          "upstream": "QSelect",
+          "disposition": "CAPABILITY",
+          "ability": "decorators",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "showclear",
+          "type": "bool",
+          "default": "false",
+          "title": "Clearable",
+          "group": "Design",
+          "upstream": "QSelect",
+          "disposition": "CAPABILITY",
+          "ability": "showclear",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "hoverOpen",
+          "type": "bool",
+          "default": "false",
+          "title": "Hover to open v2.28+",
+          "group": "Design",
+          "upstream": "QSelect",
+          "disposition": "INTEGRATION",
+          "ability": "hover",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "lazyLoading",
+          "type": "bool",
+          "default": "false",
+          "title": "Lazy loading",
+          "group": "The options",
+          "upstream": "QSelect",
+          "disposition": "CAPABILITY",
+          "ability": "lazy",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "sanitizationMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Sanitization",
+          "group": "Sanitization",
+          "upstream": "QSelect",
+          "disposition": "CAPABILITY",
+          "ability": "sanitization",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "renderPerformance",
+          "type": "bool",
+          "default": "false",
+          "title": "Render performance",
+          "group": "Render performance",
+          "upstream": "QSelect",
+          "disposition": "CAPABILITY",
+          "ability": "render",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaSkeleton": {
+      "file": "Nova/Controls/NovaSkeleton.qml",
+      "existing_member_count": 4,
+      "base_member_count": 0,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "predefinedTypes",
+          "type": "bool",
+          "default": "false",
+          "title": "Predefined types",
+          "group": "Usage",
+          "upstream": "QSkeleton",
+          "disposition": "DOC_NOTE",
+          "ability": "predefined",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "sizingMode",
+          "type": "int",
+          "default": "0",
+          "title": "Sizing",
+          "group": "Usage",
+          "upstream": "QSkeleton",
+          "disposition": "DOC_NOTE",
+          "ability": "sizing",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "recipes",
+          "type": "bool",
+          "default": "false",
+          "title": "Recipes",
+          "group": "Usage",
+          "upstream": "QSkeleton",
+          "disposition": "DOC_NOTE",
+          "ability": "recipes",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaSlider": {
+      "file": "Nova/Controls/NovaSlider.qml",
+      "existing_member_count": 39,
+      "base_member_count": 0,
+      "local_id_count": 6,
+      "properties": [
+        {
+          "name": "lazy",
+          "type": "bool",
+          "default": "false",
+          "title": "Lazy input",
+          "group": "Usage",
+          "upstream": "QSlider",
+          "disposition": "CAPABILITY",
+          "ability": "lazy",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaStep": {
+      "file": "Nova/Controls/NovaStep.qml",
+      "existing_member_count": 18,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "horizontalMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Horizontal",
+          "group": "Usage",
+          "upstream": "QStep",
+          "disposition": "CAPABILITY",
+          "ability": "horizontal",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "vertical",
+          "type": "bool",
+          "default": "false",
+          "title": "Vertical",
+          "group": "Usage",
+          "upstream": "QStep",
+          "disposition": "CAPABILITY",
+          "ability": "vertical",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "responsiveMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Responsive",
+          "group": "Usage",
+          "upstream": "QStep",
+          "disposition": "DOC_NOTE",
+          "ability": "responsive",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "messageSlot",
+          "type": "var",
+          "default": "null",
+          "title": "Message slot",
+          "group": "Usage",
+          "upstream": "QStep",
+          "disposition": "CAPABILITY",
+          "ability": "message",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaTabPanel": {
+      "file": "Nova/Controls/NovaTabPanel.qml",
+      "existing_member_count": 3,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "accessibility",
+          "type": "bool",
+          "default": "false",
+          "title": "Accessibility v2.25+",
+          "group": "Usage",
+          "upstream": "QTabPanel",
+          "disposition": "CAPABILITY",
+          "ability": "accessibility",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "qtabs",
+          "type": "bool",
+          "default": "false",
+          "title": "With QTabs",
+          "group": "Usage",
+          "upstream": "QTabPanel",
+          "disposition": "INTEGRATION",
+          "ability": "qtabs",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "verticalQtabsQsplitter",
+          "type": "bool",
+          "default": "false",
+          "title": "With vertical QTabs and QSplitter",
+          "group": "Usage",
+          "upstream": "QTabPanel",
+          "disposition": "CAPABILITY",
+          "ability": "vertical",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "swipeableInfinite",
+          "type": "bool",
+          "default": "false",
+          "title": "Swipeable and infinite",
+          "group": "Usage",
+          "upstream": "QTabPanel",
+          "disposition": "CAPABILITY",
+          "ability": "swipeable",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "verticalSwipeableInfinite",
+          "type": "bool",
+          "default": "false",
+          "title": "Vertical swipeable and infinite",
+          "group": "Usage",
+          "upstream": "QTabPanel",
+          "disposition": "CAPABILITY",
+          "ability": "vertical",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaTable": {
+      "file": "Nova/Controls/NovaTable.qml",
+      "existing_member_count": 154,
+      "base_member_count": 0,
+      "local_id_count": 41,
+      "properties": [
+        {
+          "name": "popupEditing",
+          "type": "bool",
+          "default": "false",
+          "title": "Popup editing",
+          "group": "Popup editing",
+          "upstream": "QTable",
+          "disposition": "CAPABILITY",
+          "ability": "popup",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "editingInput",
+          "type": "bool",
+          "default": "false",
+          "title": "Editing with an input",
+          "group": "Editing with an input",
+          "upstream": "QTable",
+          "disposition": "CAPABILITY",
+          "ability": "editing",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaTime": {
+      "file": "Nova/Controls/NovaTime.qml",
+      "existing_member_count": 30,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "functionalityMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Functionality",
+          "group": "Usage",
+          "upstream": "QTime",
+          "disposition": "DOC_NOTE",
+          "ability": "functionality",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "qinputMode",
+          "type": "bool",
+          "default": "false",
+          "title": "With QInput",
+          "group": "Usage",
+          "upstream": "QTime",
+          "disposition": "INTEGRATION",
+          "ability": "qinput",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        },
+        {
+          "name": "additional",
+          "type": "var",
+          "default": "null",
+          "title": "With additional buttons",
+          "group": "Usage",
+          "upstream": "QTime",
+          "disposition": "CAPABILITY",
+          "ability": "additional",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaTimeline": {
+      "file": "Nova/Controls/NovaTimeline.qml",
+      "existing_member_count": 3,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "propsOnly",
+          "type": "bool",
+          "default": "false",
+          "title": "Using props only",
+          "group": "Usage",
+          "upstream": "QTimeline",
+          "disposition": "CAPABILITY",
+          "ability": "props",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "responsiveVariant",
+          "type": "bool",
+          "default": "false",
+          "title": "Responsive",
+          "group": "Usage",
+          "upstream": "QTimeline",
+          "disposition": "DOC_NOTE",
+          "ability": "responsive",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Controls.NovaToggle": {
+      "file": "Nova/Controls/NovaToggle.qml",
+      "existing_member_count": 3,
+      "base_member_count": 35,
+      "local_id_count": 3,
+      "properties": [
+        {
+          "name": "indeterminateState",
+          "type": "bool",
+          "default": "false",
+          "title": "Indeterminate state",
+          "group": "Usage",
+          "upstream": "QToggle",
+          "disposition": "CAPABILITY",
+          "ability": "indeterminate",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "order",
+          "type": "int",
+          "default": "0",
+          "title": "Toggle order",
+          "group": "Usage",
+          "upstream": "QToggle",
+          "disposition": "CAPABILITY",
+          "ability": "order",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "arrayModel",
+          "type": "var",
+          "default": "null",
+          "title": "Array model",
+          "group": "Usage",
+          "upstream": "QToggle",
+          "disposition": "CAPABILITY",
+          "ability": "array",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "interactiveMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Disable",
+          "group": "Usage",
+          "upstream": "QToggle",
+          "disposition": "DOC_NOTE",
+          "ability": "interactive",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "pixelsize",
+          "type": "bool",
+          "default": "false",
+          "title": "Sizes",
+          "group": "Usage",
+          "upstream": "QToggle",
+          "disposition": "CAPABILITY",
+          "ability": "pixelsize",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "qoptiongroupVariant",
+          "type": "bool",
+          "default": "false",
+          "title": "With QOptionGroup",
+          "group": "Usage",
+          "upstream": "QToggle",
+          "disposition": "INTEGRATION",
+          "ability": "qoptiongroup",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        }
+      ]
+    },
+    "Nova.Controls.NovaTooltip": {
+      "file": "Nova/Controls/NovaTooltip.qml",
+      "existing_member_count": 23,
+      "base_member_count": 0,
+      "local_id_count": 6,
+      "properties": [
+        {
+          "name": "transitionsMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Transitions",
+          "group": "Usage",
+          "upstream": "QTooltip",
+          "disposition": "CAPABILITY",
+          "ability": "transitions",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "reusableMode",
+          "type": "bool",
+          "default": "false",
+          "title": "Reusable",
+          "group": "Usage",
+          "upstream": "QTooltip",
+          "disposition": "CAPABILITY",
+          "ability": "reusable",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaTree": {
+      "file": "Nova/Controls/NovaTree.qml",
+      "existing_member_count": 42,
+      "base_member_count": 0,
+      "local_id_count": 5,
+      "properties": [
+        {
+          "name": "noConnectorLines",
+          "type": "bool",
+          "default": "false",
+          "title": "No connector lines",
+          "group": "Usage",
+          "upstream": "QTree",
+          "disposition": "DOC_NOTE",
+          "ability": "no",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "theme",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Force dark mode",
+          "group": "Usage",
+          "upstream": "QTree",
+          "disposition": "DOC_NOTE",
+          "ability": "theme",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "perfConsiderations",
+          "type": "bool",
+          "default": "false",
+          "title": "Perf considerations v2.25+",
+          "group": "Usage",
+          "upstream": "QTree",
+          "disposition": "DOC_NOTE",
+          "ability": "perf",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "virtualScroll",
+          "type": "bool",
+          "default": "false",
+          "title": "Virtual scroll v2.25+",
+          "group": "Usage",
+          "upstream": "QTree",
+          "disposition": "CAPABILITY",
+          "ability": "virtual",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Controls.NovaVideo": {
+      "file": "Nova/Controls/NovaVideo.qml",
+      "existing_member_count": 3,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "markupEquivalent",
+          "type": "bool",
+          "default": "false",
+          "title": "Markup equivalent",
+          "group": "Usage",
+          "upstream": "QVideo",
+          "disposition": "INTEGRATION",
+          "ability": "markup",
+          "effect": "宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注"
+        }
+      ]
+    },
+    "Nova.Controls.NovaVirtualScroll": {
+      "file": "Nova/Controls/NovaVirtualScroll.qml",
+      "existing_member_count": 4,
+      "base_member_count": 0,
+      "local_id_count": 2,
+      "properties": [
+        {
+          "name": "horizontalVariant",
+          "type": "bool",
+          "default": "false",
+          "title": "Horizontal",
+          "group": "Usage",
+          "upstream": "QVirtualScroll",
+          "disposition": "CAPABILITY",
+          "ability": "horizontal",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "templates",
+          "type": "bool",
+          "default": "false",
+          "title": "Different templates",
+          "group": "Usage",
+          "upstream": "QVirtualScroll",
+          "disposition": "CAPABILITY",
+          "ability": "templates",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "tableType",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Table type",
+          "group": "Usage",
+          "upstream": "QVirtualScroll",
+          "disposition": "CAPABILITY",
+          "ability": "table",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "syncAsync",
+          "type": "bool",
+          "default": "false",
+          "title": "Sync and async",
+          "group": "Usage",
+          "upstream": "QVirtualScroll",
+          "disposition": "DOC_NOTE",
+          "ability": "sync",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "utilityClasses",
+          "type": "bool",
+          "default": "false",
+          "title": "Utility classes",
+          "group": "Usage",
+          "upstream": "QVirtualScroll",
+          "disposition": "DOC_NOTE",
+          "ability": "utility",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Design.NovaIconSet": {
+      "file": "Nova/Design/NovaIconSet.qml",
+      "existing_member_count": 34,
+      "base_member_count": 0,
+      "local_id_count": 1,
+      "properties": [
+        {
+          "name": "hardcoded",
+          "type": "bool",
+          "default": "false",
+          "title": "Hardcoded",
+          "group": "Configuring the default Icon Set",
+          "upstream": "IconSet",
+          "disposition": "PLATFORM",
+          "ability": "hardcoded",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        },
+        {
+          "name": "changingSpecificIcon",
+          "type": "var",
+          "default": "null",
+          "title": "Changing a Specific Icon",
+          "group": "Change Quasar Icon Set at Runtime",
+          "upstream": "IconSet",
+          "disposition": "CAPABILITY",
+          "ability": "changing",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Services.NovaDialog": {
+      "file": "Nova/Services/NovaDialog.qml",
+      "existing_member_count": 11,
+      "base_member_count": 0,
+      "local_id_count": 1,
+      "properties": [
+        {
+          "name": "dismissalReason",
+          "type": "string",
+          "default": "\"\"",
+          "title": "Dismissal reason v2.28+",
+          "group": "Built-in component",
+          "upstream": "Dialog",
+          "disposition": "DOC_NOTE",
+          "ability": "dismissal",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "userInputValidation",
+          "type": "var",
+          "default": "null",
+          "title": "User input validation",
+          "group": "Built-in component",
+          "upstream": "Dialog",
+          "disposition": "CAPABILITY",
+          "ability": "user",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "progress",
+          "type": "var",
+          "default": "null",
+          "title": "Progress",
+          "group": "Built-in component",
+          "upstream": "Dialog",
+          "disposition": "CAPABILITY",
+          "ability": "progress",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Services.NovaLoading": {
+      "file": "Nova/Services/NovaLoading.qml",
+      "existing_member_count": 19,
+      "base_member_count": 0,
+      "local_id_count": 1,
+      "properties": [
+        {
+          "name": "contentSanitization",
+          "type": "var",
+          "default": "null",
+          "title": "Content sanitization",
+          "group": "Usage",
+          "upstream": "Loading",
+          "disposition": "CAPABILITY",
+          "ability": "content",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Services.NovaLoadingBar": {
+      "file": "Nova/Services/NovaLoadingBar.qml",
+      "existing_member_count": 3,
+      "base_member_count": 0,
+      "local_id_count": 1,
+      "properties": [
+        {
+          "name": "settingUpDefaults",
+          "type": "bool",
+          "default": "false",
+          "title": "Setting Up Defaults",
+          "group": "Usage",
+          "upstream": "LoadingBar",
+          "disposition": "DOC_NOTE",
+          "ability": "setting",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "ajax",
+          "type": "bool",
+          "default": "false",
+          "title": "Using an Ajax filter",
+          "group": "Usage",
+          "upstream": "LoadingBar",
+          "disposition": "PLATFORM",
+          "ability": "ajax",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        }
+      ]
+    },
+    "Nova.Services.NovaNotify": {
+      "file": "Nova/Services/NovaNotify.qml",
+      "existing_member_count": 21,
+      "base_member_count": 0,
+      "local_id_count": 1,
+      "properties": [
+        {
+          "name": "caption",
+          "type": "var",
+          "default": "null",
+          "title": "With caption",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "CAPABILITY",
+          "ability": "caption",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "iconAvatarSpinner",
+          "type": "var",
+          "default": "null",
+          "title": "With icon, avatar or spinner",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "CAPABILITY",
+          "ability": "icon",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "actionsMode",
+          "type": "var",
+          "default": "null",
+          "title": "With actions",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "CAPABILITY",
+          "ability": "actions",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "multiline",
+          "type": "bool",
+          "default": "false",
+          "title": "Multiline",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "CAPABILITY",
+          "ability": "multiline",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        },
+        {
+          "name": "grouping",
+          "type": "bool",
+          "default": "false",
+          "title": "Grouping",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "DOC_NOTE",
+          "ability": "grouping",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "updatableNotifications",
+          "type": "bool",
+          "default": "false",
+          "title": "Updatable notifications",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "DOC_NOTE",
+          "ability": "updatable",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "predefined",
+          "type": "bool",
+          "default": "false",
+          "title": "Predefined types",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "DOC_NOTE",
+          "ability": "predefined",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "settingAttributes",
+          "type": "var",
+          "default": "null",
+          "title": "Setting attributes",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "DOC_NOTE",
+          "ability": "setting",
+          "effect": "文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻"
+        },
+        {
+          "name": "programmaticallyClosing",
+          "type": "bool",
+          "default": "false",
+          "title": "Programmatically closing",
+          "group": "Usage",
+          "upstream": "Notify",
+          "disposition": "CAPABILITY",
+          "ability": "programmatically",
+          "effect": "组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测"
+        }
+      ]
+    },
+    "Nova.Services.NovaScreen": {
+      "file": "Nova/Services/NovaScreen.qml",
+      "existing_member_count": 19,
+      "base_member_count": 0,
+      "local_id_count": 1,
+      "properties": [
+        {
+          "name": "enableBodyClasses",
+          "type": "bool",
+          "default": "false",
+          "title": "How to enable body classes",
+          "group": "Body classes",
+          "upstream": "Screen",
+          "disposition": "PLATFORM",
+          "ability": "enable",
+          "effect": "平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻"
+        }
+      ]
+    }
+  },
+  "generated_at": "2026-11-30T13:40:42+08:00",
+  "signature": "7400b9533c08093e932ac75ce093026e6cf229981192c0c55caf8dfb8a527ca3"
+}

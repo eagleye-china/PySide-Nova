@@ -1,0 +1,90 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/scroll-area",
+  "example_total": 10,
+  "name": "QScrollArea",
+  "pinned_version": "2.35.5",
+  "section_count": 7,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 3,
+      "examples": [
+        "example--horizontal--horizontal-content",
+        "example--verthoriz--vertical-and-horizontal-content",
+        "example--vertical--vertical-content"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--styled--styled",
+        "example--styledbar--styled-thumb-and-bar"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "styled",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Styled"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dark-design",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dark design"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--scrollbarvisibility--controlling-scrollbar-visibility"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "controlling-scrollbar-visibility",
+      "summary": "When using the visible Boolean prop, the default mouse over/leave behavior is disabled, leaving you in full control of the scrollbar visibility. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Controlling scrollbar visibility"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--delay--delay"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "delay",
+      "summary": "When content changes, the scrollbar appears then disappears again. You can set a certain delay (amount of time in milliseconds) before scrollbar disappears again (if component is not hovered): <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Delay"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--scrollposition--scroll-position"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "scroll-position",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Scroll position"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--synchronized--synchronized"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "scroll-event",
+      "summary": "Below is an example of using the @scroll event to synchronize the scrolling between two containers. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Scroll event"
+    }
+  ]
+}

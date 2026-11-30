@@ -1,0 +1,55 @@
+{
+  "docs_url": "https://v2.quasar.dev/options/quasar-icon-sets",
+  "example_total": 0,
+  "name": "IconSet",
+  "pinned_version": "2.35.5",
+  "section_count": 5,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Configuring the default Icon Set",
+      "group_id": "configuring-the-default-icon-set",
+      "id": "hardcoded",
+      "summary": "If the default Quasar Icon Set is not dynamically determined (does not depends on cookies for example), then you can: Quasar CLI Way We edit the /quasar.config file again: framework: { // webfont-based example iconSet: 'mdi-v7' } framework:",
+      "title": "Hardcoded"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Configuring the default Icon Set",
+      "group_id": "configuring-the-default-icon-set",
+      "id": "dynamic-on-non-ssr-ssg",
+      "summary": "Quasar CLI: If your desired Quasar Icon Set must be dynamically selected (example: depends on a cookie), then you need to create a boot file: quasar new boot quasar-icon-set [--format ts] . This will create /src/boot/quasar-icon-set.js file",
+      "title": "Dynamic (on non-SSR/SSG)"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Configuring the default Icon Set",
+      "group_id": "configuring-the-default-icon-set",
+      "id": "dynamic-on-ssr-ssg",
+      "summary": "When dealing with SSR/SSG, we can’t use singleton objects because that would pollute sessions. As a result, as opposed to the dynamical example above (read it first!), you must also specify the ssrContext from your boot file: /src/boot/quas",
+      "title": "Dynamic (on SSR/SSG)"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Change Quasar Icon Set at Runtime",
+      "group_id": "change-quasar-icon-set-at-runtime",
+      "id": "changing-icon-set",
+      "summary": "Quasar Icon Set is reactive, so all components will update properly if you change the $q.iconSet object. Here is an example: Composition API Options API import { useQuasar } from 'quasar' import mdiIconSet from 'quasar/icon-set/mdi-v7.js' s",
+      "title": "Changing Icon Set"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Change Quasar Icon Set at Runtime",
+      "group_id": "change-quasar-icon-set-at-runtime",
+      "id": "changing-a-specific-icon",
+      "summary": "If you want to change a specific icon to another, you can. Here is an example: Composition API Options API import { useQuasar } from 'quasar' setup () { const $q = useQuasar() function changeQEditorHeaderIcon () { $q.iconSet.editor.header1 ",
+      "title": "Changing a Specific Icon"
+    }
+  ]
+}

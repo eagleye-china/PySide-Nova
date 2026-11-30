@@ -1,0 +1,28 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/loading-bar",
+  "example_total": 0,
+  "name": "LoadingBar",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "setting-up-defaults",
+      "summary": "Should you wish to set up some defaults, rather than specifying them each time, you can do so by using quasar.config file > framework > config > loadingBar: {…} or by calling LoadingBar.setDefaults({...}) or $q.loadingBar.setDefaults({...})",
+      "title": "Setting Up Defaults"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "using-an-ajax-filter",
+      "summary": "Should you want to trigger LoadingBar only for some URLs, then you can use the setDefaults() method (described above) to configure the hijackFilter property: import { LoadingBar } from 'quasar' LoadingBar.setDefaults({ // return a Boolean w",
+      "title": "Using an Ajax filter"
+    }
+  ]
+}

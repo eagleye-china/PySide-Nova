@@ -5,12 +5,52 @@
  "description": "NovaTree 树控件（对标 QTree） 受控模式（坑位 22）：expanded/ticked/selected 均不自写，只 emit 由宿主写回 勾选策略：none（仅自身）/ strict（上下级联动+半选）/ lazy（仅向下联动已加载层） 懒加载：lazy 节点首次展开 emit lazyLoad(node, done)，宿主 done(子节点数组)",
  "properties": [
   {
+   "name": "noConnectorLines",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "No connector lines · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 16
+  },
+  {
+   "name": "theme",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 17
+  },
+  {
+   "name": "perfConsiderations",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Perf considerations v2.25+ · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 18
+  },
+  {
+   "name": "virtualScroll",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Virtual scroll v2.25+ · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "t38CapsNovaTree",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 21
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 16
+   "line": 29
   },
   {
    "name": "_cursorKey",
@@ -18,7 +58,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 42
+   "line": 55
   },
   {
    "name": "nodes",
@@ -26,7 +66,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "{label,icon,children,lazy,expandable,disabled,tickable,tickStrategy,caption}",
-   "line": 116
+   "line": 129
   },
   {
    "name": "nodeKey",
@@ -34,7 +74,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "键字段名；空则自动生成路径键 \"0.1.2\"",
-   "line": 117
+   "line": 130
   },
   {
    "name": "expanded",
@@ -42,7 +82,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "已展开 key 数组（受控）",
-   "line": 118
+   "line": 131
   },
   {
    "name": "selected",
@@ -50,7 +90,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "选中节点 key 或 null（受控）",
-   "line": 119
+   "line": 132
   },
   {
    "name": "ticked",
@@ -58,7 +98,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "勾选 key 数组（受控）",
-   "line": 120
+   "line": 133
   },
   {
    "name": "tickStrategy",
@@ -66,7 +106,7 @@
    "readonly": false,
    "default": ": \"none\"",
    "doc": "树级默认策略：none | strict | lazy",
-   "line": 121
+   "line": 134
   },
   {
    "name": "filter",
@@ -74,7 +114,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 122
+   "line": 135
   },
   {
    "name": "filterMethod",
@@ -82,7 +122,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "function(node) -> bool",
-   "line": 123
+   "line": 136
   },
   {
    "name": "defaultExpandAll",
@@ -90,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "默认全展开（不影响受控数组）",
-   "line": 124
+   "line": 137
   },
   {
    "name": "dense",
@@ -98,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 125
+   "line": 138
   },
   {
    "name": "_lazyStore",
@@ -106,7 +146,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": null,
-   "line": 141
+   "line": 154
   },
   {
    "name": "_rev",
@@ -114,7 +154,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 187
+   "line": 200
   },
   {
    "name": "_index",
@@ -122,7 +162,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": null,
-   "line": 191
+   "line": 204
   },
   {
    "name": "_visibleKeys",
@@ -130,7 +170,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 192
+   "line": 205
   },
   {
    "name": "parentNode",
@@ -138,7 +178,7 @@
    "readonly": false,
    "default": ": root.nodes[index]",
    "doc": null,
-   "line": 373
+   "line": 386
   },
   {
    "name": "parentKey",
@@ -146,7 +186,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 374
+   "line": 387
   },
   {
    "name": "depth",
@@ -154,7 +194,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 375
+   "line": 388
   },
   {
    "name": "ld",
@@ -162,7 +202,7 @@
    "readonly": false,
    "default": ": parent",
    "doc": null,
-   "line": 388
+   "line": 401
   },
   {
    "name": "nd",
@@ -170,7 +210,7 @@
    "readonly": false,
    "default": ": ld.parentNode",
    "doc": null,
-   "line": 389
+   "line": 402
   },
   {
    "name": "key",
@@ -178,7 +218,7 @@
    "readonly": false,
    "default": ": root._keyOf(nd, ld.parentKey, ld.index)",
    "doc": null,
-   "line": 390
+   "line": 403
   },
   {
    "name": "kids",
@@ -186,7 +226,7 @@
    "readonly": false,
    "default": ": { root._rev; root._kidsOf(nd, key) }",
    "doc": null,
-   "line": 392
+   "line": 405
   },
   {
    "name": "expandable",
@@ -194,7 +234,7 @@
    "readonly": false,
    "default": ": { root._rev; root._isExpandable(nd, key) }",
    "doc": null,
-   "line": 393
+   "line": 406
   },
   {
    "name": "open",
@@ -202,7 +242,7 @@
    "readonly": false,
    "default": ": { root._rev; root.isExpanded(key) }",
    "doc": null,
-   "line": 394
+   "line": 407
   },
   {
    "name": "strat",
@@ -210,7 +250,7 @@
    "readonly": false,
    "default": ": root._strategyOf(nd)",
    "doc": null,
-   "line": 395
+   "line": 408
   },
   {
    "name": "tickable",
@@ -218,7 +258,7 @@
    "readonly": false,
    "default": ": nd.tickable !== false && strat !== \"none\"",
    "doc": null,
-   "line": 396
+   "line": 409
   },
   {
    "name": "tickOn",
@@ -226,7 +266,7 @@
    "readonly": false,
    "default": ": { root._rev; tickable && (root.isTicked(key) || (strat === \"strict\" && kids.length > 0 && _allKidsOn())) }",
    "doc": null,
-   "line": 397
+   "line": 410
   },
   {
    "name": "half",
@@ -234,7 +274,7 @@
    "readonly": false,
    "default": ": { root._rev; tickable && !tickOn && root.tickHalf(key) }",
    "doc": null,
-   "line": 398
+   "line": 411
   },
   {
    "name": "shown",
@@ -242,7 +282,7 @@
    "readonly": false,
    "default": ": { root._rev; root._visibleKeys === null || root._visibleKeys[key] === true }",
    "doc": null,
-   "line": 399
+   "line": 412
   },
   {
    "name": "sel",
@@ -250,7 +290,7 @@
    "readonly": false,
    "default": ": { root._rev; root.selected === key }",
    "doc": null,
-   "line": 400
+   "line": 413
   },
   {
    "name": "parentNode",
@@ -258,7 +298,7 @@
    "readonly": false,
    "default": ": nodeRoot.kids[index]",
    "doc": null,
-   "line": 519
+   "line": 532
   },
   {
    "name": "parentKey",
@@ -266,7 +306,7 @@
    "readonly": false,
    "default": ": nodeRoot.key",
    "doc": null,
-   "line": 520
+   "line": 533
   },
   {
    "name": "depth",
@@ -274,7 +314,7 @@
    "readonly": false,
    "default": ": nodeRoot.ld.depth + 1",
    "doc": null,
-   "line": 521
+   "line": 534
   }
  ],
  "signals": [

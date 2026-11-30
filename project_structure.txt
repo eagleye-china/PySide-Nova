@@ -1,8 +1,27 @@
 ﻿pyside-nova/
 ├─ api/
+|   ├─ component-domains-1.10.0.json
+|   ├─ component-domains-1.11.0.json
+|   ├─ component-domains-1.2.0.json
+|   ├─ component-domains-1.3.0.json
+|   ├─ component-domains-1.4.0.json
+|   ├─ component-domains-1.5.0.json
+|   ├─ component-domains-1.6.0.json
+|   ├─ component-domains-1.7.0.json
+|   ├─ component-domains-1.8.0.json
+|   ├─ component-domains-1.9.0.json
 |   ├─ nova-api-1.0.0.json
 |   ├─ nova-api-1.1.0.json
-|   └─ nova-api-1.2.0.json
+|   ├─ nova-api-1.10.0.json
+|   ├─ nova-api-1.11.0.json
+|   ├─ nova-api-1.2.0.json
+|   ├─ nova-api-1.3.0.json
+|   ├─ nova-api-1.4.0.json
+|   ├─ nova-api-1.5.0.json
+|   ├─ nova-api-1.6.0.json
+|   ├─ nova-api-1.7.0.json
+|   ├─ nova-api-1.8.0.json
+|   └─ nova-api-1.9.0.json
 ├─ docs/
 |   ├─ ai/
 |   |   ├─ api/
@@ -20,6 +39,7 @@
 |   |   |   ├─ Nova.Behaviors.NovaTouchRepeat.json
 |   |   |   ├─ Nova.Behaviors.NovaTouchSwipe.json
 |   |   |   ├─ Nova.Composite.LayoutShell.NovaAgent.json
+|   |   |   ├─ Nova.Composite.LayoutShell.NovaAIReport.json
 |   |   |   ├─ Nova.Composite.LayoutShell.NovaBlankPage.json
 |   |   |   ├─ Nova.Composite.LayoutShell.NovaCardGrid.json
 |   |   |   ├─ Nova.Composite.LayoutShell.NovaChat.json
@@ -62,6 +82,7 @@
 |   |   |   ├─ Nova.Controls.NovaChip.json
 |   |   |   ├─ Nova.Controls.NovaCol.json
 |   |   |   ├─ Nova.Controls.NovaColorPicker.json
+|   |   |   ├─ Nova.Controls.NovaDataGrid.json
 |   |   |   ├─ Nova.Controls.NovaDate.json
 |   |   |   ├─ Nova.Controls.NovaDialogShell.json
 |   |   |   ├─ Nova.Controls.NovaDrawer.json
@@ -83,6 +104,7 @@
 |   |   |   ├─ Nova.Controls.NovaItemSection.json
 |   |   |   ├─ Nova.Controls.NovaLayout.json
 |   |   |   ├─ Nova.Controls.NovaList.json
+|   |   |   ├─ Nova.Controls.NovaMarkdown.json
 |   |   |   ├─ Nova.Controls.NovaMarkupTable.json
 |   |   |   ├─ Nova.Controls.NovaMenu.json
 |   |   |   ├─ Nova.Controls.NovaNoSsr.json
@@ -160,12 +182,15 @@
 |   |   |   ├─ CONSTITUTION.md
 |   |   |   ├─ DESIGN_TOKENS.md
 |   |   |   ├─ ECOSYSTEM_PARITY.md
+|   |   |   ├─ GUIDE_COMPONENT_THEMES.md
 |   |   |   ├─ MASTER_PLAN.md
 |   |   |   ├─ PARITY.md
+|   |   |   ├─ QUASAR_ACKNOWLEDGEMENT.md
 |   |   |   ├─ README_zh.md
 |   |   |   └─ ROADMAP.md
 |   |   └─ index.json
 |   ├─ assets/
+|   |   ├─ brand/
 |   |   ├─ css/
 |   |   |   └─ extra.css
 |   |   ├─ gallery/
@@ -186,6 +211,7 @@
 |   ├─ components/
 |   |   ├─ index.md
 |   |   ├─ NovaAgent.md
+|   |   ├─ NovaAIReport.md
 |   |   ├─ NovaBlankPage.md
 |   |   ├─ NovaCardGrid.md
 |   |   ├─ NovaChat.md
@@ -206,6 +232,12 @@
 |   |   ├─ NovaThreeColumn.md
 |   |   ├─ NovaTopNavigation.md
 |   |   └─ showcase.md
+|   ├─ controls/
+|   |   ├─ NovaAIReport.md
+|   |   ├─ NovaDataGrid.md
+|   |   ├─ NovaMarkdown.md
+|   |   ├─ NovaTable.current.md
+|   |   └─ NovaTable.md
 |   ├─ en/
 |   |   ├─ community.md
 |   |   ├─ components.md
@@ -215,8 +247,11 @@
 |   ├─ prescript/
 |   |   ├─ ARCHIVE_NovaIncubator_Naming.md
 |   |   ├─ AUDIT_CEILING.md
+|   |   ├─ GUIDE_BRAND_MARK.md
 |   |   ├─ GUIDE_CLASSIFICATION.md
 |   |   ├─ GUIDE_COMPONENT_DOMAINS.md
+|   |   ├─ GUIDE_COMPONENT_THEMES.md
+|   |   ├─ GUIDE_LAYOUTSHELL_TAXONOMY.md
 |   |   ├─ GUIDE_QUASAR_ALIGNMENT.md
 |   |   ├─ LAW_NovaAgent.md
 |   |   ├─ LAW_NovaCopilot.md
@@ -226,9 +261,13 @@
 |   |   ├─ SPEC_FREEZE.md
 |   |   ├─ SPEC_PRESCRIPT.md
 |   |   ├─ SPEC_PRESCRIPT_ZH.md
+|   |   ├─ SPEC_T29_LAYOUTSHELL_SPLIT.md
 |   |   ├─ SPEC_V2_COMPAT.md
 |   |   └─ WHITEPAPER.md
 |   ├─ screenshots/
+|   |   ├─ branding/
+|   |   ├─ demo/
+|   |   └─ theme_modes/
 |   ├─ templates/
 |   |   ├─ PROMPT_TEMPLATE.md
 |   |   └─ SESSION_HANDOFF_TEMPLATE.md
@@ -252,12 +291,32 @@
 |   ├─ index.md
 |   ├─ MASTER_PLAN.md
 |   ├─ PARITY.md
+|   ├─ PARITY_BREADTH.md
+|   ├─ PARITY_CADENCE.md
+|   ├─ PARITY_MATRIX.md
+|   ├─ QUASAR_ACKNOWLEDGEMENT.md
 |   ├─ ROADMAP.md
 |   └─ SESSION_HANDOFF.md
 ├─ examples/
-|   ├─ carousel_demo/
-|   |   ├─ main.py
-|   |   └─ main.qml
+|   ├─ controls/
+|   |   ├─ carousel_demo/
+|   |   |   ├─ main.py
+|   |   |   └─ main.qml
+|   |   ├─ datagrid_demo/
+|   |   |   ├─ data.py
+|   |   |   ├─ main.py
+|   |   |   ├─ main.qml
+|   |   |   ├─ README.md
+|   |   |   └─ verify_offscreen.py
+|   |   └─ markdown_demo/
+|   |       ├─ docs/
+|   |       |   ├─ 01-overview.md
+|   |       |   ├─ 02-api.md
+|   |       |   └─ 03-security.md
+|   |       ├─ main.py
+|   |       ├─ main.qml
+|   |       ├─ README.md
+|   |       └─ verify_offscreen.py
 |   ├─ demo/
 |   |   ├─ main.py
 |   |   └─ main.qml
@@ -266,23 +325,79 @@
 |   |   ├─ layout_shells.qml
 |   |   ├─ main.py
 |   |   └─ main.qml
-|   ├─ prescript/
-|   |   ├─ ARCHIVE_NovaIncubator_Naming.md
-|   |   ├─ AUDIT_CEILING.md
-|   |   ├─ GUIDE_CLASSIFICATION.md
-|   |   ├─ GUIDE_COMPONENT_DOMAINS.md
-|   |   ├─ GUIDE_QUASAR_ALIGNMENT.md
-|   |   ├─ LAW_NovaAgent.md
-|   |   ├─ LAW_NovaCopilot.md
-|   |   ├─ LAW_NovaDE.md
-|   |   ├─ LAW_NovaIncubator.md
-|   |   ├─ LAW_NovaOrbit.md
-|   |   ├─ SPEC_FREEZE.md
-|   |   ├─ SPEC_PRESCRIPT.md
-|   |   ├─ SPEC_PRESCRIPT_ZH.md
-|   |   ├─ SPEC_V2_COMPAT.md
-|   |   └─ WHITEPAPER.md
+|   ├─ layout_shell/
+|   |   ├─ agent/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ ai_report/
+|   |   |   ├─ data.py
+|   |   |   ├─ main.qml
+|   |   |   ├─ pipeline.py
+|   |   |   ├─ README.md
+|   |   |   └─ run.py
+|   |   ├─ blank_page/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ card_grid/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ chat/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ compare/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ copilot/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ de/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ desktop/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ drawer_panel/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ dual_side/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ flex_layout/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ incubator/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ mobile/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ modal/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ orbit/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ setup_wizard/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ sidebar/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ tab_shell/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   ├─ three_column/
+|   |   |   ├─ main.qml
+|   |   |   └─ run.py
+|   |   └─ top_navigation/
+|   |       ├─ main.qml
+|   |       └─ run.py
 |   └─ gallery_launch.py
+├─ parity/
+|   ├─ breadth.json
+|   ├─ breadth_taxonomy.json
+|   ├─ matrix.json
+|   └─ scope.json
 ├─ reports/
 |   └─ soak-smoke.json
 ├─ scripts/
@@ -296,9 +411,13 @@
 |   ├─ check_all.py
 |   ├─ check_api_freeze.py
 |   ├─ check_cve.py
+|   ├─ check_parity.py
+|   ├─ check_parity_ops.py
 |   ├─ check_perf.py
 |   ├─ check_qmllint.py
 |   ├─ check_soak.py
+|   ├─ check_upstream_drift.py
+|   ├─ check_version_imprint.py
 |   ├─ check_visual.py
 |   ├─ fetch_icons.py
 |   ├─ gen_api_freeze.py
@@ -306,11 +425,18 @@
 |   ├─ gen_component_list.py
 |   ├─ gen_icons.py
 |   ├─ gen_iconsets.py
+|   ├─ gen_parity_breadth.py
+|   ├─ gen_parity_cadence.py
+|   ├─ gen_parity_matrix.py
 |   ├─ gen_prompt.py
 |   ├─ gen_sbom.py
+|   ├─ gen_upstream_baseline.py
+|   ├─ gen_upstream_manifest.py
 |   ├─ local_deploy.py
 |   ├─ nova_mcp.py
-|   └─ spike_v2_compat.py
+|   ├─ render_brand_previews.py
+|   ├─ spike_v2_compat.py
+|   └─ sync_brand_version.py
 ├─ site/
 |   ├─ assets/
 |   |   ├─ gallery/
@@ -410,22 +536,17 @@
 |   |   └─ index.html
 |   ├─ I18N/
 |   |   └─ index.html
-|   ├─ prescript/
-|   |   ├─ ARCHIVE_NovaIncubator_Naming.md
-|   |   ├─ AUDIT_CEILING.md
-|   |   ├─ GUIDE_CLASSIFICATION.md
-|   |   ├─ GUIDE_COMPONENT_DOMAINS.md
-|   |   ├─ GUIDE_QUASAR_ALIGNMENT.md
-|   |   ├─ LAW_NovaAgent.md
-|   |   ├─ LAW_NovaCopilot.md
-|   |   ├─ LAW_NovaDE.md
-|   |   ├─ LAW_NovaIncubator.md
-|   |   ├─ LAW_NovaOrbit.md
-|   |   ├─ SPEC_FREEZE.md
-|   |   ├─ SPEC_PRESCRIPT.md
-|   |   ├─ SPEC_PRESCRIPT_ZH.md
-|   |   ├─ SPEC_V2_COMPAT.md
-|   |   └─ WHITEPAPER.md
+|   ├─ layout_shell/
+|   |   ├─ CEILING_AUDIT/
+|   |   |   └─ index.html
+|   |   ├─ LayoutShell/
+|   |   |   └─ index.html
+|   |   ├─ LayoutShellPlan/
+|   |   |   └─ index.html
+|   |   ├─ LayoutShellPrompt/
+|   |   |   └─ index.html
+|   |   └─ PrescientLayoutShell/
+|   |       └─ index.html
 |   ├─ MASTER_PLAN/
 |   |   └─ index.html
 |   ├─ PARITY/
@@ -437,11 +558,32 @@
 |   |   └─ search_index.json
 |   ├─ SESSION_HANDOFF/
 |   |   └─ index.html
+|   ├─ white_paper/
+|   |   ├─ Prescient-LayoutShell-封版规范/
+|   |   |   └─ index.html
+|   |   ├─ PRESCRIPT/
+|   |   |   └─ index.html
+|   |   ├─ PRESCRIPT1/
+|   |   |   └─ index.html
+|   |   ├─ PRESCRIPT2/
+|   |   |   └─ index.html
+|   |   ├─ pyside-nova-logo/
+|   |   |   └─ index.html
+|   |   ├─ pyside-nova-README/
+|   |   |   └─ index.html
+|   |   ├─ pyside-nova-旗舰组件库白皮书/
+|   |   |   └─ index.html
+|   |   └─ PySide‑Nova-Quasar/
+|   |       └─ index.html
 |   ├─ index.html
 |   ├─ sitemap.xml
 |   └─ sitemap.xml.gz
 ├─ src/
 |   └─ pyside_nova/
+|       ├─ datagrid/
+|       |   ├─ __init__.py
+|       |   ├─ model.py
+|       |   └─ proxy.py
 |       ├─ qml/
 |       |   └─ Nova/
 |       |       ├─ Behaviors/
@@ -461,29 +603,30 @@
 |       |       |   ├─ NovaTouchSwipe.qml
 |       |       |   └─ qmldir
 |       |       ├─ Composite/
-|       |       |   └─ LayoutShell/
-|       |       |       ├─ NovaAgent.qml
-|       |       |       ├─ NovaBlankPage.qml
-|       |       |       ├─ NovaCardGrid.qml
-|       |       |       ├─ NovaChat.qml
-|       |       |       ├─ NovaCompare.qml
-|       |       |       ├─ NovaCopilot.qml
-|       |       |       ├─ NovaDE.qml
-|       |       |       ├─ NovaDesktop.qml
-|       |       |       ├─ NovaDrawerPanel.qml
-|       |       |       ├─ NovaDualSide.qml
-|       |       |       ├─ NovaFlexLayout.qml
-|       |       |       ├─ NovaIncubator.qml
-|       |       |       ├─ NovaMobile.qml
-|       |       |       ├─ NovaModal.qml
-|       |       |       ├─ NovaOrbit.qml
-|       |       |       ├─ NovaSetupWizard.qml
-|       |       |       ├─ NovaSidebar.qml
-|       |       |       ├─ NovaTabShell.qml
-|       |       |       ├─ NovaThreeColumn.qml
-|       |       |       ├─ NovaTopNavigation.qml
-|       |       |       ├─ qmldir
-|       |       |       └─ README.md
+|       |       |   ├─ LayoutShell/
+|       |       |   |   ├─ NovaAgent.qml
+|       |       |   |   ├─ NovaAIReport.qml
+|       |       |   |   ├─ NovaChat.qml
+|       |       |   |   ├─ NovaCopilot.qml
+|       |       |   |   ├─ NovaDE.qml
+|       |       |   |   ├─ NovaDesktop.qml
+|       |       |   |   ├─ NovaFlexLayout.qml
+|       |       |   |   ├─ NovaIncubator.qml
+|       |       |   |   ├─ NovaMobile.qml
+|       |       |   |   ├─ NovaOrbit.qml
+|       |       |   |   ├─ NovaSetupWizard.qml
+|       |       |   |   ├─ qmldir
+|       |       |   |   └─ README.md
+|       |       |   ├─ NovaBlankPage.qml
+|       |       |   ├─ NovaCardGrid.qml
+|       |       |   ├─ NovaCompare.qml
+|       |       |   ├─ NovaDrawerPanel.qml
+|       |       |   ├─ NovaDualSide.qml
+|       |       |   ├─ NovaModal.qml
+|       |       |   ├─ NovaSidebar.qml
+|       |       |   ├─ NovaTabShell.qml
+|       |       |   ├─ NovaThreeColumn.qml
+|       |       |   └─ NovaTopNavigation.qml
 |       |       ├─ Controls/
 |       |       |   ├─ ExpansionGroups.js
 |       |       |   ├─ NovaAjaxBar.qml
@@ -509,6 +652,7 @@
 |       |       |   ├─ NovaChip.qml
 |       |       |   ├─ NovaCol.qml
 |       |       |   ├─ NovaColorPicker.qml
+|       |       |   ├─ NovaDataGrid.qml
 |       |       |   ├─ NovaDate.qml
 |       |       |   ├─ NovaDialogShell.qml
 |       |       |   ├─ NovaDrawer.qml
@@ -530,6 +674,7 @@
 |       |       |   ├─ NovaItemSection.qml
 |       |       |   ├─ NovaLayout.qml
 |       |       |   ├─ NovaList.qml
+|       |       |   ├─ NovaMarkdown.qml
 |       |       |   ├─ NovaMarkupTable.qml
 |       |       |   ├─ NovaMenu.qml
 |       |       |   ├─ NovaNoSsr.qml
@@ -622,16 +767,197 @@
 |   ├─ lint-baseline.json
 |   ├─ soak_mem.py
 |   ├─ test_a11y.py
+|   ├─ test_ai_report_signature.py
 |   ├─ test_api_freeze.py
+|   ├─ test_app_icons.py
+|   ├─ test_demo_window_icons.py
 |   ├─ test_hidpi.py
 |   ├─ test_i18n.py
 |   ├─ test_layout_shells.py
+|   ├─ test_nova_datagrid.py
+|   ├─ test_nova_markdown.py
+|   ├─ test_nova_table.py
+|   ├─ test_parity_breadth.py
+|   ├─ test_parity_matrix.py
 |   ├─ test_perf.py
 |   ├─ test_sanitize.py
+|   ├─ test_shell_app_icons.py
 |   ├─ test_smoke.py
 |   ├─ test_soak.py
+|   ├─ test_t29_migration.py
+|   ├─ test_upstream_drift.py
 |   ├─ test_v2_compat.py
 |   └─ test_visual.py
+├─ upstream/
+|   ├─ cache/
+|   |   ├─ api-2.35.5/
+|   |   |   ├─ AddressbarColor.json
+|   |   |   ├─ AppFullscreen.json
+|   |   |   ├─ AppNetwork.json
+|   |   |   ├─ AppVisibility.json
+|   |   |   ├─ AppWakeLock.json
+|   |   |   ├─ BottomSheet.json
+|   |   |   ├─ Brand.json
+|   |   |   ├─ ClosePopup.json
+|   |   |   ├─ Cookies.json
+|   |   |   ├─ Dark.json
+|   |   |   ├─ Dialog.json
+|   |   |   ├─ DropZone.json
+|   |   |   ├─ IconSet.json
+|   |   |   ├─ Intersection.json
+|   |   |   ├─ Lang.json
+|   |   |   ├─ Loading.json
+|   |   |   ├─ LoadingBar.json
+|   |   |   ├─ LocalStorage.json
+|   |   |   ├─ Meta.json
+|   |   |   ├─ Morph.json
+|   |   |   ├─ Mutation.json
+|   |   |   ├─ Notify.json
+|   |   |   ├─ Platform.json
+|   |   |   ├─ QAjaxBar.json
+|   |   |   ├─ QAvatar.json
+|   |   |   ├─ QBadge.json
+|   |   |   ├─ QBanner.json
+|   |   |   ├─ QBar.json
+|   |   |   ├─ QBreadcrumbs.json
+|   |   |   ├─ QBreadcrumbsEl.json
+|   |   |   ├─ QBtn.json
+|   |   |   ├─ QBtnDropdown.json
+|   |   |   ├─ QBtnGroup.json
+|   |   |   ├─ QBtnToggle.json
+|   |   |   ├─ QCard.json
+|   |   |   ├─ QCardActions.json
+|   |   |   ├─ QCardSection.json
+|   |   |   ├─ QCarousel.json
+|   |   |   ├─ QCarouselControl.json
+|   |   |   ├─ QCarouselSlide.json
+|   |   |   ├─ QChatMessage.json
+|   |   |   ├─ QCheckbox.json
+|   |   |   ├─ QChip.json
+|   |   |   ├─ QCircularProgress.json
+|   |   |   ├─ QColor.json
+|   |   |   ├─ QDate.json
+|   |   |   ├─ QDialog.json
+|   |   |   ├─ QDrawer.json
+|   |   |   ├─ QEditor.json
+|   |   |   ├─ QExpansionItem.json
+|   |   |   ├─ QFab.json
+|   |   |   ├─ QFabAction.json
+|   |   |   ├─ QField.json
+|   |   |   ├─ QFile.json
+|   |   |   ├─ QFooter.json
+|   |   |   ├─ QForm.json
+|   |   |   ├─ QFormChildMixin.json
+|   |   |   ├─ QHeader.json
+|   |   |   ├─ QIcon.json
+|   |   |   ├─ QImg.json
+|   |   |   ├─ QInfiniteScroll.json
+|   |   |   ├─ QInnerLoading.json
+|   |   |   ├─ QInput.json
+|   |   |   ├─ QIntersection.json
+|   |   |   ├─ QItem.json
+|   |   |   ├─ QItemLabel.json
+|   |   |   ├─ QItemSection.json
+|   |   |   ├─ QKnob.json
+|   |   |   ├─ QLayout.json
+|   |   |   ├─ QLinearProgress.json
+|   |   |   ├─ QList.json
+|   |   |   ├─ QMarkupTable.json
+|   |   |   ├─ QMenu.json
+|   |   |   ├─ QNoSsr.json
+|   |   |   ├─ QOptionGroup.json
+|   |   |   ├─ QPage.json
+|   |   |   ├─ QPageContainer.json
+|   |   |   ├─ QPageScroller.json
+|   |   |   ├─ QPageSticky.json
+|   |   |   ├─ QPagination.json
+|   |   |   ├─ QParallax.json
+|   |   |   ├─ QPopupEdit.json
+|   |   |   ├─ QPopupProxy.json
+|   |   |   ├─ QPullToRefresh.json
+|   |   |   ├─ QRadio.json
+|   |   |   ├─ QRange.json
+|   |   |   ├─ QRating.json
+|   |   |   ├─ QResizeObserver.json
+|   |   |   ├─ QResponsive.json
+|   |   |   ├─ QRouteTab.json
+|   |   |   ├─ QScrollArea.json
+|   |   |   ├─ QScrollObserver.json
+|   |   |   ├─ QSelect.json
+|   |   |   ├─ QSeparator.json
+|   |   |   ├─ QSkeleton.json
+|   |   |   ├─ QSlideItem.json
+|   |   |   ├─ QSlider.json
+|   |   |   ├─ QSlideTransition.json
+|   |   |   ├─ QSpace.json
+|   |   |   ├─ QSpinner.json
+|   |   |   ├─ QSpinnerAudio.json
+|   |   |   ├─ QSpinnerBall.json
+|   |   |   ├─ QSpinnerBars.json
+|   |   |   ├─ QSpinnerBox.json
+|   |   |   ├─ QSpinnerClock.json
+|   |   |   ├─ QSpinnerComment.json
+|   |   |   ├─ QSpinnerCube.json
+|   |   |   ├─ QSpinnerDots.json
+|   |   |   ├─ QSpinnerFacebook.json
+|   |   |   ├─ QSpinnerGears.json
+|   |   |   ├─ QSpinnerGrid.json
+|   |   |   ├─ QSpinnerHearts.json
+|   |   |   ├─ QSpinnerHourglass.json
+|   |   |   ├─ QSpinnerInfinity.json
+|   |   |   ├─ QSpinnerIos.json
+|   |   |   ├─ QSpinnerOrbit.json
+|   |   |   ├─ QSpinnerOval.json
+|   |   |   ├─ QSpinnerPie.json
+|   |   |   ├─ QSpinnerPuff.json
+|   |   |   ├─ QSpinnerRadio.json
+|   |   |   ├─ QSpinnerRings.json
+|   |   |   ├─ QSpinnerTail.json
+|   |   |   ├─ QSplitter.json
+|   |   |   ├─ QStep.json
+|   |   |   ├─ QStepper.json
+|   |   |   ├─ QStepperNavigation.json
+|   |   |   ├─ QTab.json
+|   |   |   ├─ QTable.json
+|   |   |   ├─ QTabPanel.json
+|   |   |   ├─ QTabPanels.json
+|   |   |   ├─ QTabs.json
+|   |   |   ├─ QTd.json
+|   |   |   ├─ QTh.json
+|   |   |   ├─ QTime.json
+|   |   |   ├─ QTimeline.json
+|   |   |   ├─ QTimelineEntry.json
+|   |   |   ├─ QToggle.json
+|   |   |   ├─ QToolbar.json
+|   |   |   ├─ QToolbarTitle.json
+|   |   |   ├─ QTooltip.json
+|   |   |   ├─ QTr.json
+|   |   |   ├─ QTree.json
+|   |   |   ├─ QUploader.json
+|   |   |   ├─ QUploaderAddTrigger.json
+|   |   |   ├─ QVideo.json
+|   |   |   ├─ QVirtualScroll.json
+|   |   |   ├─ Resize.json
+|   |   |   ├─ Ripple.json
+|   |   |   ├─ Screen.json
+|   |   |   ├─ Scroll.json
+|   |   |   ├─ ScrollFire.json
+|   |   |   ├─ SessionStorage.json
+|   |   |   ├─ TouchHold.json
+|   |   |   ├─ TouchPan.json
+|   |   |   ├─ TouchRepeat.json
+|   |   |   └─ TouchSwipe.json
+|   |   └─ README.md
+|   ├─ changes/
+|   |   └─ 2.35.5-2.36.0.json
+|   ├─ reports/
+|   |   ├─ 2.35.5-2.36.0.md
+|   |   ├─ D3-P2-2026-11-28.md
+|   |   ├─ P1-parity-matrix-2.35.5.md
+|   |   └─ VERSION_IMPRINT_PARITY_MEASURES_P10-2026-11-28.md
+|   ├─ cadence.json
+|   ├─ manifest-2.35.5.json
+|   └─ quasar-pin.json
 ├─ BUILD_INFO.txt
 ├─ CHANGELOG.md
 ├─ CODE_OF_CONDUCT.md

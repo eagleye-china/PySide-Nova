@@ -1,0 +1,190 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/button",
+  "example_total": 20,
+  "name": "QBtn",
+  "pinned_version": "2.35.5",
+  "section_count": 16,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standard--standard-buttons"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "standard",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Standard"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customcolor--custom-colors"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-colors",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom colors"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withicons--with-icon"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-icon",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With icon"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--round--round-buttons"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "round",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Round"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--square--square-buttons"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "square",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Square"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--customcontent--custom-content",
+        "example--truncatelabel--truncate-label"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-content",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom content"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--buttondesign--button-design"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "design",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Design"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--buttonalignment--button-alignment"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "alignment",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Alignment"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--buttonsize--button-size"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "size",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Size"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--buttonpadding--button-padding"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "padding",
+      "summary": "The default padding is “xs md”. However, you can use padding prop to customize it: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Padding"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--deterministicprogress--deterministic-progress",
+        "example--indeterminateprogress--indeterminate-progress"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "progress-related",
+      "summary": "Some button actions involve contacting a server, so an asynchronous response. It’s best that you inform the user about a background process taking place until the asynchronous response is ready. QBtn offers this possibility through the load",
+      "title": "Progress related"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customripple--custom-ripple"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-ripple",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom ripple"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--links--links",
+        "example--linkswithgo--links-with-delayed-cancelled-or-redirected-navigation",
+        "example--routerlinkexample--scoped-slot-of-routerlink"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "connecting-to-vue-router",
+      "summary": "UMD usage If you will be using to & replace props, make sure that you also inject Vue Router in your project (Quasar CLI projects have this out of the box). Otherwise use the alternative href prop. Due to the above, some of the QBtn below w",
+      "title": "Connecting to Vue Router"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--otheroptions--other-options"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "other-options",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Other options"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disabled--disable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--formsubmission--form-submission"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "controlling-the-button-for-form-submission",
+      "summary": "When you have a button to submit a form’s input to the server, like a “Save” button, more often than not you will also want to give the user the ability to submit the form with a press of the ENTER key. If you would also like to give the us",
+      "title": "Controlling the button for form submission"
+    }
+  ]
+}

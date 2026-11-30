@@ -1,0 +1,127 @@
+{
+  "schema": "nova-behavior-binding-rules/1",
+  "note": "T41 / S1-MVP 唯一手写法源。定义「T38 能力位 → 真实行为」的进场范围、五要件、三指标口径与诚实边界。逐条绑定结论由 scripts/gen_behavior_matrix.py 从本文件 + parity/usage_polish_plan.json 推导为生成物，禁手写逐项结论。",
+  "case": {
+    "id": "T41",
+    "phase": "S1-MVP",
+    "directive": "CSA 2026-11-30 05:20 拍板 D1：MVP 样板按 NovaInput 的 5 个 Design 位来",
+    "charter": "docs/TRANSCEND_QUASAR.md",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md",
+    "decisions": {
+      "D1": "已拍板：NovaInput 的 5 个 Design 位（filledMode / outlinedMode / standoutMode / borderlessMode / squareBorders）",
+      "D2": "未拍板：CAPABILITY 102 全量铺开属 S2，本轮不启动",
+      "D3": "按提案建议执行：pytest 子集 + 既有视觉基线，零新依赖、不新建 GUI",
+      "D4": "按提案建议执行：S1 占 T41，S1 全链通过后才启 S2"
+    }
+  },
+  "freeze": {"version": "1.12.0", "types": 147, "fingerprint": "bcfe4b9e5ea3e2c8"},
+  "sources": {
+    "usage_polish_plan": "parity/usage_polish_plan.json",
+    "usage_polish_plan_signature_prefix": "5bf47a54fdad2434",
+    "usage_polish_rules": "parity/usage_polish_rules.json",
+    "usage_matrix": "parity/usage_matrix.json",
+    "matrix": "parity/matrix.json",
+    "api_freeze": "api/nova-api-1.12.0.json",
+    "qml": "src/pyside_nova/qml/Nova/Controls/NovaInput.qml",
+    "behavior_tests": "tests/test_usage_behavior.py"
+  },
+  "scope": {
+    "target_type": "Nova.Controls.NovaInput",
+    "target_file": "Nova/Controls/NovaInput.qml",
+    "group": "Design",
+    "disposition": "CAPABILITY",
+    "in_scope_members": ["filledMode", "outlinedMode", "standoutMode", "borderlessMode", "squareBorders"],
+    "out_of_scope": [
+      "NovaInput 其余 11 个 T38 位（Basic features / Internal validation 等）属 S2，本轮不进场、不计分母",
+      "其余 57 个类型的能力位属 S2，本轮不进场、不计分母",
+      "179 位中 INTEGRATION 20 / PLATFORM 13 / DOC_NOTE 44 按 usage_polish_rules.json::honesty_boundary 保持标注位，永不进入行为分母"
+    ],
+    "global_capability_total": 102
+  },
+  "bindings": [
+    {
+      "member": "filledMode",
+      "title": "Filled",
+      "ability": "filled",
+      "target_property": "filled",
+      "mechanism": "Binding.when",
+      "observable": "STATE_INVARIANT",
+      "visual_delta": false,
+      "assertions": ["filled == true", "_style == \"filled\"", "_isBoxed == true", "_bodyColor.a > 0"],
+      "test_id": "test_filled_mode_locks_filled_state",
+      "note": "NovaField._style 默认即 filled；此位锁定显式填充态，与默认态无像素差，如实登记、不造视觉变化"
+    },
+    {
+      "member": "outlinedMode",
+      "title": "Outlined",
+      "ability": "outlined",
+      "target_property": "outlined",
+      "mechanism": "Binding.when",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": ["outlined == true", "_style == \"outlined\"", "_isBoxed == true"],
+      "test_id": "test_outlined_mode_drives_outlined_style"
+    },
+    {
+      "member": "standoutMode",
+      "title": "Standout",
+      "ability": "standout",
+      "target_property": "standout",
+      "mechanism": "Binding.when",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": ["standout == true", "_style == \"standout\"", "_isBoxed == true"],
+      "test_id": "test_standout_mode_drives_standout_style"
+    },
+    {
+      "member": "borderlessMode",
+      "title": "Borderless",
+      "ability": "borderless",
+      "target_property": "borderless",
+      "mechanism": "Binding.when",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": ["borderless == true", "_style == \"borderless\"", "_isBoxed == false", "_bodyColor.a == 0"],
+      "test_id": "test_borderless_mode_drives_borderless_style"
+    },
+    {
+      "member": "squareBorders",
+      "title": "Square borders",
+      "ability": "square",
+      "target_property": "square",
+      "mechanism": "Binding.when",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": ["square == true", "_bodyRadius == 0"],
+      "test_id": "test_square_borders_drive_zero_radius"
+    }
+  ],
+  "five_requirements": [
+    "真实生效：QML 内该位接到渲染 / 交互 / 状态逻辑，而非仅声明与镜像",
+    "行为断言：存在对应 def test_*，验证置位 → 可观测结果（派生渲染状态断言，或属性翻转 + 视觉 / 交互差异）",
+    "测试真实存在：tests/*.py 实扫可命中，绑定不悬空",
+    "幂等可复跑：--check 通过，视觉基线可复现",
+    "计入独立指标：写进 behavior_matrix，不回写 usage_matrix.json 的 COVERED"
+  ],
+  "metrics": {
+    "name_coverage": {"source": "parity/usage_matrix.json", "field": "summary.coverage_of_applicable", "dimension": "Usage 用法单元 / 名称机检", "note": "56.88% 为历史基线，本轮不改判定口径、不改值"},
+    "behavior_frozen": {"denominator": "本轮进场能力位（5）", "global_capability_total": 102, "dimension": "T38 能力位 / 行为固化", "note": "5/5 是 S1-MVP 切片分母，不等于 102 全局分母；禁止与 test_frozen 混算"},
+    "test_frozen": {"source": "parity/matrix.json", "field": "summary.coverage.test_frozen", "dimension": "上游 API 成员项 / 机检固化", "note": "分母 1932 展开项；A 轨不碰 scope.json 与 gen_parity_matrix.py，本轮零增量"}
+  },
+  "honesty_boundary": [
+    "名称机检 56.88% ≠ 行为覆盖；三指标必须并列对外，禁止单列漂亮数字",
+    "filledMode 与 NovaField 默认态重合、无像素差，按 STATE_INVARIANT 如实登记；严格视觉差异口径为 4/5，状态不变量口径为 5/5，两个口径同时列出",
+    "INTEGRATION / PLATFORM / DOC_NOTE 保持标注位，不硬做成行为、不计入行为分母",
+    "零新增公共成员：接线只用 Binding.when 覆盖基类既有属性，不新增 property / function / signal；触发 additive 则独立请示 CSA",
+    "默认态零视觉变化：T38 位为 false 时 Binding.when 不生效，既有 24 页视觉基线零影响",
+    "本轮不回写 usage_matrix.json / matrix.json / api/；147 类型与 bcfe4b9e5ea3e2c8 零漂移、零升版、零重签、零发布"
+  ],
+  "wiring": {
+    "block_start": "// ── S1 行为接线（T41",
+    "block_end": "// ── /S1 行为接线 ──",
+    "forbidden_patterns": ["property ", "function ", "signal "],
+    "required_binding_count": 5,
+    "note": "接线块必须位于 T38 注入块之外；块内只允许 5 条 Binding.when 与注释，禁止任何公共成员声明。"
+  },
+  "generated_block_note": "parity/behavior_matrix.json 与 reports/BEHAVIOR_MATRIX.md 为生成物，禁手改；--check 四重校验 = 法源 sha + plan 签名 + QML 接线 + test 实扫。"
+}

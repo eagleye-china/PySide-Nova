@@ -5,12 +5,68 @@
  "description": "NovaToggle 开关：轨道+滑块换装 NovaCheckbox（复用三态/toggleOrder/val 全部值语义） 对标 Quasar QToggle（use-checkbox 18 + icon/iconColor） 契约统一：label / hint / error / readonly / disable",
  "properties": [
   {
+   "name": "indeterminateState",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Indeterminate state · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "order",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "Toggle order · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "arrayModel",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Array model · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "interactiveMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Disable · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 17
+  },
+  {
+   "name": "pixelsize",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Sizes · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 18
+  },
+  {
+   "name": "qoptiongroupVariant",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QOptionGroup · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 19
+  },
+  {
+   "name": "t38CapsNovaToggle",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 21
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 14
+   "line": 31
   },
   {
    "name": "icon",
@@ -18,7 +74,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "滑块内置图标（对标 icon）",
-   "line": 25
+   "line": 42
   },
   {
    "name": "iconColor",
@@ -26,7 +82,7 @@
    "readonly": false,
    "default": ": \"#FFFFFF\"",
    "doc": "对标 icon-color",
-   "line": 26
+   "line": 43
   },
   {
    "name": "_trackW",
@@ -34,7 +90,7 @@
    "readonly": true,
    "default": ": dense ? 30 : 36",
    "doc": null,
-   "line": 29
+   "line": 46
   },
   {
    "name": "_trackH",
@@ -42,7 +98,7 @@
    "readonly": true,
    "default": ": dense ? 16 : 20",
    "doc": null,
-   "line": 30
+   "line": 47
   },
   {
    "name": "_thumbD",
@@ -50,7 +106,7 @@
    "readonly": true,
    "default": ": dense ? 12 : 14",
    "doc": null,
-   "line": 31
+   "line": 48
   }
  ],
  "signals": [],

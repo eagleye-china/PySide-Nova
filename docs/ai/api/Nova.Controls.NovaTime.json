@@ -5,12 +5,44 @@
  "description": "NovaTime 时钟面盘：时/分/秒三面切换、24h/12h(AM/PM)、options 过滤、nowBtn 对标 Quasar QTime（14 props；Nova 收口核心 12 项，validator/defaultDate 留痕见 PARITY） 契约统一：hint / error / readonly / disable",
  "properties": [
   {
+   "name": "functionalityMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Functionality · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "qinputMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QInput · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 15
+  },
+  {
+   "name": "additional",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "With additional buttons · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "t38CapsNovaTime",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 18
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 14
+   "line": 25
   },
   {
    "name": "modelValue",
@@ -18,7 +50,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "\"HH:mm(:ss)\" 串（24h 制存储）",
-   "line": 34
+   "line": 45
   },
   {
    "name": "format24h",
@@ -26,7 +58,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 35
+   "line": 46
   },
   {
    "name": "withSeconds",
@@ -34,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 36
+   "line": 47
   },
   {
    "name": "hourOptions",
@@ -42,7 +74,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "数组过滤（0-23）",
-   "line": 37
+   "line": 48
   },
   {
    "name": "minuteOptions",
@@ -50,7 +82,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "0-59",
-   "line": 38
+   "line": 49
   },
   {
    "name": "secondOptions",
@@ -58,7 +90,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 39
+   "line": 50
   },
   {
    "name": "nowBtn",
@@ -66,7 +98,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 40
+   "line": 51
   },
   {
    "name": "tint",
@@ -74,7 +106,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": null,
-   "line": 43
+   "line": 54
   },
   {
    "name": "disable",
@@ -82,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 44
+   "line": 55
   },
   {
    "name": "readonly",
@@ -90,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 45
+   "line": 56
   },
   {
    "name": "hint",
@@ -98,7 +130,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 46
+   "line": 57
   },
   {
    "name": "error",
@@ -106,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 47
+   "line": 58
   },
   {
    "name": "errorMessage",
@@ -114,7 +146,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 48
+   "line": 59
   },
   {
    "name": "hasError",
@@ -122,7 +154,7 @@
    "readonly": true,
    "default": ": error || errorMessage !== \"\"",
    "doc": null,
-   "line": 49
+   "line": 60
   },
   {
    "name": "_h",
@@ -130,7 +162,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "0-23（内部恒 24h 制）",
-   "line": 54
+   "line": 65
   },
   {
    "name": "_m",
@@ -138,7 +170,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 55
+   "line": 66
   },
   {
    "name": "_s",
@@ -146,7 +178,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 56
+   "line": 67
   },
   {
    "name": "_isAm",
@@ -154,7 +186,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "显示侧状态（12h 模式）",
-   "line": 57
+   "line": 68
   },
   {
    "name": "_face",
@@ -162,7 +194,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "0=时 1=分 2=秒",
-   "line": 58
+   "line": 69
   },
   {
    "name": "_touched",
@@ -170,7 +202,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "是否已选过（null → 值）",
-   "line": 59
+   "line": 70
   },
   {
    "name": "_fmt",
@@ -178,7 +210,7 @@
    "readonly": true,
    "default": ": withSeconds ? \"HH:mm:ss\" : \"HH:mm\"",
    "doc": null,
-   "line": 61
+   "line": 72
   },
   {
    "name": "_hDisplay",
@@ -186,7 +218,7 @@
    "readonly": true,
    "default": ": format24h ? _pad(_h)",
    "doc": null,
-   "line": 141
+   "line": 152
   },
   {
    "name": "_hDirty",
@@ -194,7 +226,7 @@
    "readonly": true,
    "default": ": _touched",
    "doc": null,
-   "line": 143
+   "line": 154
   },
   {
    "name": "cx",
@@ -202,7 +234,7 @@
    "readonly": true,
    "default": ": width / 2",
    "doc": null,
-   "line": 246
+   "line": 257
   },
   {
    "name": "cy",
@@ -210,7 +242,7 @@
    "readonly": true,
    "default": ": height / 2",
    "doc": null,
-   "line": 247
+   "line": 258
   },
   {
    "name": "rOuter",
@@ -218,7 +250,7 @@
    "readonly": true,
    "default": ": width / 2 - 8",
    "doc": null,
-   "line": 248
+   "line": 259
   }
  ],
  "signals": [

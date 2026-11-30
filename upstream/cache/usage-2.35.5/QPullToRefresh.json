@@ -1,0 +1,54 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/pull-to-refresh",
+  "example_total": 4,
+  "name": "QPullToRefresh",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "IMPORTANT In your @refresh function, don’t forget to call the passed in done() function when you have finished loading more data. To refresh, pull down (with mouse or through finger touch) on the content below when the inner scroll position",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--icon--custom-icon"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-icon",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom icon"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customcoloring--custom-coloring"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-coloring",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--side--side"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "side",
+      "summary": "The side prop picks the edge of the content the pull starts from ( top by default): the refresh is triggered by pulling from that edge towards the inside of the content, while the inner scroll position sits at that edge, and the puller come",
+      "title": "Side v2.30+"
+    }
+  ]
+}

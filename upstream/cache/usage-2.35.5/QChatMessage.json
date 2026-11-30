@@ -1,0 +1,60 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/chat",
+  "example_total": 10,
+  "name": "QChatMessage",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 5,
+      "examples": [
+        "example--avatar--avatar",
+        "example--basic--basic",
+        "example--label--label",
+        "example--name--name",
+        "example--stamp--stamp"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "the-basics",
+      "summary": "NOTE Using the property sent is intended for the sender of the chat message. The other side is for received messages. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "The basics"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--color--text-and-background-color",
+        "example--size--size"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "customization",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Customization"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--slotavatarstampname--avatar-stamp-name-slots",
+        "example--slotdefault--default-slot"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "slots",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Slots"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--sanitize--sanitized-content"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sanitization",
+      "summary": "CAUTION Always sanitize values if you do not trust the origin (if the value comes from user input). <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Sanitization"
+    }
+  ]
+}

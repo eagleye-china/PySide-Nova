@@ -41,7 +41,19 @@ from PySide6.QtQuick import QQuickItem, QQuickWindow  # noqa: E402
 from pyside_nova import init_nova  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
-API = ROOT / "api" / "nova-api-1.11.0.json"
+
+
+def _latest_freeze(root: Path = ROOT) -> Path:
+    """自动探测最新 API 冻结面（禁手写版本清单，与其余生成器同口径）。"""
+    def key(p: Path):
+        try:
+            return tuple(int(x) for x in p.stem.split("-")[-1].split("."))
+        except ValueError:
+            return (0,)
+    return sorted((root / "api").glob("nova-api-*.json"), key=key)[-1]
+
+
+API = _latest_freeze()
 
 # 本轮 CARF-R 销号的 15 项 Robustness 缺陷（数据驱动，非批量套规则）
 FOUNDATIONS = [

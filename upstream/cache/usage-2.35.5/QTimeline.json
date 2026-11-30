@@ -1,0 +1,76 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/timeline",
+  "example_total": 6,
+  "name": "QTimeline",
+  "pinned_version": "2.35.5",
+  "section_count": 6,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--propsonly--props-only"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "using-props-only",
+      "summary": "Below is the same example, but using QTimelineEntry properties only instead of the default slot: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Using props only"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--slotsonly--slots-only"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "using-slots-only",
+      "summary": "Below is again the same example, but using only QTimelineEntry slots: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Using slots only"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dark-design",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dark design"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--layouts--layouts-and-side-selection"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "layouts-and-side-selection",
+      "summary": "NOTE QTimelineEntry only takes into account its side prop if QTimeline has the loose layout. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Layouts and side selection"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--responsive--responsive-layout"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "responsive",
+      "summary": "NOTE The examples below uses $q.screen to detect changes in window size to see all 3 layouts in action. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Responsive"
+    }
+  ]
+}

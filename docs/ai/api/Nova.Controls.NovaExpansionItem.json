@@ -5,12 +5,36 @@
  "description": "NovaExpansionItem 展开项（对标 QExpansionItem）：header（icon/label/caption 或 header 命名槽）+ 动画展开内容；group 手风琴（ExpansionGroups.js 注册表互斥收起）； 受控契约（坑位 22）：expanded 默认绑定 defaultOpened（宿主未绑时的初值），组件自身 只 emit updateModelValue(bool) 不自写；show/beforeShow/hide/beforeHide/afterShow/",
  "properties": [
   {
+   "name": "controllingExpansionState",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Controlling expansion state · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 17
+  },
+  {
+   "name": "behavior",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Behavior · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 18
+  },
+  {
+   "name": "t38CapsNovaExpansionItem",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 20
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 17
+   "line": 26
   },
   {
    "name": "header",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": ": headerSlot.data",
    "doc": null,
-   "line": 34
+   "line": 43
   },
   {
    "name": "defaultOpened",
@@ -26,7 +50,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "初始展开（宿主未绑 expanded 时的初值）",
-   "line": 37
+   "line": 46
   },
   {
    "name": "expanded",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": defaultOpened",
    "doc": "宿主绑定后以宿主为准",
-   "line": 38
+   "line": 47
   },
   {
    "name": "label",
@@ -42,7 +66,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 51
+   "line": 60
   },
   {
    "name": "caption",
@@ -50,7 +74,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 52
+   "line": 61
   },
   {
    "name": "labelLines",
@@ -58,7 +82,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "0 = 不限行（单行省略）",
-   "line": 53
+   "line": 62
   },
   {
    "name": "captionLines",
@@ -66,7 +90,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 54
+   "line": 63
   },
   {
    "name": "icon",
@@ -74,7 +98,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 55
+   "line": 64
   },
   {
    "name": "expandIcon",
@@ -82,7 +106,7 @@
    "readonly": false,
    "default": ": \"mdi:chevron-down\"",
    "doc": null,
-   "line": 56
+   "line": 65
   },
   {
    "name": "expandedIcon",
@@ -90,7 +114,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "展开态替换图标；空则沿用 expandIcon",
-   "line": 57
+   "line": 66
   },
   {
    "name": "hideExpandIcon",
@@ -98,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 58
+   "line": 67
   },
   {
    "name": "expandIconToggle",
@@ -106,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "仅图标区响应切换（头部其余区域不触发）",
-   "line": 59
+   "line": 68
   },
   {
    "name": "switchToggleSide",
@@ -114,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "展开图标换到左侧（默认右侧）",
-   "line": 60
+   "line": 69
   },
   {
    "name": "denseToggle",
@@ -122,7 +146,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 61
+   "line": 70
   },
   {
    "name": "dense",
@@ -130,7 +154,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 62
+   "line": 71
   },
   {
    "name": "duration",
@@ -138,7 +162,7 @@
    "readonly": false,
    "default": ": 300",
    "doc": null,
-   "line": 63
+   "line": 72
   },
   {
    "name": "headerInsetLevel",
@@ -146,7 +170,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 64
+   "line": 73
   },
   {
    "name": "contentInsetLevel",
@@ -154,7 +178,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 65
+   "line": 74
   },
   {
    "name": "_headerInset",
@@ -162,7 +186,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.headerInsetLevel, 12))",
    "doc": null,
-   "line": 67
+   "line": 76
   },
   {
    "name": "_contentInset",
@@ -170,7 +194,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.contentInsetLevel, 12))",
    "doc": null,
-   "line": 68
+   "line": 77
   },
   {
    "name": "expandSeparator",
@@ -178,7 +202,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "展开时上下分隔线",
-   "line": 69
+   "line": 78
   },
   {
    "name": "group",
@@ -186,7 +210,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "手风琴组名（同名互斥）",
-   "line": 70
+   "line": 79
   },
   {
    "name": "popup",
@@ -194,7 +218,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "popup 模式：展开区浮出描边",
-   "line": 71
+   "line": 80
   },
   {
    "name": "disable",
@@ -202,7 +226,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 72
+   "line": 81
   },
   {
    "name": "tint",
@@ -210,7 +234,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 QItem color 口径（基调色红线）",
-   "line": 73
+   "line": 82
   },
   {
    "name": "insetX",
@@ -218,7 +242,7 @@
    "readonly": true,
    "default": ": NovaTheme.spacingM + root._headerInset * 24",
    "doc": null,
-   "line": 136
+   "line": 145
   },
   {
    "name": "iconW",
@@ -226,7 +250,7 @@
    "readonly": true,
    "default": ": root.hideExpandIcon ? 0 : (root.denseToggle ? 24 : 32)",
    "doc": null,
-   "line": 137
+   "line": 146
   }
  ],
  "signals": [

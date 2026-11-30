@@ -1,0 +1,71 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/button-dropdown",
+  "example_total": 11,
+  "name": "QBtnDropdown",
+  "pinned_version": "2.35.5",
+  "section_count": 5,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basic--basic",
+        "example--variouscontent--various-content"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--split--split"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "split",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Split"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--hover--hover"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "hover",
+      "summary": "The hover prop also opens the dropdown when the pointer hovers the button (in split mode: either one of the two buttons) and closes it once the pointer has left both the button and the menu. Click/tap and keyboard interactions keep toggling",
+      "title": "Hover v2.26+"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--custombutton--custom-button",
+        "example--customdropdownicon--custom-dropdown-icon",
+        "example--labelslot--label-slot",
+        "example--toggleslot--toggle-slot"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "customization-and-slots",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Customization and slots"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--disable--disable",
+        "example--link--split-and-router-link-on-main",
+        "example--model--using-v-model"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "other",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Other"
+    }
+  ]
+}

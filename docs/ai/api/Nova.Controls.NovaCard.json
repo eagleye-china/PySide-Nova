@@ -2,15 +2,63 @@
  "name": "Nova.Controls.NovaCard",
  "kind": "component",
  "source": "src/pyside_nova/qml/Nova/Controls/NovaCard.qml",
- "description": "NovaCard 卡片容器：flat/elevated/bordered、elevation 0~5 级 MultiEffect 真实阴影（对标 QCard） NovaCard —— 卡片容器（对标 QCard） 内容区使用 NovaCardSection / NovaCardActions 组织；elevated 提供阴影 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
+ "description": "NovaCard 卡片容器：flat/elevated/bordered、elevation 0~5 级描边色阶层级（对标 QCard） NovaCard —— 卡片容器（对标 QCard） 内容区使用 NovaCardSection / NovaCardActions 组织；内容项须显式铺满宽度 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
+  {
+   "name": "actions",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "With actions · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 13
+  },
+  {
+   "name": "mediaContent",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Media content · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "horizontal",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Horizontal · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "contentMode",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Various content · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "expandable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Expandable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 17
+  },
+  {
+   "name": "t38CapsNovaCard",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 19
+  },
   {
    "name": "flat",
    "type": "bool",
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 16
+   "line": 30
   },
   {
    "name": "elevated",
@@ -18,7 +66,7 @@
    "readonly": false,
    "default": ": !flat",
    "doc": null,
-   "line": 17
+   "line": 31
   },
   {
    "name": "bordered",
@@ -26,7 +74,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 18
+   "line": 32
   },
   {
    "name": "elevation",
@@ -34,7 +82,7 @@
    "readonly": false,
    "default": ": 2",
    "doc": null,
-   "line": 19
+   "line": 33
   }
  ],
  "signals": [],

@@ -5,12 +5,52 @@
  "description": "NovaCarousel 轮播（对标 QCarousel）：受控 modelValue / arrows / navigation / thumbnails / autoplay / infinite / swipeable(DragHandler 被动抓取不吞子内容点击) / animated； 子项即页（NovaCarouselSlide 优先，任意 Item 亦可），NovaCarouselControl 自动挂覆盖层",
  "properties": [
   {
+   "name": "media",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Media content · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "controls",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Controls · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 16
+  },
+  {
+   "name": "qscrollarea",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QScrollArea · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 17
+  },
+  {
+   "name": "fullscreen",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Fullscreen · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 18
+  },
+  {
+   "name": "t38CapsNovaCarousel",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 20
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 15
+   "line": 28
   },
   {
    "name": "isNovaCarousel",
@@ -18,7 +58,7 @@
    "readonly": true,
    "default": ": true",
    "doc": null,
-   "line": 35
+   "line": 48
   },
   {
    "name": "controlLayerItem",
@@ -26,7 +66,7 @@
    "readonly": true,
    "default": ": controlLayer",
    "doc": null,
-   "line": 38
+   "line": 51
   },
   {
    "name": "autoRunning",
@@ -34,7 +74,7 @@
    "readonly": true,
    "default": ": autoTimer.running",
    "doc": null,
-   "line": 41
+   "line": 54
   },
   {
    "name": "modelValue",
@@ -42,7 +82,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 45
+   "line": 58
   },
   {
    "name": "animated",
@@ -50,7 +90,7 @@
    "readonly": false,
    "default": ": true",
    "doc": null,
-   "line": 51
+   "line": 64
   },
   {
    "name": "infinite",
@@ -58,7 +98,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 52
+   "line": 65
   },
   {
    "name": "swipeable",
@@ -66,7 +106,7 @@
    "readonly": false,
    "default": ": true",
    "doc": null,
-   "line": 53
+   "line": 66
   },
   {
    "name": "vertical",
@@ -74,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 54
+   "line": 67
   },
   {
    "name": "transitionDuration",
@@ -82,7 +122,7 @@
    "readonly": false,
    "default": ": 300",
    "doc": null,
-   "line": 55
+   "line": 68
   },
   {
    "name": "padding",
@@ -90,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 56
+   "line": 69
   },
   {
    "name": "autoplay",
@@ -98,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 59
+   "line": 72
   },
   {
    "name": "arrows",
@@ -106,7 +146,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 62
+   "line": 75
   },
   {
    "name": "prevIcon",
@@ -114,7 +154,7 @@
    "readonly": false,
    "default": ": \"mdi:chevron-left\"",
    "doc": null,
-   "line": 63
+   "line": 76
   },
   {
    "name": "nextIcon",
@@ -122,7 +162,7 @@
    "readonly": false,
    "default": ": \"mdi:chevron-right\"",
    "doc": null,
-   "line": 64
+   "line": 77
   },
   {
    "name": "navigation",
@@ -130,7 +170,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 65
+   "line": 78
   },
   {
    "name": "navigationPosition",
@@ -138,7 +178,7 @@
    "readonly": false,
    "default": ": \"bottom\"",
    "doc": "top/right/bottom/left",
-   "line": 66
+   "line": 79
   },
   {
    "name": "navigationIcon",
@@ -146,7 +186,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "非空：图标导航点（对标 navigation-icon）",
-   "line": 67
+   "line": 80
   },
   {
    "name": "thumbnails",
@@ -154,7 +194,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "缩略图导航（取页 imgSrc）",
-   "line": 68
+   "line": 81
   },
   {
    "name": "controlTint",
@@ -162,7 +202,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 control-color（tint 命名红线）",
-   "line": 69
+   "line": 82
   },
   {
    "name": "controlTextColor",
@@ -170,7 +210,7 @@
    "readonly": false,
    "default": ": NovaTheme.textOnPrimary",
    "doc": "对标 control-text-color",
-   "line": 70
+   "line": 83
   },
   {
    "name": "_slides",
@@ -178,7 +218,7 @@
    "readonly": true,
    "default": ": _collectSlides()",
    "doc": null,
-   "line": 79
+   "line": 92
   },
   {
    "name": "count",
@@ -186,7 +226,7 @@
    "readonly": true,
    "default": ": _slides.length",
    "doc": null,
-   "line": 80
+   "line": 93
   },
   {
    "name": "currentIndex",
@@ -194,7 +234,7 @@
    "readonly": true,
    "default": ": _indexOfValue(modelValue)",
    "doc": null,
-   "line": 81
+   "line": 94
   },
   {
    "name": "currentName",
@@ -202,7 +242,7 @@
    "readonly": true,
    "default": ": count > 0 && currentIndex >= 0",
    "doc": null,
-   "line": 82
+   "line": 95
   },
   {
    "name": "_snap",
@@ -210,7 +250,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "infinite 回绕瞬移时暂停动画",
-   "line": 85
+   "line": 98
   },
   {
    "name": "_autoMs",
@@ -218,7 +258,7 @@
    "readonly": true,
    "default": ": autoplay === true ? 5000",
    "doc": null,
-   "line": 172
+   "line": 185
   },
   {
    "name": "_autoReverse",
@@ -226,7 +266,7 @@
    "readonly": true,
    "default": ": typeof autoplay === \"number\" && autoplay < 0",
    "doc": null,
-   "line": 174
+   "line": 187
   },
   {
    "name": "_autoAtEnd",
@@ -234,7 +274,7 @@
    "readonly": true,
    "default": ": !infinite && (",
    "doc": null,
-   "line": 175
+   "line": 188
   },
   {
    "name": "_navAtBottom",
@@ -242,7 +282,7 @@
    "readonly": true,
    "default": ": !root.vertical &&",
    "doc": null,
-   "line": 290
+   "line": 303
   },
   {
    "name": "_navTopEdge",
@@ -250,7 +290,7 @@
    "readonly": true,
    "default": ": navigationPosition === \"top\" || navigationPosition === \"left\"",
    "doc": null,
-   "line": 292
+   "line": 305
   },
   {
    "name": "isCurrent",
@@ -258,7 +298,7 @@
    "readonly": true,
    "default": ": root.currentIndex === index",
    "doc": null,
-   "line": 305
+   "line": 318
   },
   {
    "name": "slideItem",
@@ -266,7 +306,7 @@
    "readonly": true,
    "default": ": root._slides[index]",
    "doc": null,
-   "line": 306
+   "line": 319
   },
   {
    "name": "isThumb",
@@ -274,7 +314,7 @@
    "readonly": true,
    "default": ": root.thumbnails",
    "doc": null,
-   "line": 307
+   "line": 320
   }
  ],
  "signals": [

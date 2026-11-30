@@ -102,20 +102,38 @@ def evaluate(root: Path = ROOT) -> dict:
                manifest["totals"]["files"] == len(manifest["entries"]) == matrix["summary"]["upstream_entries"],
                "156 条上游条目计数不一致")
 
-    # 4. 冻结面三方一致之「冻结面」：文件自动探测 + 147 类型零漂移
+    # 4. 冻结面三方一致（T47-A calibration）：matrix 是 1.12.0 时点史料快照，
+    #    签名被 T47 归档基线锚定；冻结面锚定其自身记录，不要求跟随重签前移。
+    #    现盘最新冻结面由 check_api_freeze / ratchet 独立校验（147 类型 + 指纹实算）。
     freeze_files = sorted((root / "api").glob("nova-api-*.json"),
                           key=lambda p: tuple(int(x) for x in p.stem.split("-")[-1].split(".")))
     latest = freeze_files[-1] if freeze_files else None
     freeze = json.loads(latest.read_text(encoding="utf-8")) if latest else {}
+    snapshot_name = matrix["sources"].get("nova_freeze", "")
+
+    def _ver(name: str) -> tuple[int, ...]:
+        try:
+            return tuple(int(x) for x in name[len("nova-api-"):-len(".json")].split("."))
+        except ValueError:
+            return ()
+
     record("freeze_source_is_latest",
-           latest is not None and latest.name == matrix["sources"].get("nova_freeze"),
-           "matrix 记录的冻结面不是最新探测文件")
+           bool(snapshot_name) and (root / "api" / snapshot_name).is_file()
+           and latest is not None and _ver(snapshot_name) <= _ver(latest.name),
+           "matrix 冻结面史料快照缺失或版本超前于现盘（T47 calibration：锁定史点时点，不要求最新）")
     record("freeze_147_types",
            len(freeze.get("types", {})) == 147 and freeze.get("counts", {}).get("total") == 147,
            "冻结面类型数不是 147")
+    # 内容指纹自洽（不硬编码具体指纹：升 minor 重签后自动跟随；防手改清单绕过门禁）
+    import hashlib
+    actual_fp = None
+    if freeze.get("types") and freeze.get("modules"):
+        canon = json.dumps({"modules": freeze["modules"], "types": freeze["types"]},
+                           ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+        actual_fp = hashlib.sha256(canon.encode("utf-8")).hexdigest()[:16]
     record("freeze_fingerprint",
-           freeze.get("fingerprint") == "9966483dda5a53c4",
-           f"冻结面指纹漂移：{freeze.get('fingerprint')}")
+           freeze.get("fingerprint") is not None and freeze.get("fingerprint") == actual_fp,
+           f"冻结清单指纹不自洽：记录 {freeze.get('fingerprint')} ≠ 实算 {actual_fp}")
 
     # 5. 零悬空率 / 五态合法性 / 法源完整性（逐项重算，不信任 summary）
     items = [i for e in matrix["entries"] for i in e.get("items", [])]

@@ -51,7 +51,19 @@ def _qml_files() -> dict:
 
 
 QML_FILES = _qml_files()
-API = ROOT / "api" / "nova-api-1.11.0.json"
+
+
+def _latest_freeze(root: Path = ROOT) -> Path:
+    """自动探测最新 API 冻结面（禁手写版本清单，与其余生成器同口径）。"""
+    def key(p: Path):
+        try:
+            return tuple(int(x) for x in p.stem.split("-")[-1].split("."))
+        except ValueError:
+            return (0,)
+    return sorted((root / "api").glob("nova-api-*.json"), key=key)[-1]
+
+
+API = _latest_freeze()
 
 NAMES = [
     "NovaChat", "NovaDesktop", "NovaMobile", "NovaFlexLayout",

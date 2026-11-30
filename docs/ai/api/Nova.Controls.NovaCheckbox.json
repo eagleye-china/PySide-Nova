@@ -5,12 +5,36 @@
  "description": "NovaCheckbox 复选：true/false/indeterminate 三态、toggleOrder、val 模式、leftLabel、键盘切换 对标 Quasar QCheckbox（use-checkbox 18 props）；visual 插槽供 NovaToggle 换装开关外观 契约统一：label / hint / error / readonly / disable（clearable/rules 不适用已留痕）",
  "properties": [
   {
+   "name": "forceDarkMode",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "qoptiongroup",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QOptionGroup · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 15
+  },
+  {
+   "name": "t38CapsNovaCheckbox",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 17
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 14
+   "line": 23
   },
   {
    "name": "modelValue",
@@ -18,7 +42,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 27
+   "line": 36
   },
   {
    "name": "val",
@@ -26,7 +50,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "非 null：checked = modelValue === val",
-   "line": 28
+   "line": 37
   },
   {
    "name": "trueValue",
@@ -34,7 +58,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "对标 true-value",
-   "line": 29
+   "line": 38
   },
   {
    "name": "falseValue",
@@ -42,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 false-value",
-   "line": 30
+   "line": 39
   },
   {
    "name": "indeterminateValue",
@@ -50,7 +74,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "对标 indeterminate-value",
-   "line": 31
+   "line": 40
   },
   {
    "name": "toggleIndeterminate",
@@ -58,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 toggle-indeterminate（把半选入循环）",
-   "line": 32
+   "line": 41
   },
   {
    "name": "toggleOrder",
@@ -66,7 +90,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "0=true→false；1=false→true（半选居间）",
-   "line": 33
+   "line": 42
   },
   {
    "name": "checked",
@@ -74,7 +98,7 @@
    "readonly": true,
    "default": ": _valMode ? modelValue === val",
    "doc": null,
-   "line": 34
+   "line": 43
   },
   {
    "name": "indeterminate",
@@ -82,7 +106,7 @@
    "readonly": true,
    "default": ": !_valMode && indeterminateValue !== null",
    "doc": null,
-   "line": 36
+   "line": 45
   },
   {
    "name": "label",
@@ -90,7 +114,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 40
+   "line": 49
   },
   {
    "name": "leftLabel",
@@ -98,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 41
+   "line": 50
   },
   {
    "name": "checkedIcon",
@@ -106,7 +130,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "对标 checked-icon（空=内置绘制勾）",
-   "line": 42
+   "line": 51
   },
   {
    "name": "uncheckedIcon",
@@ -114,7 +138,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 43
+   "line": 52
   },
   {
    "name": "indeterminateIcon",
@@ -122,7 +146,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 44
+   "line": 53
   },
   {
    "name": "tint",
@@ -130,7 +154,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 color",
-   "line": 45
+   "line": 54
   },
   {
    "name": "keepColor",
@@ -138,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 keep-color（未选中仍着色）",
-   "line": 46
+   "line": 55
   },
   {
    "name": "dense",
@@ -146,7 +170,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 47
+   "line": 56
   },
   {
    "name": "disable",
@@ -154,7 +178,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 48
+   "line": 57
   },
   {
    "name": "readonly",
@@ -162,7 +186,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 49
+   "line": 58
   },
   {
    "name": "activeTab",
@@ -170,7 +194,7 @@
    "readonly": false,
    "default": ": !disable",
    "doc": "对标 tabindex（QML 化：是否入 Tab 链）",
-   "line": 50
+   "line": 59
   },
   {
    "name": "hint",
@@ -178,7 +202,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "契约统一",
-   "line": 51
+   "line": 60
   },
   {
    "name": "error",
@@ -186,7 +210,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 52
+   "line": 61
   },
   {
    "name": "errorMessage",
@@ -194,7 +218,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 53
+   "line": 62
   },
   {
    "name": "hasError",
@@ -202,7 +226,7 @@
    "readonly": true,
    "default": ": error || errorMessage !== \"\"",
    "doc": null,
-   "line": 55
+   "line": 64
   },
   {
    "name": "_boxSize",
@@ -210,7 +234,7 @@
    "readonly": true,
    "default": ": dense ? 16 : 18",
    "doc": null,
-   "line": 56
+   "line": 65
   },
   {
    "name": "_fs",
@@ -218,7 +242,7 @@
    "readonly": true,
    "default": ": dense ? 12 : 14",
    "doc": null,
-   "line": 57
+   "line": 66
   },
   {
    "name": "visualWidth",
@@ -226,7 +250,7 @@
    "readonly": false,
    "default": ": _boxSize",
    "doc": null,
-   "line": 59
+   "line": 68
   },
   {
    "name": "_visualWidth",
@@ -234,7 +258,7 @@
    "readonly": true,
    "default": ": Math.max(0, root.visualWidth)",
    "doc": null,
-   "line": 61
+   "line": 70
   },
   {
    "name": "visual",
@@ -242,7 +266,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 67
+   "line": 76
   },
   {
    "name": "chk",
@@ -250,7 +274,7 @@
    "readonly": true,
    "default": ": root.checked",
    "doc": null,
-   "line": 69
+   "line": 78
   },
   {
    "name": "ind",
@@ -258,7 +282,7 @@
    "readonly": true,
    "default": ": root.indeterminate",
    "doc": null,
-   "line": 70
+   "line": 79
   },
   {
    "name": "_borderBox",
@@ -266,7 +290,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 134
+   "line": 143
   },
   {
    "name": "_fgBox",
@@ -274,7 +298,7 @@
    "readonly": true,
    "default": ": (root.checked || root.indeterminate) && !root.readonly",
    "doc": null,
-   "line": 139
+   "line": 148
   },
   {
    "name": "_valMode",
@@ -282,7 +306,7 @@
    "readonly": true,
    "default": ": val !== null && val !== undefined",
    "doc": null,
-   "line": 164
+   "line": 173
   },
   {
    "name": "_hasInd",
@@ -290,7 +314,7 @@
    "readonly": true,
    "default": ": indeterminateValue !== null && !_valMode",
    "doc": null,
-   "line": 165
+   "line": 174
   }
  ],
  "signals": [

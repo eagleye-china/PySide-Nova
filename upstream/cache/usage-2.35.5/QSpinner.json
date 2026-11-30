@@ -1,0 +1,25 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/spinners",
+  "example_total": 5,
+  "name": "QSpinner",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 5,
+      "examples": [
+        "example--color--coloring",
+        "example--default--qspinner",
+        "example--others--other-spinners",
+        "example--size--size",
+        "example--standardsizes--standard-sizes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

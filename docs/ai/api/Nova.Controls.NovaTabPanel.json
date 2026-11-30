@@ -5,12 +5,60 @@
  "description": "NovaTabPanel 标签页面板（对标 QTabPanel）：name 寻址 / disable； default 槽为面板内容；几何（位置/尺寸/显隐）由宿主 NovaTabPanels 统一管理 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
   {
+   "name": "accessibility",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Accessibility v2.25+ · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 12
+  },
+  {
+   "name": "qtabs",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QTabs · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 13
+  },
+  {
+   "name": "verticalQtabsQsplitter",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With vertical QTabs and QSplitter · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "swipeableInfinite",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Swipeable and infinite · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "verticalSwipeableInfinite",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Vertical swipeable and infinite · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "t38CapsNovaTabPanel",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 18
+  },
+  {
    "name": "name",
    "type": "var",
    "readonly": false,
    "default": ": \"\"",
    "doc": "面板寻址名（可任意类型；空则宿主以序号寻址）",
-   "line": 14
+   "line": 29
   },
   {
    "name": "disable",
@@ -18,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "禁用面板（不可被 goTo 选中）",
-   "line": 15
+   "line": 30
   },
   {
    "name": "isNovaTabPanel",
@@ -26,7 +74,7 @@
    "readonly": true,
    "default": ": true",
    "doc": null,
-   "line": 17
+   "line": 32
   }
  ],
  "signals": [],

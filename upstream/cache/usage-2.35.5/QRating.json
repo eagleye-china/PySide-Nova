@@ -1,0 +1,121 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/rating",
+  "example_total": 12,
+  "name": "QRating",
+  "pinned_version": "2.35.5",
+  "section_count": 10,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basic--basic",
+        "example--max--custom-number-of-choices"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "accessibility",
+      "summary": "QRating exposes the WAI-ARIA radio group pattern : the component is a radiogroup whose stars are role=\"radio\" elements, with aria-checked set on the star matching the current model and a roving tabindex (the selected star — or the first one",
+      "title": "Accessibility v2.25+"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--arrayicon--different-icon-for-each-rating",
+        "example--images--image-icons",
+        "example--selectedicon--different-icon-when-selected"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "icons",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Icons"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--colors--different-color-for-each-rating"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "colors",
+      "summary": "When using the color-selected prop, notice we can still use color as well. The latter becomes the color(s) of the icons when they are not selected. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Colors"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--halfselected--different-icon-and-color-when-half-selected"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "floating-number",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Floating number"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nodimming--no-dimming"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "no-dimming",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "No dimming"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--slottip--with-qtooltip"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "tooltips",
+      "summary": "Notice how we can add tooltips to each icon in the example below. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Tooltips"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standardsizes--standard-sizes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sizes",
+      "summary": "Apart from the standard sizes below, you can define your own through the size property. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Sizes"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--readonlydisable--readonly-and-disable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "readonly-and-disable",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Readonly and disable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QRating, otherwise formData will not contain it (if it should): <h2 class=\"doc-card-",
+      "title": "Native form submit"
+    }
+  ]
+}

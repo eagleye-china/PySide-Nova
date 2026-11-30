@@ -1,0 +1,175 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/checkbox",
+  "example_total": 15,
+  "name": "QCheckbox",
+  "pinned_version": "2.35.5",
+  "section_count": 15,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standard--standard"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "standard",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Standard"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withicons--with-icons"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-custom-icons",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With custom icons"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--label--label"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "label",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Label"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--coloring--coloring"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "coloring",
+      "summary": "In the second row in the example below, the property keep-color is being used to retain the passed in color when the checkbox is not in a toggled state. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Coloring"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dense--dense"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dense",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dense"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--ondarkbackground--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "force-dark-mode",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Force dark mode"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standardsizes--standard-sizes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sizes",
+      "summary": "Apart from the standard sizes below, you can define your own through the size property (last one is a custom size). <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Sizes"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--indeterminatestate--indeterminate-state"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "indeterminate-state",
+      "summary": "In the example below, as soon as you click on the first checkbox it starts toggling between true/false. The second checkbox, on the other hand toggles between the three states (indeterminate/true/false) with help from toggle-indeterminate .",
+      "title": "Indeterminate state"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--toggleorder--toggle-order"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "toggle-order",
+      "summary": "By default, QCheckbox follows this chain when toggling: indeterminate -> checked -> unchecked. However, you can change this behavior through the toggle-order prop. This property determines the order of the states and can be tf (default) or ",
+      "title": "Toggle order"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--arrayasmodel--array-as-model"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "array-model",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Array model"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--custommodel--custom-model-values"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-model-values",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom model values"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--optiongroup--usage-with-qoptiongroup"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qoptiongroup",
+      "summary": "TIP You can also use QOptionGroup , which simplifies the usage when you have groups of checkboxes, like in example below. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QOptionGroup"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--inalist--with-qitem"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qitem",
+      "summary": "In the example below, we are rendering a <label> tag (notice tag=\"label\" ) so the QCheckbox will respond to clicks on QItems to change toggle state. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QItem"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disable--disable"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QCheckbox, otherwise formData will not contain it (if it should) - all value are con",
+      "title": "Native form submit"
+    }
+  ]
+}

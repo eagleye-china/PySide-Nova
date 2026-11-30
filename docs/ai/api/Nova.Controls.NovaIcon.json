@@ -5,12 +5,44 @@
  "description": "NovaIcon —— 图标（对标 QIcon）：八通道归一化解析 + provider 注册表 + 本地图标包优先/CDN 回落 + MultiEffect 单色化 支持写法（NovaIconSet.resolve 归一化）： home / o_home / r_home / s_home        → 当前图标集（material 系变体前缀 1:1） mdi-home / mdi:home / eva-home         → 前缀库映射（对标 QIcon.libMap）",
  "properties": [
   {
+   "name": "materialSymbolsVariations",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Material Symbols variations · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 23
+  },
+  {
+   "name": "namingConvention",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Naming convention · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 24
+  },
+  {
+   "name": "importGuide",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Import guide · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 25
+  },
+  {
+   "name": "t38CapsNovaIcon",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 27
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": "可读名覆盖（aria-label 等价）",
-   "line": 23
+   "line": 34
   },
   {
    "name": "icon",
@@ -18,7 +50,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 31
+   "line": 42
   },
   {
    "name": "source",
@@ -26,7 +58,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "直接指定图片地址（优先级最高）",
-   "line": 32
+   "line": 43
   },
   {
    "name": "size",
@@ -34,7 +66,7 @@
    "readonly": false,
    "default": ": 24",
    "doc": null,
-   "line": 33
+   "line": 44
   },
   {
    "name": "color",
@@ -42,7 +74,7 @@
    "readonly": false,
    "default": ": NovaTheme.textColor",
    "doc": null,
-   "line": 36
+   "line": 47
   },
   {
    "name": "monochrome",
@@ -50,7 +82,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "单色化（跟随 color）；false 保留原 SVG 彩色",
-   "line": 37
+   "line": 48
   },
   {
    "name": "cloudFallback",
@@ -58,7 +90,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "本地缺失时回落云端",
-   "line": 40
+   "line": 51
   },
   {
    "name": "parsed",
@@ -66,7 +98,7 @@
    "readonly": true,
    "default": ": NovaIconSet.resolve(icon)",
    "doc": null,
-   "line": 46
+   "line": 57
   },
   {
    "name": "kind",
@@ -74,7 +106,7 @@
    "readonly": true,
    "default": ": parsed.kind !== undefined ? parsed.kind : \"none\"",
    "doc": null,
-   "line": 47
+   "line": 58
   },
   {
    "name": "providerId",
@@ -82,7 +114,7 @@
    "readonly": true,
    "default": ": parsed.provider !== undefined ? parsed.provider : \"\"",
    "doc": null,
-   "line": 48
+   "line": 59
   },
   {
    "name": "iconName",
@@ -90,7 +122,7 @@
    "readonly": true,
    "default": ": parsed.name !== undefined ? parsed.name : \"\"",
    "doc": null,
-   "line": 49
+   "line": 60
   },
   {
    "name": "provider",
@@ -98,7 +130,7 @@
    "readonly": true,
    "default": ": providerId !== \"\" ? NovaIconSet.provider(providerId) : null",
    "doc": null,
-   "line": 50
+   "line": 61
   },
   {
    "name": "_useCloud",
@@ -106,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 53
+   "line": 64
   },
   {
    "name": "_remote",
@@ -114,7 +146,7 @@
    "readonly": true,
    "default": ": providerId !== \"\"",
    "doc": null,
-   "line": 62
+   "line": 73
   },
   {
    "name": "_local",
@@ -122,7 +154,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 65
+   "line": 76
   },
   {
    "name": "_url",
@@ -130,7 +162,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 71
+   "line": 82
   },
   {
    "name": "_nodes",
@@ -138,7 +170,7 @@
    "readonly": true,
    "default": ": kind === \"path\" && parsed.nodes !== undefined ? parsed.nodes : []",
    "doc": null,
-   "line": 140
+   "line": 151
   },
   {
    "name": "_pathScale",
@@ -146,7 +178,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 141
+   "line": 152
   }
  ],
  "signals": [],

@@ -1,0 +1,119 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/splitter",
+  "example_total": 10,
+  "name": "QSplitter",
+  "pinned_version": "2.35.5",
+  "section_count": 10,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--horizontal--horizontal"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "horizontal",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Horizontal"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--limits--custom-dragging-limits-50-100"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-dragging-limits",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom dragging limits"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--pixelmodel--model-in-pixels"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "model-units",
+      "summary": "By default, the CSS unit used is ‘%’ (percentage). But you can also use ‘px’ (pixels), as in the example below. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Model units"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--reversemodel--reverse-model"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "reverse-model",
+      "summary": "By default, the model is connected to the before slot size. But you can reverse that and make it connect to the after slot, as in the example below. This feature turns out especially useful if your unit is set to pixels and you want to cont",
+      "title": "Reverse model"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--separatorslot--adding-to-separator"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "adding-content-to-separator",
+      "summary": "TIP If you use images as content for the separator slot, you might want to add draggable=\"false\" to them, otherwise the native browser behavior might interfere in a negative way. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Adding content to separator"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customizedseparator--on-a-dark-background-with-customized-separator"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dark-design",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dark design"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--embedded--embedded"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "embedded",
+      "summary": "A QSplitter can be embedded in another QSplitter’s before and/or after slots, like shown in example below. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Embedded"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--imagefun--image-fun",
+        "example--reactiveimages--reactive-images"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "fun-examples",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Fun examples"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Accessibility v2.25+",
+      "group_id": "accessibility",
+      "id": "keyboard-navigation",
+      "summary": "QSplitter follows the WAI-ARIA window splitter pattern : the separator bar is a Tab stop exposed to assistive technology as a separator with the model as its value. While it has focus, the arrow keys matching the splitter’s orientation (lef",
+      "title": "Keyboard navigation"
+    }
+  ]
+}

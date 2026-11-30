@@ -1,0 +1,22 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/bottom-sheet",
+  "example_total": 2,
+  "name": "BottomSheet",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basic--list-and-grid",
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

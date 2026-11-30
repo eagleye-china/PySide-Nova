@@ -5,12 +5,68 @@
  "description": "NovaFab 悬浮按钮组（对标 QFab）：主圆钮 + NovaFabAction 子项；direction 展开方向 / stagger 级联动画（逐个 delay=idx×stagger 显现）/ hover 打开契约（hoverDelay 进入 / hoverHideDelay 离场宽限）/ external-label / 垂直动作对齐；受控 modelValue(bool)",
  "properties": [
   {
+   "name": "nonExpandable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Non-Expandable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "expandableMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Expandable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "inset",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "Padding · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "slots",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Slots · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 17
+  },
+  {
+   "name": "qpagesticky",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QPageSticky · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 18
+  },
+  {
+   "name": "draggable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Draggable · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "t38CapsNovaFab",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 21
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 14
+   "line": 31
   },
   {
    "name": "modelValue",
@@ -18,7 +74,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 31
+   "line": 48
   },
   {
    "name": "hover",
@@ -26,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "悬停展开/离场收起",
-   "line": 39
+   "line": 56
   },
   {
    "name": "hoverDelay",
@@ -34,7 +90,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "进入→展开延迟 ms",
-   "line": 40
+   "line": 57
   },
   {
    "name": "hoverHideDelay",
@@ -42,7 +98,7 @@
    "readonly": false,
    "default": ": 150",
    "doc": "离场宽限 ms",
-   "line": 41
+   "line": 58
   },
   {
    "name": "direction",
@@ -50,7 +106,7 @@
    "readonly": false,
    "default": ": \"right\"",
    "doc": "right/left/up/down",
-   "line": 42
+   "line": 59
   },
   {
    "name": "verticalActionsAlign",
@@ -58,7 +114,7 @@
    "readonly": false,
    "default": ": \"center\"",
    "doc": "up/down 时水平对齐 left/center/right",
-   "line": 43
+   "line": 60
   },
   {
    "name": "stagger",
@@ -66,7 +122,7 @@
    "readonly": false,
    "default": ": 40",
    "doc": "级联节拍 ms",
-   "line": 44
+   "line": 61
   },
   {
    "name": "icon",
@@ -74,7 +130,7 @@
    "readonly": false,
    "default": ": \"mdi:plus\"",
    "doc": null,
-   "line": 45
+   "line": 62
   },
   {
    "name": "activeIcon",
@@ -82,7 +138,7 @@
    "readonly": false,
    "default": ": \"mdi:close\"",
    "doc": null,
-   "line": 46
+   "line": 63
   },
   {
    "name": "hideIcon",
@@ -90,7 +146,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 47
+   "line": 64
   },
   {
    "name": "label",
@@ -98,7 +154,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 48
+   "line": 65
   },
   {
    "name": "externalLabel",
@@ -106,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "label 外置于按钮旁（展开常显口径）",
-   "line": 49
+   "line": 66
   },
   {
    "name": "labelPosition",
@@ -114,7 +170,7 @@
    "readonly": false,
    "default": ": \"right\"",
    "doc": "left/right/top/bottom",
-   "line": 50
+   "line": 67
   },
   {
    "name": "hideLabel",
@@ -122,7 +178,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 51
+   "line": 68
   },
   {
    "name": "square",
@@ -130,7 +186,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 52
+   "line": 69
   },
   {
    "name": "disable",
@@ -138,7 +194,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 53
+   "line": 70
   },
   {
    "name": "tint",
@@ -146,7 +202,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "基调色红线",
-   "line": 54
+   "line": 71
   },
   {
    "name": "textColor",
@@ -154,7 +210,7 @@
    "readonly": false,
    "default": ": NovaTheme.textOnPrimary",
    "doc": null,
-   "line": 55
+   "line": 72
   },
   {
    "name": "open",
@@ -162,7 +218,7 @@
    "readonly": true,
    "default": ": modelValue",
    "doc": null,
-   "line": 64
+   "line": 81
   },
   {
    "name": "_timers",
@@ -170,7 +226,7 @@
    "readonly": false,
    "default": ": []",
    "doc": null,
-   "line": 90
+   "line": 107
   },
   {
    "name": "target",
@@ -178,7 +234,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 120
+   "line": 137
   },
   {
    "name": "pendingReveal",
@@ -186,7 +242,7 @@
    "readonly": false,
    "default": ": true",
    "doc": null,
-   "line": 214
+   "line": 231
   },
   {
    "name": "_open",
@@ -194,7 +250,7 @@
    "readonly": true,
    "default": ": open",
    "doc": null,
-   "line": 278
+   "line": 295
   }
  ],
  "signals": [

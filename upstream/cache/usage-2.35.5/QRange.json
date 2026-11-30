@@ -1,0 +1,210 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/range",
+  "example_total": 30,
+  "name": "QRange",
+  "pinned_version": "2.35.5",
+  "section_count": 17,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standard--standard"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "standard",
+      "summary": "IMPORTANT You are responsible for accommodating the space around QRange so that the label and marker labels won’t overlap the other content on your page. You can use CSS margin or padding for this purpose. <h2 class=\"doc-card-title q-my-xs ",
+      "title": "Standard"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--vertical--vertical-orientation"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "vertical",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Vertical"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--innerminmax--inner-min-max"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-inner-min-max",
+      "summary": "Sometimes you need to restrict the model value to an interval inside of the track’s length. For this purpose, use inner-min and inner-max props. First prop needs to be higher or equal to min prop while the latter needs to be lower or equal ",
+      "title": "With inner min/max"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--maximumrange--maximum-width",
+        "example--minimumrange--minimum-width"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "range-width-limits",
+      "summary": "Use the min-range and max-range props to constrain the width of the selection (the difference between the model’s max and min ). Think of picking an event’s duration: at least 15 minutes long, but placed anywhere within the hour. External m",
+      "title": "Range width limits v2.26+"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--floatingpoint--floating-point",
+        "example--snap--snaps-to-steps",
+        "example--step--with-step"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-step",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With step"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--label--with-label",
+        "example--labelalways--always-display-label",
+        "example--labellong--long-label",
+        "example--labelvalue--custom-label-values"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-label",
+      "summary": "In the example below, move the slider to see the label. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With label"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--markers--markers"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "markers",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Markers"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--markerlabels--marker-labels",
+        "example--markerlabelslots--marker-label-slots"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "marker-labels",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Marker labels"
+    },
+    {
+      "example_count": 4,
+      "examples": [
+        "example--noselection--hide-selection-bar",
+        "example--rangecoloring--color-customizations",
+        "example--rangesizes--track-and-thumb-size",
+        "example--trackimages--custom-track-images"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "other-customizations",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Other customizations"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--drag--drag-range",
+        "example--dragonly--drag-only-range-fixed-interval",
+        "example--dragsnap--drag-range-snap-to-step"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dragging-range",
+      "summary": "Use the drag-range or drag-only-range props to allow the user to move the selected range or only a predetermined range as a whole. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dragging range"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--lazy--lazy-input"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "lazy-input",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Lazy input"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--null--null-values"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "null-values",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Null values"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--reverse--in-reverse"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "reverse",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Reverse"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "force-dark-mode",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Force dark mode"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--disable--disable",
+        "example--readonly--readonly"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "readonly-and-disable",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Readonly and disable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--list--with-qitem"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qitem",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QItem"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QRange, otherwise formData will not contain it (if it should): The submitted value c",
+      "title": "Native form submit"
+    }
+  ]
+}

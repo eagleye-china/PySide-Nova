@@ -5,12 +5,60 @@
  "description": "NovaVirtualScroll 虚拟滚动容器（对标 QVirtualScroll） items 数组 + delegate 组件 → 内部 ListView 真虚拟化（仅渲染可视窗口 + reuseItems） a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
   {
+   "name": "horizontalVariant",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Horizontal · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 13
+  },
+  {
+   "name": "templates",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Different templates · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "tableType",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "Table type · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "syncAsync",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Sync and async · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 16
+  },
+  {
+   "name": "utilityClasses",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Utility classes · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 17
+  },
+  {
+   "name": "t38CapsNovaVirtualScroll",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 19
+  },
+  {
    "name": "items",
    "type": "var",
    "readonly": false,
    "default": ": []",
    "doc": "数据数组（任意元素）",
-   "line": 12
+   "line": 27
   },
   {
    "name": "delegate",
@@ -18,7 +66,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "行渲染组件（必填，可读 modelData/index）",
-   "line": 13
+   "line": 28
   },
   {
    "name": "itemSize",
@@ -26,7 +74,7 @@
    "readonly": false,
    "default": ": 48",
    "doc": "统一行高（当前实现要求等高）",
-   "line": 14
+   "line": 29
   }
  ],
  "signals": [],

@@ -5,12 +5,44 @@
  "description": "NovaSkeleton 骨架屏：type（rect/text/circle/square/badge/tag）× animation（wave/bounce/fade/none，对标 QSkeleton） wave = 渐变横扫；bounce = 透明度脉冲；fade = 交替呼吸 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
   {
+   "name": "predefinedTypes",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Predefined types · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 12
+  },
+  {
+   "name": "sizingMode",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "Sizing · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 13
+  },
+  {
+   "name": "recipes",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Recipes · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "t38CapsNovaSkeleton",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 16
+  },
+  {
    "name": "type",
    "type": "string",
    "readonly": false,
    "default": ": \"rect\"",
    "doc": "rect | text | circle | square | badge | tag",
-   "line": 12
+   "line": 23
   },
   {
    "name": "animation",
@@ -18,7 +50,7 @@
    "readonly": false,
    "default": ": \"wave\"",
    "doc": "wave | bounce | fade | none",
-   "line": 13
+   "line": 24
   },
   {
    "name": "animationSpeed",
@@ -26,7 +58,7 @@
    "readonly": false,
    "default": ": 1500",
    "doc": "周期 ms",
-   "line": 14
+   "line": 25
   },
   {
    "name": "bordered",
@@ -34,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 15
+   "line": 26
   },
   {
    "name": "_base",
@@ -42,7 +74,7 @@
    "readonly": true,
    "default": ": NovaTheme.surfaceAlt",
    "doc": null,
-   "line": 20
+   "line": 31
   },
   {
    "name": "_hi",
@@ -50,7 +82,7 @@
    "readonly": true,
    "default": ": NovaTheme.isDark ? \"#32323A\" : \"#EDEFF4\"",
    "doc": null,
-   "line": 21
+   "line": 32
   }
  ],
  "signals": [],

@@ -1,0 +1,73 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/no-ssr",
+  "example_total": 0,
+  "name": "QNoSsr",
+  "pinned_version": "2.35.5",
+  "section_count": 7,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<q-no-ssr> <div>This won't be rendered on server</div> </q-no-ssr>",
+      "title": "Basic"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "multiple-client-nodes",
+      "summary": "<q-no-ssr> <div>This won't be rendered on server.</div> <div>This won't either.</div> </q-no-ssr>",
+      "title": "Multiple client nodes"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "multiple-client-nodes-with-tag-prop",
+      "summary": "<q-no-ssr tag=\"blockquote\"> <div>This won't be rendered on server.</div> <div>This won't either.</div> </q-no-ssr>",
+      "title": "Multiple client nodes with tag prop"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "placeholder-property",
+      "summary": "<q-no-ssr placeholder=\"Rendered on server\"> <div>This won't be rendered on server</div> </q-no-ssr>",
+      "title": "Placeholder property"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "placeholder-slot",
+      "summary": "<q-no-ssr> <div>This won't be rendered on server</div> <template #placeholder> <div>Rendered on server</div> </template> </q-no-ssr>",
+      "title": "Placeholder slot"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "multiple-content-in-placeholder-slot",
+      "summary": "<q-no-ssr> <div>This won't be rendered on server</div> <template #placeholder> <div>Rendered on server (1/2)</div> <div>Rendered on server (2/2)</div> </template> </q-no-ssr>",
+      "title": "Multiple content in placeholder slot"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "only-placeholder-slot",
+      "summary": "<q-no-ssr> <template #placeholder> <div>Rendered on server</div> </template> </q-no-ssr>",
+      "title": "Only placeholder slot"
+    }
+  ]
+}

@@ -5,12 +5,36 @@
  "description": "NovaLayout 布局骨架：四象限容器（header/footer/drawer/page），按子项类型自动归位 + push/overlay 双模式 + 断点自动收起（对标 QLayout） NovaLayout —— 页面布局骨架（对标 QLayout） 用法：将 NovaHeader / NovaFooter / NovaDrawer / NovaPage 作为直接子项声明， NovaLayout 按类型扫描并安置到对应象限；其余子项进入页面区。",
  "properties": [
   {
+   "name": "understandingViewProp",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Understanding the “view” prop · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 16
+  },
+  {
+   "name": "containerizedQlayout",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Containerized QLayout · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 17
+  },
+  {
+   "name": "t38CapsNovaLayout",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 19
+  },
+  {
    "name": "headerItem",
    "type": "Item",
    "readonly": true,
    "default": ": _headerItem",
    "doc": null,
-   "line": 19
+   "line": 28
   },
   {
    "name": "footerItem",
@@ -18,7 +42,7 @@
    "readonly": true,
    "default": ": _footerItem",
    "doc": null,
-   "line": 20
+   "line": 29
   },
   {
    "name": "drawerItem",
@@ -26,7 +50,7 @@
    "readonly": true,
    "default": ": _drawerItem",
    "doc": null,
-   "line": 21
+   "line": 30
   },
   {
    "name": "pageArea",
@@ -34,7 +58,7 @@
    "readonly": true,
    "default": ": pageHost",
    "doc": null,
-   "line": 22
+   "line": 31
   },
   {
    "name": "drawerOpen",
@@ -42,7 +66,7 @@
    "readonly": true,
    "default": ": _drawerItem ? _drawerItem.open : false",
    "doc": null,
-   "line": 25
+   "line": 34
   },
   {
    "name": "pageColor",
@@ -50,7 +74,7 @@
    "readonly": false,
    "default": ": NovaTheme.page",
    "doc": null,
-   "line": 31
+   "line": 40
   },
   {
    "name": "_headerItem",
@@ -58,7 +82,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 33
+   "line": 42
   },
   {
    "name": "_footerItem",
@@ -66,7 +90,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 34
+   "line": 43
   },
   {
    "name": "_drawerItem",
@@ -74,7 +98,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 35
+   "line": 44
   },
   {
    "name": "pushLeft",
@@ -82,7 +106,7 @@
    "readonly": true,
    "default": ": _drawerItem && _drawerItem.effectiveSide === \"left\" && !_drawerItem.effectiveOverlay",
    "doc": null,
-   "line": 59
+   "line": 68
   },
   {
    "name": "pushRight",
@@ -90,7 +114,7 @@
    "readonly": true,
    "default": ": _drawerItem && _drawerItem.effectiveSide === \"right\" && !_drawerItem.effectiveOverlay",
    "doc": null,
-   "line": 61
+   "line": 70
   }
  ],
  "signals": [],

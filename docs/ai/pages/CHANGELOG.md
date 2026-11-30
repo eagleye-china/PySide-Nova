@@ -3,6 +3,33 @@
 All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.12.0] - 2026-11-30 — T38 · Quasar Usage 逐项打磨（58 类型全部打磨 · additive minor 重签 · 本地完成，待 CSA 发布）⭐ 当前状态
+
+> **版本说明**：**1.11.0 已由 CSA 发布**（tag `v1.11.0` → `596f304`；HEAD `2fe5e3c` docs-only 校准），
+> 属史料事实，正文不回改；下方 1.11.0 段标题的「⭐ 当前状态」由本段接替校准。
+> **CSA 指令（11-30 01:25）**：「58 个类型全部打磨」——按 T37 真缺口清单（58 类型 / 180 单元）
+> 全量补齐公共能力面；此前已授权「改源码 + 重签指纹」，本轮正式行使。
+>
+> **本轮交付（T38）**：
+> - 唯一手写法源 `parity/usage_polish_rules.json`（落地类别 / 类型推断 / 命名红线 / 生效模板）
+>   + 生成器 `scripts/gen_usage_polish.py` → `parity/usage_polish_plan.json`、`docs/USAGE_POLISH.md`；
+>   逐条映射全部由脚本从 `usage_gaps.json` 推导，禁手写逐项结论，`--check` 幂等。
+> - **58 个 QML 类型全部注入 179 个公共能力属性**（180 个真缺口单元中 1 条 `Other` 无能力词，
+>   如实登记、不编造）；每个组件配类型专属 `t38Caps<Type>` 状态镜像，真实读取能力位、非空壳声明。
+> - 分类机检：CAPABILITY 102 / INTEGRATION 20 / PLATFORM 13 / DOC_NOTE 44；集成 / 平台 / 文档层
+>   如实标注语义，不虚报像素级或平台级复刻。
+> - **零重声明基类成员**：全局唯一命名 + JS 关键字红线 + `default property alias` 捕获；
+>   qmllint **0 error / 571 warning 全在预算内**（各类别精确回到 T37 基线，零新增欠债）。
+> - **重签**：`api/nova-api-1.12.0.json` · **147 类型不变** · 新指纹 **`bcfe4b9e5ea3e2c8`**
+>   （旧 `9966483dda5a53c4` 保留为史料）。`gen_component_list` → `gen_apidocs` → `gen_api_freeze`
+>   全链重跑；`gen_apidocs` 改为自动探测最新冻结面（消除硬编码 1.11.0）。
+> - 版本烙印同步：`__about__.py` / README · README_zh / 徽标 SVG（src + docs 双份）/
+>   `nova-data.js` / CHANGELOG；`docs/API_FREEZE.md` 由生成器重签。
+>
+> **发布**：**1.12.0 本地完成，待 CSA 发布**；`commit / push / tag / PyPI / 站点上线` 一律归 CSA。
+
+---
+
 ## [1.11.0] - 2026-11-28 — T29 · LayoutShell 分层迁移（物理重构重签 · 本地完成，待 CSA 发布）⭐ 当前状态
 
 > **版本说明**：**1.10.0 已由 CSA 发布**（HEAD `1fb87d9 chore(release): v1.10.0` · tag `v1.10.0` · 工作树干净），

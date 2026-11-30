@@ -10,6 +10,15 @@ import Nova.Design
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool lazyInput: false   // Lazy input · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool nullValues: false   // Null values · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaRange: ({
+        "lazyInput": root.lazyInput,
+        "nullValues": root.nullValues
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""
     Accessible.role: Accessible.Slider

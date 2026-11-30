@@ -7,7 +7,6 @@
 //     宽高规则：maxWidth 560、四周留白 24；fullWidth/fullHeight 贴边留白、maximized 全屏。
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Effects
 import Nova.Controls
 import Nova.Services
 
@@ -105,17 +104,14 @@ Item {
 
         radius: NovaTheme.radiusM
         color: root.cardTint
+        // Qt 6.12 下 MultiEffect 不可用（坑位 49）：layer.effect 会把整张卡片连同
+        // 标题 / 正文 / 内容委托 / 按钮一并纳入离屏纹理，部分渲染路径下卡片整体
+        // 不显示（NovaStudio 11-29 订书单二次确认对话框实测：遮罩生效、卡片空白）。
+        // 与 NovaCard.qml 同口径：移除离屏图层，浮起层次改由 1px 描边色阶表达
+        // （对话框为顶层浮层，取 elevation≈3 档）。
         border.width: 1
-        border.color: NovaTheme.outline
+        border.color: Qt.darker(NovaTheme.outline, 1.15)
         scale: 1
-
-        layer.enabled: true
-        layer.effect: MultiEffect {
-            shadowEnabled: true
-            shadowColor: NovaTheme.shadowColor(3)
-            shadowBlur: 0.5
-            shadowVerticalOffset: 12
-        }
 
         Column {
             id: col

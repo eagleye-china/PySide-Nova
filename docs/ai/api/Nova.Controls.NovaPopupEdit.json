@@ -5,12 +5,60 @@
  "description": "NovaPopupEdit 就地编辑弹层：点击目标弹编辑器、autoSave、设置/取消按钮、校验 对标 Quasar QPopupEdit（13 props；Nova 收口核心 11 项，cover 覆盖定位留痕见 PARITY） 用法：默认内容=目标元素；editorData 挂编辑子件（绑 root.modelValue）；保存调 root.set(v) 或 autoSave=true 时编辑器直接改 root.modelValue 即生效",
  "properties": [
   {
+   "name": "standalone",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Standalone · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 16
+  },
+  {
+   "name": "qtable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QTable · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 17
+  },
+  {
+   "name": "slot",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "The default slot · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 18
+  },
+  {
+   "name": "textareaQeditor",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Textarea / QEditor · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "validation",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Validation · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 20
+  },
+  {
+   "name": "t38CapsNovaPopupEdit",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 22
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 16
+   "line": 31
   },
   {
    "name": "modelValue",
@@ -18,7 +66,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 31
+   "line": 46
   },
   {
    "name": "autoSave",
@@ -26,7 +74,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true=无按钮（编辑即值，close 即提交）",
-   "line": 32
+   "line": 47
   },
   {
    "name": "buttons",
@@ -34,7 +82,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "显示 设置/取消 按钮",
-   "line": 33
+   "line": 48
   },
   {
    "name": "title",
@@ -42,7 +90,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 34
+   "line": 49
   },
   {
    "name": "labelSet",
@@ -50,7 +98,7 @@
    "readonly": false,
    "default": ": \"设置\"",
    "doc": null,
-   "line": 35
+   "line": 50
   },
   {
    "name": "labelCancel",
@@ -58,7 +106,7 @@
    "readonly": false,
    "default": ": \"取消\"",
    "doc": null,
-   "line": 36
+   "line": 51
   },
   {
    "name": "tint",
@@ -66,7 +114,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 color",
-   "line": 37
+   "line": 52
   },
   {
    "name": "cover",
@@ -74,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 cover（Nova 简化：向上弹）",
-   "line": 38
+   "line": 53
   },
   {
    "name": "disable",
@@ -82,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 41
+   "line": 56
   },
   {
    "name": "readonly",
@@ -90,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 42
+   "line": 57
   },
   {
    "name": "editorData",
@@ -98,7 +146,7 @@
    "readonly": false,
    "default": ": editorHost.data",
    "doc": "编辑器子件",
-   "line": 53
+   "line": 68
   }
  ],
  "signals": [

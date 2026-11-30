@@ -5,12 +5,28 @@
  "description": "NovaSlider 滑杆：拖拽/键盘取值、step 量化、snap 刻点、markers、label 气泡、垂直模式 对标 Quasar QSlider（use-slider 33 props；Nova 收口 26 项，img 类留痕见 PARITY） 契约统一：label（气泡沫）/ hint / error / readonly / disable",
  "properties": [
   {
+   "name": "lazy",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Lazy input · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 14
+  },
+  {
+   "name": "t38CapsNovaSlider",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 16
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 14
+   "line": 21
   },
   {
    "name": "modelValue",
@@ -18,7 +34,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 24
+   "line": 31
   },
   {
    "name": "min",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 25
+   "line": 32
   },
   {
    "name": "max",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": 100",
    "doc": null,
-   "line": 26
+   "line": 33
   },
   {
    "name": "innerMin",
@@ -42,7 +58,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "对标 inner-min",
-   "line": 27
+   "line": 34
   },
   {
    "name": "innerMax",
@@ -50,7 +66,7 @@
    "readonly": false,
    "default": ": 100",
    "doc": "对标 inner-max",
-   "line": 28
+   "line": 35
   },
   {
    "name": "step",
@@ -58,7 +74,7 @@
    "readonly": false,
    "default": ": 1",
    "doc": null,
-   "line": 29
+   "line": 36
   },
   {
    "name": "snap",
@@ -66,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "对标 snap（刻点吸附显示）",
-   "line": 30
+   "line": 37
   },
   {
    "name": "reverse",
@@ -74,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 31
+   "line": 38
   },
   {
    "name": "vertical",
@@ -82,7 +98,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 32
+   "line": 39
   },
   {
    "name": "tint",
@@ -90,7 +106,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 color",
-   "line": 35
+   "line": 42
   },
   {
    "name": "trackColor",
@@ -98,7 +114,7 @@
    "readonly": false,
    "default": ": NovaTheme.outline",
    "doc": null,
-   "line": 36
+   "line": 43
   },
   {
    "name": "selectionColor",
@@ -106,7 +122,7 @@
    "readonly": false,
    "default": ": tint",
    "doc": "对标 selection-color",
-   "line": 37
+   "line": 44
   },
   {
    "name": "thumbColor",
@@ -114,7 +130,7 @@
    "readonly": false,
    "default": ": tint",
    "doc": "对标 thumb-color",
-   "line": 38
+   "line": 45
   },
   {
    "name": "trackSize",
@@ -122,7 +138,7 @@
    "readonly": false,
    "default": ": dense ? 2 : 4",
    "doc": "对标 track-size",
-   "line": 39
+   "line": 46
   },
   {
    "name": "thumbSize",
@@ -130,7 +146,7 @@
    "readonly": false,
    "default": ": dense ? 14 : 20",
    "doc": "对标 thumb-size",
-   "line": 40
+   "line": 47
   },
   {
    "name": "_dim",
@@ -138,7 +154,7 @@
    "readonly": true,
    "default": ": Math.min(root.width, root.height)",
    "doc": null,
-   "line": 42
+   "line": 49
   },
   {
    "name": "_thumbSize",
@@ -146,7 +162,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.thumbSize, root._dim))",
    "doc": null,
-   "line": 43
+   "line": 50
   },
   {
    "name": "_trackSize",
@@ -154,7 +170,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.trackSize, root._dim))",
    "doc": null,
-   "line": 44
+   "line": 51
   },
   {
    "name": "dense",
@@ -162,7 +178,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 45
+   "line": 52
   },
   {
    "name": "dark",
@@ -170,7 +186,7 @@
    "readonly": false,
    "default": ": NovaTheme.isDark",
    "doc": null,
-   "line": 46
+   "line": 53
   },
   {
    "name": "label",
@@ -178,7 +194,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "拖拽/键盘时显示气泡",
-   "line": 49
+   "line": 56
   },
   {
    "name": "labelAlways",
@@ -186,7 +202,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 50
+   "line": 57
   },
   {
    "name": "labelValue",
@@ -194,7 +210,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "自定义气泡文案",
-   "line": 51
+   "line": 58
   },
   {
    "name": "markers",
@@ -202,7 +218,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true=每 step 一个刻点；数字=间隔",
-   "line": 54
+   "line": 61
   },
   {
    "name": "markerLabels",
@@ -210,7 +226,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "true=数值标签；数组=自定义标签",
-   "line": 55
+   "line": 62
   },
   {
    "name": "disable",
@@ -218,7 +234,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 58
+   "line": 65
   },
   {
    "name": "readonly",
@@ -226,7 +242,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 59
+   "line": 66
   },
   {
    "name": "activeTab",
@@ -234,7 +250,7 @@
    "readonly": false,
    "default": ": !disable",
    "doc": null,
-   "line": 60
+   "line": 67
   },
   {
    "name": "hint",
@@ -242,7 +258,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 61
+   "line": 68
   },
   {
    "name": "error",
@@ -250,7 +266,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 62
+   "line": 69
   },
   {
    "name": "errorMessage",
@@ -258,7 +274,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 63
+   "line": 70
   },
   {
    "name": "hasError",
@@ -266,7 +282,7 @@
    "readonly": true,
    "default": ": error || errorMessage !== \"\"",
    "doc": null,
-   "line": 65
+   "line": 72
   },
   {
    "name": "_focused",
@@ -274,7 +290,7 @@
    "readonly": true,
    "default": ": dragArea.drag.active || keyboardFocus",
    "doc": null,
-   "line": 66
+   "line": 73
   },
   {
    "name": "_lo",
@@ -282,7 +298,7 @@
    "readonly": true,
    "default": ": Math.max(min, innerMin)",
    "doc": null,
-   "line": 72
+   "line": 79
   },
   {
    "name": "_hi",
@@ -290,7 +306,7 @@
    "readonly": true,
    "default": ": Math.min(max, innerMax)",
    "doc": null,
-   "line": 73
+   "line": 80
   },
   {
    "name": "_pct",
@@ -298,7 +314,7 @@
    "readonly": true,
    "default": ": (Number(modelValue) - _lo) / Math.max(_hi - _lo, 1e-9)",
    "doc": null,
-   "line": 74
+   "line": 81
   },
   {
    "name": "_labelText",
@@ -306,7 +322,7 @@
    "readonly": true,
    "default": ": labelValue !== \"\" ? labelValue : String(modelValue)",
    "doc": null,
-   "line": 75
+   "line": 82
   },
   {
    "name": "keyboardFocus",
@@ -314,7 +330,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 76
+   "line": 83
   },
   {
    "name": "updatingFromDrag",
@@ -322,7 +338,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 112
+   "line": 119
   },
   {
    "name": "_trackLen",
@@ -330,7 +346,7 @@
    "readonly": true,
    "default": ": (vertical ? height : width) - _thumbSize",
    "doc": null,
-   "line": 120
+   "line": 127
   },
   {
    "name": "_thumbPos",
@@ -338,7 +354,7 @@
    "readonly": true,
    "default": ": _thumbSize / 2 + (reverse ? 1 - Math.max(0, Math.min(1, _pct)) : Math.max(0, Math.min(1, _pct))) * _trackLen",
    "doc": null,
-   "line": 121
+   "line": 128
   },
   {
    "name": "_selLen",
@@ -346,7 +362,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(1, _pct)) * _trackLen",
    "doc": null,
-   "line": 122
+   "line": 129
   },
   {
    "name": "_markerCount",
@@ -354,7 +370,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 151
+   "line": 158
   },
   {
    "name": "_markerEvery",
@@ -362,7 +378,7 @@
    "readonly": true,
    "default": ": typeof markers === \"number\" && markers > 1",
    "doc": null,
-   "line": 156
+   "line": 163
   },
   {
    "name": "t",
@@ -370,7 +386,7 @@
    "readonly": true,
    "default": ": root.reverse ? 1 - index / (root._markerCount - 1)",
    "doc": null,
-   "line": 162
+   "line": 169
   },
   {
    "name": "t",
@@ -378,7 +394,7 @@
    "readonly": true,
    "default": ": root.reverse ? 1 - index / (root._markerCount - 1)",
    "doc": null,
-   "line": 182
+   "line": 189
   },
   {
    "name": "txt",
@@ -386,7 +402,7 @@
    "readonly": true,
    "default": ": Array.isArray(root.markerLabels)",
    "doc": null,
-   "line": 184
+   "line": 191
   }
  ],
  "signals": [

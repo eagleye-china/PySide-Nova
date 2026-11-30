@@ -5,12 +5,92 @@
  "description": "NovaNotify 全局通知服务单例：29 项配置对账、9 位位置栈、分组徽标、句柄更新、关闭原因上报（对标 Notify 插件） NovaNotify —— 全局通知服务单例（对标 Quasar Notify 插件；契约裁定见 docs/PARITY.md / 宪法 0.5.1 记录） 基线事实（npm quasar@2.35.5 源码核实，勿按文档页凭记忆改）： 默认 position=bottom / timeout=5000 / textColor=white；timeout=0 常驻且 progress 强制关；",
  "properties": [
   {
+   "name": "caption",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "With caption · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 17
+  },
+  {
+   "name": "iconAvatarSpinner",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "With icon, avatar or spinner · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 18
+  },
+  {
+   "name": "actionsMode",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "With actions · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 19
+  },
+  {
+   "name": "multiline",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Multiline · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 20
+  },
+  {
+   "name": "grouping",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Grouping · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 21
+  },
+  {
+   "name": "updatableNotifications",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Updatable notifications · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 22
+  },
+  {
+   "name": "predefined",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Predefined types · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 23
+  },
+  {
+   "name": "settingAttributes",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Setting attributes · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 24
+  },
+  {
+   "name": "programmaticallyClosing",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Programmatically closing · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 25
+  },
+  {
+   "name": "t38CapsNovaNotify",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 27
+  },
+  {
    "name": "positionList",
    "type": "var",
    "readonly": true,
    "default": ": [\"top-left\", \"top-right\", \"bottom-left\", \"bottom-right\",",
    "doc": null,
-   "line": 17
+   "line": 40
   },
   {
    "name": "enterMs",
@@ -18,7 +98,7 @@
    "readonly": true,
    "default": ": 1000",
    "doc": "进出场动效时长 = 基线 transition 1s；计时器/进度条共用本常量",
-   "line": 19
+   "line": 42
   },
   {
    "name": "defaultTimeout",
@@ -26,7 +106,7 @@
    "readonly": true,
    "default": ": 5000",
    "doc": "基线默认显示时长",
-   "line": 20
+   "line": 43
   },
   {
    "name": "maxVisible",
@@ -34,7 +114,7 @@
    "readonly": false,
    "default": ": 5",
    "doc": "同屏上限（MASTER_PLAN Sprint 2 验收，Nova 增强）",
-   "line": 21
+   "line": 44
   },
   {
    "name": "dismissReasons",
@@ -42,7 +122,7 @@
    "readonly": true,
    "default": ": [\"timeout\", \"user\", \"action\", \"api\", \"replaced\", \"overflow\"]",
    "doc": null,
-   "line": 25
+   "line": 48
   },
   {
    "name": "_defaults",
@@ -50,7 +130,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": null,
-   "line": 28
+   "line": 51
   },
   {
    "name": "_registeredTypes",
@@ -58,7 +138,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": null,
-   "line": 29
+   "line": 52
   },
   {
    "name": "_stacks",
@@ -66,7 +146,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": "position → Item 数组",
-   "line": 30
+   "line": 53
   },
   {
    "name": "_groups",
@@ -74,7 +154,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": "运行时分组键 → Item",
-   "line": 31
+   "line": 54
   },
   {
    "name": "_conn",
@@ -82,7 +162,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "窗口尺寸监听",
-   "line": 32
+   "line": 55
   },
   {
    "name": "connComp",
@@ -90,7 +170,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 378
+   "line": 401
   },
   {
    "name": "itemComp",
@@ -98,7 +178,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 385
+   "line": 408
   },
   {
    "name": "actionComp",
@@ -106,7 +186,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 389
+   "line": 412
   },
   {
    "name": "handleComp",
@@ -114,7 +194,7 @@
    "readonly": false,
    "default": ": Component {",
    "doc": null,
-   "line": 393
+   "line": 416
   }
  ],
  "signals": [],

@@ -1,9 +1,9 @@
 # Parity 机读矩阵 · 现行覆盖率与逐项欠账清单
 
-<!-- parity-signature: 35548a2652c9dd6371eb42fa041fe0759027fd62190e76c1762f24b64308c128 -->
+<!-- parity-signature: 14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc -->
 
 > **生成物 · 禁手改**：由 `scripts/gen_parity_matrix.py` 写出；`check_parity.py` 用此签名做矩阵 / 视图 / 冻结面三方一致校验。
-> **上游事实源**：npm `quasar@2.35.5` `dist/api/*.json`（`upstream/manifest-2.35.5.json`）；**Nova 事实源**：`nova-api-1.11.0.json`（147 类型）。
+> **上游事实源**：npm `quasar@2.35.5` `dist/api/*.json`（`upstream/manifest-2.35.5.json`）；**Nova 事实源**：`nova-api-1.12.0.json`（147 类型）。
 > **关系口径**：Inspired by Quasar (MIT) · 只用公开 API 元数据 · 不复制源码、不构成 fork / port。
 > **口径纪律**：`docs/PARITY.md` 是历史审计史料（不删、不回改）；本页是**现行机读视图**，与 `ECOSYSTEM_PARITY.md` 的历史评分无继承关系。
 
@@ -23,7 +23,7 @@
 | 档 | 定义 | 全量面 | P0 集 |
 |---|---|---|---|
 | 字面 literal | ALIGNED / 适用项 | **2.62%** | **8.04%** |
-| 可解释 explainable | (ALIGNED+MAPPED+N/A) / 全量项（GAP 不计入） | **55.38%** | **56.44%** |
+| 可解释 explainable | (ALIGNED+MAPPED+N/A) / 全量项（GAP 不计入） | **55.69%** | **56.77%** |
 | 机检固化 test_frozen | 带真实 PASS `test_id` 的 ALIGNED / 适用项（独立计） | **2.62%** | **8.04%** |
 
 > **验收红线（2026-11-28 12:35 CSA 采纳 A 类）**：三层必须并列呈现，禁止只报可解释率；**GAP = 保守下界**（语义等价但未登记映射的项暂落 GAP），提升只能靠**补登记 + 补机检**，不许改判五态放宽口径；**机检固化独立计**，MAPPED / N/A 无对应机检用例不计入。详见 `proposals/SPEC_COMPONENT_PARITY_MEASURES.md` §2 / §3。
@@ -35,21 +35,21 @@
 | 状态 | 数量 | 含义 |
 |---|---|---|
 | `ALIGNED` | 45 | 有机检固化（`test_id` 真实存在） |
-| `MAPPED` | 808 | 语义承接（同名或改名），可解释但未固化 |
+| `MAPPED` | 814 | 语义承接（同名或改名），可解释但未固化 |
 | `N/A` | 217 | 带理由码的合法不适用 |
-| `GAP` | 862 | 真实缺口，带优先级 + 里程碑 |
+| `GAP` | 856 | 真实缺口，带优先级 + 里程碑 |
 | `ENHANCEMENT` | 0 | Nova 增强（登记不混入 ALIGNED） |
 
 ## 2. P0 组件集全表审计（12 个旗舰配对 · CSA 09:13 授权依磁盘事实核定）
 
-P0 集口径见 `parity/scope.json::p0_pairs`（**CSA 2026-11-28 09:13 授权「按磁盘事实定」、小诺逐条核验 12/12 后固化；标准级口径已确认**）。逐项 613 项 · 适用 560 项 · **真实 GAP 267 项**。
+P0 集口径见 `parity/scope.json::p0_pairs`（**CSA 2026-11-28 09:13 授权「按磁盘事实定」、小诺逐条核验 12/12 后固化；标准级口径已确认**）。逐项 613 项 · 适用 560 项 · **真实 GAP 265 项**。
 
 | Nova 类型 | 上游 | 逐项 | ALIGNED | MAPPED | N/A | GAP | 可解释 | 机检固化 |
 |---|---|---|---|---|---|---|---|---|
 | `Nova.Services.NovaDialog` | `Dialog.json` | 2 | 0 | 0 | 1 | 1 | 50.0% | 0.0% |
 | `Nova.Services.NovaLoading` | `Loading.json` | 8 | 0 | 3 | 4 | 1 | 87.5% | 0.0% |
-| `Nova.Controls.NovaBtn` | `QBtn.json` | 38 | 0 | 9 | 6 | 23 | 39.5% | 0.0% |
-| `Nova.Controls.NovaCarousel` | `QCarousel.json` | 43 | 0 | 24 | 2 | 17 | 60.5% | 0.0% |
+| `Nova.Controls.NovaBtn` | `QBtn.json` | 38 | 0 | 10 | 6 | 22 | 42.1% | 0.0% |
+| `Nova.Controls.NovaCarousel` | `QCarousel.json` | 43 | 0 | 25 | 2 | 16 | 62.8% | 0.0% |
 | `Nova.Controls.NovaField` | `QField.json` | 57 | 0 | 41 | 2 | 14 | 75.4% | 0.0% |
 | `Nova.Controls.NovaInput` | `QInput.json` | 69 | 0 | 10 | 4 | 55 | 20.3% | 0.0% |
 | `Nova.Controls.NovaMenu` | `QMenu.json` | 39 | 0 | 25 | 3 | 11 | 71.8% | 0.0% |
@@ -91,7 +91,6 @@ P0 集口径见 `parity/scope.json::p0_pairs`（**CSA 2026-11-28 09:13 授权「
 | `QBtn.json` | `Nova.Controls.NovaBtn` | props | `unelevated` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QBtn.json` | `Nova.Controls.NovaBtn` | props | `rounded` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QBtn.json` | `Nova.Controls.NovaBtn` | props | `push` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
-| `QBtn.json` | `Nova.Controls.NovaBtn` | props | `square` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QBtn.json` | `Nova.Controls.NovaBtn` | props | `glossy` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QBtn.json` | `Nova.Controls.NovaBtn` | props | `fab` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QBtn.json` | `Nova.Controls.NovaBtn` | props | `fab-mini` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
@@ -107,7 +106,6 @@ P0 集口径见 `parity/scope.json::p0_pairs`（**CSA 2026-11-28 09:13 授权「
 | `QBtn.json` | `Nova.Controls.NovaBtn` | props | `dark-percentage` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QBtn.json` | `Nova.Controls.NovaBtn` | events | `click` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QBtn.json` | `Nova.Controls.NovaBtn` | methods | `click` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
-| `QCarousel.json` | `Nova.Controls.NovaCarousel` | props | `fullscreen` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QCarousel.json` | `Nova.Controls.NovaCarousel` | props | `keep-alive` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QCarousel.json` | `Nova.Controls.NovaCarousel` | props | `keep-alive-include` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QCarousel.json` | `Nova.Controls.NovaCarousel` | props | `keep-alive-exclude` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
@@ -162,7 +160,9 @@ P0 集口径见 `parity/scope.json::p0_pairs`（**CSA 2026-11-28 09:13 授权「
 | `QInput.json` | `Nova.Controls.NovaInput` | props | `filled` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QInput.json` | `Nova.Controls.NovaInput` | props | `outlined` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
 | `QInput.json` | `Nova.Controls.NovaInput` | props | `borderless` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
-| … | | | 其余 187 项见 `parity/matrix.json::p0_gaps` | | |
+| `QInput.json` | `Nova.Controls.NovaInput` | props | `standout` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
+| `QInput.json` | `Nova.Controls.NovaInput` | props | `label-slot` | P1 | P2 · P0 集欠账清零（封版门禁前置） |
+| … | | | 其余 185 项见 `parity/matrix.json::p0_gaps` | | |
 
 ## 3. 法源口径差异登记（不圆场、并列保留）
 
@@ -205,4 +205,4 @@ P0 集口径见 `parity/scope.json::p0_pairs`（**CSA 2026-11-28 09:13 授权「
 
 ---
 
-*签名 `35548a2652c9dd6371eb42fa041fe0759027fd62190e76c1762f24b64308c128` · 由 `gen_parity_matrix.py` 生成，`check_parity.py` 校验。*
+*签名 `14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc` · 由 `gen_parity_matrix.py` 生成，`check_parity.py` 校验。*

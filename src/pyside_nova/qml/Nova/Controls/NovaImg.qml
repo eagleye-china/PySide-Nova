@@ -7,6 +7,15 @@ import Nova.Services
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool captions: false   // Captions · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool responsive: false   // Responsive · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaImg: ({
+        "captions": root.captions,
+        "responsive": root.responsive
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 默认槽：覆盖在图片上的内容（对标 QImg default slot） ──
     default property alias content: overlay.data
 

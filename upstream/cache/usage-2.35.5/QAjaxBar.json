@@ -1,0 +1,30 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/ajax-bar",
+  "example_total": 1,
+  "name": "QAjaxBar",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "ajax-filter",
+      "summary": "Should you want QAjaxBar to trigger only for some URLs (and not for all, like in the default behavior), then you can use the hijackFilter property: <template> <q-ajax-bar :hijack-filter=\"myFilterFn\" /> </template> <script setup> function my",
+      "title": "Ajax filter"
+    }
+  ]
+}

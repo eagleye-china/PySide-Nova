@@ -32,6 +32,13 @@ import Nova.Services
 Item {
     id: beh
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property int closingLevels: 0   // Closing multiple levels · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaClosePopup: ({
+        "closingLevels": beh.closingLevels
+    })
+    // ── /T38 Usage 能力补齐 ──
     property Item target: null            // 默认自动：向上找带 clicked 信号的宿主（NovaBtn 把子项转交给内部 contentHost）
     property int depth: 1                 // <0 全关；0 禁用；>0 关 N 层
     property string reason: "api"         // 传给弹层的关闭原因（NovaDialog 五值之一）

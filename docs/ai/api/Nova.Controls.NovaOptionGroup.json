@@ -5,12 +5,44 @@
  "description": "NovaOptionGroup 选项组：checkbox/radio/toggle 三型统一、options 归一化、inline/纵向布局 对标 Quasar QOptionGroup（24 props 含继承 use-checkbox 18；Nova 收口核心 21 项， size/validator/name 留痕见 PARITY） 契约统一：hint / error / readonly / disable",
  "properties": [
   {
+   "name": "qcheckboxQtoggle",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QCheckbox or QToggle · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 13
+  },
+  {
+   "name": "thememode",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "Force dark mode · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "keyboardNavigation",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Keyboard navigation · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "t38CapsNovaOptionGroup",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 17
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": "可读名覆盖（aria-label 等价）",
-   "line": 13
+   "line": 24
   },
   {
    "name": "type",
@@ -18,7 +50,7 @@
    "readonly": false,
    "default": ": \"checkbox\"",
    "doc": "checkbox | radio | toggle",
-   "line": 18
+   "line": 29
   },
   {
    "name": "options",
@@ -26,7 +58,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "标量数组或 [{label, value, disable}]",
-   "line": 19
+   "line": 30
   },
   {
    "name": "optionValue",
@@ -34,7 +66,7 @@
    "readonly": false,
    "default": ": \"value\"",
    "doc": "值键名",
-   "line": 20
+   "line": 31
   },
   {
    "name": "optionLabel",
@@ -42,7 +74,7 @@
    "readonly": false,
    "default": ": \"label\"",
    "doc": "文案键名",
-   "line": 21
+   "line": 32
   },
   {
    "name": "optionDisable",
@@ -50,7 +82,7 @@
    "readonly": false,
    "default": ": \"disable\"",
    "doc": null,
-   "line": 22
+   "line": 33
   },
   {
    "name": "modelValue",
@@ -58,7 +90,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "checkbox/toggle: 数组；radio: 标量",
-   "line": 23
+   "line": 34
   },
   {
    "name": "inline",
@@ -66,7 +98,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "横排",
-   "line": 26
+   "line": 37
   },
   {
    "name": "leftLabel",
@@ -74,7 +106,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 27
+   "line": 38
   },
   {
    "name": "keepColor",
@@ -82,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 28
+   "line": 39
   },
   {
    "name": "tint",
@@ -90,7 +122,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "对标 color",
-   "line": 29
+   "line": 40
   },
   {
    "name": "dense",
@@ -98,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 30
+   "line": 41
   },
   {
    "name": "disable",
@@ -106,7 +138,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 31
+   "line": 42
   },
   {
    "name": "readonly",
@@ -114,7 +146,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 32
+   "line": 43
   },
   {
    "name": "activeTab",
@@ -122,7 +154,7 @@
    "readonly": false,
    "default": ": !disable",
    "doc": null,
-   "line": 33
+   "line": 44
   },
   {
    "name": "hint",
@@ -130,7 +162,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 34
+   "line": 45
   },
   {
    "name": "error",
@@ -138,7 +170,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 35
+   "line": 46
   },
   {
    "name": "errorMessage",
@@ -146,7 +178,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 36
+   "line": 47
   },
   {
    "name": "hasError",
@@ -154,7 +186,7 @@
    "readonly": true,
    "default": ": error || errorMessage !== \"\"",
    "doc": null,
-   "line": 37
+   "line": 48
   },
   {
    "name": "_normalized",
@@ -162,7 +194,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 42
+   "line": 53
   },
   {
    "name": "_scalarMode",
@@ -170,7 +202,7 @@
    "readonly": true,
    "default": ": type === \"radio\"",
    "doc": null,
-   "line": 62
+   "line": 73
   },
   {
    "name": "opt",
@@ -178,7 +210,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 131
+   "line": 142
   },
   {
    "name": "on",
@@ -186,7 +218,7 @@
    "readonly": true,
    "default": ": root._has(opt ? opt.value : null)",
    "doc": null,
-   "line": 132
+   "line": 143
   }
  ],
  "signals": [

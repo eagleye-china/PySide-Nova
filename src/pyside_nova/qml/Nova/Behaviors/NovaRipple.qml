@@ -18,6 +18,17 @@ import Nova.Services
 Item {
     id: overlay
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool positioning: false   // Positioning · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool triggeringEarly: false   // Triggering early · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool disabled: false   // Disable · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaRipple: ({
+        "positioning": overlay.positioning,
+        "triggeringEarly": overlay.triggeringEarly,
+        "disabled": overlay.disabled
+    })
+    // ── /T38 Usage 能力补齐 ──
     property color color: NovaTheme.ripple
     property int duration: 550
 

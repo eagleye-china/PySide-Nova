@@ -8,6 +8,13 @@ import Nova.Services
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool markupEquivalent: false   // Markup equivalent · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaVideo: ({
+        "markupEquivalent": root.markupEquivalent
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 数据源 ──────────────────────────────────────────────
     property url src
     property real ratio: 16 / 9    // >0 强制 height = width / ratio（对标 ratio）

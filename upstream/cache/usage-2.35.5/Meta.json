@@ -1,0 +1,55 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/meta",
+  "example_total": 0,
+  "name": "Meta",
+  "pinned_version": "2.35.5",
+  "section_count": 5,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "composition-api",
+      "summary": "We will be using the useMeta composable. Some .vue file import { useMeta } from 'quasar' const metaData = { // sets document title title: 'Index Page', // optional; sets final title as \"Index Page - My Website\", useful for multiple level me",
+      "title": "Composition API"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "options-api",
+      "summary": "Some .vue file import { createMetaMixin } from 'quasar' const metaData = { // sets document title title: 'Index Page', // optional; sets final title as \"Index Page - My Website\", useful for multiple level meta titleTemplate: title => `${tit",
+      "title": "Options API"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "How It Works",
+      "group_id": "how-it-works",
+      "id": "handling-html-attributes",
+      "summary": "When you need to set a Boolean HTML attribute in meta , link or script sections, set its value to Boolean true . script: { myScript: { src: 'https://...', defer: true } } // will output: // <script src=\"https://...\" // defer // data-qmeta=\"",
+      "title": "Handling HTML attributes"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "How It Works",
+      "group_id": "how-it-works",
+      "id": "non-reactive",
+      "summary": "Notice that all properties (except for title and titleTemplate) are Objects; you can override meta props defined in previous Vue components in the chain by using the same keys again. Example: // first loaded Vue component setup () { useMeta",
+      "title": "Non-reactive"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "How It Works",
+      "group_id": "how-it-works",
+      "id": "reactive",
+      "summary": "In the section above, you noticed all of the meta props are “static”. But they can be dynamic (reactive) instead, should you wish. This is how you can manage them just as with a Vue computed property: Some .vue file import { useMeta } from ",
+      "title": "Reactive"
+    }
+  ]
+}

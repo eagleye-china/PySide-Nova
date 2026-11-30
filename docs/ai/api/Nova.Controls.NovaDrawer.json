@@ -5,12 +5,44 @@
  "description": "NovaDrawer 侧边抽屉：left/right、mini 悬停展开、push/overlay 双模式、breakpoint 自动收起、宽度动画（对标 QDrawer） NovaDrawer —— 侧边抽屉（对标 QDrawer） 用法：作为 NovaLayout 直接子项声明；open 控制展开；mini 模式收起为 miniWidth、悬停临时展开； 宿主宽度 < breakpoint 时自动转 overlay 并收起（对标 QDrawer behavior/breakpoint）",
  "properties": [
   {
+   "name": "desktopMobileBehavior",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Desktop and mobile behavior · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 15
+  },
+  {
+   "name": "keyboardDismissal",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Keyboard dismissal · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "responsibilities",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Your responsibilities · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 17
+  },
+  {
+   "name": "t38CapsNovaDrawer",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 19
+  },
+  {
    "name": "side",
    "type": "string",
    "readonly": false,
    "default": ": \"left\"",
    "doc": "left | right（逻辑侧；RTL 下 effectiveSide 自动镜像）",
-   "line": 17
+   "line": 28
   },
   {
    "name": "effectiveSide",
@@ -18,7 +50,7 @@
    "readonly": true,
    "default": ":",
    "doc": null,
-   "line": 19
+   "line": 30
   },
   {
    "name": "size",
@@ -26,7 +58,7 @@
    "readonly": false,
    "default": ": 280",
    "doc": "展开宽度（width 由展开状态驱动）",
-   "line": 21
+   "line": 32
   },
   {
    "name": "mini",
@@ -34,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "mini 模式：收起为 miniWidth，悬停临时展开",
-   "line": 22
+   "line": 33
   },
   {
    "name": "miniWidth",
@@ -42,7 +74,7 @@
    "readonly": false,
    "default": ": 64",
    "doc": null,
-   "line": 23
+   "line": 34
   },
   {
    "name": "overlay",
@@ -50,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "悬浮模式（不推挤页面区）",
-   "line": 24
+   "line": 35
   },
   {
    "name": "breakpoint",
@@ -58,7 +90,7 @@
    "readonly": false,
    "default": ": 1024",
    "doc": "宿主宽度小于该值 → 强制 overlay + 收起",
-   "line": 25
+   "line": 36
   },
   {
    "name": "autoCollapse",
@@ -66,7 +98,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "跨过 breakpoint 时是否自动收起",
-   "line": 26
+   "line": 37
   },
   {
    "name": "bordered",
@@ -74,7 +106,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 27
+   "line": 38
   },
   {
    "name": "open",
@@ -82,7 +114,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "展开状态（mini 模式下表示\"固定展开\"）",
-   "line": 28
+   "line": 39
   },
   {
    "name": "tint",
@@ -90,7 +122,7 @@
    "readonly": false,
    "default": ": NovaTheme.surface",
    "doc": null,
-   "line": 30
+   "line": 41
   },
   {
    "name": "layoutWidth",
@@ -98,7 +130,7 @@
    "readonly": true,
    "default": ": parent ? parent.width : NovaScreen.width",
    "doc": null,
-   "line": 36
+   "line": 47
   },
   {
    "name": "belowBreakpoint",
@@ -106,7 +138,7 @@
    "readonly": true,
    "default": ": layoutWidth < breakpoint",
    "doc": null,
-   "line": 37
+   "line": 48
   },
   {
    "name": "effectiveOverlay",
@@ -114,7 +146,7 @@
    "readonly": true,
    "default": ": overlay || belowBreakpoint",
    "doc": null,
-   "line": 38
+   "line": 49
   },
   {
    "name": "expanded",
@@ -122,7 +154,7 @@
    "readonly": true,
    "default": ": mini ? (hovered || open) : open",
    "doc": null,
-   "line": 39
+   "line": 50
   },
   {
    "name": "hovered",
@@ -130,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 41
+   "line": 52
   }
  ],
  "signals": [],

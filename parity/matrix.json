@@ -5,7 +5,7 @@
   "sources": {
     "upstream_manifest": "upstream/manifest-2.35.5.json",
     "upstream_manifest_signature": "694ec4f514deac837d25f86cbb07db2791669e1714d5180bc6c26665136c3cc9",
-    "nova_freeze": "nova-api-1.11.0.json",
+    "nova_freeze": "nova-api-1.12.0.json",
     "scope": "parity/scope.json",
     "tests": "tests/*.py (real def test_* functions)"
   },
@@ -17,8 +17,8 @@
     "unexpanded_member_items": 400,
     "by_state": {
       "ALIGNED": 45,
-      "GAP": 862,
-      "MAPPED": 808,
+      "GAP": 856,
+      "MAPPED": 814,
       "N/A": 217
     },
     "by_upstream_type": {
@@ -31,7 +31,7 @@
     "applicable_items": 1715,
     "coverage": {
       "literal": 0.026239,
-      "explainable": 0.55383,
+      "explainable": 0.556936,
       "test_frozen": 0.026239
     },
     "p0": {
@@ -39,15 +39,15 @@
       "items": 613,
       "by_state": {
         "ALIGNED": 45,
-        "GAP": 267,
-        "MAPPED": 248,
+        "GAP": 265,
+        "MAPPED": 250,
         "N/A": 53
       },
       "applicable_items": 560,
-      "gap_count": 267,
+      "gap_count": 265,
       "coverage": {
         "literal": 0.080357,
-        "explainable": 0.564437,
+        "explainable": 0.5677,
         "test_frozen": 0.080357
       }
     }
@@ -138,16 +138,6 @@
       "nova": "Nova.Controls.NovaBtn",
       "facet": "props",
       "name": "push",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QBtn.json",
-      "nova": "Nova.Controls.NovaBtn",
-      "facet": "props",
-      "name": "square",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
       "priority": "P1",
@@ -298,16 +288,6 @@
       "nova": "Nova.Controls.NovaBtn",
       "facet": "methods",
       "name": "click",
-      "state": "GAP",
-      "reason_code": "NO_MEMBER",
-      "priority": "P1",
-      "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
-    },
-    {
-      "upstream": "QCarousel.json",
-      "nova": "Nova.Controls.NovaCarousel",
-      "facet": "props",
-      "name": "fullscreen",
       "state": "GAP",
       "reason_code": "NO_MEMBER",
       "priority": "P1",
@@ -2865,7 +2845,7 @@
         "value": 3
       },
       "expanded_member_items": 1,
-      "enhancement_members": 7,
+      "enhancement_members": 9,
       "by_state": {
         "N/A": 1
       },
@@ -2923,7 +2903,7 @@
         "injection": 1
       },
       "expanded_member_items": 2,
-      "enhancement_members": 5,
+      "enhancement_members": 9,
       "by_state": {
         "GAP": 1,
         "N/A": 1
@@ -2972,7 +2952,7 @@
         "injection": 1
       },
       "expanded_member_items": 4,
-      "enhancement_members": 23,
+      "enhancement_members": 26,
       "by_state": {
         "GAP": 2,
         "MAPPED": 1,
@@ -3020,7 +3000,7 @@
         "value": 6
       },
       "expanded_member_items": 1,
-      "enhancement_members": 11,
+      "enhancement_members": 16,
       "by_state": {
         "N/A": 1
       },
@@ -3064,7 +3044,7 @@
         "quasarConfOptions": 3
       },
       "expanded_member_items": 8,
-      "enhancement_members": 10,
+      "enhancement_members": 12,
       "by_state": {
         "GAP": 1,
         "MAPPED": 3,
@@ -3139,7 +3119,7 @@
         "quasarConfOptions": 5
       },
       "expanded_member_items": 11,
-      "enhancement_members": 0,
+      "enhancement_members": 3,
       "by_state": {
         "GAP": 2,
         "MAPPED": 3,
@@ -3300,7 +3280,7 @@
         "quasarConfOptions": 3
       },
       "expanded_member_items": 7,
-      "enhancement_members": 9,
+      "enhancement_members": 19,
       "by_state": {
         "GAP": 1,
         "MAPPED": 2,
@@ -3433,7 +3413,7 @@
         "methods": 3
       },
       "expanded_member_items": 11,
-      "enhancement_members": 5,
+      "enhancement_members": 7,
       "by_state": {
         "GAP": 4,
         "MAPPED": 7
@@ -3772,7 +3752,7 @@
         "slots": 1
       },
       "expanded_member_items": 3,
-      "enhancement_members": 2,
+      "enhancement_members": 4,
       "by_state": {
         "MAPPED": 2,
         "N/A": 1
@@ -3990,10 +3970,10 @@
         "methods": 1
       },
       "expanded_member_items": 38,
-      "enhancement_members": 6,
+      "enhancement_members": 10,
       "by_state": {
-        "GAP": 23,
-        "MAPPED": 9,
+        "GAP": 22,
+        "MAPPED": 10,
         "N/A": 6
       },
       "items": [
@@ -4101,10 +4081,9 @@
         {
           "facet": "props",
           "name": "square",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "square",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -4295,20 +4274,19 @@
         "methods": 3
       },
       "expanded_member_items": 70,
-      "enhancement_members": 4,
+      "enhancement_members": 5,
       "by_state": {
-        "GAP": 38,
-        "MAPPED": 23,
+        "GAP": 37,
+        "MAPPED": 24,
         "N/A": 9
       },
       "items": [
         {
           "facet": "props",
           "name": "hover",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P2",
-          "milestone": "P2 · 全生态广度台账"
+          "state": "MAPPED",
+          "nova_member": "hover",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -5183,7 +5161,7 @@
         "slots": 1
       },
       "expanded_member_items": 6,
-      "enhancement_members": 2,
+      "enhancement_members": 8,
       "by_state": {
         "GAP": 2,
         "MAPPED": 3,
@@ -5330,20 +5308,19 @@
         "methods": 6
       },
       "expanded_member_items": 43,
-      "enhancement_members": 11,
+      "enhancement_members": 15,
       "by_state": {
-        "GAP": 17,
-        "MAPPED": 24,
+        "GAP": 16,
+        "MAPPED": 25,
         "N/A": 2
       },
       "items": [
         {
           "facet": "props",
           "name": "fullscreen",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P1",
-          "milestone": "P2 · P0 集欠账清零（封版门禁前置）"
+          "state": "MAPPED",
+          "nova_member": "fullscreen",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -5751,7 +5728,7 @@
         "slots": 5
       },
       "expanded_member_items": 18,
-      "enhancement_members": 7,
+      "enhancement_members": 9,
       "by_state": {
         "MAPPED": 13,
         "N/A": 5
@@ -5893,7 +5870,7 @@
         "methods": 1
       },
       "expanded_member_items": 23,
-      "enhancement_members": 14,
+      "enhancement_members": 17,
       "by_state": {
         "GAP": 3,
         "MAPPED": 18,
@@ -6318,7 +6295,7 @@
         "methods": 5
       },
       "expanded_member_items": 41,
-      "enhancement_members": 17,
+      "enhancement_members": 23,
       "by_state": {
         "GAP": 22,
         "MAPPED": 18,
@@ -6649,7 +6626,7 @@
         "computedProps": 1
       },
       "expanded_member_items": 33,
-      "enhancement_members": 6,
+      "enhancement_members": 11,
       "by_state": {
         "GAP": 12,
         "MAPPED": 19,
@@ -6912,7 +6889,7 @@
         "methods": 3
       },
       "expanded_member_items": 35,
-      "enhancement_members": 10,
+      "enhancement_members": 14,
       "by_state": {
         "GAP": 25,
         "MAPPED": 9,
@@ -7204,7 +7181,7 @@
         "computedProps": 1
       },
       "expanded_member_items": 46,
-      "enhancement_members": 3,
+      "enhancement_members": 11,
       "by_state": {
         "GAP": 34,
         "MAPPED": 9,
@@ -7579,7 +7556,7 @@
         "methods": 3
       },
       "expanded_member_items": 45,
-      "enhancement_members": 6,
+      "enhancement_members": 9,
       "by_state": {
         "GAP": 4,
         "MAPPED": 31,
@@ -7910,7 +7887,7 @@
         "methods": 3
       },
       "expanded_member_items": 42,
-      "enhancement_members": 5,
+      "enhancement_members": 12,
       "by_state": {
         "GAP": 11,
         "MAPPED": 27,
@@ -8449,7 +8426,7 @@
         "computedProps": 1
       },
       "expanded_member_items": 57,
-      "enhancement_members": 10,
+      "enhancement_members": 12,
       "by_state": {
         "GAP": 14,
         "MAPPED": 41,
@@ -8900,7 +8877,7 @@
         "events": 1
       },
       "expanded_member_items": 7,
-      "enhancement_members": 2,
+      "enhancement_members": 6,
       "by_state": {
         "GAP": 5,
         "MAPPED": 1,
@@ -9202,7 +9179,7 @@
         "slots": 1
       },
       "expanded_member_items": 7,
-      "enhancement_members": 10,
+      "enhancement_members": 14,
       "by_state": {
         "GAP": 4,
         "MAPPED": 2,
@@ -9275,7 +9252,7 @@
         "events": 2
       },
       "expanded_member_items": 32,
-      "enhancement_members": 6,
+      "enhancement_members": 9,
       "by_state": {
         "GAP": 17,
         "MAPPED": 12,
@@ -9535,7 +9512,7 @@
         "methods": 7
       },
       "expanded_member_items": 17,
-      "enhancement_members": 0,
+      "enhancement_members": 2,
       "by_state": {
         "GAP": 12,
         "MAPPED": 4,
@@ -9785,7 +9762,7 @@
         "computedProps": 2
       },
       "expanded_member_items": 69,
-      "enhancement_members": 4,
+      "enhancement_members": 20,
       "by_state": {
         "GAP": 55,
         "MAPPED": 10,
@@ -10340,10 +10317,10 @@
         "events": 1
       },
       "expanded_member_items": 12,
-      "enhancement_members": 8,
+      "enhancement_members": 12,
       "by_state": {
-        "GAP": 8,
-        "MAPPED": 3,
+        "GAP": 7,
+        "MAPPED": 4,
         "N/A": 1
       },
       "items": [
@@ -10395,10 +10372,9 @@
         {
           "facet": "props",
           "name": "transition",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P2",
-          "milestone": "P2 · 全生态广度台账"
+          "state": "MAPPED",
+          "nova_member": "transition",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -10747,7 +10723,7 @@
         "events": 3
       },
       "expanded_member_items": 6,
-      "enhancement_members": 8,
+      "enhancement_members": 11,
       "by_state": {
         "GAP": 5,
         "N/A": 1
@@ -10988,7 +10964,7 @@
         "computedProps": 1
       },
       "expanded_member_items": 39,
-      "enhancement_members": 5,
+      "enhancement_members": 10,
       "by_state": {
         "GAP": 11,
         "MAPPED": 25,
@@ -11289,7 +11265,7 @@
         "slots": 2
       },
       "expanded_member_items": 4,
-      "enhancement_members": 3,
+      "enhancement_members": 6,
       "by_state": {
         "GAP": 1,
         "MAPPED": 2,
@@ -11338,7 +11314,7 @@
         "events": 1
       },
       "expanded_member_items": 18,
-      "enhancement_members": 10,
+      "enhancement_members": 14,
       "by_state": {
         "GAP": 5,
         "MAPPED": 13
@@ -11892,7 +11868,7 @@
         "methods": 1
       },
       "expanded_member_items": 9,
-      "enhancement_members": 3,
+      "enhancement_members": 6,
       "by_state": {
         "GAP": 4,
         "MAPPED": 4,
@@ -11980,7 +11956,7 @@
         "methods": 5
       },
       "expanded_member_items": 49,
-      "enhancement_members": 4,
+      "enhancement_members": 10,
       "by_state": {
         "GAP": 30,
         "MAPPED": 16,
@@ -12373,7 +12349,7 @@
         "computedProps": 1
       },
       "expanded_member_items": 47,
-      "enhancement_members": 3,
+      "enhancement_members": 5,
       "by_state": {
         "GAP": 23,
         "MAPPED": 21,
@@ -12845,7 +12821,7 @@
         "methods": 1
       },
       "expanded_member_items": 17,
-      "enhancement_members": 9,
+      "enhancement_members": 13,
       "by_state": {
         "GAP": 4,
         "MAPPED": 11,
@@ -12987,7 +12963,7 @@
         "events": 3
       },
       "expanded_member_items": 54,
-      "enhancement_members": 16,
+      "enhancement_members": 19,
       "by_state": {
         "GAP": 24,
         "MAPPED": 28,
@@ -13464,7 +13440,7 @@
         "slots": 1
       },
       "expanded_member_items": 2,
-      "enhancement_members": 0,
+      "enhancement_members": 4,
       "by_state": {
         "MAPPED": 1,
         "N/A": 1
@@ -13515,10 +13491,10 @@
         "methods": 6
       },
       "expanded_member_items": 22,
-      "enhancement_members": 0,
+      "enhancement_members": 4,
       "by_state": {
-        "GAP": 11,
-        "MAPPED": 1,
+        "GAP": 10,
+        "MAPPED": 2,
         "N/A": 10
       },
       "items": [
@@ -13604,10 +13580,9 @@
         {
           "facet": "props",
           "name": "delay",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P2",
-          "milestone": "P2 · 全生态广度台账"
+          "state": "MAPPED",
+          "nova_member": "delay",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -13760,7 +13735,7 @@
         "computedProps": 1
       },
       "expanded_member_items": 144,
-      "enhancement_members": 3,
+      "enhancement_members": 10,
       "by_state": {
         "GAP": 110,
         "MAPPED": 24,
@@ -14949,7 +14924,7 @@
         "slots": 1
       },
       "expanded_member_items": 11,
-      "enhancement_members": 0,
+      "enhancement_members": 4,
       "by_state": {
         "GAP": 5,
         "MAPPED": 5,
@@ -15205,7 +15180,7 @@
         "events": 3
       },
       "expanded_member_items": 41,
-      "enhancement_members": 12,
+      "enhancement_members": 14,
       "by_state": {
         "GAP": 14,
         "MAPPED": 25,
@@ -15938,7 +15913,7 @@
         "slots": 1
       },
       "expanded_member_items": 17,
-      "enhancement_members": 2,
+      "enhancement_members": 7,
       "by_state": {
         "MAPPED": 16,
         "N/A": 1
@@ -16475,7 +16450,7 @@
         "computedProps": 3
       },
       "expanded_member_items": 114,
-      "enhancement_members": 69,
+      "enhancement_members": 72,
       "by_state": {
         "ALIGNED": 45,
         "GAP": 14,
@@ -17384,7 +17359,7 @@
         "slots": 1
       },
       "expanded_member_items": 3,
-      "enhancement_members": 1,
+      "enhancement_members": 7,
       "by_state": {
         "MAPPED": 2,
         "N/A": 1
@@ -17869,7 +17844,7 @@
         "methods": 1
       },
       "expanded_member_items": 25,
-      "enhancement_members": 9,
+      "enhancement_members": 13,
       "by_state": {
         "GAP": 12,
         "MAPPED": 12,
@@ -18075,7 +18050,7 @@
         "slots": 1
       },
       "expanded_member_items": 5,
-      "enhancement_members": 1,
+      "enhancement_members": 4,
       "by_state": {
         "MAPPED": 4,
         "N/A": 1
@@ -18234,7 +18209,7 @@
         "methods": 1
       },
       "expanded_member_items": 25,
-      "enhancement_members": 1,
+      "enhancement_members": 8,
       "by_state": {
         "GAP": 18,
         "MAPPED": 5,
@@ -18512,7 +18487,7 @@
         "computedProps": 1
       },
       "expanded_member_items": 25,
-      "enhancement_members": 5,
+      "enhancement_members": 8,
       "by_state": {
         "GAP": 9,
         "MAPPED": 14,
@@ -18765,10 +18740,10 @@
         "methods": 14
       },
       "expanded_member_items": 58,
-      "enhancement_members": 19,
+      "enhancement_members": 23,
       "by_state": {
-        "GAP": 34,
-        "MAPPED": 24
+        "GAP": 33,
+        "MAPPED": 25
       },
       "items": [
         {
@@ -18923,10 +18898,9 @@
         {
           "facet": "props",
           "name": "virtual-scroll",
-          "state": "GAP",
-          "reason_code": "NO_MEMBER",
-          "priority": "P2",
-          "milestone": "P2 · 全生态广度台账"
+          "state": "MAPPED",
+          "nova_member": "virtualscroll",
+          "reason_code": "LITERAL_MEMBER"
         },
         {
           "facet": "props",
@@ -19255,7 +19229,7 @@
         "props": 6
       },
       "expanded_member_items": 6,
-      "enhancement_members": 0,
+      "enhancement_members": 2,
       "by_state": {
         "GAP": 3,
         "MAPPED": 3
@@ -19321,7 +19295,7 @@
         "methods": 3
       },
       "expanded_member_items": 30,
-      "enhancement_members": 2,
+      "enhancement_members": 8,
       "by_state": {
         "GAP": 27,
         "MAPPED": 2,
@@ -19592,7 +19566,7 @@
         "value": 4
       },
       "expanded_member_items": 1,
-      "enhancement_members": 2,
+      "enhancement_members": 6,
       "by_state": {
         "N/A": 1
       },
@@ -19618,7 +19592,7 @@
         "quasarConfOptions": 3
       },
       "expanded_member_items": 18,
-      "enhancement_members": 15,
+      "enhancement_members": 17,
       "by_state": {
         "GAP": 11,
         "MAPPED": 3,
@@ -19785,7 +19759,7 @@
         "value": 5
       },
       "expanded_member_items": 1,
-      "enhancement_members": 5,
+      "enhancement_members": 7,
       "by_state": {
         "N/A": 1
       },
@@ -19824,7 +19798,7 @@
         "value": 5
       },
       "expanded_member_items": 1,
-      "enhancement_members": 8,
+      "enhancement_members": 10,
       "by_state": {
         "N/A": 1
       },
@@ -19847,7 +19821,7 @@
         "value": 5
       },
       "expanded_member_items": 1,
-      "enhancement_members": 10,
+      "enhancement_members": 13,
       "by_state": {
         "N/A": 1
       },
@@ -19870,7 +19844,7 @@
         "value": 5
       },
       "expanded_member_items": 1,
-      "enhancement_members": 7,
+      "enhancement_members": 10,
       "by_state": {
         "N/A": 1
       },
@@ -19893,7 +19867,7 @@
         "value": 5
       },
       "expanded_member_items": 1,
-      "enhancement_members": 7,
+      "enhancement_members": 9,
       "by_state": {
         "N/A": 1
       },
@@ -19907,6 +19881,6 @@
       ]
     }
   ],
-  "signature": "35548a2652c9dd6371eb42fa041fe0759027fd62190e76c1762f24b64308c128",
-  "generated_at": "2026-11-28T12:38:53+08:00"
+  "signature": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+  "generated_at": "2026-11-30T02:02:17+08:00"
 }

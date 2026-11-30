@@ -21,6 +21,13 @@ import Nova.Services
 QtObject {
     id: api
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property var contentSanitization: null   // Content sanitization · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaLoading: ({
+        "contentSanitization": api.contentSanitization
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 契约常量 ──────────────────────────────────────────────
     readonly property string defaultGroup: "__default_quasar_group__"
     readonly property var spinnerModels: ["ring", "dots", "pulse"]

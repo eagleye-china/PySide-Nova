@@ -5,12 +5,28 @@
  "description": "NovaScrollFire 首次进入视口触发一次的行为：阈值可调、可再武装（对标 Quasar v-scroll-fire） NovaScrollFire —— 滚动到视口触发一次（L3 行为层） 用法（懒加载图片的经典姿势）：",
  "properties": [
   {
+   "name": "disablingReArming",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Disabling and re-arming · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 30
+  },
+  {
+   "name": "t38CapsNovaScrollFire",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 32
+  },
+  {
    "name": "target",
    "type": "Item",
    "readonly": false,
    "default": ": parent",
    "doc": null,
-   "line": 29
+   "line": 36
   },
   {
    "name": "root",
@@ -18,7 +34,7 @@
    "readonly": false,
    "default": ": null",
    "doc": null,
-   "line": 30
+   "line": 37
   },
   {
    "name": "threshold",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "0~1，需可见比例 ≥ 该值才触发",
-   "line": 31
+   "line": 38
   },
   {
    "name": "armed",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "武装态：false = 不再触发（触发后自动置 false）",
-   "line": 32
+   "line": 39
   },
   {
    "name": "fired",
@@ -42,7 +58,7 @@
    "readonly": true,
    "default": ": _fired",
    "doc": null,
-   "line": 34
+   "line": 41
   },
   {
    "name": "_fired",
@@ -50,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 35
+   "line": 42
   }
  ],
  "signals": [

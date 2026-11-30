@@ -1,0 +1,24 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/separator",
+  "example_total": 4,
+  "name": "QSeparator",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 4,
+      "examples": [
+        "example--colored--custom-colored",
+        "example--horizontal--horizontal",
+        "example--horizontalwithinset--horizontal-with-inset",
+        "example--vertical--vertical"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "docs_url": "https://v2.quasar.dev/options/quasar-language-packs",
+  "example_total": 0,
+  "name": "Lang",
+  "pinned_version": "2.35.5",
+  "section_count": 5,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Configuring the default Language Pack",
+      "group_id": "configuring-the-default-language-pack",
+      "id": "hardcoded",
+      "summary": "If the default Quasar Language Pack is not dynamically determined (does not depend on cookies for example), then you can: Quasar CLI Vite Plugin Quasar UMD // quasar.config file framework: { lang: 'de' } NOTE For Quasar UMD , check what tag",
+      "title": "Hardcoded"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Configuring the default Language Pack",
+      "group_id": "configuring-the-default-language-pack",
+      "id": "dynamical-non-ssr-ssg",
+      "summary": "Quasar CLI: If your desired Quasar Language Pack must be dynamically selected (example: depends on a cookie), then you need to create a boot file: quasar new boot quasar-lang-pack [--format ts] . This will create /src/boot/quasar-lang-pack.",
+      "title": "Dynamical (non-SSR/SSG)"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Configuring the default Language Pack",
+      "group_id": "configuring-the-default-language-pack",
+      "id": "dynamical-ssr-ssg",
+      "summary": "When dealing with SSR/SSG, we can’t use singleton objects because that would pollute sessions. As a result, as opposed to the dynamical example above (read it first!), you must also specify the ssrContext from your boot file. Note that Lang",
+      "title": "Dynamical (SSR/SSG)"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Change Quasar Language Pack at Runtime",
+      "group_id": "change-quasar-language-pack-at-runtime",
+      "id": "changing-language-pack",
+      "summary": "Example with a QSelect to dynamically change the Quasar components language: With @quasar/app-vite <template> <q-select v-model=\"lang\" :options=\"langOptions\" label=\"Quasar Language\" dense borderless emit-value map-options options-dense styl",
+      "title": "Changing Language Pack"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Change Quasar Language Pack at Runtime",
+      "group_id": "change-quasar-language-pack-at-runtime",
+      "id": "changing-a-specific-label-at-runtime",
+      "summary": "If you want to change a specific label to another, you can. Here is an example: Composition API Options API import { useQuasar } from 'quasar' setup () { const $q = useQuasar() function changeLabel () { $q.lang.table.noData = 'Hey... there ",
+      "title": "Changing a Specific Label at Runtime"
+    }
+  ]
+}

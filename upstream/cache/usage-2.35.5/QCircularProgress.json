@@ -1,0 +1,28 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/circular-progress",
+  "example_total": 8,
+  "name": "QCircularProgress",
+  "pinned_version": "2.35.5",
+  "section_count": 1,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 8,
+      "examples": [
+        "example--angle--offset-angle",
+        "example--customminmax--custom-min-max-same-model",
+        "example--determined--determined-state",
+        "example--indeterminate--indeterminate-state",
+        "example--reverse--determinate-and-reverse",
+        "example--roundedstyle--rounded-arc-of-progress",
+        "example--showvalue--show-value",
+        "example--standardsizes--standard-sizes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "usage",
+      "summary": "",
+      "title": "Usage"
+    }
+  ]
+}

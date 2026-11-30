@@ -5,12 +5,28 @@
  "description": "NovaInfiniteScroll 无限滚动（对标 QInfiniteScroll） 滚动近底 emit load(index, done)：宿主追加内容后 done(false) 继续；done(true) 停止 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
   {
+   "name": "tips",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Tips · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 12
+  },
+  {
+   "name": "t38CapsNovaInfiniteScroll",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 14
+  },
+  {
    "name": "offset",
    "type": "real",
    "readonly": false,
    "default": ": 100",
    "doc": "触底提前量（px）",
-   "line": 13
+   "line": 20
   },
   {
    "name": "disable",
@@ -18,7 +34,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 14
+   "line": 21
   },
   {
    "name": "_batch",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 22
+   "line": 29
   },
   {
    "name": "_stop",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 23
+   "line": 30
   },
   {
    "name": "_busy",
@@ -42,7 +58,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 24
+   "line": 31
   }
  ],
  "signals": [

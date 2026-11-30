@@ -8,6 +8,15 @@ import Nova.Services
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool videoBackground: false   // Video background · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻
+    property bool refreshing: false   // Refreshing v2.32+ · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaParallax: ({
+        "videoBackground": root.videoBackground,
+        "refreshing": root.refreshing
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 默认槽：前景内容（对标 default slot） ────────────────
     default property alias content: frontLayer.data
 

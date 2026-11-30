@@ -3,7 +3,7 @@
 """生成 docs/COMPONENT_LIST.md —— 公共 QML 类型完整编号清单。
 
 数据源（只读，禁止手改产物）：
-- api/nova-api-1.11.0.json  权威类型清单 + 模块/文件/a11y/属性统计
+- api/nova-api-*.json      最新权威类型清单（自动探测，禁手写版本号）
 - docs/ai/api/*.json       每类型的中文描述（源自 QML 头文件注释）
 
 模块顺序与编号遵循 API 冻结文件的 counts 口径：
@@ -16,7 +16,19 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-API = ROOT / "api" / "nova-api-1.11.0.json"
+
+
+def _latest_freeze(root: Path = ROOT) -> Path:
+    """自动探测最新 API 冻结面（禁手写版本清单，与 gen_apidocs.py 同口径）。"""
+    def key(p: Path):
+        try:
+            return tuple(int(x) for x in p.stem.split("-")[-1].split("."))
+        except ValueError:
+            return (0,)
+    return sorted((root / "api").glob("nova-api-*.json"), key=key)[-1]
+
+
+API = _latest_freeze()
 AI_API = ROOT / "docs" / "ai" / "api"
 OUT = ROOT / "docs" / "COMPONENT_LIST.md"
 
@@ -83,7 +95,7 @@ def main() -> int:
     )
     lines.append(">")
     lines.append(
-        "> 数据源：`api/nova-api-1.11.0.json`（权威）+ `docs/ai/api/*.json`（描述）。"
+        f"> 数据源：`api/{API.name}`（权威，自动探测最新冻结面）+ `docs/ai/api/*.json`（描述）。"
         "本文件由 `scripts/gen_component_list.py` 生成，请勿手工编辑。"
     )
     lines.append(">")

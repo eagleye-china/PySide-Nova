@@ -1,0 +1,55 @@
+{
+  "case_id": "T46",
+  "note": "首轮 --apply 写入后不回改；口径变更须登记 calibration 并经 CSA 明示，以独立议题新增基线。",
+  "rules_sha": "c343ca931dde7f2456df3ca71e626efbb0b4e01232e29c0b04fc5a05d0773039",
+  "schema": "nova-t46-baseline/1",
+  "scope_calibration": {
+    "csa_wording_variant": "旧表述「8 型承接 22 变体」（史料，不圆场）",
+    "g_tier_discrepancy": "治理周巡 G 档现为 14 个生成器硬清单（parity/governance_rules.json::cadence_plan.steps[G]），T45/T46 新增生成器未登记。本轮按零回写不动 T44 法源处理，登记为独立议题（须 CSA 明示是否扩 G 档为动态现读）。",
+    "note": "按现盘源码实扫校准，不圆场、不静默跳过。",
+    "ring_note": "ring 为 NovaSpinner 第 8 变体，但上游无 QSpinnerRing.json，不计入 22 条命中。",
+    "spinner_upstream_total": 22,
+    "spinner_variant_hit": 7,
+    "spinner_variant_miss": 15
+  },
+  "signature": "5838c9ed3fe05fdec7a015ce4a52284529d0b70913e5bf853d649ab5c0d81527",
+  "sources": {
+    "breadth_matrix_signature": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+    "breadth_summary_component_gap_entries": 53,
+    "breadth_summary_unexpanded_member_items": 400,
+    "breadth_upstream_manifest_signature": "694ec4f514deac837d25f86cbb07db2791669e1714d5180bc6c26665136c3cc9",
+    "counterpart_anchors_verified": 12,
+    "freeze_file": "nova-api-1.12.0.json",
+    "freeze_fingerprint": "bcfe4b9e5ea3e2c8",
+    "freeze_types": 147,
+    "freeze_version": "1.12.0",
+    "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml"
+  },
+  "summary": {
+    "additive_pipeline_total": 34,
+    "by_proposal_kind": {
+      "ADD_VARIANT": 15,
+      "N/A": 19,
+      "NEW_BEHAVIOR": 2,
+      "NEW_COMPONENT": 13,
+      "NEW_SERVICE": 4
+    },
+    "by_reason_code": {
+      "INTERNAL_META": 1,
+      "NO_BEHAVIOR_COUNTERPART": 2,
+      "NO_COMPONENT_COUNTERPART": 13,
+      "NO_SERVICE_COUNTERPART": 4,
+      "NO_VARIANT_IMPLEMENTATION": 15,
+      "SEMANTIC_EQUIVALENT": 11,
+      "VARIANT_EQUIVALENT": 7
+    },
+    "by_verdict_state": {
+      "N/A": 19,
+      "NEW_COMPONENT": 34
+    },
+    "resign_gate": "PENDING_CSA",
+    "total": 53,
+    "unexpanded_sum": 400,
+    "zero_orphan": true
+  }
+}

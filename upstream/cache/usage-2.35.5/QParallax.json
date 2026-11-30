@@ -1,0 +1,63 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/parallax",
+  "example_total": 4,
+  "name": "QParallax",
+  "pinned_version": "2.35.5",
+  "section_count": 5,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--image--image-background"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "image-background",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Image background"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--video--custom-height-with-video-background"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "video-background",
+      "summary": "WARNING On some iOS platforms there may be problems regarding the autoplay feature of the native <video> tag. Reference . QParallax and Quasar are not interfering in any way with the client browser’s ability/restrictions on the <video> tag.",
+      "title": "Video background"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--speed--custom-speed"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-speed",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom speed"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--scopedslot--using-the-slot"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "using-slot",
+      "summary": "For perf reasons, use the content slot only if you need the scope that it provides. Otherwise, use the default slot. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Using slot"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "refreshing",
+      "summary": "QParallax settles at mount which container it scrolls along, how large the media is and where it stands. Changes it cannot observe on its own are not picked up: an ancestor changing its overflow , a media swapped without a load event or a s",
+      "title": "Refreshing v2.32+"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/toggle",
+  "example_total": 14,
+  "name": "QToggle",
+  "pinned_version": "2.35.5",
+  "section_count": 14,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standard--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "Use the color prop to control the toggle’s color. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--labels--with-labels"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-labels",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With labels"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--keepcolor--keep-color"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "keeping-color",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Keeping color"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--icons--icons"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-icons",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With icons"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customvalues--custom-model-values"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-model-values",
+      "summary": "Instead of the default true / false values, you can use custom ones. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom model values"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--indeterminatestate--indeterminate-state"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "indeterminate-state",
+      "summary": "In the example below, as soon as you click on the first QToggle it starts toggling between true/false. The second QToggle, on the other hand toggles between the three states (indeterminate/true/false) with help from toggle-indeterminate . Y",
+      "title": "Indeterminate state"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--toggleorder--toggle-order"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "toggle-order",
+      "summary": "By default, QToggle follows this chain when toggling: indeterminate -> checked -> unchecked. However, you can change this behavior through the toggle-order prop. This property determines the order of the states and can be tf (default) or ft",
+      "title": "Toggle order"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--arrayvalue--array-model"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "array-model",
+      "summary": "If you have a number of toggles for a selection, use can use an Array as the model for all of them and specify val prop on each toggle. If the toggle is ticked, its val will be inserted into the array and vice versa. <h2 class=\"doc-card-tit",
+      "title": "Array model"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--darkbackground--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dark-design",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dark design"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--disabled--disabled-state"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disable",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Disable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standardsizes--standard-sizes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "sizes",
+      "summary": "Apart from the standard sizes below, you can define your own through the size property (last one is a custom size). <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Sizes"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--optiongroup--usage-with-qoptiongroup"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qoptiongroup",
+      "summary": "TIP You can also use QOptionGroup , which simplifies the usage when you have groups of toggles, like in example below. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QOptionGroup"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--list--with-qitem"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qitem",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With QItem"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeform--native-form"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "native-form-submit",
+      "summary": "When dealing with a native form which has an action and a method (eg. when using Quasar with ASP.NET controllers), you need to specify the name property on QToggle, otherwise formData will not contain it (if it should) - all value are conve",
+      "title": "Native form submit"
+    }
+  ]
+}

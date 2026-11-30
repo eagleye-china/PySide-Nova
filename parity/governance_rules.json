@@ -1,0 +1,625 @@
+{
+  "schema": "nova-governance-rules/1",
+  "authored_at": "2026-11-30 07:47",
+  "authored_by": "CSA 2026-11-30 07:47 下令「S4 先做，把治理产品化补上」；小诺依章程 §4 元治理层 / §5 P2 / §6 与提案 §4 S4 / §5 红线② 核定。本文件只定治理口径，逐项指标数值一律由生成器从现盘矩阵现读，禁手写。",
+  "case": {
+    "id": "T44",
+    "phase": "S4 · 治理链产品化",
+    "directive": "S4 先做，把治理产品化补上",
+    "charter": "docs/TRANSCEND_QUASAR.md §4 元治理层 / §5 P2 治理链产品化 / §6 验收口径与法源链纪律",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md §4 S4（棘轮基线 + parity dashboard + cadence 周巡）/ §5 红线②（check_coverage_ratchet.py 纳入门禁）",
+    "predecessor": "T41 S1-MVP / T42 S2-FULL / T43 S3 D1 收口（史料不回改，本层只做统一产品化）"
+  },
+  "note": "把 T31~T43 散落的 7 份归档基线、4 类指标口径、13 个生成器 --check、若干门禁，产品化为三件可消费的东西：① parity/baseline.json 统一治理快照 + 覆盖率棘轮门禁；② 站点 parity dashboard（人读视图 + 零依赖 HTML 单页）；③ 一键离线周巡编排。基线本体首轮写入 parity/archive/ 后不回改，现行值每次现读，倒退即 FAIL。",
+  "relationship": "Inspired by Quasar (MIT). Public API metadata + release notes only. No source code reuse; no fork/port claim. 见 docs/QUASAR_ACKNOWLEDGEMENT.md。",
+  "sources": {
+    "charter": "docs/TRANSCEND_QUASAR.md",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md",
+    "cadence": "upstream/cadence.json（D3 节奏唯一法源；本层引用其 non_goals / deferred_to_p3，不修改）",
+    "pin": "upstream/quasar-pin.json（pinned / observed 唯一事实源；本层不复制版本号）",
+    "freeze": "api/nova-api-1.13.0.json",
+    "matrices": {
+      "usage": "parity/usage_matrix.json",
+      "matrix": "parity/matrix.json",
+      "behavior": "parity/behavior_matrix.json",
+      "d1": "parity/d1_adjudication.json",
+      "gaps": "parity/usage_gaps.json",
+      "breadth": "parity/breadth.json"
+    },
+    "archive": "parity/archive/（7 份 T37/T41/T42/T43 历史基线，史料不回改；本层新增第 8 份）"
+  },
+  "metric_catalog": [
+    {
+      "id": "name_coverage",
+      "label": "名称机检",
+      "source": "parity/usage_matrix.json",
+      "path": [
+        "summary",
+        "coverage_of_applicable"
+      ],
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "dimension": "Usage 用法单元 · 名称可机检命中（非像素级复刻）"
+    },
+    {
+      "id": "usage_covered",
+      "label": "Usage COVERED 单元",
+      "source": "parity/usage_matrix.json",
+      "path": [
+        "summary",
+        "by_state",
+        "COVERED"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "dimension": "Usage 用法单元 · COVERED 计数"
+    },
+    {
+      "id": "behavior_frozen_global",
+      "label": "行为固化（全局）",
+      "source": "parity/behavior_matrix.json",
+      "path": [
+        "summary",
+        "metrics",
+        "behavior_frozen_global"
+      ],
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "dimension": "T38 能力位维度 · 全局 6/102 诚实大盘"
+    },
+    {
+      "id": "behavior_frozen_applicable",
+      "label": "行为固化（适用域）",
+      "source": "parity/behavior_matrix.json",
+      "path": [
+        "summary",
+        "metrics",
+        "behavior_frozen_applicable"
+      ],
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "dimension": "T38 能力位维度 · 可固化域 6/6"
+    },
+    {
+      "id": "behavior_explainability",
+      "label": "能力位全量可解释",
+      "source": "parity/behavior_matrix.json",
+      "path": [
+        "summary",
+        "metrics",
+        "explainability"
+      ],
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "dimension": "T38 能力位维度 · 102/102 逐位判定"
+    },
+    {
+      "id": "behavior_frozen_count",
+      "label": "真实行为固化位",
+      "source": "parity/behavior_matrix.json",
+      "path": [
+        "summary",
+        "frozen"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "dimension": "T38 能力位维度 · FROZEN 计数（棘轮集合另见 set_metrics）"
+    },
+    {
+      "id": "test_frozen",
+      "label": "机检固化",
+      "source": "parity/matrix.json",
+      "path": [
+        "summary",
+        "coverage",
+        "test_frozen"
+      ],
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "dimension": "API 成员 1932 展开项维度"
+    },
+    {
+      "id": "p0_test_frozen",
+      "label": "P0 机检固化",
+      "source": "parity/matrix.json",
+      "path": [
+        "summary",
+        "p0",
+        "coverage",
+        "test_frozen"
+      ],
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "dimension": "矩阵 P0 适用项维度"
+    },
+    {
+      "id": "d1_explainability",
+      "label": "D1 收口可解释",
+      "source": "parity/d1_adjudication.json",
+      "path": [
+        "summary",
+        "d1_explainability"
+      ],
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "dimension": "D1 收口 · 265 项逐条终局判定"
+    },
+    {
+      "id": "matrix_aligned",
+      "label": "五态 ALIGNED",
+      "source": "parity/matrix.json",
+      "path": [
+        "summary",
+        "by_state",
+        "ALIGNED"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "dimension": "全量 1932 项 · 带真实 test_id"
+    },
+    {
+      "id": "matrix_mapped",
+      "label": "五态 MAPPED",
+      "source": "parity/matrix.json",
+      "path": [
+        "summary",
+        "by_state",
+        "MAPPED"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "dimension": "全量 1932 项 · 别名 / 字面成员"
+    },
+    {
+      "id": "matrix_na",
+      "label": "五态 N/A",
+      "source": "parity/matrix.json",
+      "path": [
+        "summary",
+        "by_state",
+        "N/A"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "dimension": "全量 1932 项 · 框架面外"
+    },
+    {
+      "id": "zero_orphan_rate",
+      "label": "零悬空率",
+      "source": "parity/matrix.json",
+      "path": [
+        "summary",
+        "zero_orphan_rate"
+      ],
+      "kind": "ratio",
+      "direction": "monotone_non_decreasing",
+      "dimension": "全量矩阵 · 孤儿项守恒"
+    },
+    {
+      "id": "d1_semantic_equivalent",
+      "label": "D1 语义等价",
+      "source": "parity/d1_adjudication.json",
+      "path": [
+        "summary",
+        "by_verdict",
+        "SEMANTIC_EQUIVALENT"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "dimension": "D1 收口 · BASE_CHAIN_MEMBER"
+    },
+    {
+      "id": "d1_framework_exempt",
+      "label": "D1 框架豁免",
+      "source": "parity/d1_adjudication.json",
+      "path": [
+        "summary",
+        "by_verdict",
+        "FRAMEWORK_EXEMPT"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_decreasing",
+      "dimension": "D1 收口 · VUE_ONLY / WEB_PLATFORM / QML_NO_DOM_CSS"
+    },
+    {
+      "id": "matrix_gap",
+      "label": "五态 GAP 欠账",
+      "source": "parity/matrix.json",
+      "path": [
+        "summary",
+        "by_state",
+        "GAP"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_increasing",
+      "dimension": "全量 1932 项 · 欠账只降不升（保守下界）"
+    },
+    {
+      "id": "d1_true_gap",
+      "label": "D1 真缺失欠账",
+      "source": "parity/d1_adjudication.json",
+      "path": [
+        "summary",
+        "by_verdict",
+        "TRUE_GAP"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_increasing",
+      "dimension": "D1 收口 · 160 项如实保留"
+    },
+    {
+      "id": "behavior_no_render_target",
+      "label": "无渲染目标例外",
+      "source": "parity/behavior_matrix.json",
+      "path": [
+        "summary",
+        "by_verdict",
+        "NO_RENDER_TARGET"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_increasing",
+      "dimension": "T38 能力位维度 · 例外只减不增"
+    },
+    {
+      "id": "usage_true_gap_candidate",
+      "label": "Usage 真缺口候选",
+      "source": "parity/usage_gaps.json",
+      "path": [
+        "summary",
+        "by_layer",
+        "TRUE_GAP_CANDIDATE"
+      ],
+      "kind": "count",
+      "direction": "monotone_non_increasing",
+      "dimension": "Usage 用法单元 · 候选非确认缺失"
+    }
+  ],
+  "set_metrics": [
+    {
+      "id": "behavior_frozen_members",
+      "label": "FROZEN 能力位集合",
+      "source": "parity/behavior_matrix.json",
+      "path": [
+        "summary",
+        "frozen_members"
+      ],
+      "kind": "set",
+      "direction": "set_monotonic",
+      "dimension": "S1 五位 ⊆ S2 六位 ⊆ 后续，只增不减"
+    }
+  ],
+  "frozen_anchors": {
+    "freeze_file": "api/nova-api-1.13.0.json",
+    "version_field": "apiVersion",
+    "version": "1.13.0",
+    "types": 147,
+    "fingerprint": "b50ae6613f707cbb",
+    "note": "T47 additive 重签 + R 阶段继承撞名打磨（1.12.0 bcfe4b9e5ea3e2c8 → 1.13.0 b50ae6613f707cbb，147 类型 / +58 props = 50 能力位 + 8 状态镜像；NovaInput::itemAligned 由 NovaField 继承、禁重复声明以守住 qmllint property-override 零新增）。旧锚为史料不回改；exact 锚由 T47-A 按 ratchet_policy.calibration_rule 校准，经 CSA 明示放行。"
+  },
+  "signature_anchors": [
+    {
+      "id": "usage_matrix",
+      "source": "parity/usage_matrix.json"
+    },
+    {
+      "id": "matrix",
+      "source": "parity/matrix.json"
+    },
+    {
+      "id": "behavior_matrix",
+      "source": "parity/behavior_matrix.json"
+    },
+    {
+      "id": "d1_adjudication",
+      "source": "parity/d1_adjudication.json"
+    },
+    {
+      "id": "usage_gaps",
+      "source": "parity/usage_gaps.json"
+    },
+    {
+      "id": "breadth",
+      "source": "parity/breadth.json"
+    }
+  ],
+  "history_refs": [
+    {
+      "id": "T37",
+      "source": "parity/archive/usage_matrix-t37-baseline.json",
+      "label": "T37 Usage 基线",
+      "paths": {
+        "name_coverage": [
+          "summary",
+          "coverage_of_applicable"
+        ],
+        "usage_covered": [
+          "summary",
+          "by_state",
+          "COVERED"
+        ]
+      }
+    },
+    {
+      "id": "T41",
+      "source": "parity/archive/behavior-baseline-t41.json",
+      "label": "T41 S1 棘轮基线",
+      "paths": {
+        "frozen": [
+          "frozen"
+        ],
+        "behavior_frozen_slice": [
+          "behavior_frozen"
+        ]
+      }
+    },
+    {
+      "id": "T42",
+      "source": "parity/archive/behavior-baseline-t42.json",
+      "label": "T42 S2 全量基线",
+      "paths": {
+        "frozen": [
+          "frozen"
+        ],
+        "behavior_frozen_global": [
+          "behavior_frozen_global"
+        ]
+      }
+    },
+    {
+      "id": "T43",
+      "source": "parity/archive/d1-adjudication-baseline-t43.json",
+      "label": "T43 D1 收口基线",
+      "paths": {
+        "d1_explainability": [
+          "metrics",
+          "d1_explainability"
+        ],
+        "total": [
+          "total"
+        ]
+      }
+    }
+  ],
+  "ratchet_policy": {
+    "baseline_body": "parity/archive/governance-baseline-t47.json（T47 additive 重签 calibration；指标基线沿用 T44、冻结面 exact 锚校准到 1.13.0。T44 基线保留为史料不回改）",
+    "current_snapshot": "parity/baseline.json（生成物，每次 --apply 从现盘重算；含 metrics[].baseline / current / status）",
+    "numeric_tolerance": 1e-09,
+    "directions": {
+      "monotone_non_decreasing": "current >= baseline - tolerance 才 PASS；低于基线即 FAIL（覆盖率只升不降，章程 §3 红线②）",
+      "monotone_non_increasing": "current <= baseline + tolerance 才 PASS；欠账增加即 FAIL",
+      "exact": "current == baseline 才 PASS（冻结面 / 生成物签名）；变化须 CSA 明示重签并更新基线",
+      "set_monotonic": "baseline 集合 ⊆ current 集合 才 PASS（棘轮集合单调）"
+    },
+    "calibration_rule": "口径变更（分母定义变化）导致数值不可比时，不得直接改基线；须在提案 / SESSION_HANDOFF 登记 calibration 注记、经 CSA 明示后以独立议题更新归档基线。禁止为凑绿而改方向或删指标。",
+    "independent_read": "check_coverage_ratchet.py 必须自己现读现盘矩阵，不得信任 parity/baseline.json 的 current 字段（生成物禁手改 / 防伪造）。",
+    "no_hardcode": "所有指标数值由 JSON path 现读；法源与生成器内不得出现指标数值常量。"
+  },
+  "cadence_plan": {
+    "id": "T44-weekly-offline",
+    "name": "治理链一键离线周巡",
+    "cadence": "每周一次 / 每次立项验收前；由 CSA 触发或未来 P3 授权后接入自动化",
+    "automation": false,
+    "automation_note": "upstream/cadence.json::non_goals / deferred_to_p3 明定：本轮不创建任何定时自动化任务；周期自动化属 P3，须 CSA 单独授权。run_governance_cadence.py 是「可一键执行的产品」，不是调度器，不建 automation、不写系统定时任务。",
+    "not_in_static": "不挂 check_all.py --tier static（静态恒 3/3）；T1 离线硬门按项目惯例单独跑。棘轮门按提案 §5 挂 dynamic。",
+    "steps": [
+      {
+        "id": "G",
+        "name": "14 个生成器 --check 幂等",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/gen_api_freeze.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_behavior_matrix.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_d1_adjudication.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_governance_baseline.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_parity_breadth.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_parity_cadence.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_parity_matrix.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_prompt.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_upstream_baseline.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_upstream_manifest.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_usage_baseline.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_usage_gaps.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_usage_matrix.py",
+            "--check"
+          ],
+          [
+            "scripts/gen_usage_polish.py",
+            "--check"
+          ]
+        ]
+      },
+      {
+        "id": "T1a",
+        "name": "上游漂移离线硬门",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_upstream_drift.py",
+            "--offline"
+          ]
+        ]
+      },
+      {
+        "id": "T1b",
+        "name": "Parity 19 项结构门",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_parity.py"
+          ]
+        ]
+      },
+      {
+        "id": "R",
+        "name": "覆盖率棘轮",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_coverage_ratchet.py",
+            "--quiet"
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "name": "能力位行为固化 15 项",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_behavior_binding.py"
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "name": "D1 收口 21 项",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_d1_adjudication.py",
+            "--quiet"
+          ]
+        ]
+      },
+      {
+        "id": "O",
+        "name": "ParityOps 22 项",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_parity_ops.py"
+          ]
+        ]
+      },
+      {
+        "id": "V",
+        "name": "版本烙印 4/4",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_version_imprint.py"
+          ]
+        ]
+      },
+      {
+        "id": "A",
+        "name": "API 冻结",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_api_freeze.py",
+            "--quiet"
+          ]
+        ]
+      },
+      {
+        "id": "S",
+        "name": "static 3/3",
+        "blocking": true,
+        "commands": [
+          [
+            "scripts/check_all.py",
+            "--tier",
+            "static",
+            "--brief"
+          ]
+        ]
+      }
+    ],
+    "excluded_from_weekly": [
+      "mkdocs strict（需临时 site_dir，由交付前全链复跑单独执行，不进周巡编排）",
+      "dynamic 的 perf / visual（既有坑位 49 · Qt 6.12 SIGSEGV，验收口径 = 静态 + 子集）",
+      "CVE 联网 / soak 24h / visual-full（封版完全体，归 CSA 触发）"
+    ],
+    "known_deferred": [
+      {
+        "id": "D4",
+        "status": "DEFERRED",
+        "detail": "upstream/quasar-pin.json：observed 2.36.0 / pinned 2.35.5。CSA D4 明定 observed 先登记、pinned 保持到 P0 欠账清零；升 pin = 独立议题 + CSA 拍板，不搭车。周巡如实登记为已知欠账，不计 FAIL、不自动升 pin。"
+      },
+      {
+        "id": "TRUE_GAP_160",
+        "status": "DEFERRED",
+        "detail": "T43 判定的 160 项成员级真缺失；补成员会触发 additive 重签，独立议题、须 CSA 明示。"
+      },
+      {
+        "id": "NO_RENDER_TARGET_91",
+        "status": "DEFERRED",
+        "detail": "T42 判定的 91 位无既有渲染目标；补渲染会触发 additive 重签，独立议题、须 CSA 明示。"
+      }
+    ]
+  },
+  "dashboard": {
+    "title": "pyside-nova 治理链全景（Parity Governance Dashboard）",
+    "view_md": "reports/GOVERNANCE_DASHBOARD.md",
+    "site_html": "reports/parity_dashboard.html",
+    "not_in_mkdocs_nav": true,
+    "nav_note": "视图与 HTML 单页均放 reports/，不进 docs/、不进 mkdocs nav；nav 外 INFO 页数保持 4 页，严格构建口径不变。HTML 为零外部依赖单页，可直接被站点托管，但部署 / 发布归 CSA，本轮零发布。",
+    "require_all_metrics": true,
+    "forbid_single_pretty_number": true,
+    "sections": [
+      "全指标并列（口径 / 方向 / 基线 / 现值 / 棘轮状态）",
+      "历史水位演进（T37 → T44 现读）",
+      "法源链与 8 份归档基线",
+      "一键周巡清单与已知欠账",
+      "诚实边界与红线声明"
+    ],
+    "no_external_assets": true
+  },
+  "honesty_boundary": [
+    "红线① 名称覆盖 ≠ 行为覆盖：dashboard 必须并列全部指标（名称机检 / 行为固化 / 机检固化 / P0 机检固化 / D1 可解释 / 欠账类），禁止单列漂亮数字、禁止混算不同维度的分母。",
+    "S4 是「治理链产品化」，不是「覆盖率提升」：本轮不新增公共成员、不改 QML 实现体、不改任何既有矩阵口径；所有指标现读值相对 T43 零增量，棘轮基线如实取首轮现读值，不虚报提升。",
+    "零回写：不修改 parity/scope.json / parity/matrix.json / scripts/gen_parity_matrix.py / docs/PARITY_MATRIX.md / parity/breadth.json / upstream/cadence.json / upstream/quasar-pin.json 等既有法源与生成物；T43 的 scope_patch_proposal.status 保持 proposed_not_applied。",
+    "基线不可为凑绿而改：archive 首轮写入后不回改；口径变更须登记 calibration 并经 CSA 明示，以独立议题更新。",
+    "cadence 边界：不创建定时自动化任务、不挂 static 3/3、不升 pin、不联网、不改 upstream/cadence.json；D4 与 160/91 项欠账如实登记 DEFERRED，不计 FAIL。",
+    "零 QML / 零 api/ / 零版本号 / 零重签 / 零发布；1.12.0 / 147 / bcfe4b9e5ea3e2c8 零漂移；commit / push / tag / PyPI / 站点归 CSA。"
+  ],
+  "zero_writeback": [
+    "parity/scope.json",
+    "parity/matrix.json",
+    "parity/breadth.json",
+    "scripts/gen_parity_matrix.py",
+    "docs/PARITY_MATRIX.md",
+    "upstream/cadence.json",
+    "upstream/quasar-pin.json",
+    "api/nova-api-1.12.0.json",
+    "parity/d1_adjudication.json::scope_patch_proposal.status"
+  ]
+}

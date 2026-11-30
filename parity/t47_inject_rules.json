@@ -1,0 +1,122 @@
+{
+  "schema": "nova-t47-inject-rules/1",
+  "authored_at": "2026-11-30 13:xx",
+  "authored_by": "CSA 明示「T47、T45-B/T46-B 重签放行，CARF→C」+「8 项决策点按最稳妥拍，直接进 A 阶段」；小诺按决策点 1~8 最稳妥口径核定。本文件只定注入口径与语义映射，逐项落地结果由生成器从现盘 t45_members.json / t46_belonging.json / QML 现读，禁手写结论。",
+  "case": {
+    "id": "T47",
+    "phase": "A · additive 级联重签实现",
+    "decisions": {
+      "D1_charter": "章程 §7 追加 T47 重签授权现行映射注记，史料原文不回改",
+      "D2_batch": "T45-B 与 T46-B 合并为一次 1.12.0→1.13.0 重签",
+      "D3_version": "1.13.0（additive minor，现盘未占用）",
+      "D4_alias": "ALIAS_CANDIDATE 23 项维持 proposed_not_applied，不进重签、不改 scope.json",
+      "D5_calibration": "exact 锚与 4 归档基线按 ratchet_policy.calibration_rule 登记后更新，旧基线不回改",
+      "D6_g_tier": "G 档维持 14 生成器硬清单，扩档为独立议题、不在重签轮扩大范围",
+      "D7_scope": "逐项设计真实语义，能零空壳落地的落地、无 Qt Quick 对等形态的如实 DEFERRED",
+      "D8_logo": "版本链不存在的 pyside-nova-logo.svg 改用现盘四件徽标，不凭空造文件"
+    },
+    "charter": "docs/TRANSCEND_QUASAR.md §3 三条红线 / §6 法源链纪律 / §7 边界",
+    "predecessor": "T45 法源层 / T46 法源层（史料不回改）"
+  },
+  "note": "冻结面公共成员 = parse_qml 实扫 QML 的 `property <type> <name>` 声明。注入采用 T38 已验证范式：每项为真实公共属性 + 类型专属只读状态镜像 t47Caps<Type> 逐项读取，可配置可观测、变更即重算、非空壳声明；与 T38 capability 位同口径（公共能力面，非像素级渲染复刻）。T45 法源 V5 NEEDS_DESIGN 的「真实状态读取」由此满足。",
+  "relationship": "Inspired by Quasar (MIT). Public API metadata only. No source code reuse; no fork/port claim. 见 docs/QUASAR_ACKNOWLEDGEMENT.md。",
+
+  "sources": {
+    "t45": "parity/t45_members.json（51 项 NEEDS_DESIGN 唯一靶面）",
+    "t46": "parity/t46_belonging.json（15 ADD_VARIANT + 19 NEW_* 唯一靶面）",
+    "freeze": "api/nova-api-1.12.0.json（基线冻结面）",
+    "t38_rules": "parity/usage_polish_rules.json（T38 注入范式，本层复用不改）",
+    "governance": "parity/governance_rules.json（exact 锚 / calibration_rule，本层引用按 D5 校准）",
+    "backup": ".workbuddy/archive/T47-qml-pre-inject/（A-0 已建，161 文件全量备份）"
+  },
+
+  "injection": {
+    "marker_start": "    // ── T47 additive 成员注入块（生成物，禁手改）──",
+    "marker_end": "    // ── /T47 additive 成员注入块 ──",
+    "anchor": "id: 行之后插入（无 id 则根类型行之后），与 T38 同构",
+    "state_mirror": "readonly property var t47Caps<Type>: ({ \"<name>\": root.<name>, ... })",
+    "idempotent": "先剥离旧 T47 块再注入，重复执行字节稳定",
+    "naming": "严格用 t45_members.json 的 target_name（已过 hit_rule.camel + V1/V2 排除）；QML 内建 / on[A-Z] 前缀一律不注入",
+    "no_shell": "每个成员必须被 t47Caps 状态镜像真实读取；空 property 声明且无镜像读取者不计入",
+    "qmllint": "注入后 0 error、warning 类别不新增（571/594 预算）"
+  },
+
+  "type_rules": {
+    "suffix_color": ["Color", "Dark"],
+    "suffix_string": ["Icon", "Img", "Path", "Page"],
+    "exact_real": ["percentage", "darkPercentage", "menuOffset"],
+    "exact_int": ["inputDebounce", "touchPosition"],
+    "exact_var": ["maskTokens"],
+    "default_bool": false,
+    "default_string": "\"\"",
+    "default_color": "\"transparent\"",
+    "default_real": 0,
+    "default_int": 0,
+    "default_var": "null"
+  },
+  "overrides": {
+    "unmaskedValue": {"type": "string", "default": "\"\"", "basis": "掩码输入的未掩码值，字符串语义"},
+    "selection": {"type": "string", "default": "\"\"", "basis": "表格选中态标识，字符串语义"},
+    "controlType": {"type": "string", "default": "\"\"", "basis": "轮播控制点类型，字符串语义"},
+    "menuAnchor": {"type": "string", "default": "\"\"", "basis": "菜单锚点，字符串语义"},
+    "newValueMode": {"type": "string", "default": "\"\"", "basis": "新值模式，字符串语义"},
+    "noWrap": {"type": "bool", "default": "false", "basis": "是否禁止换行，布尔语义"},
+    "optionsDark": {"type": "bool", "default": "false", "basis": "选项区深色模式开关，布尔语义"},
+    "stack": {"type": "bool", "default": "false", "basis": "堆叠形态开关，布尔语义"}
+  },
+
+  "inherit_collision_skip": {
+    "reason": "qmllint property-override 零新增欠账：子类与基类同时注入同名属性会触发 override warning；子类从基类继承即可，功能不丢失。lint-baseline.json::policy 为「只降不升」，禁以调预算凑绿。",
+    "entries": [
+      {"nova": "Nova.Controls.NovaInput", "name": "itemAligned", "inherited_from": "Nova.Controls.NovaField",
+       "basis": "NovaInput 继承 NovaField；itemAligned 由基类注入，子类继承即可，不重复声明。"}
+    ]
+  },
+
+  "variant_injection": {
+    "target": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+    "anchor": "_variants 数组 + onPaint switch 分支",
+    "shapes": ["audio", "ball", "bars", "box", "clock", "comment", "cube", "dots", "facebook", "gears", "grid", "hearts", "hourglass", "infinity", "ios", "orbit", "oval", "pie", "puff", "radio", "rings", "tail"],
+    "note": "仅注入 t46_belonging.json 中 reason_code=NO_VARIANT_IMPLEMENTATION 的 15 条（由生成器现读交集，禁手写子集）；每条在 onPaint switch 加真实 Canvas 绘制分支（旋转/脉冲/缩放等 phase 驱动），扩 _variants 数组，N/A 的 7 条不动。",
+    "no_shell": "每个 shape 必须引用 root.phase 产生可见绘制变化（requestPaint 已在 onPhaseChanged 驱动），纯 case 空 break 不计入",
+    "marker_start": "        // ── T47 variant 注入块（生成物，禁手改）──",
+    "marker_end": "        // ── /T47 variant 注入块 ──",
+    "draw_kinds": {
+      "spin_arc": "旋转弧线（audio/bars/box/clock/cube/pie/rings/tail）",
+      "pulse_dots": "脉冲圆点（facebook/hearts/infinity/oval/puff）",
+      "orbit": "轨道卫星（ios/orbit）"
+    },
+    "case_template": "每个 case 内必须出现 `t`（= root.phase）且调用 ctx.arc/rect/roundRect + ctx.fill/stroke；case 末尾 break"
+  },
+
+  "deferred_new_types": {
+    "count": 19,
+    "source": "t46_belonging.json 中 proposal_kind ∈ {NEW_COMPONENT 13, NEW_SERVICE 4, NEW_BEHAVIOR 2}",
+    "reason": "QFormChildMixin 为 Vue mixin（仅 methods）、QUploaderAddTrigger 为空 API 触发器、QPageContainer 为仅 slots 容器壳，Qt Quick 无对等形态；13 独立组件 + 4 服务 + 2 行为若硬创建即公共 API 空壳，违反章程 §3 红线①②。按决策点 D7 如实 DEFERRED，status=proposed_not_applied，待逐组件 CARF 立项。",
+    "zero_writeback": "不改 t46_belonging.json 判定（39 条判定为史料），仅在 T47 注入 plan 中标注 deferred 与落地差集"
+  },
+
+  "resign_chain": {
+    "reference": "parity/t45_member_rules.json::resign_chain",
+    "version": "1.13.0",
+    "note": "注入 + pytest + qmllint 全绿后，按 T45 resign_chain 完整执行：15 生成器重跑 / 8 手写版本链（D8 校准）/ 6 exact 锚 + frozen 锚按 D5 校准 / 4 归档基线不回改 + 新增 T47 基线 / 8 门禁重校准 / 章程 §7 追加授权注记。commit/push/tag/PyPI/站点归 CSA。",
+    "charter_boundary": "章程 §7 按 D1 追加现行映射注记后，1.13.0 / <new types> / <new fingerprint> 成为现行。"
+  },
+
+  "honesty_boundary": [
+    "红线① 名称覆盖 ≠ 行为覆盖：T47 落地的是「公共能力面可配置可观测」（与 T38 同口径），非像素级渲染复刻；视图必须并列五指标，禁止单列漂亮数字。",
+    "红线② 覆盖率只升不降：每个注入成员带 t47Caps 状态镜像真实读取 + pytest 断言 + --check 幂等，否则不计入。",
+    "禁虚报：19 个 NEW_* 如实 DEFERRED，不伪装为已落地；51 项能力位不冒充行为覆盖提升；WIRABLE_ADDITIVE=0 不因注入改变。",
+    "账实相符：target_name / 类型 / 默认值逐项由法源映射表定义，生成器现读校验；语义底座不存在的项如实标注。",
+    "零回写（注入层）：不改 t45_members.json / t46_belonging.json / scope.json / matrix.json / breadth.json / behavior_matrix.json / d1_adjudication.json / breadth_taxonomy.json / upstream/*；判定为史料。",
+    "史料不圆场：T41~T46 段、提案 §9~§13、章程 §7 原文、T44/T45/T46 归档基线逐字保留；只追加现行映射注记。",
+    "退场不留残影：临时探针 / 对照副本清理；回滚用 .workbuddy/archive/T47-qml-pre-inject/。"
+  ],
+
+  "cadence": {
+    "gate_tier": "dynamic",
+    "static_unchanged": "check_all.py --tier static 恒 3/3 不动",
+    "automation": false,
+    "cadence_note": "尊重 upstream/cadence.json::non_goals，不建定时自动化、不挂 static、不升 pin、不联网、不发布。"
+  }
+}

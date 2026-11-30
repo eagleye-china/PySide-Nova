@@ -5,12 +5,44 @@
  "description": "NovaRipple 水波纹行为：作为子项挂载到任意 Item，color/duration 可定制（对标 Quasar v-ripple 指令） NovaRipple —— 水波纹（对标 v-ripple） 用法：作为最后一个子项放进任意可点击的 Item： Rectangle {",
  "properties": [
   {
+   "name": "positioning",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Positioning · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 22
+  },
+  {
+   "name": "triggeringEarly",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Triggering early · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 23
+  },
+  {
+   "name": "disabled",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Disable · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 24
+  },
+  {
+   "name": "t38CapsNovaRipple",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 26
+  },
+  {
    "name": "color",
    "type": "color",
    "readonly": false,
    "default": ": NovaTheme.ripple",
    "doc": null,
-   "line": 21
+   "line": 32
   },
   {
    "name": "duration",
@@ -18,7 +50,7 @@
    "readonly": false,
    "default": ": 550",
    "doc": null,
-   "line": 22
+   "line": 33
   }
  ],
  "signals": [],

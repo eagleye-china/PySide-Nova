@@ -5,12 +5,52 @@
  "description": "NovaScrollArea 滚动区域（对标 QScrollArea）：内容超界出主题化滚动条 a11y: decorative —— 布局/装饰容器，故意不挂 Accessible.*（避免屏读器噪声）",
  "properties": [
   {
+   "name": "controllingScrollbarVisibility",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Controlling scrollbar visibility · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 12
+  },
+  {
+   "name": "delay",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "Delay · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 13
+  },
+  {
+   "name": "scrollPosition",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "Scroll position · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "scrollEvent",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Scroll event · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "t38CapsNovaScrollArea",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 17
+  },
+  {
    "name": "_flick",
    "type": "alias",
    "readonly": true,
    "default": ": flick",
    "doc": null,
-   "line": 15
+   "line": 28
   }
  ],
  "signals": [],

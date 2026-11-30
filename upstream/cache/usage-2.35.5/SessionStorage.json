@@ -1,0 +1,50 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/web-storage",
+  "example_total": 3,
+  "name": "SessionStorage",
+  "pinned_version": "2.35.5",
+  "section_count": 4,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 3,
+      "examples": [
+        "example--basic--storage-ref",
+        "example--disabled--persist-on-demand",
+        "example--nested--nested-changes"
+      ],
+      "group": "Storage refs (useStorage) v2.34+",
+      "group_id": "storage-refs-usestorage",
+      "id": "examples",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Examples"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Storage refs (useStorage) v2.34+",
+      "group_id": "storage-refs-usestorage",
+      "id": "defaults",
+      "summary": "An item with a default always holds a value. While a ref with a default is attached to it, removing the item ( removeItem() , clear() , assigning null , another tab) stores the default again, so every reader and every tab agree on what the ",
+      "title": "Defaults"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Storage refs (useStorage) v2.34+",
+      "group_id": "storage-refs-usestorage",
+      "id": "objects-and-arrays",
+      "summary": "Nested changes are tracked when made through the ref ( settings.value.notifications = false ), on plain Objects and Arrays only. Mutating the original object you assigned, or a Date in place ( since.value.setFullYear(2027) ), persists nothi",
+      "title": "Objects and Arrays"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Storage refs (useStorage) v2.34+",
+      "group_id": "storage-refs-usestorage",
+      "id": "typed-keys",
+      "summary": "A storage ref is typed as any storable value, or after what its default returns when one is given (a String, Number or Boolean default types it as that primitive). Declare your own keys once, per storage area, to have every useStorage() cal",
+      "title": "Typed keys"
+    }
+  ]
+}

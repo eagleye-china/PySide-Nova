@@ -1,0 +1,276 @@
+{
+  "schema": "nova-behavior-binding-rules/2",
+  "note": "T42 / S2-FULL 唯一手写法源。把 S1-MVP 的 5 位切片推广为 CAPABILITY 102 位全量逐位判定（100% 可解释、零悬空）。逐位 verdict 与 evidence 禁止手写，由 scripts/gen_behavior_matrix.py 从本文件判定规则 + usage_polish_plan.json + QML 属性池实扫推导为生成物。S1 版本归档 parity/archive/behavior_binding_rules-t41-s1.json（史料，不回改）。",
+  "case": {
+    "id": "T42",
+    "phase": "S2-FULL",
+    "directive": "CSA 2026-11-30 05:44「小诺,S1w完成后，完现S2，一气呵成🤝」（S1w 按 S1 完成理解）= D2 拍板：CAPABILITY 102 全量铺开、不分批、一次做完",
+    "charter": "docs/TRANSCEND_QUASAR.md",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md",
+    "decisions": {
+      "D1": "已拍板（T41）：NovaInput 的 5 个 Design 位",
+      "D2": "已拍板（T42）：CAPABILITY 102 全量铺开；CSA「一气呵成」= 取消提案 §4 的分批，一次完成全量逐位判定 + 可固化域真实固化 + 例外如实登记",
+      "D3": "沿用 S1：pytest 子集 + 既有视觉基线，零新依赖、不新建 GUI",
+      "D4": "S2 占 T42；S3（D1 收口 265 NO_MEMBER）不搭车"
+    }
+  },
+  "freeze": {
+    "version": "1.13.0",
+    "types": 147,
+    "fingerprint": "72ee62d02ac96fde"
+  },
+  "sources": {
+    "usage_polish_plan": "parity/usage_polish_plan.json",
+    "usage_polish_plan_signature_prefix": "7400b9533c08093e",
+    "usage_polish_rules": "parity/usage_polish_rules.json",
+    "usage_matrix": "parity/usage_matrix.json",
+    "matrix": "parity/matrix.json",
+    "api_freeze": "api/nova-api-1.13.0.json",
+    "qml_root": "src/pyside_nova/qml/Nova",
+    "behavior_tests": "tests/test_usage_behavior.py"
+  },
+  "scope": {
+    "population": "parity/usage_polish_plan.json::types[*].properties[disposition==CAPABILITY]",
+    "population_size": 102,
+    "target_types": 45,
+    "excluded_dispositions": [
+      "INTEGRATION",
+      "PLATFORM",
+      "DOC_NOTE"
+    ],
+    "excluded_note": "179 位中 INTEGRATION 20 / PLATFORM 13 / DOC_NOTE 44 按 usage_polish_rules.json::honesty_boundary 保持标注位，永不进入行为分母；1 个 TRUE_GAP_CANDIDATE 未落地项如实登记、不补编",
+    "judgement": "本矩阵衡量的是「T38 配置位能否零新增公共成员地接到既有可写属性」，是静态可接线性判定，不是组件能力完现度判定；NO_RENDER_TARGET 不贬低组件能力，只如实说明该配置位无现成渲染链可直接接线"
+  },
+  "verdict_rules": {
+    "target_pool": "每个位的 QML 文件（剥离 T38 注入块）本组件属性声明 ∪ 基类链（root_type → 同名 .qml 递归）属性声明，再减去该类型全部 T38 注入位",
+    "match": "以 ability 或 member 名对目标池属性名做【精确】匹配；子串 / 前缀巧合不算语义对应，登记为 evidence 但不计入 WIRABLE",
+    "type_compat": {
+      "bool": [
+        "bool"
+      ],
+      "int": [
+        "int",
+        "real",
+        "double"
+      ],
+      "string": [
+        "string"
+      ],
+      "var": [
+        "var",
+        "bool",
+        "int",
+        "real",
+        "double",
+        "string",
+        "color"
+      ]
+    },
+    "reason_codes": {
+      "FROZEN": "精确命中可写、非 alias、非 readonly、类型兼容的既有属性，且已在法源 bindings 契约中、接线块存在、test 实扫命中、--check 幂等",
+      "WIRABLE_UNWIRED": "满足可接线条件但尚未接线或有 test 悬空（S2 必须清零）",
+      "NO_RENDER_TARGET": "目标池无任何精确命中；该位由 Quasar 用法标题生成，组件无同名既有渲染/状态属性可供零新增接线",
+      "DEFAULT_ALIAS": "命中的是 default property alias（子项数据容器，非状态），Binding 不能覆盖",
+      "TYPE_MISMATCH": "精确命中但位类型与目标属性类型不兼容（如 bool 位 → string 属性）",
+      "READONLY_TARGET": "精确命中但目标为 readonly property，Binding 无法覆盖",
+      "COINCIDENTAL_SUBSTRING": "仅子串/前缀命中（如 ability=lazy → lazyRules、ability=order → toggleOrder），非语义对应，不计 WIRABLE"
+    },
+    "t38_strip_regex": "// ── T38 Usage 能力补齐.*?// ── /T38 Usage 能力补齐 ──",
+    "base_chain_note": "root_type 为首个非注释/非 import 的顶层元素；Qt 内置类型（Item/Rectangle/QtObject/Flickable）不在本地文件集中，链自然终止",
+    "qml_decl_regex_note": "捕获 (default|readonly) property [alias] [type] name；排除 default property alias 与 readonly property"
+  },
+  "bindings": [
+    {
+      "member": "filledMode",
+      "type_file": "Nova/Controls/NovaInput.qml",
+      "title": "Filled",
+      "ability": "filled",
+      "target_property": "filled",
+      "mechanism": "Binding.when",
+      "wiring_block": "S1-T41",
+      "observable": "STATE_INVARIANT",
+      "visual_delta": false,
+      "assertions": [
+        "filled == true",
+        "_style == \"filled\"",
+        "_isBoxed == true",
+        "_bodyColor.a > 0"
+      ],
+      "test_id": "test_filled_mode_locks_filled_state",
+      "note": "NovaField._style 默认即 filled；此位锁定显式填充态，与默认态无像素差，如实登记、不造视觉变化"
+    },
+    {
+      "member": "outlinedMode",
+      "type_file": "Nova/Controls/NovaInput.qml",
+      "title": "Outlined",
+      "ability": "outlined",
+      "target_property": "outlined",
+      "mechanism": "Binding.when",
+      "wiring_block": "S1-T41",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": [
+        "outlined == true",
+        "_style == \"outlined\"",
+        "_isBoxed == true"
+      ],
+      "test_id": "test_outlined_mode_drives_outlined_style"
+    },
+    {
+      "member": "standoutMode",
+      "type_file": "Nova/Controls/NovaInput.qml",
+      "title": "Standout",
+      "ability": "standout",
+      "target_property": "standout",
+      "mechanism": "Binding.when",
+      "wiring_block": "S1-T41",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": [
+        "standout == true",
+        "_style == \"standout\"",
+        "_isBoxed == true"
+      ],
+      "test_id": "test_standout_mode_drives_standout_style"
+    },
+    {
+      "member": "borderlessMode",
+      "type_file": "Nova/Controls/NovaInput.qml",
+      "title": "Borderless",
+      "ability": "borderless",
+      "target_property": "borderless",
+      "mechanism": "Binding.when",
+      "wiring_block": "S1-T41",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": [
+        "borderless == true",
+        "_style == \"borderless\"",
+        "_isBoxed == false",
+        "_bodyColor.a == 0"
+      ],
+      "test_id": "test_borderless_mode_drives_borderless_style"
+    },
+    {
+      "member": "squareBorders",
+      "type_file": "Nova/Controls/NovaInput.qml",
+      "title": "Square borders",
+      "ability": "square",
+      "target_property": "square",
+      "mechanism": "Binding.when",
+      "wiring_block": "S1-T41",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": [
+        "square == true",
+        "_bodyRadius == 0"
+      ],
+      "test_id": "test_square_borders_drive_zero_radius"
+    },
+    {
+      "member": "loadingState",
+      "type_file": "Nova/Controls/NovaInput.qml",
+      "title": "Loading state",
+      "ability": "loading",
+      "target_property": "loading",
+      "mechanism": "Binding.when",
+      "wiring_block": "S2-T42",
+      "observable": "STATE_DELTA",
+      "visual_delta": true,
+      "assertions": [
+        "loading == true",
+        "loadingSpin.visible（既有 Canvas，NovaField.qml:301 visible: root.loading）"
+      ],
+      "test_id": "test_loading_state_drives_loading_spinner",
+      "note": "S2 新增唯一可固化位：NovaField 既有 property bool loading 驱动 loadingSpin.visible 与 RotationAnimation.running；真机可观测 loading 由 false→true，默认态零影响"
+    }
+  ],
+  "wiring": {
+    "forbidden_patterns": [
+      "property ",
+      "function ",
+      "signal "
+    ],
+    "block_outside_t38": "所有接线块必须位于 T38 注入块之外（生成物禁手改）",
+    "blocks": [
+      {
+        "id": "S1-T41",
+        "qml": "Nova/Controls/NovaInput.qml",
+        "block_start": "// ── S1 行为接线（T41",
+        "block_end": "// ── /S1 行为接线 ──",
+        "required_binding_count": 5,
+        "note": "T41 已交付实现体，S2 不回改（史料块原样保留）"
+      },
+      {
+        "id": "S2-T42",
+        "qml": "Nova/Controls/NovaInput.qml",
+        "block_start": "// ── S2 行为接线（T42",
+        "block_end": "// ── /S2 行为接线 ──",
+        "required_binding_count": 1,
+        "note": "S2 新增：仅 loadingState → loading 一条 Binding.when"
+      }
+    ]
+  },
+  "five_requirements": [
+    "真实生效：QML 内该位接到渲染 / 交互 / 状态逻辑，而非仅声明与镜像",
+    "行为断言：存在对应 def test_*，验证置位 → 可观测结果",
+    "测试真实存在：tests/*.py 实扫可命中，绑定不悬空",
+    "幂等可复跑：--check 通过，视觉基线可复现",
+    "计入独立指标：写进 behavior_matrix，不回写 usage_matrix.json 的 COVERED"
+  ],
+  "metrics": {
+    "name_coverage": {
+      "source": "parity/usage_matrix.json",
+      "field": "summary.coverage_of_applicable",
+      "dimension": "Usage 用法单元 / 名称机检",
+      "note": "56.88% 为历史基线，本轮不改判定口径、不改值"
+    },
+    "behavior_frozen_global": {
+      "numerator": "FROZEN 位",
+      "denominator": "CAPABILITY 全部 102 位",
+      "dimension": "T38 能力位 / 行为固化（全局诚实口径）",
+      "note": "名称覆盖不等于行为覆盖；分母为全量 102，禁止用切片分母或适用域口径冒充；这是名称机检 56.88% 与行为覆盖落差的真实量化"
+    },
+    "behavior_frozen_applicable": {
+      "numerator": "FROZEN 位",
+      "denominator": "WIRABLE 可固化域",
+      "dimension": "T38 能力位 / 行为固化（适用域口径）",
+      "note": "对应章程 D1「适用域内 100% 机检固化」；与全局口径并列，禁止单列"
+    },
+    "explainability": {
+      "numerator": "已逐位判定（FROZEN + 例外各带 reason_code/evidence）",
+      "denominator": "CAPABILITY 全部 102 位",
+      "dimension": "T38 能力位 / 全量可解释",
+      "note": "对应章程 D1「全量面 100% 可解释」；零悬空，每位必有 verdict"
+    },
+    "test_frozen": {
+      "source": "parity/matrix.json",
+      "field": "summary.coverage.test_frozen",
+      "dimension": "上游 API 成员项 / 机检固化",
+      "note": "分母 1932 展开项；A 轨不碰 scope.json 与 gen_parity_matrix.py，本轮零增量"
+    }
+  },
+  "ratchet": {
+    "mode": "set_monotonic",
+    "note": "覆盖率只升不降按【集合单调】而非数值单调实现：S1 的 5 位 FROZEN 集合必须是 S2 的子集、且只增不减。数值口径由 S1 的『切片 5 位』切换为 S2 的『全局 102 位』，属口径变更、如实校准，不构成倒退；口径不同禁止混算（红线①）。",
+    "s1_baseline": "parity/archive/behavior-baseline-t41.json",
+    "s2_baseline": "parity/archive/behavior-baseline-t42.json",
+    "s1_frozen_members": [
+      "filledMode",
+      "outlinedMode",
+      "standoutMode",
+      "borderlessMode",
+      "squareBorders"
+    ]
+  },
+  "honesty_boundary": [
+    "名称机检 56.88% ≠ 行为覆盖；四指标（名称机检 / 行为固化全局 / 行为固化适用域 / 全量可解释）与机检固化并列对外，禁止单列漂亮数字",
+    "实证落差如实登记：S1 的 5/5 是特例（NovaField 基类早有样式四型）；全量 102 位只有 6 位能零新增公共成员地接到既有可写属性，其余 96 位按 reason_code 如实标为例外，不硬做成行为、不虚报 102/102 行为固化",
+    "INTEGRATION / PLATFORM / DOC_NOTE 保持标注位，不进场、不计入行为分母",
+    "filledMode 与 NovaField 默认态重合、无像素差，按 STATE_INVARIANT 如实登记；严格视觉差异口径与状态不变量口径同时列出",
+    "零新增公共成员：接线只用 Binding.when 覆盖基类既有属性，不新增 property / function / signal；为 NO_RENDER_TARGET 位新增渲染实现会触发 additive 重签，属独立议题、须 CSA 明示、不搭车",
+    "默认态零视觉变化：T38 位为 false 时 Binding.when 不生效，既有 24 页视觉基线零影响",
+    "本轮不回写 usage_matrix.json / matrix.json / api/；147 类型与 bcfe4b9e5ea3e2c8 零漂移、零升版、零重签、零发布"
+  ],
+  "generated_block_note": "parity/behavior_matrix.json 与 reports/BEHAVIOR_MATRIX.md 为生成物，禁手改；--check 五重校验 = 法源 sha + plan 签名 + QML 接线 + test 实扫 + 全量守恒/集合单调棘轮。"
+}

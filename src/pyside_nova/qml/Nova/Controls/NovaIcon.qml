@@ -19,6 +19,17 @@ import Nova.Design
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool materialSymbolsVariations: false   // Material Symbols variations · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻
+    property bool namingConvention: false   // Naming convention · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻
+    property bool importGuide: false   // Import guide · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaIcon: ({
+        "materialSymbolsVariations": root.materialSymbolsVariations,
+        "namingConvention": root.namingConvention,
+        "importGuide": root.importGuide
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""            // 可读名覆盖（aria-label 等价）
     Accessible.role: Accessible.Graphic

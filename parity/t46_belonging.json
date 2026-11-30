@@ -1,0 +1,1345 @@
+{
+  "schema": "nova-t46-belonging/1",
+  "case": {
+    "id": "T46",
+    "phase": "S6 · 组件级归属判定（B3 批次 · 53 条 NO_NOVA_COUNTERPART）",
+    "directive_primary": "组件级归属判定：先立任务链，再做零改动实证勘察，53 条承接面必须由磁盘事实推导、不凭印象判",
+    "directive_final": "先用零残影探针验证判定规则闭合（53/53 守恒），再落盘法源",
+    "charter": "docs/TRANSCEND_QUASAR.md §2 诚实基线 / §3 三条红线 / §6 法源链纪律 / §7 边界",
+    "plan": "proposals/SPEC_TRANSCEND_QUASAR_PLAN.md B3 批次「先逐条判定新增组件 / N/A 理由码」；parity/breadth_taxonomy.json::batch_rules B3",
+    "predecessor": "T41 S1 / T42 S2 / T43 S3 / T44 S4 / T45 S5 法源层（史料不回改）",
+    "scope_decision": "CSA 明示立项，本轮先落零改动法源层：53 条逐条归属判定 + 二级提案细分 + 账实校准；任何新增组件 / 新 variant / 新服务 / 新 Behavior 均属 additive 重签，触发全库级联，须 CSA 对 resign_chain 明示放行后由 T46-B 执行，不搭车、不虚报。"
+  },
+  "rules_sha": "c343ca931dde7f2456df3ca71e626efbb0b4e01232e29c0b04fc5a05d0773039",
+  "sources": {
+    "breadth_upstream_manifest_signature": "694ec4f514deac837d25f86cbb07db2791669e1714d5180bc6c26665136c3cc9",
+    "breadth_matrix_signature": "14fdbe6517577af93d718b00994c18cadeb18964583738321432248674cf2afc",
+    "breadth_summary_component_gap_entries": 53,
+    "breadth_summary_unexpanded_member_items": 400,
+    "freeze_file": "nova-api-1.12.0.json",
+    "freeze_version": "1.12.0",
+    "freeze_types": 147,
+    "freeze_fingerprint": "bcfe4b9e5ea3e2c8",
+    "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+    "counterpart_anchors_verified": 12
+  },
+  "scope_calibration": {
+    "csa_wording_variant": "旧表述「8 型承接 22 变体」（史料，不圆场）",
+    "spinner_upstream_total": 22,
+    "spinner_variant_hit": 7,
+    "spinner_variant_miss": 15,
+    "ring_note": "ring 为 NovaSpinner 第 8 变体，但上游无 QSpinnerRing.json，不计入 22 条命中。",
+    "g_tier_discrepancy": "治理周巡 G 档现为 14 个生成器硬清单（parity/governance_rules.json::cadence_plan.steps[G]），T45/T46 新增生成器未登记。本轮按零回写不动 T44 法源处理，登记为独立议题（须 CSA 明示是否扩 G 档为动态现读）。",
+    "note": "按现盘源码实扫校准，不圆场、不静默跳过。"
+  },
+  "summary": {
+    "total": 53,
+    "by_verdict_state": {
+      "NEW_COMPONENT": 34,
+      "N/A": 19
+    },
+    "by_reason_code": {
+      "NO_SERVICE_COUNTERPART": 4,
+      "SEMANTIC_EQUIVALENT": 11,
+      "INTERNAL_META": 1,
+      "NO_BEHAVIOR_COUNTERPART": 2,
+      "NO_COMPONENT_COUNTERPART": 13,
+      "NO_VARIANT_IMPLEMENTATION": 15,
+      "VARIANT_EQUIVALENT": 7
+    },
+    "by_proposal_kind": {
+      "NEW_SERVICE": 4,
+      "N/A": 19,
+      "NEW_BEHAVIOR": 2,
+      "NEW_COMPONENT": 13,
+      "ADD_VARIANT": 15
+    },
+    "zero_orphan": true,
+    "unexpanded_sum": 400,
+    "additive_pipeline_total": 34,
+    "resign_gate": "PENDING_CSA"
+  },
+  "rows": [
+    {
+      "upstream": "AddressbarColor.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_SERVICE_COUNTERPART",
+      "proposal_kind": "NEW_SERVICE",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_SERVICE",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "AddressbarColor",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/addressbar-color",
+        "member_shape": {
+          "methods": 1
+        },
+        "unexpanded_member_items": 2,
+        "basis": "冻结面无对应服务单例类型，须新增 Service"
+      }
+    },
+    {
+      "upstream": "AppFullscreen.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "AppFullscreen",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/app-fullscreen",
+        "member_shape": {
+          "props": 3,
+          "methods": 3
+        },
+        "unexpanded_member_items": 7,
+        "counterpart": "NovaApp",
+        "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaApp.qml",
+        "evidence_keyword": "对标 AppFullscreen + AppVisibility + Meta",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "AppNetwork.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_SERVICE_COUNTERPART",
+      "proposal_kind": "NEW_SERVICE",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_SERVICE",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "AppNetwork",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/app-network",
+        "member_shape": {
+          "props": 6
+        },
+        "unexpanded_member_items": 7,
+        "basis": "冻结面无对应服务单例类型，须新增 Service"
+      }
+    },
+    {
+      "upstream": "AppVisibility.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "AppVisibility",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/app-visibility",
+        "member_shape": {
+          "props": 1
+        },
+        "unexpanded_member_items": 2,
+        "counterpart": "NovaApp",
+        "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaApp.qml",
+        "evidence_keyword": "对标 AppFullscreen + AppVisibility + Meta",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "AppWakeLock.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_SERVICE_COUNTERPART",
+      "proposal_kind": "NEW_SERVICE",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_SERVICE",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "AppWakeLock",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/app-wake-lock",
+        "member_shape": {
+          "props": 2,
+          "methods": 3
+        },
+        "unexpanded_member_items": 6,
+        "basis": "冻结面无对应服务单例类型，须新增 Service"
+      }
+    },
+    {
+      "upstream": "Brand.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "N/A",
+      "reason_code": "INTERNAL_META",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 内部元数据",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "Brand",
+        "meta_docs_url": "https://v2.quasar.dev/style/color-palette",
+        "member_shape": {
+          "quasarConfOptions": 3
+        },
+        "unexpanded_member_items": 3,
+        "internal": true,
+        "basis": "上游 internal=true，内部元数据非公共组件 API"
+      }
+    },
+    {
+      "upstream": "Cookies.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_SERVICE_COUNTERPART",
+      "proposal_kind": "NEW_SERVICE",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_SERVICE",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "Cookies",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/cookies",
+        "member_shape": {
+          "methods": 7
+        },
+        "unexpanded_member_items": 8,
+        "basis": "冻结面无对应服务单例类型，须新增 Service"
+      }
+    },
+    {
+      "upstream": "Dark.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "Dark",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/dark",
+        "member_shape": {
+          "quasarConfOptions": 4,
+          "props": 2,
+          "methods": 2
+        },
+        "unexpanded_member_items": 9,
+        "counterpart": "NovaTheme",
+        "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaTheme.qml",
+        "evidence_keyword": "Dark 插件",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "DropZone.json",
+      "upstream_type": "directive",
+      "layer": "L3",
+      "family": "行为指令",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_BEHAVIOR_COUNTERPART",
+      "proposal_kind": "NEW_BEHAVIOR",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_BEHAVIOR",
+      "evidence": {
+        "upstream_type": "directive",
+        "upstream": "DropZone",
+        "meta_docs_url": "https://v2.quasar.dev/vue-directives/drop-zone",
+        "member_shape": {
+          "value": 5,
+          "modifiers": 1
+        },
+        "unexpanded_member_items": 1,
+        "basis": "冻结面无对应 Behavior 类型，须新增行为"
+      }
+    },
+    {
+      "upstream": "Lang.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "Lang",
+        "meta_docs_url": "https://v2.quasar.dev/options/quasar-language-packs",
+        "member_shape": {
+          "quasarConfOptions": 3,
+          "props": 1,
+          "methods": 3
+        },
+        "unexpanded_member_items": 8,
+        "counterpart": "NovaI18n",
+        "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaI18n.qml",
+        "evidence_keyword": "对标 Quasar Lang 插件",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "LocalStorage.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "LocalStorage",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/web-storage",
+        "member_shape": {
+          "methods": 12
+        },
+        "unexpanded_member_items": 13,
+        "counterpart": "NovaStorage",
+        "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaStorage.qml",
+        "evidence_keyword": "对标 LocalStorage / SessionStorage",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "Meta.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "Meta",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/meta",
+        "member_shape": {},
+        "unexpanded_member_items": 0,
+        "counterpart": "NovaApp",
+        "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaApp.qml",
+        "evidence_keyword": "对标 AppFullscreen + AppVisibility + Meta",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "Mutation.json",
+      "upstream_type": "directive",
+      "layer": "L3",
+      "family": "行为指令",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_BEHAVIOR_COUNTERPART",
+      "proposal_kind": "NEW_BEHAVIOR",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_BEHAVIOR",
+      "evidence": {
+        "upstream_type": "directive",
+        "upstream": "Mutation",
+        "meta_docs_url": "https://v2.quasar.dev/vue-directives/mutation",
+        "member_shape": {
+          "value": 5,
+          "modifiers": 7
+        },
+        "unexpanded_member_items": 1,
+        "basis": "冻结面无对应 Behavior 类型，须新增行为"
+      }
+    },
+    {
+      "upstream": "QCircularProgress.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "反馈进度",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QCircularProgress",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/circular-progress",
+        "member_shape": {
+          "props": 16,
+          "slots": 1
+        },
+        "unexpanded_member_items": 17,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QColor.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "表单输入",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QColor",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/color-picker",
+        "member_shape": {
+          "props": 15,
+          "slots": 1,
+          "events": 2
+        },
+        "unexpanded_member_items": 18,
+        "counterpart": "NovaColorPicker",
+        "evidence_file": "src/pyside_nova/qml/Nova/Controls/NovaColorPicker.qml",
+        "evidence_keyword": "对标 Quasar QColor",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "QFile.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "表单输入",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QFile",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/file",
+        "member_shape": {
+          "props": 51,
+          "slots": 12,
+          "events": 5,
+          "methods": 9,
+          "computedProps": 2
+        },
+        "unexpanded_member_items": 77,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QFormChildMixin.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "表单输入",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QFormChildMixin",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/form",
+        "member_shape": {
+          "methods": 2
+        },
+        "unexpanded_member_items": 2,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": "仅 methods（Vue mixin 形态）"
+      }
+    },
+    {
+      "upstream": "QKnob.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "表单输入",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QKnob",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/knob",
+        "member_shape": {
+          "props": 21,
+          "slots": 1,
+          "events": 3
+        },
+        "unexpanded_member_items": 25,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QLinearProgress.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "反馈进度",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QLinearProgress",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/linear-progress",
+        "member_shape": {
+          "props": 13,
+          "slots": 1
+        },
+        "unexpanded_member_items": 14,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QPageContainer.json",
+      "upstream_type": "component",
+      "layer": "L1",
+      "family": "布局骨架",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QPageContainer",
+        "meta_docs_url": "https://v2.quasar.dev/layout/page",
+        "member_shape": {
+          "slots": 1
+        },
+        "unexpanded_member_items": 1,
+        "counterpart": "NovaPage",
+        "evidence_file": "src/pyside_nova/qml/Nova/Controls/NovaPage.qml",
+        "evidence_keyword": "QPageContainer",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "QPageScroller.json",
+      "upstream_type": "component",
+      "layer": "L1",
+      "family": "布局骨架",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QPageScroller",
+        "meta_docs_url": "https://v2.quasar.dev/layout/page-scroller",
+        "member_shape": {
+          "props": 6,
+          "slots": 1
+        },
+        "unexpanded_member_items": 7,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QPageSticky.json",
+      "upstream_type": "component",
+      "layer": "L1",
+      "family": "布局骨架",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QPageSticky",
+        "meta_docs_url": "https://v2.quasar.dev/layout/page-sticky",
+        "member_shape": {
+          "props": 3,
+          "slots": 1
+        },
+        "unexpanded_member_items": 4,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QRating.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "表单输入",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QRating",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/rating",
+        "member_shape": {
+          "props": 15,
+          "slots": 1,
+          "events": 1
+        },
+        "unexpanded_member_items": 17,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QRouteTab.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "导航",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QRouteTab",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/tabs",
+        "member_shape": {
+          "props": 17,
+          "slots": 1,
+          "events": 1
+        },
+        "unexpanded_member_items": 19,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QSlideTransition.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "容器列表",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSlideTransition",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/slide-transition",
+        "member_shape": {
+          "props": 2,
+          "slots": 1,
+          "events": 2
+        },
+        "unexpanded_member_items": 5,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QSpinnerAudio.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerAudio",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "audio",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerBall.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "N/A",
+      "reason_code": "VARIANT_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · variant 承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerBall",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "variant": "ball",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 源码命中该 shape"
+      }
+    },
+    {
+      "upstream": "QSpinnerBars.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerBars",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "bars",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerBox.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerBox",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "box",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerClock.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerClock",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "clock",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerComment.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "N/A",
+      "reason_code": "VARIANT_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · variant 承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerComment",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "variant": "comment",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 源码命中该 shape"
+      }
+    },
+    {
+      "upstream": "QSpinnerCube.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerCube",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "cube",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerDots.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "N/A",
+      "reason_code": "VARIANT_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · variant 承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerDots",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "variant": "dots",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 源码命中该 shape"
+      }
+    },
+    {
+      "upstream": "QSpinnerFacebook.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerFacebook",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "facebook",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerGears.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "N/A",
+      "reason_code": "VARIANT_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · variant 承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerGears",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "variant": "gears",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 源码命中该 shape"
+      }
+    },
+    {
+      "upstream": "QSpinnerGrid.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "N/A",
+      "reason_code": "VARIANT_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · variant 承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerGrid",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "variant": "grid",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 源码命中该 shape"
+      }
+    },
+    {
+      "upstream": "QSpinnerHearts.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerHearts",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "hearts",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerHourglass.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "N/A",
+      "reason_code": "VARIANT_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · variant 承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerHourglass",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "variant": "hourglass",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 源码命中该 shape"
+      }
+    },
+    {
+      "upstream": "QSpinnerInfinity.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerInfinity",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "infinity",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerIos.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerIos",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "ios",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerOrbit.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerOrbit",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "orbit",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerOval.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerOval",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "oval",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerPie.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerPie",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "pie",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerPuff.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerPuff",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "puff",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerRadio.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "N/A",
+      "reason_code": "VARIANT_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · variant 承接",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerRadio",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "variant": "radio",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 源码命中该 shape"
+      }
+    },
+    {
+      "upstream": "QSpinnerRings.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerRings",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "rings",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSpinnerTail.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "加载指示器族",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_VARIANT_IMPLEMENTATION",
+      "proposal_kind": "ADD_VARIANT",
+      "requires_additive": true,
+      "outcome": "提案 · ADD_VARIANT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSpinnerTail",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/spinners",
+        "member_shape": {
+          "props": 2
+        },
+        "unexpanded_member_items": 2,
+        "shape": "tail",
+        "variant_source": "src/pyside_nova/qml/Nova/Controls/NovaSpinner.qml",
+        "basis": "NovaSpinner._variants 现盘无此 shape，须新增 variant 分支"
+      }
+    },
+    {
+      "upstream": "QSplitter.json",
+      "upstream_type": "component",
+      "layer": "L1",
+      "family": "布局骨架",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QSplitter",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/splitter",
+        "member_shape": {
+          "props": 13,
+          "slots": 4,
+          "events": 1
+        },
+        "unexpanded_member_items": 18,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QUploader.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "表单输入",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QUploader",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/uploader",
+        "member_shape": {
+          "props": 29,
+          "slots": 2,
+          "events": 9,
+          "methods": 10,
+          "computedProps": 10
+        },
+        "unexpanded_member_items": 50,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": ""
+      }
+    },
+    {
+      "upstream": "QUploaderAddTrigger.json",
+      "upstream_type": "component",
+      "layer": "L2",
+      "family": "表单输入",
+      "verdict_state": "NEW_COMPONENT",
+      "reason_code": "NO_COMPONENT_COUNTERPART",
+      "proposal_kind": "NEW_COMPONENT",
+      "requires_additive": true,
+      "outcome": "提案 · NEW_COMPONENT",
+      "evidence": {
+        "upstream_type": "component",
+        "upstream": "QUploaderAddTrigger",
+        "meta_docs_url": "https://v2.quasar.dev/vue-components/uploader",
+        "member_shape": {},
+        "unexpanded_member_items": 0,
+        "basis": "冻结面无对应组件类型，须新增组件",
+        "shape_note": "空 API（trigger 形态）"
+      }
+    },
+    {
+      "upstream": "Resize.json",
+      "upstream_type": "directive",
+      "layer": "L3",
+      "family": "行为指令",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "directive",
+        "upstream": "Resize",
+        "meta_docs_url": "https://v2.quasar.dev/vue-directives/resize",
+        "member_shape": {
+          "value": 5,
+          "arg": 5,
+          "modifiers": 1
+        },
+        "unexpanded_member_items": 1,
+        "counterpart": "NovaResizeObserver",
+        "evidence_file": "src/pyside_nova/qml/Nova/Controls/NovaResizeObserver.qml",
+        "evidence_keyword": "QResizeObserver",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "Scroll.json",
+      "upstream_type": "directive",
+      "layer": "L3",
+      "family": "行为指令",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "directive",
+        "upstream": "Scroll",
+        "meta_docs_url": "https://v2.quasar.dev/vue-directives/scroll",
+        "member_shape": {
+          "value": 5
+        },
+        "unexpanded_member_items": 1,
+        "counterpart": "NovaScrollFire",
+        "evidence_file": "src/pyside_nova/qml/Nova/Behaviors/NovaScrollFire.qml",
+        "evidence_keyword": "v-scroll-fire",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    },
+    {
+      "upstream": "SessionStorage.json",
+      "upstream_type": "plugin",
+      "layer": "L4",
+      "family": "平台插件",
+      "verdict_state": "N/A",
+      "reason_code": "SEMANTIC_EQUIVALENT",
+      "proposal_kind": "N/A",
+      "requires_additive": false,
+      "outcome": "N/A · 语义承接",
+      "evidence": {
+        "upstream_type": "plugin",
+        "upstream": "SessionStorage",
+        "meta_docs_url": "https://v2.quasar.dev/quasar-plugins/web-storage",
+        "member_shape": {
+          "methods": 12
+        },
+        "unexpanded_member_items": 13,
+        "counterpart": "NovaStorage",
+        "evidence_file": "src/pyside_nova/qml/Nova/Services/NovaStorage.qml",
+        "evidence_keyword": "对标 LocalStorage / SessionStorage",
+        "basis": "Nova QML 头部注释显式对标承接"
+      }
+    }
+  ],
+  "resign_chain": {
+    "note": "任何 proposal_kind（ADD_VARIANT / NEW_SERVICE / NEW_BEHAVIOR / NEW_COMPONENT）落地均触发 additive 重签，级联清册引用 T45::resign_chain（本层不复制逐项清单，避免悬空）。",
+    "reference": "parity/t45_member_rules.json::resign_chain",
+    "status": "PENDING_CSA",
+    "charter_boundary": "docs/TRANSCEND_QUASAR.md §7 明定本立项不动任何 QML / api/ / 版本号 / 发布；T46-B 若执行须在该章程登记口径变更与 CSA 授权，法源链不留悬空。",
+    "release": "commit / push / tag / PyPI / 站点归 CSA，重签不等于发布。"
+  },
+  "honesty": {
+    "boundary": [
+      "红线① 名称覆盖 ≠ 行为覆盖：53 条是「无同名对应类型」≠功能缺失；视图必须并列名称机检 / 行为固化 / 机检固化 / P0 机检固化 / D1 可解释 / T46 归属判定，禁止单列漂亮数字、禁止混算不同维度分母。",
+      "T46 本轮是「归属判定 + 提案细分」，不是覆盖率提升：零 QML / 零 api/ / 零版本号 / 零重签，全部既有指标相对 T45 零增量。",
+      "禁虚报：不把 15 个未实现 spinner shape 说成已承接、不把 19 条 N/A 说成新增组件、不把语义承接算作同名命中；ADD_VARIANT / NEW_* 均为待立项提案、status=proposed_not_applied。",
+      "账实不符必校准：22 QSpinner 命中数按源码实扫收紧为 7+15；G 档 14 生成器硬清单未登记 T45/T46 的账实差异如实登记为独立议题，不回写 T44 法源。",
+      "零回写：不修改 parity/scope.json / matrix.json / breadth.json / behavior_matrix.json / d1_adjudication.json / governance_rules.json / baseline.json / breadth_taxonomy.json / upstream/cadence.json / api/*。",
+      "史料不圆场：T41~T45 段、提案 §9~§13、章程 §7、T44/T45 归档基线逐字保留，不回改；现行状态以本轮新段落为准。",
+      "退场不留残影：临时探针 / 对照副本 / 缓存全部清理；零发布、四仓 HEAD 未动。"
+    ],
+    "zero_writeback": [
+      "parity/scope.json",
+      "parity/matrix.json",
+      "parity/breadth.json",
+      "parity/breadth_taxonomy.json",
+      "parity/behavior_matrix.json",
+      "parity/d1_adjudication.json",
+      "parity/governance_rules.json",
+      "parity/baseline.json",
+      "parity/t45_members.json",
+      "parity/t45_member_rules.json",
+      "scripts/gen_parity_breadth.py",
+      "docs/PARITY_BREADTH.md",
+      "upstream/cadence.json",
+      "upstream/quasar-pin.json",
+      "api/*",
+      "src/pyside_nova/__about__.py",
+      "src/pyside_nova/qml/**/*.qml",
+      "CHANGELOG.md",
+      "README.md",
+      "README_zh.md",
+      "docs/assets/brand/*.svg",
+      "parity/archive/governance-baseline-t44.json",
+      "parity/archive/t45-members-baseline-t45.json"
+    ],
+    "all_metrics_parallel": true,
+    "forbid_single_pretty_number": true
+  },
+  "signature": "5838c9ed3fe05fdec7a015ce4a52284529d0b70913e5bf853d649ab5c0d81527",
+  "generated_at": "2026-11-30T13:04:52"
+}

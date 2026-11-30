@@ -5,12 +5,52 @@
  "description": "NovaStep 步骤面板（对标 QStep）：name/title/caption/icon/prefix/done/error/disable + 状态图标覆盖（done/active/error 的 icon+color，'none' 退让 prefix→icon）；default 槽 为步骤内容；几何与激活态由宿主 NovaStepper 统一管理（stepperRef 注入）",
  "properties": [
   {
+   "name": "horizontalMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Horizontal · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 12
+  },
+  {
+   "name": "vertical",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Vertical · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 13
+  },
+  {
+   "name": "responsiveMode",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Responsive · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 14
+  },
+  {
+   "name": "messageSlot",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "Message slot · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 15
+  },
+  {
+   "name": "t38CapsNovaStep",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 17
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": "可读名覆盖（aria-label 等价）",
-   "line": 12
+   "line": 25
   },
   {
    "name": "name",
@@ -18,7 +58,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "步骤寻址名；空则宿主以序号寻址",
-   "line": 20
+   "line": 33
   },
   {
    "name": "title",
@@ -26,7 +66,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 21
+   "line": 34
   },
   {
    "name": "caption",
@@ -34,7 +74,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 22
+   "line": 35
   },
   {
    "name": "icon",
@@ -42,7 +82,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "无状态时圆点内图标",
-   "line": 23
+   "line": 36
   },
   {
    "name": "prefix",
@@ -50,7 +90,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "圆点内编号文案（覆盖 icon，有状态图标时让位）",
-   "line": 24
+   "line": 37
   },
   {
    "name": "done",
@@ -58,7 +98,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 25
+   "line": 38
   },
   {
    "name": "error",
@@ -66,7 +106,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 26
+   "line": 39
   },
   {
    "name": "disable",
@@ -74,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 27
+   "line": 40
   },
   {
    "name": "headerNav",
@@ -82,7 +122,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "允许头部导航跳到本步骤",
-   "line": 28
+   "line": 41
   },
   {
    "name": "color",
@@ -90,7 +130,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "Quasar 命名色字符串口径（Item 基类无冲突）",
-   "line": 29
+   "line": 42
   },
   {
    "name": "doneIcon",
@@ -98,7 +138,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 32
+   "line": 45
   },
   {
    "name": "doneColor",
@@ -106,7 +146,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 33
+   "line": 46
   },
   {
    "name": "activeIcon",
@@ -114,7 +154,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 34
+   "line": 47
   },
   {
    "name": "activeColor",
@@ -122,7 +162,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 35
+   "line": 48
   },
   {
    "name": "errorIcon",
@@ -130,7 +170,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 36
+   "line": 49
   },
   {
    "name": "errorColor",
@@ -138,7 +178,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 37
+   "line": 50
   },
   {
    "name": "isNovaStep",
@@ -146,7 +186,7 @@
    "readonly": true,
    "default": ": true",
    "doc": null,
-   "line": 39
+   "line": 52
   }
  ],
  "signals": [],

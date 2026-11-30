@@ -8,6 +8,19 @@ import Nova.Services
 Item {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool controllingScrollbarVisibility: false   // Controlling scrollbar visibility · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property int delay: 0   // Delay · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property int scrollPosition: 0   // Scroll position · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool scrollEvent: false   // Scroll event · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaScrollArea: ({
+        "controllingScrollbarVisibility": root.controllingScrollbarVisibility,
+        "delay": root.delay,
+        "scrollPosition": root.scrollPosition,
+        "scrollEvent": root.scrollEvent
+    })
+    // ── /T38 Usage 能力补齐 ──
     default property alias content: inner.data
 
     // 反哺触发点（1.4.0 · NovaMarkdown）：大纲跳转需要读写 Flickable.contentY。

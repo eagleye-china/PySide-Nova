@@ -5,12 +5,28 @@
  "description": "NovaAjaxBar 顶部进度条：start/increment/stop 命令式 API + 渐进模拟（越接近完成越慢，对标 QAjaxBar） 四向 position（top/bottom/left/right）+ reverse；进度语义：start 后自动渐进至 progressCap，stop 冲刺收尾",
  "properties": [
   {
+   "name": "ajaxFilter",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Ajax filter · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 11
+  },
+  {
+   "name": "t38CapsNovaAjaxBar",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 13
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": "可读名覆盖（aria-label 等价）",
-   "line": 11
+   "line": 18
   },
   {
    "name": "position",
@@ -18,7 +34,7 @@
    "readonly": false,
    "default": ": \"top\"",
    "doc": "top | bottom | left | right",
-   "line": 16
+   "line": 23
   },
   {
    "name": "size",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": 2",
    "doc": "条厚度 px",
-   "line": 17
+   "line": 24
   },
   {
    "name": "tint",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": null,
-   "line": 18
+   "line": 25
   },
   {
    "name": "_size",
@@ -42,7 +58,7 @@
    "readonly": true,
    "default": ": Math.max(0, Math.min(root.size,",
    "doc": null,
-   "line": 21
+   "line": 28
   },
   {
    "name": "reverse",
@@ -50,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "反向行进",
-   "line": 23
+   "line": 30
   },
   {
    "name": "progressCap",
@@ -58,7 +74,7 @@
    "readonly": true,
    "default": ": 90",
    "doc": "未 stop 前渐进上限（对标 QAjaxBar 行为口径）",
-   "line": 24
+   "line": 31
   },
   {
    "name": "progress",
@@ -66,7 +82,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "0~100",
-   "line": 27
+   "line": 34
   },
   {
    "name": "active",
@@ -74,7 +90,7 @@
    "readonly": true,
    "default": ": _waiters > 0",
    "doc": null,
-   "line": 28
+   "line": 35
   },
   {
    "name": "_waiters",
@@ -82,7 +98,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": null,
-   "line": 38
+   "line": 45
   }
  ],
  "signals": [

@@ -1,0 +1,180 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/tabs",
+  "example_total": 13,
+  "name": "QTab",
+  "pinned_version": "2.35.5",
+  "section_count": 16,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "accessibility",
+      "summary": "QTabs renders with the tablist role, its aria-orientation matching the horizontal or vertical layout, and each QTab / QRouteTab exposes itself as a tab whose aria-selected reflects the current selection (plus aria-disabled when disabled). T",
+      "title": "Accessibility v2.25+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--arrowsmodifiers--outside-inside-and-visible-on-mobile-arrows"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "outside-inside-and-visible-on-mobile-arrows",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Outside, inside and visible on mobile arrows"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--vertical--vertical-example-with-qsplitter"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "vertical",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Vertical"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dense--dense"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dense",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dense"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--individualcolor--individual-colors"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "individual-colors",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Individual colors"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--ripples--no-ripple-and-custom-ripple-color"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "ripple",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Ripple"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customindicator--custom-indicator"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-indicator",
+      "summary": "In the examples below, please notice the last two QTabs: indicator at top and no indicator. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom indicator"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--notifying--tab-notifications"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "tab-notifications",
+      "summary": "There are multiple ways to display tab notifications: with a QBadge, through an alert dot or an alert icon (can be any). <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Tab notifications"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--alignment--alignment"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "alignment",
+      "summary": "QTabs are responsive and the align prop (see below) becomes active when the container width (not window width) is bigger than the configured breakpoint. For demoing purposes, the tabs below have breakpoint disabled. <h2 class=\"doc-card-titl",
+      "title": "Alignment"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dropdown--with-a-dropdown"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-dropdown",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "With dropdown"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--tabsintoolbar--tabs-in-a-qtoolbar"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "on-qtoolbar",
+      "summary": "Notice we need to specify the shrink prop. By default, QTabs tries to expand to all the available horizontal space, but in this case we are using it as a child of QToolbar so we don’t want that. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "On QToolbar"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dynamictabs--dynamic-tabs"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dynamic-update",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dynamic update"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--tabswithtabpanels--tabs-with-tab-panels"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "along-with-qtabspanel",
+      "summary": "NOTE QTabPanels can be used as standalone too. They do not depend on the presence of a QTabs. Also, they can be placed anywhere within a page, not just near a QTabs. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Along with QTabsPanel"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Connecting to Vue Router",
+      "group_id": "connecting-to-vue-router",
+      "id": "matching-qroutetab-to-current-route",
+      "summary": "If it is set to exact matching: The route that it points to must be considered “exact-active” by Vue Router (exactly matches route, disregards hash & query). Assuming Vue Router on history mode, it must match the configured route hash (if a",
+      "title": "Matching QRouteTab to current route"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Connecting to Vue Router",
+      "group_id": "connecting-to-vue-router",
+      "id": "handling-custom-navigation",
+      "summary": "NOTE Please refer to the QRouteTab API card at the top of the page for a more in-depth description of the @click event being used below. <template> <q-tabs no-caps class=\"bg-orange text-white shadow-2\"> <q-route-tab :to=\"{ query: { tab: '1'",
+      "title": "Handling custom navigation"
+    }
+  ]
+}

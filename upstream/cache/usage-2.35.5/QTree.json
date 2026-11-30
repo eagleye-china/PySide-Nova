@@ -1,0 +1,174 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/tree",
+  "example_total": 16,
+  "name": "QTree",
+  "pinned_version": "2.35.5",
+  "section_count": 15,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--basic--basic"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "accessibility",
+      "summary": "QTree follows the WAI-ARIA tree pattern : the component exposes role=\"tree\" and each node header is a role=\"treeitem\" carrying aria-expanded on parents, aria-selected on selectable nodes, aria-checked on ticking ones (including the mixed st",
+      "title": "Accessibility v2.25+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--noconnectors--no-connectors"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "no-connector-lines",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "No connector lines"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--densetree--dense"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "dense",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Dense"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dark--force-dark-mode"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "force-dark-mode",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Force dark mode"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "perf-considerations",
+      "summary": "Starting with Quasar v2.25, QTree only pays for what is on screen: a collapsed node’s children are not rendered until the node gets expanded for the first time (afterwards they are kept in the DOM — hidden — so that collapsing/expanding can",
+      "title": "Perf considerations v2.25+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--virtualscroll--virtual-scroll"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "virtual-scroll",
+      "summary": "The virtual-scroll Boolean prop renders the visible nodes as a flat virtualized list: only the rows around the scrolling viewport (plus a configurable buffer — see the virtual-scroll-* props) exist in the DOM, so rendering cost stays consta",
+      "title": "Virtual scroll v2.25+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--splitter--with-qsplitter-and-qtabpanels"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "integrated-example",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Integrated example"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--slotscustomized--customizing-nodes",
+        "example--slotsdefault--default-header-and-body-slots"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "customize-content",
+      "summary": "Notice (in the example below) the default header and body slot customization. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Customize content"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--accordion--accordion-mode",
+        "example--filterdefault--filtering-nodes",
+        "example--selectable--selectable-nodes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "accordion-filtering-and-selectable",
+      "summary": "In the example below, sibling nodes get contracted when one gets expanded. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Accordion, filtering and selectable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--lazyload--lazy-loading-nodes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "lazy-loading",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Lazy loading"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--sync--syncing-node-properties"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "selection-vs-ticking-expansion",
+      "summary": "Selection (through QTree selected prop) refers to the currently selected node. By default only its label color changes (see the selected-color prop); the node header also gets the q-tree__node--selected CSS class, so you can style it furthe",
+      "title": "Selection vs ticking, expansion"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--tickstrategy--tick-strategy"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "tick-strategy",
+      "summary": "There are three ticking strategy: ‘leaf’, ‘leaf-filtered’, ‘strict’ with an additional (and default) ‘none’ which disables ticking. Strategy Description leaf Ticked nodes are only the leaves. Ticking a node influences the parent’s ticked st",
+      "title": "Tick strategy"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--indeterminate--partially-ticked-nodes"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "partially-ticked-nodes",
+      "summary": "With the leaf and leaf-filtered strategies, a parent whose tickable children are only partly ticked is neither ticked nor unticked, so it does not show up in the ticked model. Use the getIndeterminateNodes() method to get such nodes (in the",
+      "title": "Partially ticked nodes v2.25+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--filtercustom--custom-filter"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "custom-filter-method",
+      "summary": "You can customize the filtering method by specifying the filter-method prop. The method below filters by input if it also has ‘(*)’: <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Custom filter method"
+    }
+  ]
+}

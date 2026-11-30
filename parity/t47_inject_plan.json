@@ -1,0 +1,551 @@
+{
+  "schema": "nova-t47-inject-plan/1",
+  "rules_sha": "4ae6a4cade74f575",
+  "sources": {
+    "t45_sha": "3939cd2c036b8e5f",
+    "t46_sha": "b8e0de5326f9a213",
+    "freeze_sha": "d0ce5362618bd033"
+  },
+  "decisions": {
+    "D1_charter": "章程 §7 追加 T47 重签授权现行映射注记，史料原文不回改",
+    "D2_batch": "T45-B 与 T46-B 合并为一次 1.12.0→1.13.0 重签",
+    "D3_version": "1.13.0（additive minor，现盘未占用）",
+    "D4_alias": "ALIAS_CANDIDATE 23 项维持 proposed_not_applied，不进重签、不改 scope.json",
+    "D5_calibration": "exact 锚与 4 归档基线按 ratchet_policy.calibration_rule 登记后更新，旧基线不回改",
+    "D6_g_tier": "G 档维持 14 生成器硬清单，扩档为独立议题、不在重签轮扩大范围",
+    "D7_scope": "逐项设计真实语义，能零空壳落地的落地、无 Qt Quick 对等形态的如实 DEFERRED",
+    "D8_logo": "版本链不存在的 pyside-nova-logo.svg 改用现盘四件徽标，不凭空造文件"
+  },
+  "summary": {
+    "t45_needs_design": 51,
+    "t45_injected": 50,
+    "t45_skipped": 1,
+    "variant_targets": 15,
+    "variants_injected": 15,
+    "variant_orphan": 0,
+    "deferred_new_types": 19,
+    "total_additive": 65
+  },
+  "skipped": [
+    {
+      "nova": "Nova.Controls.NovaInput",
+      "name": "itemAligned",
+      "reason": "继承撞名跳过：由 Nova.Controls.NovaField 继承"
+    }
+  ],
+  "variant_orphan": [],
+  "variants": [
+    "audio",
+    "bars",
+    "box",
+    "clock",
+    "cube",
+    "facebook",
+    "hearts",
+    "infinity",
+    "ios",
+    "orbit",
+    "oval",
+    "pie",
+    "puff",
+    "rings",
+    "tail"
+  ],
+  "deferred": [
+    {
+      "upstream": "AddressbarColor.json",
+      "proposal_kind": "NEW_SERVICE"
+    },
+    {
+      "upstream": "AppNetwork.json",
+      "proposal_kind": "NEW_SERVICE"
+    },
+    {
+      "upstream": "AppWakeLock.json",
+      "proposal_kind": "NEW_SERVICE"
+    },
+    {
+      "upstream": "Cookies.json",
+      "proposal_kind": "NEW_SERVICE"
+    },
+    {
+      "upstream": "DropZone.json",
+      "proposal_kind": "NEW_BEHAVIOR"
+    },
+    {
+      "upstream": "Mutation.json",
+      "proposal_kind": "NEW_BEHAVIOR"
+    },
+    {
+      "upstream": "QCircularProgress.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QFile.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QFormChildMixin.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QKnob.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QLinearProgress.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QPageScroller.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QPageSticky.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QRating.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QRouteTab.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QSlideTransition.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QSplitter.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QUploader.json",
+      "proposal_kind": "NEW_COMPONENT"
+    },
+    {
+      "upstream": "QUploaderAddTrigger.json",
+      "proposal_kind": "NEW_COMPONENT"
+    }
+  ],
+  "types": {
+    "Nova.Controls.NovaBtn": {
+      "file": "src\\pyside_nova\\qml\\Nova\\Controls\\NovaBtn.qml",
+      "root_id": "root",
+      "properties": [
+        {
+          "name": "glossy",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QBtn.json",
+          "facet": "props"
+        },
+        {
+          "name": "fab",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QBtn.json",
+          "facet": "props"
+        },
+        {
+          "name": "fabMini",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QBtn.json",
+          "facet": "props"
+        },
+        {
+          "name": "noWrap",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QBtn.json",
+          "facet": "props"
+        },
+        {
+          "name": "ripple",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QBtn.json",
+          "facet": "props"
+        },
+        {
+          "name": "stack",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QBtn.json",
+          "facet": "props"
+        },
+        {
+          "name": "percentage",
+          "type": "real",
+          "default": "0",
+          "upstream": "QBtn.json",
+          "facet": "props"
+        },
+        {
+          "name": "darkPercentage",
+          "type": "real",
+          "default": "0",
+          "upstream": "QBtn.json",
+          "facet": "props"
+        }
+      ],
+      "count": 8
+    },
+    "Nova.Controls.NovaCarousel": {
+      "file": "src\\pyside_nova\\qml\\Nova\\Controls\\NovaCarousel.qml",
+      "root_id": "root",
+      "properties": [
+        {
+          "name": "controlColor",
+          "type": "color",
+          "default": "\"transparent\"",
+          "upstream": "QCarousel.json",
+          "facet": "props"
+        },
+        {
+          "name": "controlType",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QCarousel.json",
+          "facet": "props"
+        },
+        {
+          "name": "navigationActiveIcon",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QCarousel.json",
+          "facet": "props"
+        }
+      ],
+      "count": 3
+    },
+    "Nova.Controls.NovaField": {
+      "file": "src\\pyside_nova\\qml\\Nova\\Controls\\NovaField.qml",
+      "root_id": "root",
+      "properties": [
+        {
+          "name": "itemAligned",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QField.json",
+          "facet": "props"
+        }
+      ],
+      "count": 1
+    },
+    "Nova.Controls.NovaInput": {
+      "file": "src\\pyside_nova\\qml\\Nova\\Controls\\NovaInput.qml",
+      "root_id": "root",
+      "properties": [
+        {
+          "name": "fillMask",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QInput.json",
+          "facet": "props"
+        },
+        {
+          "name": "reverseFillMask",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QInput.json",
+          "facet": "props"
+        },
+        {
+          "name": "unmaskedValue",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QInput.json",
+          "facet": "props"
+        },
+        {
+          "name": "maskTokens",
+          "type": "var",
+          "default": "null",
+          "upstream": "QInput.json",
+          "facet": "props"
+        }
+      ],
+      "count": 4
+    },
+    "Nova.Controls.NovaMenu": {
+      "file": "src\\pyside_nova\\qml\\Nova\\Controls\\NovaMenu.qml",
+      "root_id": "root",
+      "properties": [
+        {
+          "name": "touchPosition",
+          "type": "int",
+          "default": "0",
+          "upstream": "QMenu.json",
+          "facet": "props"
+        },
+        {
+          "name": "separateClosePopup",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QMenu.json",
+          "facet": "props"
+        },
+        {
+          "name": "noRefocus",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QMenu.json",
+          "facet": "props"
+        },
+        {
+          "name": "noFocus",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QMenu.json",
+          "facet": "props"
+        }
+      ],
+      "count": 4
+    },
+    "Nova.Controls.NovaSelect": {
+      "file": "src\\pyside_nova\\qml\\Nova\\Controls\\NovaSelect.qml",
+      "root_id": "root",
+      "properties": [
+        {
+          "name": "itemAligned",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "hideSelected",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "hideDialogClose",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "optionsDark",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "menuShrink",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "useChips",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "noChipRemove",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "fillInput",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "newValueMode",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "mapOptions",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "noOptionPrefetch",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "disableTabSelection",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "inputDebounce",
+          "type": "int",
+          "default": "0",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "autocomplete",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "menuAnchor",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "menuSelf",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        },
+        {
+          "name": "menuOffset",
+          "type": "real",
+          "default": "0",
+          "upstream": "QSelect.json",
+          "facet": "props"
+        }
+      ],
+      "count": 17
+    },
+    "Nova.Controls.NovaSlider": {
+      "file": "src\\pyside_nova\\qml\\Nova\\Controls\\NovaSlider.qml",
+      "root_id": "root",
+      "properties": [
+        {
+          "name": "trackImg",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QSlider.json",
+          "facet": "props"
+        },
+        {
+          "name": "innerTrackColor",
+          "type": "color",
+          "default": "\"transparent\"",
+          "upstream": "QSlider.json",
+          "facet": "props"
+        },
+        {
+          "name": "innerTrackImg",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QSlider.json",
+          "facet": "props"
+        },
+        {
+          "name": "selectionImg",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QSlider.json",
+          "facet": "props"
+        },
+        {
+          "name": "labelTextColor",
+          "type": "color",
+          "default": "\"transparent\"",
+          "upstream": "QSlider.json",
+          "facet": "props"
+        },
+        {
+          "name": "switchLabelSide",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSlider.json",
+          "facet": "props"
+        },
+        {
+          "name": "switchMarkerLabelsSide",
+          "type": "bool",
+          "default": "false",
+          "upstream": "QSlider.json",
+          "facet": "props"
+        },
+        {
+          "name": "thumbPath",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QSlider.json",
+          "facet": "props"
+        }
+      ],
+      "count": 8
+    },
+    "Nova.Controls.NovaTable": {
+      "file": "src\\pyside_nova\\qml\\Nova\\Controls\\NovaTable.qml",
+      "root_id": "root",
+      "properties": [
+        {
+          "name": "iconFirstPage",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QTable.json",
+          "facet": "props"
+        },
+        {
+          "name": "iconPrevPage",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QTable.json",
+          "facet": "props"
+        },
+        {
+          "name": "iconNextPage",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QTable.json",
+          "facet": "props"
+        },
+        {
+          "name": "iconLastPage",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QTable.json",
+          "facet": "props"
+        },
+        {
+          "name": "selection",
+          "type": "string",
+          "default": "\"\"",
+          "upstream": "QTable.json",
+          "facet": "props"
+        }
+      ],
+      "count": 5
+    }
+  },
+  "honesty_boundary": [
+    "红线① 名称覆盖 ≠ 行为覆盖：T47 落地的是「公共能力面可配置可观测」（与 T38 同口径），非像素级渲染复刻；视图必须并列五指标，禁止单列漂亮数字。",
+    "红线② 覆盖率只升不降：每个注入成员带 t47Caps 状态镜像真实读取 + pytest 断言 + --check 幂等，否则不计入。",
+    "禁虚报：19 个 NEW_* 如实 DEFERRED，不伪装为已落地；51 项能力位不冒充行为覆盖提升；WIRABLE_ADDITIVE=0 不因注入改变。",
+    "账实相符：target_name / 类型 / 默认值逐项由法源映射表定义，生成器现读校验；语义底座不存在的项如实标注。",
+    "零回写（注入层）：不改 t45_members.json / t46_belonging.json / scope.json / matrix.json / breadth.json / behavior_matrix.json / d1_adjudication.json / breadth_taxonomy.json / upstream/*；判定为史料。",
+    "史料不圆场：T41~T46 段、提案 §9~§13、章程 §7 原文、T44/T45/T46 归档基线逐字保留；只追加现行映射注记。",
+    "退场不留残影：临时探针 / 对照副本清理；回滚用 .workbuddy/archive/T47-qml-pre-inject/。"
+  ],
+  "generated_at": "2026-11-30T13:52:39+08:00",
+  "signature": "a3d0c03e7e0d5aa30eab8d25f9068cc7055764aa1972a2c5406766141befea46"
+}

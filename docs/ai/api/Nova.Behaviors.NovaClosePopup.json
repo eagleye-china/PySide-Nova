@@ -5,12 +5,28 @@
  "description": "NovaClosePopup 关闭弹层行为：点击宿主即关闭当前弹层栈的 N 层（对标 Quasar v-close-popup） NovaClosePopup —— 关闭弹层（L3 行为层） 用法：",
  "properties": [
   {
+   "name": "closingLevels",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "Closing multiple levels · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 36
+  },
+  {
+   "name": "t38CapsNovaClosePopup",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 38
+  },
+  {
    "name": "target",
    "type": "Item",
    "readonly": false,
    "default": ": null",
    "doc": "默认自动：向上找带 clicked 信号的宿主（NovaBtn 把子项转交给内部 contentHost）",
-   "line": 35
+   "line": 42
   },
   {
    "name": "depth",
@@ -18,7 +34,7 @@
    "readonly": false,
    "default": ": 1",
    "doc": "<0 全关；0 禁用；>0 关 N 层",
-   "line": 36
+   "line": 43
   },
   {
    "name": "reason",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": \"api\"",
    "doc": "传给弹层的关闭原因（NovaDialog 五值之一）",
-   "line": 37
+   "line": 44
   },
   {
    "name": "usePointer",
@@ -34,7 +50,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "true = 用内部 MouseArea 接管点击（宿主无 clicked 信号时）",
-   "line": 38
+   "line": 45
   },
   {
    "name": "keyboard",
@@ -42,7 +58,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "Enter 键也触发（对标 keyup 13）",
-   "line": 39
+   "line": 46
   },
   {
    "name": "popupCount",
@@ -50,7 +66,7 @@
    "readonly": true,
    "default": ": NovaOverlayHost.popupCount()",
    "doc": null,
-   "line": 41
+   "line": 48
   },
   {
    "name": "host",
@@ -58,7 +74,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "解析出的宿主（clicked 信号所在对象）",
-   "line": 42
+   "line": 49
   }
  ],
  "signals": [

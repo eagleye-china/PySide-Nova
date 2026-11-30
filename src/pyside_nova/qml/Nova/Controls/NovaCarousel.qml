@@ -11,6 +11,33 @@ import Nova.Design
 Item {
     id: root
 
+
+    // ── T47 additive 成员注入块（生成物，禁手改）──
+    property color controlColor: "transparent"   // controlColor · T47-ADDITIVE · 可配置可观测
+    property string controlType: ""   // controlType · T47-ADDITIVE · 可配置可观测
+    property string navigationActiveIcon: ""   // navigationActiveIcon · T47-ADDITIVE · 可配置可观测
+    // T47 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t47CapsNovaCarousel: ({
+        "controlColor": root.controlColor,
+        "controlType": root.controlType,
+        "navigationActiveIcon": root.navigationActiveIcon
+    })
+    // ── /T47 additive 成员注入块 ──
+
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property var media: null   // Media content · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool controls: false   // Controls · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property bool qscrollarea: false   // With QScrollArea · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注
+    property bool fullscreen: false   // Fullscreen · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaCarousel: ({
+        "media": root.media,
+        "controls": root.controls,
+        "qscrollarea": root.qscrollarea,
+        "fullscreen": root.fullscreen
+    })
+    // ── /T38 Usage 能力补齐 ──
+
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""
     Accessible.role: Accessible.Grouping

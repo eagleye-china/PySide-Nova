@@ -6,7 +6,7 @@
 **输入（四个法源，全部机读）**：
 
 1. ``upstream/manifest-2.35.5.json`` + ``upstream/cache/api-2.35.5/*.json`` —— 上游全量面
-2. ``api/nova-api-1.11.0.json::types`` —— Nova 冻结面 147 类型（含 props/signals/methods）
+2. ``api/nova-api-*.json::types`` —— Nova 最新冻结面 147 类型（含 props/signals/methods，自动探测）
 3. ``parity/scope.json`` —— 手写唯一法源：P0 集、N/A 理由码、别名表、机检绑定、门禁口径
 4. ``tests/*.py`` —— 真实 ``def test_*`` 函数名（法源链不留悬空）
 
@@ -520,10 +520,38 @@ def render_view(matrix: dict, scope: dict) -> str:
     return "\n".join(lines)
 
 
+def check() -> int:
+    """史料自洽校验（T47-A calibration）。
+
+    matrix 是 1.12.0 时点史料快照，签名已被 T47 归档基线锚定。禁止用现盘
+    冻结面 build() 重算比对——那会把历史判定前移到 1.13.0、摧毁史料链。
+    """
+    if not MATRIX_PATH.exists() or not VIEW_PATH.exists():
+        print("[parity] matrix.json / PARITY_MATRIX.md 缺失 → rc 1")
+        return 1
+    existing = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
+    view_text = VIEW_PATH.read_text(encoding="utf-8")
+    scope = json.loads(SCOPE_PATH.read_text(encoding="utf-8"))
+    # 双向核对：签名由生成物稳定字段实算，视图由生成物自身重渲染（禁手改）。
+    expected_view = render_view(existing, scope)
+    ok = (existing.get("signature") == _stable_signature(existing)
+          and expected_view == view_text)
+    print(f"[parity] --check {'PASS' if ok else 'FAIL'} · "
+          f"entries={existing['summary']['upstream_entries']} · "
+          f"items={existing['summary']['expanded_member_items']} · "
+          f"signature={existing['signature'][:16]} · view_body={'OK' if expected_view == view_text else 'DRIFT'}")
+    return 0 if ok else 1
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="生成 / 校验 Parity 机读矩阵与现行视图")
-    ap.add_argument("--check", action="store_true", help="幂等校验（不写盘）")
+    ap.add_argument("--check", action="store_true", help="史料自洽校验（不写盘）")
+    ap.add_argument("--force-resign", action="store_true",
+                    help="显式授权现盘冻结面前移时仍覆写史料快照（须 CSA 明示 + calibration）")
     args = ap.parse_args(argv)
+
+    if args.check:
+        return check()
 
     try:
         matrix, view = build()
@@ -531,22 +559,13 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[parity] 生成失败：{exc} → rc 1")
         return 1
 
-    if args.check:
-        if not MATRIX_PATH.exists() or not VIEW_PATH.exists():
-            print("[parity] matrix.json / PARITY_MATRIX.md 缺失 → rc 1")
+    # 史料防误覆盖：现盘冻结面已前移时拒绝覆写时点快照
+    if MATRIX_PATH.exists() and not args.force_resign:
+        old = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
+        if old.get("sources", {}).get("nova_freeze") != matrix["sources"]["nova_freeze"]:
+            print("[parity] FAIL · 现盘冻结面已相对史料快照前移；拒绝覆写。")
+            print("[parity] 立新时点基线须 CSA 明示 + 登记 calibration + --force-resign。")
             return 1
-        existing = json.loads(MATRIX_PATH.read_text(encoding="utf-8"))
-        view_text = VIEW_PATH.read_text(encoding="utf-8")
-        scope = json.loads(SCOPE_PATH.read_text(encoding="utf-8"))
-        # 双向核对：不只比签名，重渲染全文比对 —— 手改视图正文也会 FAIL（生成物禁手改）。
-        expected_view = render_view(matrix, scope)
-        ok = (existing.get("signature") == matrix["signature"]
-              and expected_view == view_text)
-        print(f"[parity] --check {'PASS' if ok else 'FAIL'} · "
-              f"entries={matrix['summary']['upstream_entries']} · "
-              f"items={matrix['summary']['expanded_member_items']} · "
-              f"signature={matrix['signature'][:16]} · view_body={'OK' if expected_view == view_text else 'DRIFT'}")
-        return 0 if ok else 1
 
     MATRIX_PATH.parent.mkdir(parents=True, exist_ok=True)
     MATRIX_PATH.write_text(json.dumps(matrix, indent=2, ensure_ascii=False) + "\n",

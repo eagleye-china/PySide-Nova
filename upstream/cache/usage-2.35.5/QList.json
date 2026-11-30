@@ -1,0 +1,84 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/list-and-list-items",
+  "example_total": 14,
+  "name": "QList",
+  "pinned_version": "2.35.5",
+  "section_count": 6,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 3,
+      "examples": [
+        "example--basic--basic",
+        "example--dark--force-dark-mode",
+        "example--dense--dense"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--avatarleft--left-avatar-thumbnail-qitemsection",
+        "example--avatarright--right-avatar-thumbnail-qitemsection",
+        "example--sidesection--side-qitemsection"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "qitemsection",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "QItemSection"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--activestate--active-prop"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "active-state",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Active state"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--itemlabel--itemlabel"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "qitemlabel",
+      "summary": "WARNING Notice you can handle label overflow with lines prop, telling it how many lines it can span. However, this feature uses Webkit specific CSS so won’t work in IE/Edge. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "QItemLabel"
+    },
+    {
+      "example_count": 5,
+      "examples": [
+        "example--examplecontacts--contact-list",
+        "example--exampleemails--emails",
+        "example--examplefolders--folder-listing",
+        "example--examplemenu--menu",
+        "example--examplesettings--settings"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "more-involved-examples",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "More involved examples"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--linkswithgo--links-with-delayed-cancelled-or-redirected-navigation"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "connecting-to-vue-router",
+      "summary": "You can use QItems together with Vue Router through <router-link> properties bound to it. These allow for listening to the current app route and also triggering a route when clicked/tapped. <q-item to=\"/inbox\" exact> <q-item-section avatar>",
+      "title": "Connecting to Vue Router"
+    }
+  ]
+}

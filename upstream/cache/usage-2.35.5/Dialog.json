@@ -1,0 +1,107 @@
+{
+  "docs_url": "https://v2.quasar.dev/quasar-plugins/dialog",
+  "example_total": 10,
+  "name": "Dialog",
+  "pinned_version": "2.35.5",
+  "section_count": 9,
+  "upstream_type": "plugin",
+  "usage_sections": [
+    {
+      "example_count": 4,
+      "examples": [
+        "example--basic--basic",
+        "example--dark--force-dark-mode",
+        "example--otheroptions--other-options",
+        "example--pickers--radios-checkboxes-toggles"
+      ],
+      "group": "Built-in component",
+      "group_id": "built-in-component",
+      "id": "usage",
+      "summary": "TIP For all the examples below, also see the browser console while you check them out. NOTE This is not an exhaustive list of what you can do with Dialogs as Quasar Plugins. For further exploration check out the API section. <h2 class=\"doc-",
+      "title": "Usage"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--dismissreason--dismissal-reason"
+      ],
+      "group": "Built-in component",
+      "group_id": "built-in-component",
+      "id": "dismissal-reason",
+      "summary": "The onCancel callback receives the reason for the dismissal: cancel (the Cancel button), backdrop , escape (the ESC key) or programmatic (hidden through code, which includes an app route change). The onDismiss callback receives the same rea",
+      "title": "Dismissal reason v2.28+"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--nativeattributes--using-native-attributes"
+      ],
+      "group": "Built-in component",
+      "group_id": "built-in-component",
+      "id": "native-attributes",
+      "summary": "You can also supply native HTML attributes to the inner QInput or QOptionGroup components, like in the example below. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Native attributes"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--validationoptions--options-with-validation",
+        "example--validationprompt--prompt-with-validation"
+      ],
+      "group": "Built-in component",
+      "group_id": "built-in-component",
+      "id": "user-input-validation",
+      "summary": "There is a basic validation system that you can use so that the user won’t be able to submit the dialog (click/tap on “OK” or press Enter ) until the expected values are filled in. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "User input validation"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--progress--showing-progress"
+      ],
+      "group": "Built-in component",
+      "group_id": "built-in-component",
+      "id": "progress",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Progress"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--unsafehtml--unsafe-html-message"
+      ],
+      "group": "Built-in component",
+      "group_id": "built-in-component",
+      "id": "using-html",
+      "summary": "You can use HTML on title and message if you specify the html: true prop. Please note that this can lead to XSS attacks , so make sure that you sanitize the message by yourself. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Using HTML"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Invoking custom component",
+      "group_id": "invoking-custom-component",
+      "id": "triggering-the-custom-component",
+      "summary": "By importing Dialog With useQuasar() /** * This way of using it can reside outside * of a Vue component as well */ import { Dialog } from 'quasar' import CustomComponent from '..path.to.component..' Dialog.create({ component: CustomComponen",
+      "title": "Triggering the custom component"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Invoking custom component",
+      "group_id": "invoking-custom-component",
+      "id": "writing-the-custom-component",
+      "summary": "SFC with “script setup” and Composition API variant We will be using the useDialogPluginComponent composable. <template> <q-dialog ref=\"dialogRef\" @hide=\"onDialogHide\"> <q-card class=\"q-dialog-plugin\"> <!-- ...content ... use q-card-section",
+      "title": "Writing the custom component"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Invoking custom component",
+      "group_id": "invoking-custom-component",
+      "id": "example-async-submission",
+      "summary": "The built-in dialog settles as soon as its OK button is clicked. When submitting must wait on an asynchronous operation (saving to a server, for example), invoke a custom component instead: nothing forces you to call onDialogOK() right away",
+      "title": "Example: async submission"
+    }
+  ]
+}

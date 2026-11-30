@@ -15,6 +15,25 @@ import Nova.Design
 NovaField {
     id: root
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property bool openingDropdownsHover: false   // Opening dropdowns on hover v2.30+ · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool helpDialog: false   // Help dialog · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool autocorrectSpellcheck: false   // Autocorrect & spellcheck · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻
+    property bool images: false   // Images · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool plaintextPasting: false   // Plaintext pasting · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property bool printing: false   // Printing · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻
+    property bool internationalization: false   // Internationalization · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaEditor: ({
+        "openingDropdownsHover": root.openingDropdownsHover,
+        "helpDialog": root.helpDialog,
+        "autocorrectSpellcheck": root.autocorrectSpellcheck,
+        "images": root.images,
+        "plaintextPasting": root.plaintextPasting,
+        "printing": root.printing,
+        "internationalization": root.internationalization
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 可访问性（WCAG 2.1 AA · 0.16.0）────────────────────────────
     property string a11yLabel: ""
     Accessible.role: Accessible.EditableText

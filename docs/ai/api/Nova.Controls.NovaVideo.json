@@ -5,12 +5,28 @@
  "description": "NovaVideo 视频嵌入包装（对标 QVideo）：QtMultimedia Video 的皮肤化容器， ratio 默认 16/9 等比缩放，controls 常驻（QML Video 自带回放控件）",
  "properties": [
   {
+   "name": "markupEquivalent",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Markup equivalent · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 12
+  },
+  {
+   "name": "t38CapsNovaVideo",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 14
+  },
+  {
    "name": "src",
    "type": "url",
    "readonly": false,
    "default": null,
    "doc": null,
-   "line": 12
+   "line": 19
   },
   {
    "name": "ratio",
@@ -18,7 +34,7 @@
    "readonly": false,
    "default": ": 16 / 9",
    "doc": ">0 强制 height = width / ratio（对标 ratio）",
-   "line": 13
+   "line": 20
   },
   {
    "name": "title",
@@ -26,7 +42,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "无障碍语义（对标 title 属性）",
-   "line": 14
+   "line": 21
   }
  ],
  "signals": [],

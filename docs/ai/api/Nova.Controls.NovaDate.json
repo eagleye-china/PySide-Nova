@@ -5,12 +5,60 @@
  "description": "NovaDate 自研日历：单选/多选(multiple)/区间(range)、mask 格式化、最小值约束、 事件点(events)、todayBtn、导航范围限定（Qt 6 无内置日历——对标 Quasar QDate 全自研路径） 对标 Quasar QDate（23 props；Nova 收口核心 19 项，validator/yearsInMonthView 留痕见 PARITY） 契约统一：hint / error / readonly / disable",
  "properties": [
   {
+   "name": "functionality",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "Functionality · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻",
+   "line": 15
+  },
+  {
+   "name": "additionalButtons",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "With additional buttons · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测",
+   "line": 16
+  },
+  {
+   "name": "qsplitterQtabpanels",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QSplitter and QTabPanels · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 17
+  },
+  {
+   "name": "qinput",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "With QInput · INTEGRATION · 宿主集成配置位（Quasar 为组合示例），Qt Quick 侧由宿主接线，如实标注",
+   "line": 18
+  },
+  {
+   "name": "persianCalendar",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "Persian calendar · PLATFORM · 平台/框架适配位（Qt Quick 无原生对等），如实标注、不虚报复刻",
+   "line": 19
+  },
+  {
+   "name": "t38CapsNovaDate",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 21
+  },
+  {
    "name": "a11yLabel",
    "type": "string",
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 15
+   "line": 30
   },
   {
    "name": "modelValue",
@@ -18,7 +66,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "单选 mask 串；multiple: 数组；range: {from,to}",
-   "line": 48
+   "line": 63
   },
   {
    "name": "mask",
@@ -26,7 +74,7 @@
    "readonly": false,
    "default": ": \"YYYY/MM/DD\"",
    "doc": "对标 mask（默认与基线一致）",
-   "line": 49
+   "line": 64
   },
   {
    "name": "multiple",
@@ -34,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 50
+   "line": 65
   },
   {
    "name": "range",
@@ -42,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 51
+   "line": 66
   },
   {
    "name": "firstDayOfWeek",
@@ -50,7 +98,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "0=周日 … 6=周六（对标 first-day-of-week）",
-   "line": 52
+   "line": 67
   },
   {
    "name": "title",
@@ -58,7 +106,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "默认：当前选中（range=区间串）",
-   "line": 53
+   "line": 68
   },
   {
    "name": "subtitle",
@@ -66,7 +114,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "默认：当前视图年月",
-   "line": 54
+   "line": 69
   },
   {
    "name": "minimal",
@@ -74,7 +122,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "最小可选日期（Date 或 mask 串）",
-   "line": 55
+   "line": 70
   },
   {
    "name": "navigationMinYearMonth",
@@ -82,7 +130,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "\"YYYY/MM\"",
-   "line": 56
+   "line": 71
   },
   {
    "name": "navigationMaxYearMonth",
@@ -90,7 +138,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 57
+   "line": 72
   },
   {
    "name": "todayBtn",
@@ -98,7 +146,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 58
+   "line": 73
   },
   {
    "name": "noUnset",
@@ -106,7 +154,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "已选中再点不取消",
-   "line": 59
+   "line": 74
   },
   {
    "name": "required",
@@ -114,7 +162,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "至少选一个才能导航关闭（Nova：拒绝清空为 null）",
-   "line": 60
+   "line": 75
   },
   {
    "name": "events",
@@ -122,7 +170,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "数组（mask 串）或 fn(date)->bool",
-   "line": 61
+   "line": 76
   },
   {
    "name": "eventColor",
@@ -130,7 +178,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": null,
-   "line": 62
+   "line": 77
   },
   {
    "name": "tint",
@@ -138,7 +186,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": null,
-   "line": 65
+   "line": 80
   },
   {
    "name": "disable",
@@ -146,7 +194,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 66
+   "line": 81
   },
   {
    "name": "readonly",
@@ -154,7 +202,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 67
+   "line": 82
   },
   {
    "name": "hint",
@@ -162,7 +210,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 68
+   "line": 83
   },
   {
    "name": "error",
@@ -170,7 +218,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 69
+   "line": 84
   },
   {
    "name": "errorMessage",
@@ -178,7 +226,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 70
+   "line": 85
   },
   {
    "name": "hasError",
@@ -186,7 +234,7 @@
    "readonly": true,
    "default": ": error || errorMessage !== \"\"",
    "doc": null,
-   "line": 71
+   "line": 86
   },
   {
    "name": "_today",
@@ -194,7 +242,7 @@
    "readonly": true,
    "default": ": { var t = new Date(); return { y: t.getFullYear(), m: t.getMonth(), d: t.getDate() } }",
    "doc": null,
-   "line": 77
+   "line": 92
   },
   {
    "name": "viewYear",
@@ -202,7 +250,7 @@
    "readonly": false,
    "default": ": _today.y",
    "doc": null,
-   "line": 78
+   "line": 93
   },
   {
    "name": "viewMonth",
@@ -210,7 +258,7 @@
    "readonly": false,
    "default": ": _today.m",
    "doc": "0-based",
-   "line": 79
+   "line": 94
   },
   {
    "name": "_selected",
@@ -218,7 +266,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "内部：按 mask 串规范形（单选长度 0/1）",
-   "line": 80
+   "line": 95
   },
   {
    "name": "_pendingRange",
@@ -226,7 +274,7 @@
    "readonly": false,
    "default": ": null",
    "doc": "range 模式第一击",
-   "line": 81
+   "line": 96
   },
   {
    "name": "_subtitleText",
@@ -234,7 +282,7 @@
    "readonly": true,
    "default": ": subtitle !== \"\" ? subtitle",
    "doc": null,
-   "line": 246
+   "line": 261
   },
   {
    "name": "_titleText",
@@ -242,7 +290,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 248
+   "line": 263
   },
   {
    "name": "_weekHead",
@@ -250,7 +298,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 255
+   "line": 270
   },
   {
    "name": "_gridOffset",
@@ -258,7 +306,7 @@
    "readonly": true,
    "default": ": {",
    "doc": null,
-   "line": 263
+   "line": 278
   },
   {
    "name": "_daysCount",
@@ -266,7 +314,7 @@
    "readonly": true,
    "default": ": _daysInMonth(viewYear, viewMonth)",
    "doc": null,
-   "line": 267
+   "line": 282
   },
   {
    "name": "w",
@@ -274,7 +322,7 @@
    "readonly": true,
    "default": ": root._weekHead[index]",
    "doc": null,
-   "line": 358
+   "line": 373
   },
   {
    "name": "cellW",
@@ -282,7 +330,7 @@
    "readonly": false,
    "default": ": width / 7",
    "doc": null,
-   "line": 377
+   "line": 392
   },
   {
    "name": "day",
@@ -290,7 +338,7 @@
    "readonly": true,
    "default": ": index + 1",
    "doc": null,
-   "line": 388
+   "line": 403
   },
   {
    "name": "md",
@@ -298,7 +346,7 @@
    "readonly": true,
    "default": ": ({ y: root.viewYear, m: root.viewMonth, d: day })",
    "doc": null,
-   "line": 389
+   "line": 404
   },
   {
    "name": "sel",
@@ -306,7 +354,7 @@
    "readonly": true,
    "default": ": root.isDaySelected(root.viewYear, root.viewMonth, day)",
    "doc": null,
-   "line": 390
+   "line": 405
   },
   {
    "name": "inRng",
@@ -314,7 +362,7 @@
    "readonly": true,
    "default": ": root.isDayInRange(root.viewYear, root.viewMonth, day)",
    "doc": null,
-   "line": 391
+   "line": 406
   },
   {
    "name": "isToday",
@@ -322,7 +370,7 @@
    "readonly": true,
    "default": ": root._today.y === root.viewYear",
    "doc": null,
-   "line": 392
+   "line": 407
   },
   {
    "name": "en",
@@ -330,7 +378,7 @@
    "readonly": true,
    "default": ": root._dayEnabled(md)",
    "doc": null,
-   "line": 395
+   "line": 410
   }
  ],
  "signals": [

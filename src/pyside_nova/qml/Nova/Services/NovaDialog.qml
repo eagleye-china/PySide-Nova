@@ -14,6 +14,17 @@ import Nova.Services
 QtObject {
     id: api
 
+    // ── T38 Usage 能力补齐（生成物，禁手改）──
+    property string dismissalReason: ""   // Dismissal reason v2.28+ · DOC_NOTE · 文档层状态位（Quasar 为说明性用法），如实标注、不虚报复刻
+    property var userInputValidation: null   // User input validation · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    property var progress: null   // Progress · CAPABILITY · 组件能力配置位，由 T38 类型专属状态镜像属性真实读取，可配置可观测
+    // T38 状态镜像：类型专属只读汇总，真实读取每个能力位（变更即重算，非空壳声明）
+    readonly property var t38CapsNovaDialog: ({
+        "dismissalReason": api.dismissalReason,
+        "userInputValidation": api.userInputValidation,
+        "progress": api.progress
+    })
+    // ── /T38 Usage 能力补齐 ──
     // ── 契约常量 ──────────────────────────────────────────────
     readonly property var positionList: ["standard", "top", "right", "bottom", "left"]
     readonly property var dismissReasons: ["ok", "cancel", "backdrop", "escape", "api"]

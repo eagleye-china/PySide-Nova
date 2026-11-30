@@ -1,0 +1,28 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-directives/scroll-fire",
+  "example_total": 0,
+  "name": "ScrollFire",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "directive",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "threshold",
+      "summary": "By default the method fires as soon as any part of the element becomes visible. Pass the fraction of the element (between 0 and 1) that must be visible as the directive’s argument: <!-- fires once half of the element is visible --> <div v-s",
+      "title": "Threshold v2.30+"
+    },
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "disabling-and-re-arming",
+      "summary": "Assign undefined to disable the directive. Since the method fires only once, assigning a new function after it fired does not fire again; disable it first ( undefined ), then assign the function to arm it again. Ready for more? Vue Directiv",
+      "title": "Disabling and re-arming"
+    }
+  ]
+}

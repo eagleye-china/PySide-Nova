@@ -1,0 +1,88 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/popup-edit",
+  "example_total": 8,
+  "name": "QPopupEdit",
+  "pinned_version": "2.35.5",
+  "section_count": 7,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 1,
+      "examples": [
+        "example--standalone--click-on-text"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "standalone",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Standalone"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withtable--edit-first-columns"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "with-qtable",
+      "summary": "Click on the cells to see the popup editor. The column “Name” demonstrates the title prop. The column “Calories” displays a numeric value usage. The column “Fat” also demonstrates the disable prop. If you look at the source code, you’ll see",
+      "title": "With QTable"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--customizing--customizing-qpopupedit"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "customizing",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Customizing"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withbuttons--persistent-edit-and-with-buttons"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "persistent-and-with-buttons",
+      "summary": "You can also add two buttons with the buttons prop, “Cancel” and “Set” (the default labels). These buttons help to control the user’s input. Along with the buttons prop, you also have the persistent prop, which denies the user from closing ",
+      "title": "Persistent and with buttons"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--defaultslotparameters--default-slot-parameters"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "the-default-slot",
+      "summary": "The default slot’s parameters are: { initialValue, value, validate, set, cancel, updatePosition } WARNING Do not destructure the slot’s parameters as it will generate linting errors when using the value prop directly with v-model . <h2 clas",
+      "title": "The default slot"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--popupwitheditor--qeditor",
+        "example--textarea--qinput-textarea"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "textarea-qeditor",
+      "summary": "Since QPopupEdit wraps QInput, you can basically use any type of QInput. For instance, you can also use a text area as shown below in the “Comments” column. IMPORTANT When using a multi-line control (textarea, QEditor) for input, you’ll nee",
+      "title": "Textarea / QEditor"
+    },
+    {
+      "example_count": 1,
+      "examples": [
+        "example--withvalidation--edit-with-validation"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "validation",
+      "summary": "QPopupEdit also allows for simple validation of the input. To use it, you give it a callback function in the form of an arrow function and it should return a Boolean. (value) => Boolean . This is demonstrated in the “Calories” column below.",
+      "title": "Validation"
+    }
+  ]
+}

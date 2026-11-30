@@ -1,0 +1,31 @@
+{
+  "docs_url": "https://v2.quasar.dev/layout/layout",
+  "example_total": 2,
+  "name": "QLayout",
+  "pinned_version": "2.35.5",
+  "section_count": 2,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 0,
+      "examples": [],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "understanding-the-view-prop",
+      "summary": "Quasar introduces a unique and excellent layout concept, which allows you to easily structure layouts to work in certain ways, by simply changing a short string notation. To explain how this works, imagine your Layout is a 3x3 matrix of con",
+      "title": "Understanding the “view” prop"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--container--containerized-qlayout",
+        "example--containerdialog--in-a-qdialog"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "containerized-qlayout",
+      "summary": "By default, QLayout is managing the entire window. However, you can also use QLayout as a container (with specific height and width) to isolate it somewhere in your pages. IMPORTANT Please note that it requires a CSS height (or min-height) ",
+      "title": "Containerized QLayout"
+    }
+  ]
+}

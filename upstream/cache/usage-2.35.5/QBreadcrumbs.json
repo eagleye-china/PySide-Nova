@@ -1,0 +1,47 @@
+{
+  "docs_url": "https://v2.quasar.dev/vue-components/breadcrumbs",
+  "example_total": 7,
+  "name": "QBreadcrumbs",
+  "pinned_version": "2.35.5",
+  "section_count": 3,
+  "upstream_type": "component",
+  "usage_sections": [
+    {
+      "example_count": 2,
+      "examples": [
+        "example--basic--basic",
+        "example--toolbar--in-a-qtoolbar"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "basic",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Basic"
+    },
+    {
+      "example_count": 3,
+      "examples": [
+        "example--align--align",
+        "example--gutters--gutters",
+        "example--separator--custom-separators"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "design",
+      "summary": "<h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Design"
+    },
+    {
+      "example_count": 2,
+      "examples": [
+        "example--linkswithgo--links-with-delayed-cancelled-or-redirected-navigation",
+        "example--routerlinks--router-links"
+      ],
+      "group": "Usage",
+      "group_id": "usage",
+      "id": "connecting-to-vue-router",
+      "summary": "The examples below won’t work with UMD version (so in Codepen/jsFiddle too) because they depend on Vue Router. <h2 class=\"doc-card-title q-my-xs q-mr-sm\"",
+      "title": "Connecting to Vue Router"
+    }
+  ]
+}
