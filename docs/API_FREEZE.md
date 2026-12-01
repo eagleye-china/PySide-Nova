@@ -1,8 +1,8 @@
 # Nova 1.0 API 冻结清单（RC1 签署件）
 
-> **冻结日期**：2026-11-30　**包版本**：`1.14.0`　
-> **API 版本**：`1.14.0`　**对标基线**：Quasar 2.35.5
-> **内容指纹**：`35c0bf7d49e5929a`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
+> **冻结日期**：2026-12-01　**包版本**：`1.16.0`　
+> **API 版本**：`1.16.0`　**对标基线**：Quasar 2.35.5
+> **内容指纹**：`d7a35b44aabff803`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
 
 ## 1. 冻结口径
 
@@ -18,11 +18,11 @@
 | 公共 `function` 的名字与参数签名 | 文件内部拆分、委托组件命名 |
 | a11y 分类（interactive / semantic / decorative） | 内部性能优化与重绘策略 |
 
-机器可校验副本：`api/nova-api-1.14.0.json`（schema `nova-api-freeze/1`）。
+机器可校验副本：`api/nova-api-1.16.0.json`（schema `nova-api-freeze/1`）。
 其 `types` 里每个公共成员都是 `名字:类型` / `名字(参数)` 的签名串，任何增删改都会让
 `scripts/check_api_freeze.py` 变红。
 
-## 2. 冻结统计（155 类型）
+## 2. 冻结统计（157 类型）
 
 | 模块 | 组件 | 单例 | 合计 |
 |---|---|---|---|
@@ -30,11 +30,11 @@
 | Nova.Behaviors | 12 | 1 | 13 |
 | Nova.Services | 4 | 12 | 16 |
 | Nova.Design | 0 | 4 | 4 |
-| Nova.Composite.LayoutShell | 21 | 0 | 21 |
-| **合计** | **138** | **17** | **155** |
+| Nova.Composite.LayoutShell | 23 | 0 | 23 |
+| **合计** | **140** | **17** | **157** |
 
 a11y 分类：interactive **38** / semantic **30** /
-decorative **87**（与 `scripts/check_a11y.py` 同一契约表，双通道一致才放行）。
+decorative **89**（与 `scripts/check_a11y.py` 同一契约表，双通道一致才放行）。
 
 ## 3. 冻结后的变更政策（语义化版本）
 
@@ -51,7 +51,7 @@ console.warn（不污染绑定、不刷屏）。1.0 封版时清单内**无废�
 
 ## 4. 签署
 
-- [x] 导出清单清点完毕（155 类型，五模块）
+- [x] 导出清单清点完毕（157 类型，五模块）
 - [x] 每类型文件存在、文件名与类型名一致、qmldir 版本 `1.0`
 - [x] a11y 分类 100% 登记（三分类制，见 `docs/A11Y.md`）
 - [x] 无跨模块重名（同名类型必须全库唯一，否则 QML 侧歧义）
@@ -59,8 +59,8 @@ console.warn（不污染绑定、不刷屏）。1.0 封版时清单内**无废�
 - [x] 命名红线扫描通过（无 `on*` 前缀属性 / 无 `color` 撞名 / 无 `palette`·`show`·`hide`）
 - [ ] RC2：24 条验收清单（`docs/ECOSYSTEM_PARITY.md` §6）全勾后随 1.0.0 正式生效
 
-**签署结论**：自 2026-11-30 起，上表 155 个类型的公共面视为
-**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `35c0bf7d49e5929a` → 新指纹）。
+**签署结论**：自 2026-12-01 起，上表 157 个类型的公共面视为
+**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `d7a35b44aabff803` → 新指纹）。
 
 ## 5. 已知偏差与例外（冻结保留，2.0 再谈）
 
@@ -107,11 +107,13 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaDualSide` | Nova.Composite.LayoutShell | 组件 | decorative | 12 | 2 | 2 |
 | `NovaFlexLayout` | Nova.Composite.LayoutShell | 组件 | decorative | 11 | 1 | 0 |
 | `NovaIncubator` | Nova.Composite.LayoutShell | 组件 | decorative | 24 | 4 | 3 |
+| `NovaKiosk` | Nova.Composite.LayoutShell | 组件 | decorative | 22 | 5 | 5 |
 | `NovaMobile` | Nova.Composite.LayoutShell | 组件 | decorative | 11 | 1 | 0 |
 | `NovaModal` | Nova.Composite.LayoutShell | 组件 | decorative | 11 | 1 | 1 |
 | `NovaOrbit` | Nova.Composite.LayoutShell | 组件 | decorative | 22 | 3 | 3 |
 | `NovaSetupWizard` | Nova.Composite.LayoutShell | 组件 | decorative | 14 | 3 | 0 |
 | `NovaSidebar` | Nova.Composite.LayoutShell | 组件 | decorative | 14 | 1 | 1 |
+| `NovaSmart` | Nova.Composite.LayoutShell | 组件 | decorative | 26 | 6 | 6 |
 | `NovaTabShell` | Nova.Composite.LayoutShell | 组件 | decorative | 8 | 3 | 0 |
 | `NovaThreeColumn` | Nova.Composite.LayoutShell | 组件 | decorative | 13 | 1 | 0 |
 | `NovaTopNavigation` | Nova.Composite.LayoutShell | 组件 | decorative | 11 | 1 | 1 |

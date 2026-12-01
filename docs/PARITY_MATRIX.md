@@ -65,18 +65,18 @@ P0 集口径见 `parity/scope.json::p0_pairs`（**CSA 2026-11-28 09:13 授权「
 
 | Nova 类型 | 上游 | 类型 | pinned 面 props/slots/events/methods | 逐项 / 五态 | 冻结面 props/signals/methods | 审计法源 | 机检绑定 |
 |---|---|---|---|---|---|---|---|
-| `Nova.Controls.NovaBtn` | `QBtn.json` | component | 34/2/1/1 | 38 · GAP 23 · MAPPED 9 · N/A 6 | 13/3/2 | NovaBtn ← QBtn（审计 0.3.0） | tests/test_smoke.py 冒烟（无成员级全表机检） |
-| `Nova.Controls.NovaField` | `QField.json` | component | 38/11/4/4 | 57 · GAP 14 · MAPPED 41 · N/A 2 | 41/2/4 | NovaField ↔ QField（use-field 29 + use-validate 7 props） | tests/test_smoke.py 冒烟（无成员级全表机检） |
-| `Nova.Controls.NovaInput` | `QInput.json` | component | 49/10/4/6 | 69 · GAP 55 · MAPPED 10 · N/A 4 | 10/2/1 | NovaInput ↔ QInput（8 props） | tests/test_smoke.py 冒烟（无成员级全表机检） |
-| `Nova.Controls.NovaSelect` | `QSelect.json` | component | 92/16/13/23 | 144 · GAP 110 · MAPPED 24 · N/A 10 | 18/3/3 | NovaSelect ↔ QSelect（47 props，收口 24） | tests/test_smoke.py 冒烟（无成员级全表机检） |
-| `Nova.Controls.NovaSlider` | `QSlider.json` | component | 36/2/3/0 | 41 · GAP 14 · MAPPED 25 · N/A 2 | 35/2/3 | NovaSlider ↔ QSlider（use-slider 33 + label-value/model-value） | tests/test_smoke.py 冒烟（无成员级全表机检） |
-| `Nova.Controls.NovaTable` | `QTable.json` | component | 65/21/11/17 | 114 · ALIGNED 45 · GAP 14 · MAPPED 41 · N/A 14 | 110/18/26 | §14 T28 全映射表（21 slots / 15 methods / 9 events） | tests/test_nova_table.py 23 项（21 slots / 15 methods / 9 events 专项） |
-| `Nova.Controls.NovaMenu` | `QMenu.json` | component | 27/1/6/5 | 39 · GAP 11 · MAPPED 25 · N/A 3 | 22/6/7 | NovaMenu ↔ QMenu（34 props + 6 events + 5 methods + 1 slot） | tests/test_smoke.py 冒烟（无成员级全表机检） |
-| `Nova.Services.NovaDialog` | `Dialog.json` | plugin | 0/0/0/1 | 2 · GAP 1 · N/A 1 | 5/0/6 | NovaDialog ← Dialog 插件（审计 0.6.1，npm 2.35.5 dist/api/Dialog.json 逐项核实 · 27 项） | tests/test_smoke.py 冒烟（无成员级全表机检） |
-| `Nova.Services.NovaLoading` | `Loading.json` | plugin | 1/0/0/3 | 8 · GAP 1 · MAPPED 3 · N/A 4 | 10/0/10 | NovaLoading ← Loading 插件（审计 0.6.2，npm 2.35.5 dist/api/Loading.json 逐项核实 · 11 项） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Controls.NovaBtn` | `QBtn.json` | component | 34/2/1/1 | 38 · GAP 14 · MAPPED 18 · N/A 6 | 27/3/2 | NovaBtn ← QBtn（审计 0.3.0） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Controls.NovaField` | `QField.json` | component | 38/11/4/4 | 57 · GAP 13 · MAPPED 42 · N/A 2 | 45/2/4 | NovaField ↔ QField（use-field 29 + use-validate 7 props） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Controls.NovaInput` | `QInput.json` | component | 49/10/4/6 | 69 · GAP 51 · MAPPED 14 · N/A 4 | 31/2/1 | NovaInput ↔ QInput（8 props） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Controls.NovaSelect` | `QSelect.json` | component | 92/16/13/23 | 144 · GAP 93 · MAPPED 41 · N/A 10 | 43/3/3 | NovaSelect ↔ QSelect（47 props，收口 24） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Controls.NovaSlider` | `QSlider.json` | component | 36/2/3/0 | 41 · GAP 6 · MAPPED 33 · N/A 2 | 46/2/3 | NovaSlider ↔ QSlider（use-slider 33 + label-value/model-value） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Controls.NovaTable` | `QTable.json` | component | 65/21/11/17 | 114 · ALIGNED 45 · GAP 10 · MAPPED 45 · N/A 14 | 118/18/26 | §14 T28 全映射表（21 slots / 15 methods / 9 events） | tests/test_nova_table.py 23 项（21 slots / 15 methods / 9 events 专项） |
+| `Nova.Controls.NovaMenu` | `QMenu.json` | component | 27/1/6/5 | 39 · GAP 7 · MAPPED 29 · N/A 3 | 32/6/7 | NovaMenu ↔ QMenu（34 props + 6 events + 5 methods + 1 slot） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Services.NovaDialog` | `Dialog.json` | plugin | 0/0/0/1 | 2 · GAP 1 · N/A 1 | 9/0/6 | NovaDialog ← Dialog 插件（审计 0.6.1，npm 2.35.5 dist/api/Dialog.json 逐项核实 · 27 项） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Services.NovaLoading` | `Loading.json` | plugin | 1/0/0/3 | 8 · GAP 1 · MAPPED 3 · N/A 4 | 12/0/10 | NovaLoading ← Loading 插件（审计 0.6.2，npm 2.35.5 dist/api/Loading.json 逐项核实 · 11 项） | tests/test_smoke.py 冒烟（无成员级全表机检） |
 | `Nova.Controls.NovaTabs` | `QTabs.json` | component | 20/1/1/0 | 22 · MAPPED 19 · N/A 3 | 24/1/3 | NovaTabs ↔ QTabs（15 props + 1 event + 1 slot） | tests/test_smoke.py 冒烟（无成员级全表机检） |
 | `Nova.Controls.NovaStepper` | `QStepper.json` | component | 27/3/3/3 | 36 · GAP 7 · MAPPED 27 · N/A 2 | 30/3/5 | NovaStepper ↔ QStepper（26 props + 2 events + 3 methods + 3 slots） | tests/test_smoke.py 冒烟（无成员级全表机检） |
-| `Nova.Controls.NovaCarousel` | `QCarousel.json` | component | 29/3/5/6 | 43 · GAP 17 · MAPPED 24 · N/A 2 | 27/3/3 | NovaCarousel ↔ QCarousel（31 props + 5 events + 7 methods + 3 slots） | tests/test_smoke.py 冒烟（无成员级全表机检） |
+| `Nova.Controls.NovaCarousel` | `QCarousel.json` | component | 29/3/5/6 | 43 · GAP 13 · MAPPED 28 · N/A 2 | 36/3/3 | NovaCarousel ↔ QCarousel（31 props + 5 events + 7 methods + 3 slots） | tests/test_smoke.py 冒烟（无成员级全表机检） |
 
 ### 2.2 P0 集逐项欠账清单（真实 GAP，按上游条目聚合）
 

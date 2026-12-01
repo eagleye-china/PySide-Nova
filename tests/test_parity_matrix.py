@@ -6,7 +6,7 @@
 - ``upstream/manifest-2.35.5.json``（官方 npm tarball 缓存，脚本计数）
 - ``parity/scope.json``（手写唯一法源）
 - ``parity/matrix.json`` + ``docs/PARITY_MATRIX.md``（生成物，禁手改）
-- ``api/nova-api-1.11.0.json``（147 类型 / 指纹 ``9966483dda5a53c4``）
+- ``api/nova-api-*.json``（矩阵自报 ``sources.nova_freeze`` 指定的冻结面）
 """
 from __future__ import annotations
 
@@ -22,6 +22,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 PY = sys.executable
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nova_anchor
+
 STATES = {"ALIGNED", "MAPPED", "N/A", "GAP", "ENHANCEMENT"}
 
 
@@ -108,11 +112,11 @@ def test_matrix_signature_recomputes_from_stable_fields():
     assert gen._stable_signature(matrix) == matrix["signature"]
 
 
-def test_freeze_zero_drift_147_types():
-    """冻结面 147 类型 / 指纹 9966483dda5a53c4 零漂移；P1 不改任何 QML 公共面。"""
-    freeze = _read("api/nova-api-1.11.0.json")
-    assert freeze["counts"]["total"] == len(freeze["types"]) == 147
-    assert freeze["fingerprint"] == "9966483dda5a53c4"
+def test_freeze_zero_drift_against_governance_anchor():
+    """现行冻结面与治理锚零漂移（T61：类型数 / 指纹一律取事实源，不写死）。"""
+    freeze = nova_anchor.manifest()
+    assert freeze["counts"]["total"] == len(freeze["types"]) == nova_anchor.sealed_types()
+    assert freeze["fingerprint"] == nova_anchor.sealed_fingerprint()
     assert freeze["baseline"] == "Quasar 2.35.5"
 
 
@@ -120,7 +124,12 @@ def test_matrix_records_latest_freeze_and_manifest_signatures():
     """matrix 记录的法源文件名 / manifest 签名与现盘一致（三方一致的法源链）。"""
     matrix = _read("parity/matrix.json")
     manifest = _read("upstream/manifest-2.35.5.json")
-    assert matrix["sources"]["nova_freeze"] == "nova-api-1.11.0.json"
+    declared = matrix["sources"]["nova_freeze"]
+    path = ROOT / "api" / declared
+    assert path.exists(), f"矩阵声明 {declared} 但 api/ 下不存在（法源链悬空）"
+    doc = json.loads(path.read_text(encoding="utf-8"))
+    assert path.name == f"nova-api-{doc['apiVersion']}.json", "文件名与清单自身版本不一致"
+    assert doc["counts"]["total"] == len(doc["types"]), "声明清单自身计数不自洽"
     assert matrix["sources"]["upstream_manifest_signature"] == manifest["signature"]
 
 
@@ -189,7 +198,7 @@ def test_p0_pairs_are_exactly_the_12_declared():
     assert matrix["summary"]["p0"]["pairs"] == scope["p0_pair_count"]
 
     manifest = _read("upstream/manifest-2.35.5.json")
-    freeze = _read("api/nova-api-1.11.0.json")["types"]
+    freeze = nova_anchor.declared_freeze_types(matrix)
     mf = {e["name"]: e for e in manifest["entries"]}
     me = {e["upstream"]: e for e in matrix["entries"]}
     for p in scope["p0_pairs"]:

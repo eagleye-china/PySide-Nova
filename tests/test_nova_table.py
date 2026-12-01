@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "scripts"
 sys.path.insert(0, str(SCRIPTS))
 
+import nova_anchor
+
 QML = ROOT / "src" / "pyside_nova" / "qml" / "Nova" / "Controls" / "NovaTable.qml"
 QML_TR = ROOT / "src" / "pyside_nova" / "qml" / "Nova" / "Controls" / "NovaTr.qml"
 QMLDIR = QML.parent / "qmldir"
@@ -388,17 +390,26 @@ def test_mkdocs_excludes_draft_and_nav_includes_current():
     assert "NovaTable 使用文档（1.11.0 现行）" in cfg
 
 
-def test_changelog_1100_is_current_head():
+def test_changelog_1100_section_kept_as_history_and_head_declares_current():
+    """T61 校准：1.11.0 段是**史料**（T29 时点事实），不再冒充现行头。
+
+    现行性校验改为派生：CHANGELOG 头部（首个 🆕 声明块）必须载明现行包版本，
+    而 `## [1.11.0]` 段必须逐字保留（史料不回改）。
+    """
+    version = nova_anchor.package_version()
     text = CHANGELOG.read_text(encoding="utf-8")
-    first = next(line for line in text.splitlines() if line.startswith("## ["))
-    assert first.startswith("## [1.11.0]")
-    assert "T29" in first and "分层迁移" in first
-    assert "⭐ 当前状态" in first
+    head = "\n".join(text.splitlines()[:12])
+    assert version in head, f"CHANGELOG 头部未载明现行版本 {version}（现行声明缺失）"
+    assert "## [1.11.0]" in text, "1.11.0 史料段被删（史料不回改）"
+    sec = text.split("## [1.11.0]", 1)[1].split("\n## [", 1)[0]
+    assert "T29" in sec and "分层迁移" in sec
     assert "## [1.9.0]" in text and "已由 CSA 发布" in text
     assert "92.7%" in text and "5328cd0e3c71e7ac" in text
 
 
 def test_brand_seal_carries_current_version():
+    """徽标刻字必须等于现行包版本（刻字来源 __about__，禁写死）。"""
+    version = nova_anchor.package_version()
     text = BRAND.read_text(encoding="utf-8")
-    assert "v1.11.0" in text, "封版徽标刻字未同步（跑 scripts/sync_brand_version.py）"
+    assert f"v{version}" in text, "封版徽标刻字未同步（跑 scripts/sync_brand_version.py）"
     assert "v1.9.0" not in text

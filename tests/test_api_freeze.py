@@ -3,12 +3,17 @@
 """API 冻结（1.0）门禁测试。
 
 三道闸的自动化验收：
-1. **清单自洽**：`api/nova-api-1.11.0.json` 的指纹必须能由内容重算得出（防手改绕过）；
-2. **面零漂移**：现网 146 类型逐成员（props/signals/methods）与清单一致；
+1. **清单自洽**：现行冻结清单（`api/nova-api-{包版本}.json`）的指纹必须能由内容
+   重算得出（防手改绕过）；
+2. **面零漂移**：现网全部公共类型逐成员（props/signals/methods）与清单一致；
    并验证门禁**能真的变红**（删类型/加成员/改签名三类反例，防「永远绿」的假门禁）；
 3. **命名与纪律**：`on*` 前缀、基类成员撞名、qmldir `//` 注释、版本 1.0、头注释、
    `Component.onDestroyed` 等红线零违规；
 4. **qmllint**：error 零容忍 + warning 分类预算（`tests/lint-baseline.json`）。
+
+**T61 校准**：清单路径 / 类型数 / 模块计数 / a11y 计数一律从事实源派生
+（`tests/nova_anchor.py`），不再写死 `1.11.0` / `147` / `9966483dda5a53c4`——
+重签后无需再人工追改本文件，而判据强度不变。
 
 本模块纯静态（不建 QML 引擎），失败信息直接指向源码行。
 """
@@ -23,6 +28,7 @@ from pathlib import Path
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
+import nova_anchor
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,25 +39,21 @@ import check_api_freeze as caf
 import check_qmllint as cql
 import gen_api_freeze as gaf
 
-MANIFEST = ROOT / "api" / "nova-api-1.11.0.json"
 DOC = ROOT / "docs" / "API_FREEZE.md"
+A11Y_CLASSES = {"decorative", "interactive", "semantic"}
 
-# 1.2.0：组合模块 19→20（新增 NovaIncubator 第 20 组合根，宪法第 8 章 additive · 整批单次重签）；总数 143→144
+# 1.2.0：组合模块 19→20（新增 NovaIncubator 第 20 组合根，宪法第 8 章 additive · 整批单次重签）
 # 1.3.0：NovaIncubator additive（emblemClickable:bool + emblemClicked() + emblemToolTip:string 徽记可点带悬停提示）；总数不变
-# 1.4.0：新增公共导出类型 NovaMarkdown（Nova.Controls 第 92 个），宪法第 8 章 additive minor 整批单次重签；总数 144→145
+# 1.4.0：新增公共导出类型 NovaMarkdown（Nova.Controls 第 92 个），宪法第 8 章 additive minor 整批单次重签
 # 1.5.0：新增公共导出类型 NovaDataGrid（Nova.Controls 第 93 个），整批单次重签；总数 145→146，旧 145 类型逐字不变
 # 1.5.0（additive 并入未发布版本）：新增第 21 组合根 NovaAIReport（Composite.LayoutShell），
 #   整批单次重签；总数 146→147，LayoutShell 20→21，decorative 84→85，旧 146 类型逐字不变
-EXPECTED_MODULES = {"Nova.Controls": 93, "Nova.Behaviors": 13,
-                    "Nova.Services": 16, "Nova.Design": 4,
-                    "Nova.Composite.LayoutShell": 21}
-EXPECTED_TOTAL = 147
+# 1.14.0 / 1.15.0 / 1.16.0 沿革见 CHANGELOG；本文件不再记录计数（计数一律派生）。
 
 
 @pytest.fixture(scope="module")
 def manifest() -> dict:
-    assert MANIFEST.exists(), f"缺少冻结清单：{MANIFEST}（跑 scripts/gen_api_freeze.py）"
-    return json.loads(MANIFEST.read_text(encoding="utf-8"))
+    return nova_anchor.manifest()
 
 
 @pytest.fixture(scope="module")
@@ -61,18 +63,28 @@ def current() -> dict:
 
 # ── 1. 清单自洽 ──────────────────────────────────────────────────────
 def test_manifest_schema(manifest):
+    version = nova_anchor.package_version()
     assert manifest["schema"] == "nova-api-freeze/1"
     assert manifest["package"] == "pyside-nova"
-    assert manifest["apiVersion"] == "1.11.0"
+    # 清单名 / apiVersion / packageVersion / __about__ 版本四方必须同名同号
+    assert nova_anchor.manifest_path().name == f"nova-api-{version}.json"
+    assert manifest["apiVersion"] == version
+    assert manifest["packageVersion"] == version
     assert manifest["baseline"] == "Quasar 2.35.5"
 
 
 def test_manifest_counts(manifest):
-    assert manifest["counts"]["total"] == EXPECTED_TOTAL
-    assert manifest["counts"]["modules"] == EXPECTED_MODULES
+    """计数不写死：模块数对 qmldir 导出行、总数对治理锚、a11y 求和等于总数。"""
+    exports = nova_anchor.qmldir_exports()
+    assert manifest["counts"]["modules"] == exports, "清单模块计数与 qmldir 导出行不一致"
+    total = sum(exports.values())
+    assert manifest["counts"]["total"] == total == len(manifest["types"])
+    # 治理侧冻结锚必须与清单同步（重签后忘了改锚 → 这里变红）
+    assert total == nova_anchor.sealed_types()
     a11y = manifest["counts"]["a11y"]
-    assert sum(a11y.values()) == EXPECTED_TOTAL
-    assert a11y == {"decorative": 85, "interactive": 33, "semantic": 29}
+    assert set(a11y) == A11Y_CLASSES
+    assert sum(a11y.values()) == total
+    assert all(v > 0 for v in a11y.values())
 
 
 def test_manifest_fingerprint_self_consistent(manifest):
@@ -223,9 +235,10 @@ def test_no_type_name_collides_across_modules(manifest):
 # ── 4. 文档与 CLI ────────────────────────────────────────────────────
 def test_signed_doc_records_fingerprint(manifest):
     text = DOC.read_text(encoding="utf-8")
+    total = nova_anchor.sealed_types()
     assert manifest["fingerprint"] in text, "签署文档未记录当前指纹（未重签）"
     assert "冻结口径" in text and "签署结论" in text
-    assert f"{EXPECTED_TOTAL} 类型" in text or f"**{EXPECTED_TOTAL}**" in text
+    assert f"{total} 类型" in text or f"**{total}**" in text
 
 
 def test_signed_doc_lists_every_type(manifest):

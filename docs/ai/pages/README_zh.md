@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/icons/pyside-nova-logo-sealed.svg" alt="pyside-nova 企业级旗舰封版徽标 · CARF · v1.13.0" width="200" />
+<img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/icons/pyside-nova-logo-sealed.svg" alt="pyside-nova 企业级旗舰封版徽标 · CARF · v1.16.0" width="200" />
 
 # pyside-nova
 
@@ -19,7 +19,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/pyside-nova)](https://pypi.org/project/pyside-nova/)
 [![Qt](https://img.shields.io/badge/Qt-Qt%20Quick%206.8+-41cd52)](https://www.qt.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/eagleye-china/pyside-nova/blob/main/LICENSE)
-[![Status](https://img.shields.io/badge/status-v1.13.0%20dev-blue)](https://github.com/eagleye-china/pyside-nova/blob/main/CHANGELOG.md)
+[![Status](https://img.shields.io/badge/status-v1.16.0%20dev-blue)](https://github.com/eagleye-china/pyside-nova/blob/main/CHANGELOG.md)
 [![GitHub Stars](https://img.shields.io/github/stars/eagleye-china/pyside-nova?style=social)](https://github.com/eagleye-china/pyside-nova)
 
 </div>
@@ -30,16 +30,16 @@
 
 | 项目 | 内容 |
 |---|---|
-| **版本** | **1.13.0** —— additive minor：T47 遗产对标 additive 重签（66 项 additive：51 T45 能力位 + 15 T46 spinner variant；19 NEW_* 如实 DEFERRED），147 类型 / +59 props 重签；**1.12.0**（T38 Usage 58 类型 / 179 能力属性）及更早为已发布基线 | 旧 **1.12.0** —— additive minor：T38 对标 Quasar Usage 逐项打磨（58 个类型 / 新增 179 个公共能力属性，180 个用法单元逐条可溯），API 契约重签 **1.12.0**；**1.11.0**（T29 LayoutShell 重签）/ **1.8.0**（NovaDataGrid P1/P2）与 **1.7.0**（P0）为已发布基线，1.6.0 新增公共类型 **`NovaAIReport`**，1.5.0 / 1.4.0 及更早为历史状态 |
+| **版本** | **1.16.0** —— additive minor：第 23 组合根 `NovaSmart`（卓越智慧工厂 · 认知底座舞台壳）落地，157 类型 / 指纹 `c08fac3babdcf539` 重签；**1.15.0**（`NovaKiosk` 第 22 组合根）、**1.14.0** 及更早为史料，沿革见 `CHANGELOG.md` |
 | **对标基线（pinned）** | Quasar **2.35.5**（已核实官方 releases；pinned 保持至 P0 欠账清零 · D4） |
 | **上游已观察（observed）** | Quasar **2.36.0**（GitHub Releases + npm registry 双源登记；pinned 保持 2.35.5 至 P0 欠账清零 · D4） |
-| **公共 QML 类型** | **147** —— Controls 93 · Behaviors 13 · Services 16 · Design 4 · Composite.LayoutShell **21** |
-| **API 冻结** | 147 类型 · 指纹 `b50ae6613f707cbb`（1.13.0 T47 additive 重签：50 能力位 + 8 状态镜像 + 15 variant；1.12.0 `bcfe4b9e5ea3e2c8` additive 重签：T38 Usage 能力面；1.11.0 `9966483dda5a53c4` 为史料） |
+| **公共 QML 类型** | **157** —— Controls 101 · Behaviors 13 · Services 16 · Design 4 · Composite.LayoutShell **23** |
+| **API 冻结** | 157 类型 · 指纹 `c08fac3babdcf539`（1.16.0 `NovaSmart` additive；1.15.0 `09f26bca59643101` additive `NovaKiosk`；1.14.0 / `35c0bf7d49e5929a` 及更早为史料，零回改） |
 | **运行环境** | Python ≥ 3.10 · PySide6 ≥ 6.8（**6.12.0** 实测）· Windows / macOS / Linux |
-| **质量门禁** | 静态 3/3 PASS · 97 项专项测试通过 · 21/21 天花板机检 · 15/15 基础控件机检 · qmllint 0 error |
+| **质量门禁** | 静态 3/3 PASS · qmllint 0 error · 天花板机检 23/23 实例化 + 69/69 极端非法入参 + RTL 23/23 · 全库 pytest 分片运行（15 PASS / 9 存量挂账 FAIL / 2 Qt 上游 CRASH） |
 
 - **旗舰四性**：鲁棒性 Robustness · 健壮性 Solidity · 艺术性 Aesthetics · 前置预判性 Prescience
-- **方法论**：**CARF** —— 构想 · 实现 · 打磨 · 封版，终抵巅峰（天花板）（[母法卷首](https://github.com/eagleye-china/pyside-nova/blob/main/docs/CONSTITUTION.md)）· 20/20 组合根容器天花板全量销号（[逐项台账](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/AUDIT_CEILING.md)）
+- **方法论**：**CARF** —— 构想 · 实现 · 打磨 · 封版，终抵巅峰（天花板）（[母法卷首](https://github.com/eagleye-china/pyside-nova/blob/main/docs/CONSTITUTION.md)）· 23/23 组合根容器天花板全量销号（[逐项台账](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/AUDIT_CEILING.md)）
 - **架构宪法**：[docs/CONSTITUTION.md](https://github.com/eagleye-china/pyside-nova/blob/main/docs/CONSTITUTION.md)（母法）+ [docs/COMPOSITION_CONSTITUTION.md](https://github.com/eagleye-china/pyside-nova/blob/main/docs/COMPOSITION_CONSTITUTION.md)（组合组件子法）
 - **白皮书**：[旗舰组件库白皮书](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/WHITEPAPER.md) · [Prescient Layout Shell 封版规范](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/SPEC_FREEZE.md)
 - **权威清单**：[docs/COMPONENT_LIST.md](https://github.com/eagleye-china/pyside-nova/blob/main/docs/COMPONENT_LIST.md)（生成器产物，禁止手改）
@@ -80,7 +80,7 @@ Qt Quick Controls 只覆盖基础控件，而企业级应用需要 Quasar 的完
 ┌──────────────────────────────────────────────────────────┐
 │  业务应用层  Business Applications                        │  业务页面 · 工具 · 数据逻辑
 ├──────────────────────────────────────────────────────────┤
-│  组合根容器层  Prescient Layout Shell（20 项）             │  骨架 · 槽位 · 约束 · 身份
+│  组合根容器层  Prescient Layout Shell（23 项）             │  骨架 · 槽位 · 约束 · 身份
 ├──────────────────────────────────────────────────────────┤
 │  基础组件层  Controls / Behaviors                         │  按钮 · 列表 · 弹窗 · 表单
 ├──────────────────────────────────────────────────────────┤
@@ -92,11 +92,11 @@ Qt Quick Controls 只覆盖基础控件，而企业级应用需要 Quasar 的完
 
 | 模块 | 类型数 | 职责 |
 |---|---:|---|
-| `Nova.Controls` | 91 | 单一职责控件、布局原语、表单与数据组件 |
+| `Nova.Controls` | 101 | 单一职责控件、布局原语、表单与数据组件 |
 | `Nova.Behaviors` | 13 | 附加交互行为（水波纹、拖拽、hover、焦点环……） |
 | `Nova.Services` | 16 | 服务单例：`NovaTheme` / `NovaScreen` / `NovaPlatform` / `NovaI18n` |
 | `Nova.Design` | 4 | 设计语言层：`NovaMotion`（动效令牌）、a11y 设计变量 |
-| `Nova.Composite.LayoutShell` | 20 | 20 项无业务语义的组合根容器（15 GA + 3 AI 智能组合根 + 1 意图轨道呈现层 + 1 应用孵化器工作台） |
+| `Nova.Composite.LayoutShell` | 23 | 23 项无业务语义的组合根容器（13 孵化壳 + 10 布局原语） |
 
 > 依赖严格向下。布局壳绝不 import 业务代码，绝不硬编码菜单 / 路由 / 文案 / 项目专属色，
 > 且永远可以在 Gallery 中独立预览、独立调参、独立验收。
@@ -106,17 +106,17 @@ Qt Quick Controls 只覆盖基础控件，而企业级应用需要 Quasar 的完
 - 🎨 **三级设计令牌**：基础 → 语义 → 组件令牌，`NovaTheme` 单例统一管理；明暗主题一键切换、运行时品牌换肤
 - 🧩 **Quasar 风格 API**：`QBtn → NovaBtn`、`QCard → NovaCard`，属性名对齐，学习成本趋近于零
 - 🧱 **槽机制**：Quasar 槽 → QML 映射——默认槽 → `default property alias`、命名槽 → 组合子组件、作用域槽 → `Component delegate`
-- 🏗️ **20 项预判式布局壳**：固定槽位、安全边距、断点收起、主题联动，且**每项有独有结构性身份元素，打开不像同一张脸**
+- 🏗️ **23 项预判式布局壳**：固定槽位、安全边距、断点收起、主题联动，且**每项有独有结构性身份元素，打开不像同一张脸**
 - 🖥️ **断点体系**：`NovaScreen` 1:1 移植 Quasar Screen 插件（xs/sm/md/lg/xl = 600/1024/1450/1920，`is*` / `lt*` / `gt*`）
 - 🖼️ **图标双通道**：`NovaIcon { icon: "mdi:home" }`，本地图标包（离线）优先、云端 CDN 自动回落
 - 🎬 **动效全库统一**：所有布局壳动画取 `NovaMotion.duration()` 与 `NovaMotion.easingStandard`；`reducedMotion` 一键短路全部动效、`speedFactor` 全库统一调速
-- ♿ **a11y 契约化**：146/146 类型登记为 interactive / semantic / decorative；装饰容器故意不挂 `Accessible.*`，避免屏读器噪声
+- ♿ **a11y 契约化**：157/157 类型登记为 interactive / semantic / decorative；装饰容器故意不挂 `Accessible.*`，避免屏读器噪声
 - 📦 **pip 即用**：QML 模块随 wheel 分发，`init_nova(engine)` 一行接入
-- ✅ **实测而非承诺**：静态门禁（a11y → API 冻结 → qmllint）、478 项 pytest、31/31 无头实例化、qmllint 0 error
+- ✅ **实测而非承诺**：静态门禁（a11y → API 冻结 → qmllint）3/3、qmllint 0 error、天花板机检 23/23 实例化 + 69/69 极端非法入参 + RTL 23/23；全库 pytest 分片运行（Qt 上游崩溃边界，见工程规范）
 
-## 20 项预判式布局壳
+## 23 项预判式布局壳
 
-20 项全部落在 `Nova.Composite.LayoutShell`，均为冻结公共类型，各自拥有独有的纯装饰身份元素
+23 项全部落在 `Nova.Composite.LayoutShell`，均为冻结公共类型，各自拥有独有的纯装饰身份元素
 （零业务语义、零字体依赖）。
 
 | 分类 | 组件 | 典型场景 | 身份元素 |
@@ -141,9 +141,36 @@ Qt Quick Controls 只覆盖基础控件，而企业级应用需要 Quasar 的完
 | AI 工作台（3） | `NovaCopilot` | 增强型协作面板 | 胶囊建议列 + 三段确认级条 + 撤销弧环 |
 | 意图轨道（1） | `NovaOrbit` | 意图轨道工作台 | 三段轨道发丝线 + 并行分叉角标 + 拓扑点阵 |
 | 孵化器（1） | `NovaIncubator` | 应用孵化器工作台 | 四级楔形条 + 七区分格环 + 方章折角 |
+| 智能工作台（1） | `NovaAIReport` | 智能报表工作台 | 对标带 + 归因七元组诊断轨 |
+| 通用 Kiosk 壳（1） | `NovaKiosk` | 工业 Kiosk 一体机 | 三角色分权带 + 人工确认闸门浮层 |
+| 智慧工厂壳（1） | `NovaSmart` | 卓越智慧工厂 · 认知底座舞台壳 | 六主线 + 五问 + 闭环五环 + L1–L5；壳零具体 HMI 语义 |
 
 > 槽位遵循同一套语义契约，业务页面可跨壳迁移。完整的属性 / 信号 / 槽位表与「依赖组件清单」
 > 见 [模块 README](https://github.com/eagleye-china/pyside-nova/blob/main/src/pyside_nova/qml/Nova/Composite/LayoutShell/README.md)。
+
+## 壳组件徽标与孵化矩阵
+
+每个**可孵化壳组件**（共 13 个：`nova-forge prescript` 十二配方 P1~P12 + `NovaIncubator`
+宿主）都有专属色相徽标、应用图标、专属主题暗色与 Windows 暗色标题栏。徽标位于
+`src/pyside_nova/resources/images/`，由 `catalog.py` 色相台账生成，**禁手改**。
+四件套约定（徽标 / 图标 / 专属暗色 / `prescript` 登记）见
+[壳组件创建与孵化接入 SOP](https://github.com/eagleye-china/pyside-nova/blob/main/knowledge-base/%E5%A3%B3%E7%BB%84%E4%BB%B6%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%AD%B5%E5%8C%96%E6%8E%A5%E5%85%A5SOP-v1.0.0.md)。
+
+| 配方 | 壳组件 | 色相 | 徽标 |
+|---|---|---:|---|
+| P1 | `NovaAgent` | 233° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-agent.svg" alt="NovaAgent" width="160" /> |
+| P2 | `NovaCopilot` | 266° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-copilot.svg" alt="NovaCopilot" width="160" /> |
+| P3 | `NovaDE` | 205° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-de.svg" alt="NovaDE" width="160" /> |
+| P4 | `NovaOrbit` | 243° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-orbit.svg" alt="NovaOrbit" width="160" /> |
+| P5 | `NovaDesktop` | 223° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-desktop.svg" alt="NovaDesktop" width="160" /> |
+| P6 | `NovaChat` | 216° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-chat.svg" alt="NovaChat" width="160" /> |
+| P7 | `NovaMobile` | 193° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-mobile.svg" alt="NovaMobile" width="160" /> |
+| P8 | `NovaFlexLayout` | 176° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-flex.svg" alt="NovaFlexLayout" width="160" /> |
+| P9 | `NovaSetupWizard` | 168° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-wizard.svg" alt="NovaSetupWizard" width="160" /> |
+| P10 | `NovaAIReport` | 258° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-aireport.svg" alt="NovaAIReport" width="160" /> |
+| P11 | `NovaKiosk` | 312° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-kiosk.svg" alt="NovaKiosk" width="160" /> |
+| P12 | `NovaSmart` | 40° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-smart.svg" alt="NovaSmart" width="160" /> |
+| Host | `NovaIncubator` | 283° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-incubator.svg" alt="NovaIncubator" width="160" /> |
 
 ## 安装
 
@@ -320,7 +347,7 @@ git push origin v1.0.0
 
 - [旗舰组件库白皮书](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/WHITEPAPER.md) —— 品牌宣言、架构体系与全端方案
 - [Prescient Layout Shell 封版规范](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/SPEC_FREEZE.md) —— 准入红线、槽位规范与四性验收
-- [布局壳模块 README](https://github.com/eagleye-china/pyside-nova/blob/main/src/pyside_nova/qml/Nova/Composite/LayoutShell/README.md) —— 20 项完整契约与依赖组件清单
+- [布局壳模块 README](https://github.com/eagleye-china/pyside-nova/blob/main/src/pyside_nova/qml/Nova/Composite/LayoutShell/README.md) —— 23 项完整契约与依赖组件清单
 - [组件索引](https://github.com/eagleye-china/pyside-nova/blob/main/docs/COMPONENT_LIST.md) —— 146 类型，生成器产物
 - [与 Quasar 的关系与致谢](https://github.com/eagleye-china/pyside-nova/blob/main/docs/QUASAR_ACKNOWLEDGEMENT.md) —— 受启发，非 fork
 - [架构宪法](https://github.com/eagleye-china/pyside-nova/blob/main/docs/CONSTITUTION.md) · [组合组件宪法](https://github.com/eagleye-china/pyside-nova/blob/main/docs/COMPOSITION_CONSTITUTION.md)

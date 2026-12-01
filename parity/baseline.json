@@ -3,13 +3,13 @@
   "note": "治理链现行快照（生成物，禁手改）。baseline 取自 archive 首轮不回改基线，current 每次从现盘 JSON path 现读；倒退由 check_coverage_ratchet.py 独立现读判定，门禁不信任本文件 current 字段。",
   "sources": {
     "rules": "parity/governance_rules.json",
-    "archive": "parity/archive/governance-baseline-t49-f1.json",
-    "freeze": "api/nova-api-1.14.0.json"
+    "archive": "parity/archive/governance-baseline-t59.json",
+    "freeze": "api/nova-api-1.16.0.json"
   },
   "freeze": {
-    "version": "1.14.0",
-    "types": 155,
-    "fingerprint": "35c0bf7d49e5929a"
+    "version": "1.16.0",
+    "types": 157,
+    "fingerprint": "d7a35b44aabff803"
   },
   "metrics": [
     {
@@ -231,24 +231,24 @@
     {
       "id": "freeze.version",
       "label": "冻结面版本",
-      "baseline": "1.14.0",
-      "current": "1.14.0",
+      "baseline": "1.16.0",
+      "current": "1.16.0",
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "freeze.types",
       "label": "冻结面类型数",
-      "baseline": 155,
-      "current": 155,
+      "baseline": 157,
+      "current": 157,
       "direction": "exact",
       "status": "PASS"
     },
     {
       "id": "freeze.fingerprint",
       "label": "冻结面指纹",
-      "baseline": "35c0bf7d49e5929a",
-      "current": "35c0bf7d49e5929a",
+      "baseline": "d7a35b44aabff803",
+      "current": "d7a35b44aabff803",
       "direction": "exact",
       "status": "PASS"
     },
@@ -345,6 +345,6 @@
     "all_pass": true,
     "failed": []
   },
-  "archive_signature": "c962626674df6b25f8417295f5f4c5bc0d5551669d5ce9bf96f72ac18cdccc1c",
-  "signature": "281321e787d18a4d4227fd755827c0adc3cdf582e9ec4dd98c5735ce9f8e0f15"
+  "archive_signature": "e13a0469aa0ccbb3db32911703eebeda88cc99aa0f78e8a8179af7ade3f4a12b",
+  "signature": "c9235bc3d46f4dc7720c4cb659a0aab757150a282f449303f743b46765a22c43"
 }

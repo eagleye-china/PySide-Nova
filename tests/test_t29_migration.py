@@ -35,6 +35,8 @@ KEPT = {
     "NovaAgent", "NovaAIReport", "NovaChat", "NovaCopilot", "NovaDE",
     "NovaDesktop", "NovaFlexLayout", "NovaIncubator", "NovaMobile",
     "NovaOrbit", "NovaSetupWizard",
+    "NovaKiosk",  # 1.15.0 additive 第 22 组合根，专属色相派生命中 hsvHue
+    "NovaSmart",  # 1.16.0 additive 第 23 组合根，专属色相派生命中 hsvHue
 }
 
 
@@ -128,7 +130,7 @@ def test_qmldir_forwarding():
         parts = l.split()
         if len(parts) >= 3 and parts[1].startswith("1."):
             entries[parts[0]] = parts[2]
-    assert len(entries) == 21, f"导出行应为 21，实得 {len(entries)}"
+    assert len(entries) == 23, f"导出行应为 23（含 1.16.0 additive 第 23 组合根 NovaSmart），实得 {len(entries)}"
     assert f"module {MODULE_URI}" in text
     fwd = {k for k, v in entries.items() if v.startswith("../")}
     assert fwd == MOVED, f"../ 转发集不符：{fwd ^ MOVED}"

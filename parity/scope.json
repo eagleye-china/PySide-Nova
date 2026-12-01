@@ -6,10 +6,12 @@
   "relationship": "Inspired by Quasar (MIT). Public API metadata only. No source code reuse; no fork/port claim. 见 docs/QUASAR_ACKNOWLEDGEMENT.md",
   "legal_sources": {
     "upstream": "upstream/manifest-2.35.5.json（由 scripts/gen_upstream_manifest.py 从官方 npm tarball 缓存脚本计数生成）",
-    "nova": "api/nova-api-1.11.0.json::types（147 类型，含 props/signals/methods 机读明细）",
+    "nova": "api/nova-api-*.json::types（版本取 parity/matrix.json::sources.nova_freeze；含 props/signals/methods 机读明细）",
     "tests": "tests/*.py 中真实存在的 def test_* 函数（生成器扫描，法源链不留悬空）",
     "historical": "docs/PARITY.md 逐项审计节 + docs/controls/NovaTable.current.md §14 T28 全映射表（人类判定的机读化输入）"
   },
+
+  "disk_evidence_recalibrated_at": "T61 2026-12-01：`disk_evidence` 的 `upstream_member_counts` / `expanded_member_items` / `by_state` / `freeze_members` 四项按磁盘事实重算——matrix 自报冻结面 `nova-api-1.14.0.json` + `upstream/manifest-2.35.5.json`；人工字段（`selection_basis` / `audit_ref` / `audit_source` / `audit_section` / `audit_anchor` / `test_binding`）零改动、未重新人工审计。旧值转史料（Git 历史可查）。",
 
   "facet_keys": {
     "component": ["props", "slots", "events", "methods"],
@@ -90,8 +92,8 @@
       "disk_evidence": {
         "upstream_type": "component",
         "upstream_member_counts": {"props": 34, "slots": 2, "events": 1, "methods": 1},
-        "expanded_member_items": 38, "by_state": {"GAP": 23, "MAPPED": 9, "N/A": 6},
-        "freeze_members": {"props": 13, "signals": 3, "methods": 2},
+        "expanded_member_items": 38, "by_state": {"GAP": 14, "MAPPED": 18, "N/A": 6},
+        "freeze_members": {"props": 27, "signals": 3, "methods": 2},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaBtn ← QBtn（审计 0.3.0）", "audit_anchor": "NovaBtn ← QBtn（审计 0.3.0）",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }
@@ -103,8 +105,8 @@
       "disk_evidence": {
         "upstream_type": "component",
         "upstream_member_counts": {"props": 38, "slots": 11, "events": 4, "methods": 4, "computedProps": 1},
-        "expanded_member_items": 57, "by_state": {"GAP": 14, "MAPPED": 41, "N/A": 2},
-        "freeze_members": {"props": 41, "signals": 2, "methods": 4},
+        "expanded_member_items": 57, "by_state": {"GAP": 13, "MAPPED": 42, "N/A": 2},
+        "freeze_members": {"props": 45, "signals": 2, "methods": 4},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaField ↔ QField（use-field 29 + use-validate 7 props）", "audit_anchor": "NovaField ↔ QField（use-field 29 + use-validate 7 props）",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }
@@ -116,8 +118,8 @@
       "disk_evidence": {
         "upstream_type": "component",
         "upstream_member_counts": {"props": 49, "slots": 10, "events": 4, "methods": 6, "computedProps": 2},
-        "expanded_member_items": 69, "by_state": {"GAP": 55, "MAPPED": 10, "N/A": 4},
-        "freeze_members": {"props": 10, "signals": 2, "methods": 1},
+        "expanded_member_items": 69, "by_state": {"GAP": 51, "MAPPED": 14, "N/A": 4},
+        "freeze_members": {"props": 31, "signals": 2, "methods": 1},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaInput ↔ QInput（8 props）", "audit_anchor": "NovaInput ↔ QInput（8 props）",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }
@@ -129,8 +131,8 @@
       "disk_evidence": {
         "upstream_type": "component",
         "upstream_member_counts": {"props": 92, "slots": 16, "events": 13, "methods": 23, "computedProps": 1},
-        "expanded_member_items": 144, "by_state": {"GAP": 110, "MAPPED": 24, "N/A": 10},
-        "freeze_members": {"props": 18, "signals": 3, "methods": 3},
+        "expanded_member_items": 144, "by_state": {"GAP": 93, "MAPPED": 41, "N/A": 10},
+        "freeze_members": {"props": 43, "signals": 3, "methods": 3},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaSelect ↔ QSelect（47 props，收口 24）", "audit_anchor": "NovaSelect ↔ QSelect（47 props，收口 24）",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }
@@ -142,8 +144,8 @@
       "disk_evidence": {
         "upstream_type": "component",
         "upstream_member_counts": {"props": 36, "slots": 2, "events": 3},
-        "expanded_member_items": 41, "by_state": {"GAP": 14, "MAPPED": 25, "N/A": 2},
-        "freeze_members": {"props": 35, "signals": 2, "methods": 3},
+        "expanded_member_items": 41, "by_state": {"GAP": 6, "MAPPED": 33, "N/A": 2},
+        "freeze_members": {"props": 46, "signals": 2, "methods": 3},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaSlider ↔ QSlider（use-slider 33 + label-value/model-value）", "audit_anchor": "NovaSlider ↔ QSlider（use-slider 33 + label-value/model-value）",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }
@@ -155,8 +157,8 @@
       "disk_evidence": {
         "upstream_type": "component",
         "upstream_member_counts": {"props": 65, "slots": 21, "events": 11, "methods": 17, "computedProps": 3},
-        "expanded_member_items": 114, "by_state": {"ALIGNED": 45, "GAP": 14, "MAPPED": 41, "N/A": 14},
-        "freeze_members": {"props": 110, "signals": 18, "methods": 26},
+        "expanded_member_items": 114, "by_state": {"ALIGNED": 45, "GAP": 10, "MAPPED": 45, "N/A": 14},
+        "freeze_members": {"props": 118, "signals": 18, "methods": 26},
         "audit_source": "docs/controls/NovaTable.current.md", "audit_section": "§14 T28 全映射表（21 slots / 15 methods / 9 events）", "audit_anchor": "14.3",
         "test_binding": "tests/test_nova_table.py 23 项（21 slots / 15 methods / 9 events 专项）"
       }
@@ -168,8 +170,8 @@
       "disk_evidence": {
         "upstream_type": "component",
         "upstream_member_counts": {"props": 27, "slots": 1, "events": 6, "methods": 5, "computedProps": 1},
-        "expanded_member_items": 39, "by_state": {"GAP": 11, "MAPPED": 25, "N/A": 3},
-        "freeze_members": {"props": 22, "signals": 6, "methods": 7},
+        "expanded_member_items": 39, "by_state": {"GAP": 7, "MAPPED": 29, "N/A": 3},
+        "freeze_members": {"props": 32, "signals": 6, "methods": 7},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaMenu ↔ QMenu（34 props + 6 events + 5 methods + 1 slot）", "audit_anchor": "NovaMenu ↔ QMenu（34 props + 6 events + 5 methods + 1 slot）",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }
@@ -182,7 +184,7 @@
         "upstream_type": "plugin",
         "upstream_member_counts": {"methods": 1, "injection": 1},
         "expanded_member_items": 2, "by_state": {"GAP": 1, "N/A": 1},
-        "freeze_members": {"props": 5, "signals": 0, "methods": 6},
+        "freeze_members": {"props": 9, "signals": 0, "methods": 6},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaDialog ← Dialog 插件（审计 0.6.1，npm 2.35.5 dist/api/Dialog.json 逐项核实 · 27 项）", "audit_anchor": "NovaDialog ← Dialog 插件（审计 0.6.1",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }
@@ -195,7 +197,7 @@
         "upstream_type": "plugin",
         "upstream_member_counts": {"props": 1, "methods": 3, "injection": 1, "quasarConfOptions": 3},
         "expanded_member_items": 8, "by_state": {"GAP": 1, "MAPPED": 3, "N/A": 4},
-        "freeze_members": {"props": 10, "signals": 0, "methods": 10},
+        "freeze_members": {"props": 12, "signals": 0, "methods": 10},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaLoading ← Loading 插件（审计 0.6.2，npm 2.35.5 dist/api/Loading.json 逐项核实 · 11 项）", "audit_anchor": "NovaLoading ← Loading 插件（审计 0.6.2",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }
@@ -233,8 +235,8 @@
       "disk_evidence": {
         "upstream_type": "component",
         "upstream_member_counts": {"props": 29, "slots": 3, "events": 5, "methods": 6},
-        "expanded_member_items": 43, "by_state": {"GAP": 17, "MAPPED": 24, "N/A": 2},
-        "freeze_members": {"props": 27, "signals": 3, "methods": 3},
+        "expanded_member_items": 43, "by_state": {"GAP": 13, "MAPPED": 28, "N/A": 2},
+        "freeze_members": {"props": 36, "signals": 3, "methods": 3},
         "audit_source": "docs/PARITY.md", "audit_section": "NovaCarousel ↔ QCarousel（31 props + 5 events + 7 methods + 3 slots）", "audit_anchor": "NovaCarousel ↔ QCarousel（31 props + 5 events + 7 methods + 3 slots）",
         "test_binding": "tests/test_smoke.py 冒烟（无成员级全表机检）"
       }

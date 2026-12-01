@@ -1,0 +1,428 @@
+{
+ "name": "Nova.Composite.LayoutShell.NovaSmart",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Composite/LayoutShell/NovaSmart.qml",
+ "description": "NovaSmart 卓越智慧工厂 · 认知底座舞台壳：愿景区 + 全局视界带 + 能力域导航 + 主舞台 + 证据带 + 基座带 + 人在回路闸门 法源《智慧工厂：从自动化孤岛到自主运行》（小诺著 · 旗舰版 v1.0.0）：卷首六条主线 / 五个问题 / 闭环主线 （感知—诊断—预测—决策—受控执行）/ L1–L5 成熟度 / 自主运行与人机共生 / 可证伪·可降级·可审计。 壳只托管中性几何与意图转发：七槽内容、能力域、视图、指标、证据、状态、闸门判定全由宿主注入；",
+ "properties": [
+  {
+   "name": "brandSlot",
+   "type": "alias",
+   "readonly": false,
+   "default": ": _brand.data",
+   "doc": "愿景 / 身份区",
+   "line": 22
+  },
+  {
+   "name": "horizonSlot",
+   "type": "alias",
+   "readonly": false,
+   "default": ": _horizonContent.content",
+   "doc": "全局视界带（同口径全景位）",
+   "line": 23
+  },
+  {
+   "name": "navSlot",
+   "type": "alias",
+   "readonly": false,
+   "default": ": _nav.data",
+   "doc": "能力域 / 主线导航",
+   "line": 24
+  },
+  {
+   "name": "stageSlot",
+   "type": "alias",
+   "readonly": false,
+   "default": ": _stage.content",
+   "doc": "主舞台（闭环呈现位）",
+   "line": 25
+  },
+  {
+   "name": "detailSlot",
+   "type": "alias",
+   "readonly": false,
+   "default": ": _detail.content",
+   "doc": "证据 / 溯源带",
+   "line": 26
+  },
+  {
+   "name": "statusSlot",
+   "type": "alias",
+   "readonly": false,
+   "default": ": _status.data",
+   "doc": "基座状态带",
+   "line": 27
+  },
+  {
+   "name": "gateSlot",
+   "type": "alias",
+   "readonly": false,
+   "default": ": _gate.data",
+   "doc": "人在回路闸门（人工审批 / 否决位）",
+   "line": 28
+  },
+  {
+   "name": "layoutMode",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"balanced\"",
+   "doc": "balanced / focus / panorama —— 仅几何密度档位，不预设终端形态",
+   "line": 31
+  },
+  {
+   "name": "domains",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": "能力域占位，默认空：壳不预设任何业务域",
+   "line": 32
+  },
+  {
+   "name": "defaultLane",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"overview\"",
+   "doc": "初始泳道 / 焦点，中性",
+   "line": 33
+  },
+  {
+   "name": "safeArea",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 34
+  },
+  {
+   "name": "horizonHeight",
+   "type": "real",
+   "readonly": false,
+   "default": ": 88",
+   "doc": null,
+   "line": 35
+  },
+  {
+   "name": "statusHeight",
+   "type": "real",
+   "readonly": false,
+   "default": ": 56",
+   "doc": null,
+   "line": 36
+  },
+  {
+   "name": "brandHeight",
+   "type": "real",
+   "readonly": false,
+   "default": ": 64",
+   "doc": null,
+   "line": 37
+  },
+  {
+   "name": "navWidth",
+   "type": "real",
+   "readonly": false,
+   "default": ": 200",
+   "doc": null,
+   "line": 38
+  },
+  {
+   "name": "detailWidth",
+   "type": "real",
+   "readonly": false,
+   "default": ": 320",
+   "doc": null,
+   "line": 39
+  },
+  {
+   "name": "breakpoint",
+   "type": "int",
+   "readonly": false,
+   "default": ": 1180",
+   "doc": null,
+   "line": 40
+  },
+  {
+   "name": "showBrand",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": null,
+   "line": 41
+  },
+  {
+   "name": "showHorizon",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": null,
+   "line": 42
+  },
+  {
+   "name": "showNav",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": null,
+   "line": 43
+  },
+  {
+   "name": "showDetail",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": null,
+   "line": 44
+  },
+  {
+   "name": "showStatus",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": null,
+   "line": 45
+  },
+  {
+   "name": "horizonCollapsed",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 46
+  },
+  {
+   "name": "bordered",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": null,
+   "line": 47
+  },
+  {
+   "name": "signatureDark",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "壳专属签名暗色态（约定 3），只影响身份装饰辉光系数",
+   "line": 48
+  },
+  {
+   "name": "belowBreakpoint",
+   "type": "bool",
+   "readonly": true,
+   "default": ": width > 0 && width < root.breakpoint",
+   "doc": null,
+   "line": 64
+  },
+  {
+   "name": "_horizonH",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(24, Math.min(root.horizonHeight, (height || 720) / 6))",
+   "doc": null,
+   "line": 73
+  },
+  {
+   "name": "_statusH",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(24, Math.min(root.statusHeight, (height || 720) / 5))",
+   "doc": null,
+   "line": 74
+  },
+  {
+   "name": "_brandH",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(24, Math.min(root.brandHeight, (height || 720) / 5))",
+   "doc": null,
+   "line": 75
+  },
+  {
+   "name": "_navW",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(80, Math.min(root.navWidth, width / 3 || root.navWidth))",
+   "doc": null,
+   "line": 76
+  },
+  {
+   "name": "_detailW",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(160, Math.min(root.detailWidth, width / 3 || root.detailWidth))",
+   "doc": null,
+   "line": 77
+  },
+  {
+   "name": "_safe",
+   "type": "int",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(root.safeArea, 96))",
+   "doc": null,
+   "line": 78
+  },
+  {
+   "name": "_unit",
+   "type": "real",
+   "readonly": true,
+   "default": ": NovaTheme.spacingS",
+   "doc": null,
+   "line": 81
+  },
+  {
+   "name": "_gap",
+   "type": "real",
+   "readonly": true,
+   "default": ": root._unit * 2",
+   "doc": null,
+   "line": 82
+  },
+  {
+   "name": "_dur",
+   "type": "int",
+   "readonly": true,
+   "default": ": NovaMotion.duration(NovaMotion.transitionDuration)",
+   "doc": null,
+   "line": 83
+  },
+  {
+   "name": "_ease",
+   "type": "int",
+   "readonly": true,
+   "default": ": NovaMotion.easingStandard",
+   "doc": null,
+   "line": 84
+  },
+  {
+   "name": "_divider",
+   "type": "color",
+   "readonly": true,
+   "default": ": NovaTheme.outline",
+   "doc": null,
+   "line": 85
+  },
+  {
+   "name": "_railBg",
+   "type": "color",
+   "readonly": true,
+   "default": ": NovaTheme.surfaceAlt",
+   "doc": null,
+   "line": 86
+  },
+  {
+   "name": "_panel",
+   "type": "color",
+   "readonly": true,
+   "default": ": NovaTheme.surface",
+   "doc": null,
+   "line": 87
+  },
+  {
+   "name": "_appIcon",
+   "type": "url",
+   "readonly": true,
+   "default": ": \"qrc:/icons/app-smart\"",
+   "doc": null,
+   "line": 89
+  },
+  {
+   "name": "_signatureOn",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": null,
+   "line": 95
+  },
+  {
+   "name": "_themeHue",
+   "type": "real",
+   "readonly": true,
+   "default": ": root._signatureOn",
+   "doc": null,
+   "line": 96
+  },
+  {
+   "name": "_accent",
+   "type": "color",
+   "readonly": true,
+   "default": ": Qt.hsva(root._themeHue,",
+   "doc": null,
+   "line": 99
+  },
+  {
+   "name": "_ink",
+   "type": "color",
+   "readonly": true,
+   "default": ": root._accent",
+   "doc": null,
+   "line": 102
+  },
+  {
+   "name": "_inkSoft",
+   "type": "color",
+   "readonly": true,
+   "default": ": Qt.lighter(root._accent, 1.35)",
+   "doc": null,
+   "line": 103
+  },
+  {
+   "name": "_glow",
+   "type": "color",
+   "readonly": true,
+   "default": ": Qt.hsva(root._themeHue,",
+   "doc": null,
+   "line": 105
+  }
+ ],
+ "signals": [
+  {
+   "name": "laneRequested",
+   "params": "string lane"
+  },
+  {
+   "name": "viewRequested",
+   "params": "string view"
+  },
+  {
+   "name": "actionIntent",
+   "params": "string key, string kind, bool confirmed"
+  },
+  {
+   "name": "reviewRequested",
+   "params": "string key"
+  },
+  {
+   "name": "suspendRequested",
+   "params": ""
+  },
+  {
+   "name": "exportRequested",
+   "params": "string scope"
+  }
+ ],
+ "methods": [
+  {
+   "name": "requestLane",
+   "params": "lane"
+  },
+  {
+   "name": "requestView",
+   "params": "view"
+  },
+  {
+   "name": "emitAction",
+   "params": "key, kind, confirmed"
+  },
+  {
+   "name": "requestReview",
+   "params": "key"
+  },
+  {
+   "name": "requestSuspend",
+   "params": ""
+  },
+  {
+   "name": "requestExport",
+   "params": "scope"
+  }
+ ]
+}

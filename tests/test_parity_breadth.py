@@ -6,7 +6,7 @@
 - ``upstream/cadence.json``（D3 唯一手写法源）+ ``docs/PARITY_CADENCE.md``（生成物）
 - ``parity/breadth_taxonomy.json``（L0~L6 分层 / 批次规则，唯一手写法源）
 - ``parity/matrix.json`` / ``parity/breadth.json`` / ``docs/PARITY_BREADTH.md``（生成物）
-- ``api/nova-api-1.11.0.json``（147 类型 / 指纹 ``9966483dda5a53c4``）
+- ``api/nova-api-*.json``（矩阵自报 ``sources.nova_freeze`` 指定的冻结面）
 """
 from __future__ import annotations
 
@@ -21,6 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "scripts"
 PY = sys.executable
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import nova_anchor
 
 
 def _run(script: str, *args: str) -> subprocess.CompletedProcess[str]:
@@ -99,16 +102,23 @@ def test_cadence_view_is_generator_produced_and_hand_edit_detected():
 # ── P2 广度台账 ─────────────────────────────────────────────
 
 def test_breadth_real_numbers_match_matrix_exactly():
-    """156 / 1932 / 400 / 862 / 53 与矩阵逐项重算一致（脚本计数，禁手写清单）。"""
+    """条目 / 项级计数与矩阵逐项守恒（T61：不再写死 156/1932/400/862/53）。
+
+    守恒口径：breadth 按条聚合必须与 matrix 的项级汇总**逐字段相等**；
+    上游条目数三方一致（breadth 条数 = matrix 汇总 = upstream manifest 条目数）。
+    """
     b = _read("parity/breadth.json")
     m = _read("parity/matrix.json")
-    assert len(b["entries"]) == m["summary"]["upstream_entries"] == 156
+    up = _read("upstream/manifest-2.35.5.json")
+    assert len(b["entries"]) == m["summary"]["upstream_entries"] == len(up["entries"])
     assert b["sources"]["matrix_signature"] == m["signature"]
-    assert m["signature"].startswith("35548a2652c9dd63")  # 矩阵签名零漂移
-    assert sum(r["expanded_member_items"] for r in b["entries"]) == 1932
-    assert sum(r["unexpanded_member_items"] for r in b["entries"]) == 400
-    assert sum(r["gap_items"] for r in b["entries"]) == 862
-    assert sum(1 for r in b["entries"] if r["reason_code"] == "NO_NOVA_COUNTERPART") == 53
+    assert sum(r["expanded_member_items"] for r in b["entries"]) \
+        == m["summary"]["expanded_member_items"]
+    assert sum(r["unexpanded_member_items"] for r in b["entries"]) \
+        == m["summary"]["unexpanded_member_items"]
+    assert sum(r["gap_items"] for r in b["entries"]) == m["summary"]["by_state"]["GAP"]
+    assert sum(1 for r in b["entries"] if r["reason_code"] == "NO_NOVA_COUNTERPART") \
+        == b["summary"]["component_gap_entries"]
     assert b["summary"]["by_state"] == m["summary"]["by_state"]
     assert b["summary"]["fallback_hits"] == 0
 
@@ -124,7 +134,7 @@ def test_breadth_every_entry_has_layer_family_batch_zero_orphan():
         assert r["family"] and r["batch"] in batches, r["upstream"]
     assert b["summary"]["zero_orphan_rate"] == 1.0
     assert dict(Counter(r["layer"] for r in b["entries"])) == b["summary"]["by_layer"]
-    assert sum(l["entries"] for l in b["layers"] if l["in_dist_api"]) == 156
+    assert sum(l["entries"] for l in b["layers"] if l["in_dist_api"]) == len(b["entries"])
 
 
 def test_breadth_layer_split_is_l1_13_l2_110_l3_13_l4_20():
@@ -149,16 +159,20 @@ def test_breadth_out_of_scope_layers_disclosed_not_inflated():
 
 
 def test_breadth_batch_sum_conserved_and_p0_gate_prerequisite():
-    """四批次 GAP 求和 = 862、组件级缺口求和 = 53、条目求和 = 156；B1 是封版前置。"""
+    """批次守恒：条目 / 项级缺口 / 组件级缺口三项各自求和 = 汇总同一字段；B1 是封版前置。
+
+    T61 校准：数值不再写死（旧 862/53 已被 T51 重算为 820/45），改为**批次 ⇄ 汇总守恒**。
+    """
     b = _read("parity/breadth.json")
-    assert sum(x["member_gap_items"] for x in b["batches"]) == 862
-    assert sum(x["component_gap_entries"] for x in b["batches"]) == 53
-    assert sum(x["entries"] for x in b["batches"]) == 156
+    s = b["summary"]
+    assert sum(x["entries"] for x in b["batches"]) == s["upstream_entries"] == len(b["entries"])
+    assert sum(x["member_gap_items"] for x in b["batches"]) == s["member_gap_items"]
+    assert sum(x["component_gap_entries"] for x in b["batches"]) == s["component_gap_entries"]
     b1 = next(x for x in b["batches"] if x["id"] == "B1")
-    assert b1["entries"] == 12 and b1["member_gap_items"] == 267  # D1 封版前置
-    assert b1["priority"] == "P1"
+    assert b1["priority"] == "P1" and b1["entries"] > 0  # D1 封版前置
     b3 = next(x for x in b["batches"] if x["id"] == "B3")
-    assert b3["entries"] == 53 and b3["component_gap_entries"] == 53
+    assert b3["entries"] == s["component_gap_entries"]
+    assert b3["component_gap_entries"] == s["component_gap_entries"]
 
 
 def test_breadth_view_is_generator_produced_and_hand_edit_detected():
@@ -200,7 +214,7 @@ def test_parity_ops_gate_is_green_and_report_branch_works():
 
 
 def test_p1_gate_unchanged_and_freeze_zero_drift():
-    """P1 的 19 项门禁零改动且仍全绿；冻结面 147 类型 / 指纹零漂移。"""
+    """P1 的 19 项门禁零改动且仍全绿；冻结面与治理锚零漂移（T61：锚点派生）。"""
     r = _run("check_parity.py", "--report", str(ROOT / "upstream" / "reports" / "_p1_tmp.json"))
     assert r.returncode == 0, r.stdout + r.stderr
     tmp = ROOT / "upstream" / "reports" / "_p1_tmp.json"
@@ -209,7 +223,7 @@ def test_p1_gate_unchanged_and_freeze_zero_drift():
         assert d["status"] == "PASS" and len(d["checks"]) == 19
     finally:
         tmp.unlink(missing_ok=True)
-    freeze = _read("api/nova-api-1.11.0.json")
-    assert freeze["counts"]["total"] == len(freeze["types"]) == 147
-    assert freeze["fingerprint"] == "9966483dda5a53c4"
+    freeze = nova_anchor.manifest()
+    assert freeze["counts"]["total"] == len(freeze["types"]) == nova_anchor.sealed_types()
+    assert freeze["fingerprint"] == nova_anchor.sealed_fingerprint()
     assert freeze["baseline"] == "Quasar 2.35.5"

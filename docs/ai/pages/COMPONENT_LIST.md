@@ -1,10 +1,10 @@
 # pyside-nova 组件清单
 
-> 版本 **1.14.0** · 基线 **Quasar 2.35.5** · API 指纹 `35c0bf7d49e5929a` · 共 **155** 个公共 QML 类型
+> 版本 **1.16.0** · 基线 **Quasar 2.35.5** · API 指纹 `d7a35b44aabff803` · 共 **157** 个公共 QML 类型
 >
-> 数据源：`api/nova-api-1.14.0.json`（权威，自动探测最新冻结面）+ `docs/ai/api/*.json`（描述）。本文件由 `scripts/gen_component_list.py` 生成，请勿手工编辑。
+> 数据源：`api/nova-api-1.16.0.json`（权威，自动探测最新冻结面）+ `docs/ai/api/*.json`（描述）。本文件由 `scripts/gen_component_list.py` 生成，请勿手工编辑。
 >
-> 分类口径：Nova.Controls 101 / Nova.Behaviors 13 / Nova.Services 16 / Nova.Design 4 / Nova.Composite.LayoutShell 21；每个类型在 `examples/gallery/` 中有实机展示页面。
+> 分类口径：Nova.Controls 101 / Nova.Behaviors 13 / Nova.Services 16 / Nova.Design 4 / Nova.Composite.LayoutShell 23；每个类型在 `examples/gallery/` 中有实机展示页面。
 
 ## 目录
 
@@ -12,7 +12,7 @@
 - 二、Behaviors · 行为（13 项）
 - 三、Services · 服务单例（16 项）
 - 四、Design · 设计层（4 项）
-- 五、Composite/LayoutShell · 组合组件（15 项根容器）（21 项）
+- 五、Composite/LayoutShell · 组合组件（15 项根容器）（23 项）
 
 ---
 
@@ -170,7 +170,7 @@
 | 133 | **NovaMotion** | 动效令牌单例 | Quasar --q-transition-duration/.3s + q-transition--* 12 种过渡 + q-animate--* 2 种动画 | decorative（装饰） | 20/0/3 | `Nova/Design/NovaMotion.qml` |
 | 134 | **NovaUtils** | 工具层单例：colors 12 / date 21（formatDate 44 token）/ format 6 / is 5 / debounce / throttle / frameDebounce / uid … | Quasar utils | decorative（装饰） | 6/0/14 | `Nova/Design/NovaUtils.qml` |
 
-## 五、Composite/LayoutShell · 组合组件（15 项根容器）（21 项）
+## 五、Composite/LayoutShell · 组合组件（15 项根容器）（23 项）
 
 | 序号 | 组件 | 说明 | 对标 Quasar | a11y | 属性/信号/方法 | QML 文件 |
 |---:|---|---|---|---|---:|---|
@@ -187,14 +187,16 @@
 | 145 | **NovaDualSide** | 双侧边工作台壳：左导航 + 中央画布 + 右属性，两侧独立折叠 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；两侧宽度归零 + 恒定锚链（CC-5） | Qt Designer / VSCode 三栏布局 | decorative（装饰） | 12/2/2 | `Nova/Composite/LayoutShell/../NovaDualSide.qml` |
 | 146 | **NovaFlexLayout** | 企业大屏弹性布局壳：columns 驱动的浮起面板网格 + 自适应分栏（HMI / 工控大屏），组合态一致性契约（CC）落地 组合态（宪法 0.9.0）：_ 私有组合上下文统一网格密度/层级/动效；header/fo… | Nova 增强 / 无对应 | decorative（装饰） | 11/1/0 | `Nova/Composite/LayoutShell/NovaFlexLayout.qml` |
 | 147 | **NovaIncubator** | 应用孵化器工作台壳：全局栏 + 配方库 + 孵化舞台 + CARF 四阶段条 + 三重校验 + 封版证书 + 浮层 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明唯一组合上下文，… | Nova 增强 / 无对应 | decorative（装饰） | 24/4/3 | `Nova/Composite/LayoutShell/NovaIncubator.qml` |
-| 148 | **NovaMobile** | 移动应用根壳：安全区 + 灵动岛 + 内容 + 底部导航 + home indicator，组合态一致性契约（CC）落地 组合态（宪法 0.9.0）：_ 私有组合上下文统一安全区/头/底栏密度与动效；栏高归零 + 恒… | Quasar QLayout mobile | decorative（装饰） | 11/1/0 | `Nova/Composite/LayoutShell/NovaMobile.qml` |
-| 149 | **NovaModal** | 模态弹窗壳：单色系顶条 + 抽象短条 + 浮起卡片 + 遮罩，ESC / 点遮罩关闭 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QDialog | decorative（装饰） | 11/1/1 | `Nova/Composite/LayoutShell/../NovaModal.qml` |
-| 150 | **NovaOrbit** | 意图轨道工作台壳：全局栏 + 轨道态势栏 + 意图场 + 活产物画布（NovaChat 天花板形态） 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明唯一组合上下文，全轨共享 | Nova 增强 / 无对应 | decorative（装饰） | 22/3/3 | `Nova/Composite/LayoutShell/NovaOrbit.qml` |
-| 151 | **NovaSetupWizard** | 安装配置向导壳：三态步骤时间轴 + 当前步内容 + 上一步/下一步控制区 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QStepper | decorative（装饰） | 14/3/0 | `Nova/Composite/LayoutShell/NovaSetupWizard.qml` |
-| 152 | **NovaSidebar** | 侧边导航工作台壳：单色系品牌渐变轨 + 浮起侧栏卡 + 五槽骨架 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5，消除 visible 三元跳变） | Quasar QLayout + QDrawer | decorative（装饰） | 14/1/1 | `Nova/Composite/LayoutShell/../NovaSidebar.qml` |
-| 153 | **NovaTabShell** | 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QTabs | decorative（装饰） | 8/3/0 | `Nova/Composite/LayoutShell/../NovaTabShell.qml` |
-| 154 | **NovaThreeColumn** | 三栏工作台壳：目录树 / 中列表 / 详情，三级深度色阶 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | 资源管理器布局 | decorative（装饰） | 13/1/0 | `Nova/Composite/LayoutShell/../NovaThreeColumn.qml` |
-| 155 | **NovaTopNavigation** | 顶部导航工作台壳：胶囊导航台 + 悬浮下拉 + 主内容 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QLayout header 导航 | decorative（装饰） | 11/1/1 | `Nova/Composite/LayoutShell/../NovaTopNavigation.qml` |
+| 148 | **NovaKiosk** | 通用 Kiosk 一体机壳：品牌区 + 角色栏 + 页面舞台 + 告警区 + 状态栏 + 人工闸门 + 浮层 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明唯一组合上下文，全槽共享 | Nova 增强 / 无对应 | decorative（装饰） | 22/5/5 | `Nova/Composite/LayoutShell/NovaKiosk.qml` |
+| 149 | **NovaMobile** | 移动应用根壳：安全区 + 灵动岛 + 内容 + 底部导航 + home indicator，组合态一致性契约（CC）落地 组合态（宪法 0.9.0）：_ 私有组合上下文统一安全区/头/底栏密度与动效；栏高归零 + 恒… | Quasar QLayout mobile | decorative（装饰） | 11/1/0 | `Nova/Composite/LayoutShell/NovaMobile.qml` |
+| 150 | **NovaModal** | 模态弹窗壳：单色系顶条 + 抽象短条 + 浮起卡片 + 遮罩，ESC / 点遮罩关闭 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QDialog | decorative（装饰） | 11/1/1 | `Nova/Composite/LayoutShell/../NovaModal.qml` |
+| 151 | **NovaOrbit** | 意图轨道工作台壳：全局栏 + 轨道态势栏 + 意图场 + 活产物画布（NovaChat 天花板形态） 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明唯一组合上下文，全轨共享 | Nova 增强 / 无对应 | decorative（装饰） | 22/3/3 | `Nova/Composite/LayoutShell/NovaOrbit.qml` |
+| 152 | **NovaSetupWizard** | 安装配置向导壳：三态步骤时间轴 + 当前步内容 + 上一步/下一步控制区 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QStepper | decorative（装饰） | 14/3/0 | `Nova/Composite/LayoutShell/NovaSetupWizard.qml` |
+| 153 | **NovaSidebar** | 侧边导航工作台壳：单色系品牌渐变轨 + 浮起侧栏卡 + 五槽骨架 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5，消除 visible 三元跳变） | Quasar QLayout + QDrawer | decorative（装饰） | 14/1/1 | `Nova/Composite/LayoutShell/../NovaSidebar.qml` |
+| 154 | **NovaSmart** | 智慧工厂工业 HMI 通用壳：品牌区 + 常驻三级告警栏 + 侧导航 + 主舞台 + 详情/趋势 + 状态栏 + 高危二次确认闸门 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明… | Nova 增强 / 无对应 | decorative（装饰） | 26/6/6 | `Nova/Composite/LayoutShell/NovaSmart.qml` |
+| 155 | **NovaTabShell** | 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QTabs | decorative（装饰） | 8/3/0 | `Nova/Composite/LayoutShell/../NovaTabShell.qml` |
+| 156 | **NovaThreeColumn** | 三栏工作台壳：目录树 / 中列表 / 详情，三级深度色阶 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | 资源管理器布局 | decorative（装饰） | 13/1/0 | `Nova/Composite/LayoutShell/../NovaThreeColumn.qml` |
+| 157 | **NovaTopNavigation** | 顶部导航工作台壳：胶囊导航台 + 悬浮下拉 + 主内容 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QLayout header 导航 | decorative（装饰） | 11/1/1 | `Nova/Composite/LayoutShell/../NovaTopNavigation.qml` |
 
 ---
 
@@ -202,11 +204,11 @@
 
 | 模块 | 数量 | 占比 |
 |---|---:|---:|
-| Controls · 控件 | 101 | 65.2% |
-| Behaviors · 行为 | 13 | 8.4% |
-| Services · 服务单例 | 16 | 10.3% |
-| Design · 设计层 | 4 | 2.6% |
-| Composite/LayoutShell · 组合组件（15 项根容器） | 21 | 13.5% |
-| **合计** | **155** | **100%** |
+| Controls · 控件 | 101 | 64.3% |
+| Behaviors · 行为 | 13 | 8.3% |
+| Services · 服务单例 | 16 | 10.2% |
+| Design · 设计层 | 4 | 2.5% |
+| Composite/LayoutShell · 组合组件（15 项根容器） | 23 | 14.6% |
+| **合计** | **157** | **100%** |
 
-a11y 契约分布：decorative 87 / interactive 38 / semantic 30。完整契约见 [A11Y_MATRIX.md](../../A11Y_MATRIX.md)（`scripts/check_a11y.py` 生成）。
+a11y 契约分布：decorative 89 / interactive 38 / semantic 30。完整契约见 [A11Y_MATRIX.md](../../A11Y_MATRIX.md)（`scripts/check_a11y.py` 生成）。

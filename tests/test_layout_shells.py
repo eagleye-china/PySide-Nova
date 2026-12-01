@@ -28,6 +28,8 @@ SHELLS = [
     "NovaMobile", "NovaFlexLayout", "NovaChat",
     "NovaAgent", "NovaDE", "NovaCopilot", "NovaOrbit", "NovaIncubator",
     "NovaAIReport",
+    "NovaKiosk",
+    "NovaSmart",
 ]
 
 

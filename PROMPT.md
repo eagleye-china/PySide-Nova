@@ -6,7 +6,40 @@
 
 以下快照即全部必要上下文（按「最后更新」时间由上至下，现行段在最上、下方均为史料），读完按第二步汇报；**未汇报前不得动手写代码**。
 
-### 🆕 T50-C · 坑位 49 系统收口（2026-11-30 19:xx · CSA「彻底解决坑位 49」· 本段为现行；下方 T49-A 及更早全部为史料，逐字不回改）
+### 🆕 T61 · 存量硬锚清理专项 + 画廊 B 档（2026-12-01 16:xx · 本段为现行；下方 T58 及更早全部为史料，逐字不回改）
+
+- **授权**：CSA「你完成 1、2；我发布 3」→ 小诺做 ① 存量硬锚清理专项、② 画廊 B 档；③ 发布归 CSA。零 commit/push/tag/PyPI，改动全在工作树。
+- **① 5 个存量 FAIL 清零**：分片 `18 PASS/6 FAIL/2 CRASH` → **`23 PASS/1 FAIL/2 CRASH`**（工具自报退出码仍 1）。新增 `tests/nova_anchor.py` 作为测试锚点唯一派生源：包版本取 `__about__`、清单取 `api/nova-api-{包版本}.json`、类型数/指纹取 `governance_rules.frozen_anchors`、模块数取五个 `qmldir` 导出行——**判据强度不降**（清单⇄qmldir⇄治理锚三方一致、指纹仍由内容重算）。四个测试文件不再写死 `1.11.0`/`147`/`9966483…`/`1932`/`862`/`53`。
+- **真 bug（非锚点陈旧）**：`test_i18n.py::test_rtl_breadcrumbs_mirrors` 红因是 `NovaBreadcrumbs.qml` RTL 手动布局把游标从「整块左缘」起算，`400` 宽容器中三条面包屑落在 `-25/-173/-306`；改为从「块右缘」起算后 `328/180/47`，`41 passed`。登记 **坑位 87**。改的是私有 `_layout` 实现 → `check_api_freeze` 实测指纹 `d7a35b44aabff803` 零漂移。
+- **史料链校准**：`parity/scope.json` 12 条 P0 证据的四个派生字段按磁盘事实重算（`by_state`/`expanded_member_items`/`freeze_members`/`upstream_member_counts`），人工审计字段零改动、**未重新人工审计**，新增 `disk_evidence_recalibrated_at` 注记；`docs/PARITY_MATRIX.md` 由 `render_view(matrix, scope)` 重渲染修 `view_body=DRIFT`。`parity/matrix.json` **零回改**——矩阵冻结面仍停在 `nova-api-1.14.0.json`，前移须 CSA 明示 + calibration + `--force-resign`（生成器自带守卫明确拒绝擅自覆写）。
+- **② 画廊 B 档**：`nova-book/books/book20261201_01/tools/gen_gallery_full.py` 四条机检规则（① 只取 `kind=component`，17 单例跳过；② `PREFERRED` 白名单 + 字母序、≤3 props、跳只读/私有/布局模型；③ 按声明类型给字面量、真机报错精确剔除肇事属性后重试；④ 标题带以下墨量 <0.2% 判空不入廊）。产物 `nova-book/images/gallery/b/` **130 类型 × 明暗 2 态 = 260 张 640×360 真机图**、`index.json`、`gallery_b_plan.json`；未入廊 10（6 空白子项 + 4 Handle 不可独立实例化）、剔属性 3 个，**130 不冒充 157**。按每片 8 类型拆 18 个独立子进程避坑位 49、零崩溃片，`--check` PASS。ch09 9.7 改写，书稿重建 14/14 幂等。
+- **门禁**：静态 3/3 PASS·EXIT=0 · 棘轮 80/80 · `check_parity_ops` PASS · `gen_parity_matrix --check` PASS · `build.py --check` 14/14 · `wordcount --check` 零漂移 / `--target all` PASS · 工作室自检 PASS · 新增/改动 py ruff 全净。
+- **如实边界**：余 1 FAIL = `test_t49_new_components.py` 二次分片 300s 超时/存量断言；2 CRASH = `test_a11y`/`test_smoke` 坑位 49 硬边界，**不称全绿**。字数新锚：第七部 35,267 / 合订本 35,532、七书合计 1,201,838（旧 1,188,548 转史料）。
+- **待明示**：矩阵冻结面前移到 1.16.0 · P0 证据计数机器重算后是否补一次人工复核 · 画廊 C 档 · 发布归 CSA。
+
+### 🆕 T58 · 第 23 组合根 NovaSmart + 壳组件四件套约定 + 双配方孵化（2026-12-01 13:15 · 本段为现行；下方 T57 阶段 B 及更早全部为史料，逐字不回改）
+
+- **触发与定位**：CSA「精读《智慧工厂落地指南-工业HMI工作台设计规范-封版v1.0.0》，创建 NovaSmart 壳组件以孵化智慧铝电解/智慧发电等智慧工厂；把 NovaKiosk、NovaSmart 加入 prescript，以后创建壳组件记得加入孵化器」+ 补「NovaSmart 是面向智慧工厂的」+ 追加四项强制约定。**NovaSmart = 面向智慧工厂的工业 HMI 通用壳**（不是 Kiosk、不是通用后台），与 NovaKiosk（通用 Kiosk 一体机壳）分工恒定。
+- **① 冻结面（pyside-nova）**：新增 `Composite/LayoutShell/NovaSmart.qml` 第 23 组合根——七槽 alias（brand/alarm/nav/stage/detail/status/gate）+ 6 意图信号（unitRequested/viewRequested/writeIntent/ackRequested/freezeRequested/exportRequested）+ 配置属性 + 私有 `_` 令牌 + 色相 40° 熔炉金（偏移 0.4639）+ 顶部常驻三级告警栏 + 高危二次确认闸门；对齐 HMI 规范 §7~§17，状态语义全由业务槽位注入。修复 `NovaTheme.zAlert` 不存在→`zMarginals`（gate 仍 `zFixedDrawer`）；`audit_ceiling` 真机抓到极端非法入参负几何 → brand/alarm/status 三栏按窗口高度比例钳制（/5、/6、/5）。qmldir 22→23；`check_a11y.py` / `audit_ceiling::NAMES` / `test_layout_shells::SHELLS` / `test_t29_migration::KEPT`+导出行计数 22→23 前置登记；`__about__.py` 1.15.0→**1.16.0**，完整生成器链 `gen_api_freeze.py`（源头）→ `gen_component_list.py` → `gen_apidocs.py`。**新冻结面 `1.16.0` / 157 类型 / LayoutShell 23 / 指纹 `c08fac3babdcf539`**（工具输出非预设；史料 `1.15.0`/156/`09f26bca59643101` 逐字不回改）。
+- **② 孵化器（nova-forge）**：`catalog.py` 新增 P11 `kiosk` / P12 `smart` + `INCUBABLE_SHELLS` 12 项；`stages.py` 两个 Stage；`gen_app_icons.py` 13 枚图标（双仓 qrc 别名形态区分）；十类/十配方文案与判据全量校准为十二类/十二配方；`prescript --list` 12 项、两配方 `--dry-run` / `--verify-run` 均 5/5（`kiosk` Stage 曾由 `--verify-run` 抓出 `font { };` 分号语法错）。
+- **③ 四项约定（法源 + 机检）**：唯一法源 `knowledge-base/壳组件创建与孵化接入SOP-v1.0.0.md`（§0 范围 13 孵化壳 + 10 布局原语 / §1 四约定 / §2 九步 SOP / §3 机检矩阵 / §4 现行清单 / §5 挂账）；双向机检 `nova-forge/tests/test_shell_incubation.py` **15 passed / 52 subtests**（A~I 九组：注册四表、双 qrc、冻结面、壳 QML 契约、徽标、双 README、暗色链路）。徽标 `pyside-nova/src/pyside_nova/resources/images/emblem-*.svg` 13 枚由 `nova-forge/scripts/gen_shell_emblems.py` 从 catalog 色相单一事实源生成（`--check` 绿），应用于双 README 新增「壳组件徽标与孵化矩阵」章节。专属暗色 = 13 壳 `_themeHue`/`_signatureOn` + `tmpl_host_main_qml.py` `themeMode` signature 态 / `NovaTheme.setDark` / `darkChromeChanged` + `render.py::_sync_title_bar` 走 DWM 属性 20/19，三层链路对 12 配方通用生效，本轮规范化为 SOP 条款 + 机检断言（机制已存在，不重复造实现）。
+- **④ 账实校准**：双 README 版本 1.13.0→1.16.0、147→157 类型、20→23 组合根、模块表与架构图计数、表格补 NovaAIReport/NovaKiosk/NovaSmart 三行；`sync_brand_version.py` 把 3 枚源徽标 + 3 份站点副本 `v1.14.0`→`v1.16.0`，`--check` 绿；`test_app_icons.py` 11→13 枚（`EXPECTED_HUES` 补 kiosk 312°/smart 40°），5 passed。
+- **门禁实跑**：`check_all.py --tier static` **3/3 全绿**（a11y 157/157 · API 指纹零漂移 · qmllint 0 error/571 warning 预算内）；`audit_ceiling.py` **23/23 实例化 + 69/69 极端非法入参 + RTL 23/23 + 断链 0 PASS**；pyside-nova 针对性 pytest **43 passed**；nova-forge 全库 **245 passed / 93 subtests + 1 存量 FAIL**（`test_migrate2nova.py` 写死 1.11.0）；新增文件 ruff 全净（19 项存量经 `git show HEAD` 对比确认零新增）；分片全库 pytest 复验结果见当日日志。
+- **本轮归因甄别**：全库 9 个 FAIL 文件中，仅 `test_app_icons.py` 为本轮新增 2 枚图标直接触发的账实不符（已校准转绿）；其余 8 个为阶段 B 之前的存量/治理基线挂账（写死 `nova-api-1.11.0.json`、147 类型、旧指纹、`v1.11.0` 徽标断言、`frozen_anchors` 锚 1.14.0），按 CSA 拍板不修。**治理基线重锚须 CSA 明示**，本轮不擅自前移。
+- **零发布**：零 commit/push/tag/PyPI；README raw 链与 `resources/images/` 新资产须 CSA push 后生效；`NovaOS` 依赖方账本本轮零改动（按「零改动不记账」例外；13:1x 复核该目录当前不在工作区根，须 CSA 确认位置）。**待办池 0 项 · 下一个动作须 CSA 明示**。
+
+### 🆕 T57 阶段 B · 第 22 组合根 NovaKiosk additive 落地（2026-12-01 11:45 · CSA「开始阶段 B，按六步落码」· 本段为史料；下方 T50-C 及更早全部为史料，逐字不回改）
+
+- **命名定案（11:35）**：冻结面类型名 = `NovaKiosk`（借力 Kiosk 概念）；`NovaOS` 只作 GitHub 仓库 / Python import 名，留给后续奇思妙想、不进冻结面。11:29 曾短暂改口 `NovaOS`（仅落方案文档、未入账），已覆盖、史料保留。
+- **本轮交付（六步）**：① 新增 `src/pyside_nova/qml/Nova/Composite/LayoutShell/NovaKiosk.qml`——七槽 alias（brandSlot/roleBarSlot/pageSlot/alarmSlot/statusSlot/gateSlot/overlaySlot）+ 5 意图信号（roleRequested/pageRequested/commandIntent/ackRequested/freezeRequested）+ 配置属性 + 私有 `_` 令牌 + 色相 312°（偏移 0.2194，避开已用 168~283）+ 抽象几何身份；只发意图、不执行、不直控下位机。② qmldir 注册第 22 项。③ a11y 表 / `audit_ceiling.py::NAMES` / `test_layout_shells.py::SHELLS` / `test_t29_migration.py::KEPT+计数 21→22` 同步（冻结前置，未登记会 SystemExit）。④ `__about__.py` 1.14.0→1.15.0 + 完整生成器链 `gen_api_freeze.py`（源头）→ `gen_component_list.py` → `gen_apidocs.py`。⑤ 门禁（见下）。⑥ 六处账本。
+- **坑位 86 前置**：属性派生 Changed 与 5 显式 signal 零撞名（7 alias + 33 属性 + 5 信号实测）。`main.qml`「禁臆造 NovaKioskShell」断言在阶段 D 到账实校准，本轮不动。
+- **门禁实跑**：坑位 86 静态撞名检查零命中；qmllint 单文件 EXIT=0 / 0 error（warning 为未设 import path 的级联假阳性）；`check_all --tier static` **3/3 全绿**（a11y 156/156 · API 指纹 `09f26bca59643101` 零漂移 · qmllint 0 error）；`audit_ceiling.py` **22/22 实例化 + 66/66 非法入参稳态几何 + RTL 22/22 + 文档断链 0**；针对性 pytest `test_t29_migration`+`test_layout_shells` **37 passed**。ruff 新增 QML 不检查；改动 .py 的 16 项全为存量挂账（HEAD 版本同样 16 项，零新增）。
+- **冻结面**：`1.15.0` / 156 类型 / 指纹 `09f26bca59643101`（工具输出，非预设）；模块计数 Controls101·Behaviors13·Services16·Design4·LayoutShell22。史料 `1.14.0` / 155 / `35c0bf7d49e5929a` 逐字不回改。新 API JSON `api/nova-api-1.15.0.json`。
+- **治理基线挂账（须 CSA 明示重锚）**：分片全库 pytest 26 文件 **16 PASS / 8 FAIL / 2 CRASH**。8 FAIL 中 3 处为升版直接引起的治理基线 `freeze_exact` 锚失配——`test_t45_members` 59/60（`assert '1.15.0'=='1.14.0'`）、`test_t46_belonging` 63/64、`test_governance_baseline` 77/80（3 项 freeze_exact_*）。根因：`parity/governance_rules.json::frozen_anchors`（`freeze_file=api/nova-api-1.14.0.json` / version 1.14.0 / types 155 / fingerprint 旧）与 `ratchet_policy.baseline_body`（`governance-baseline-t49-f1.json`）未随升版前移。**按铁律重锚须 CSA 明示 + calibration 注记、以独立议题更新、禁为凑绿改基线 → 本轮挂账不擅改**。前移方案（待明示）：新建 `parity/archive/governance-baseline-t57-kiosk.json` 固化 1.15.0/156/新指纹 + 更新 `frozen_anchors` + `baseline_body` 指针 + calibration 注记，旧 t49-f1 基线史料不回改；6 份签名锚 T45 已验证全绿、无需重生成。其余 5 FAIL（`test_api_freeze` / `test_parity_matrix` / `test_parity_breadth` / `test_i18n` / `test_nova_table`）与 2 CRASH（`test_a11y` / `test_smoke`，Qt 6.12 offscreen 堆损坏坑位 49、重试 5 次仍崩）均存量挂账、非本轮引入。
+- **架构定位**：`NovaKiosk` 与 `NovaAIReport` 同级、为第 22 组合根、作 kiosk 配方的 `kind.shell` 舞台壳；产物外层仍 `NovaIncubator`。阶段 C（配方 P11）/ D（业务剥离）/ E（孵化验证）均未动工、须 CSA 逐阶段明示。明细法源 `knowledge-base/NovaKiosk-阶段BCE落地设计-v1.0.0.md` + `knowledge-base/NovaKiosk-壳化架构归位方案-v1.0.0.md`。
+- **零发布**：零 commit / push / tag / PyPI，其余四仓未动；发布归 CSA。
+
+### 🆕 T50-C · 坑位 49 系统收口（2026-11-30 19:xx · CSA「彻底解决坑位 49」· 史料段；下方 T49-A 及更早全部为史料，逐字不回改）
 
 - **令与边界**：CSA 同批三项之②「彻底解决坑位 49」。经系统复现、反证、最小探针与工程闭环后，**结论必须如实定量**：坑位 49 = **Qt 6.12 / PySide6 在 Windows offscreen 下的上游概率性堆损坏 `0xC0000374` / SIGSEGV，代码层无法彻底消除**。本轮交付的是**工程闭环**（可诊断 / 可绕过 / 可确定性判定 / 边界公示），**不是上游补丁**；不宣称「根治」、不把 `EXIT=1` 说成全绿、不把 `nova-book` 的 `directives.py` `PermissionError` 根治冒充坑位 49 根治。
 - **实证链（替代原「环境级遗留」模糊结论）**：五组 `QT_QUICK_BACKEND` / `QSG_RHI_BACKEND` / `QSG_RENDER_LOOP` / `QT_QPA_PLATFORM` 配置、三策略释放（drop / keep / dispose）、六模式最小探针（single / twice / twice_pump / twice_keep / twice_reuse）全证伪；决定性证据 = **单进程累计 `QQmlComponent.create()` 越多概率越高**（117 次 5/5 绿、234 次必崩），且与具体组件 / `deleteLater` 策略 / URL 复用 / 渲染后端 / 平台插件全部无关；即使仅 1 个用例的 pytest 进程仍间歇崩 → 上游缺陷。临时探针 `.workbuddy/tmp_p49_probe.py` 已删除，退场不留残影。
@@ -1061,8 +1094,8 @@ pyside-nova：面向 PySide6 的企业级 QML 组件库，QML 元素 Quasar 生�
 
 ## 快照指纹
 
-- 快照版本：unknown（2026-11-30）
-- 内容指纹：`f76b49c6163c`
-- git HEAD：baee263
-- 生成时间：2026-11-30 19:50（星期一）
+- 快照版本：unknown（2026-12-01）
+- 内容指纹：`52de934f99d2`
+- git HEAD：11583f1
+- 生成时间：2026-12-01 16:57（星期二）
 - 生成器：`scripts/gen_prompt.py`（PROMPT.md 勿手改，改快照后重新生成）

@@ -170,6 +170,8 @@ LAYOUTSHELL: dict[str, tuple[str, str, str]] = {
     "NovaOrbit":       (DECORATIVE, "-", "意图轨道工作台骨架，轨道态势/活产物/孵化确认语义由注入槽位承担"),
     "NovaIncubator":   (DECORATIVE, "-", "应用孵化器工作台骨架，配方/七区契约/三重校验/封版证书语义由注入槽位承担"),
     "NovaAIReport":    (DECORATIVE, "-", "智能报表工作台骨架，对标/诊断/预测/问数/审批语义由注入槽位承担"),
+    "NovaKiosk":       (DECORATIVE, "-", "通用 Kiosk 一体机壳骨架，角色分权/告警/联锁/安全闸门语义由注入槽位承担"),
+    "NovaSmart":       (DECORATIVE, "-", "卓越智慧工厂认知底座舞台壳骨架，六主线/五问/闭环/成熟度/人在回路语义全由注入槽位承担，壳零具体 HMI 信息"),
 }
 
 BEHAVIORS: dict[str, tuple[str, str, str]] = {

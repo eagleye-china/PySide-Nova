@@ -107,7 +107,10 @@ Item {
         // 起点 x：LTR 左起 / RTL 右起；align 表达用户意图的「起点侧」
         var startX = root.align === "center" ? Math.max(0, (root.width - totalW) / 2)
                 : (root.align === "right") !== rtl ? Math.max(0, root.width - totalW) : 0
-        var cx = startX
+        // RTL 游标必须从「整块右缘」起算并递减——startX 是块左缘，若直接用它会
+        // 让每个条目的 x = 块左缘 - 自身宽，整块向左溢出容器（坑位 87：T61 实测
+        // 400 宽容器里三个条目落在 -25 / -173 / -306）。
+        var cx = rtl ? startX + totalW : startX
         var sepIdx = 0
         for (var i = 0; i < n; i++) {
             var el = els[i]

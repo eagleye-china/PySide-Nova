@@ -1,6 +1,6 @@
 # 三态装配图索引（63 张）
 
-> **21 项组合根容器 × 浅色 / 深色 / 变体** · 真实 Qt Quick 引擎渲染 · pyside-nova **1.14.0**
+> **23 项组合根容器 × 浅色 / 深色 / 变体** · 真实 Qt Quick 引擎渲染 · pyside-nova **1.16.0**
 > 本页由 `scripts/gen_apidocs.py` 自动生成，**禁止手工编辑**。
 
 每张三态图都是 `audit_ceiling.py` 机检的验收产物：浅 / 深双主题实心注入 + 变体态极端非法入参稳态几何。
@@ -31,5 +31,5 @@
 
 ## 相关
 
-- [21 项组合根容器总览](index.md)
-- [CARF-R 21/21 销号台账](../prescript/AUDIT_CEILING.md)
+- [23 项组合根容器总览](index.md)
+- [CARF-R 23/23 销号台账](../prescript/AUDIT_CEILING.md)

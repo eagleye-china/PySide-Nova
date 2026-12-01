@@ -72,6 +72,8 @@ NAMES = [
     "NovaModal", "NovaDrawerPanel", "NovaSetupWizard", "NovaBlankPage",
     "NovaAgent", "NovaDE", "NovaCopilot", "NovaOrbit", "NovaIncubator",
     "NovaAIReport",  # 1.5.0 additive 第 21 组合根（智能报表工作台）
+    "NovaKiosk",     # 1.15.0 additive 第 22 组合根（通用 Kiosk 一体机壳）
+    "NovaSmart",     # 1.16.0 封版第 23 组合根（卓越智慧工厂认知底座舞台壳 · 零具体 HMI 信息）
 ]
 EXAMPLE_DIRS = [
     "chat", "desktop", "mobile", "flex_layout", "sidebar", "top_navigation",

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/icons/pyside-nova-logo-sealed.svg" alt="pyside-nova flagship seal · CARF · v1.13.0" width="200" />
+<img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/icons/pyside-nova-logo-sealed.svg" alt="pyside-nova flagship seal · CARF · v1.16.0" width="200" />
 
 # PySide-Nova
 
@@ -21,7 +21,7 @@ stable, industrial-grade interfaces.
 [![Python](https://img.shields.io/pypi/pyversions/pyside-nova)](https://pypi.org/project/pyside-nova/)
 [![Qt](https://img.shields.io/badge/Qt-Qt%20Quick%206.8+-41cd52)](https://www.qt.io/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/eagleye-china/pyside-nova/blob/main/LICENSE)
-[![Status](https://img.shields.io/badge/status-v1.13.0%20dev-blue)](https://github.com/eagleye-china/pyside-nova/blob/main/CHANGELOG.md)
+[![Status](https://img.shields.io/badge/status-v1.16.0%20dev-blue)](https://github.com/eagleye-china/pyside-nova/blob/main/CHANGELOG.md)
 [![GitHub Stars](https://img.shields.io/github/stars/eagleye-china/pyside-nova?style=social)](https://github.com/eagleye-china/pyside-nova)
 
 </div>
@@ -32,17 +32,17 @@ stable, industrial-grade interfaces.
 
 | Item | Value |
 |---|---|
-| **Version** | **1.13.0** — additive minor: T47 legacy parity additive re-sign (65 additive: 50 T45 capability bits + 15 T46 spinner variants; 19 NEW_* deferred), 147 types / +58 props re-sign; **1.12.0**（T38 Usage 58 types / 179 capability props）and earlier are released baselines | 旧 **1.12.0** — additive minor: T38 Quasar Usage parity polish (58 types / 179 new public capability properties, with full traceability for 180 usage units) and an API re-sign; **1.11.0** (T29 LayoutShell re-sign) / **1.8.0** (`NovaDataGrid` P1/P2) / **1.7.0** (P0 polish) are released baselines, **1.6.0** added public type **`NovaAIReport`**; 1.5.0 / 1.4.0 and earlier are historical states |
+| **Version** | **1.16.0** — additive minor: `NovaSmart` (23rd composite root, an excellent smart-factory cognitive-foundation stage shell) landed; 157 types re-signed with fingerprint `d7a35b44aabff803`. **1.15.0** (`NovaKiosk`, 22nd root), **1.14.0** and earlier are history — see `CHANGELOG.md` |
 | **Parity baseline (pinned)** | Quasar **2.35.5** (verified against official releases; pinned until P0 debt cleared · D4) |
 | **Observed upstream** | Quasar **2.36.0** (registered from official GitHub Releases + npm registry; pinned stays 2.35.5 until P0 debt cleared · D4) |
-| **Public QML types** | **147** — Controls 93 · Behaviors 13 · Services 16 · Design 4 · Composite.LayoutShell **21** |
-| **API freeze** | 147 types · fingerprint `b50ae6613f707cbb` (1.13.0 T47 additive re-sign: 50 capability bits + 8 state mirrors + 15 variants; 1.12.0 `bcfe4b9e5ea3e2c8` additive re-sign: T38 Usage capability surface; 1.11.0 `9966483dda5a53c4` retained as history) |
+| **Public QML types** | **157** — Controls 101 · Behaviors 13 · Services 16 · Design 4 · Composite.LayoutShell **23** |
+| **API freeze** | 157 types · fingerprint `d7a35b44aabff803` (1.16.0 `NovaSmart` additive, T59 in-place sealed re-sign; T58 interim `c08fac3babdcf539` retained as history; 1.15.0 `09f26bca59643101` additive `NovaKiosk`; 1.14.0 / `35c0bf7d49e5929a` and earlier retained as history, never rewritten) |
 | **Runtime** | Python ≥ 3.10 · PySide6 ≥ 6.8 (verified on **6.12.0**) · Windows / macOS / Linux |
-| **Quality gates** | static 3/3 PASS · 97 targeted tests passed · 21/21 ceiling audit · 15/15 foundations audit · qmllint 0 error |
+| **Quality gates** | static 3/3 PASS · qmllint 0 error · ceiling audit 23/23 instantiation + 69/69 illegal-input + RTL 23/23 · full-library pytest sharded (15 PASS / 9 known-dependency FAIL / 2 Qt-upstream CRASH, see §"Engineering & release gates") |
 
 - **Flagship Standard**: Robustness · Solidity · Aesthetics · Prescience
 - **Methodology**: **CARF** — Conceive, Achieve, Refine, Freeze — Culminate to the peak
-  ([母法卷首宣言](https://github.com/eagleye-china/pyside-nova/blob/main/docs/CONSTITUTION.md)) · all 20 composite root containers audited to the ceiling
+  ([母法卷首宣言](https://github.com/eagleye-china/pyside-nova/blob/main/docs/CONSTITUTION.md)) · all 23 composite root containers audited to the ceiling
   ([ceiling ledger](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/AUDIT_CEILING.md))
 - **Constitution**: [docs/CONSTITUTION.md](https://github.com/eagleye-china/pyside-nova/blob/main/docs/CONSTITUTION.md) (mother law) + [docs/COMPOSITION_CONSTITUTION.md](https://github.com/eagleye-china/pyside-nova/blob/main/docs/COMPOSITION_CONSTITUTION.md) (Layout Shell sub-law)
 - **White papers**: [Flagship White Paper](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/WHITEPAPER.md) · [Prescient Layout Shell Frozen Spec](https://github.com/eagleye-china/pyside-nova/blob/main/docs/prescript/SPEC_FREEZE.md)
@@ -77,7 +77,7 @@ Quasar, not a port or fork of it ([relationship & credit](https://github.com/eag
 ┌──────────────────────────────────────────────────────────┐
 │  Business Applications        业务应用层                  │  pages · tools · data
 ├──────────────────────────────────────────────────────────┤
-│  Prescient Layout Shell       组合根容器层（20 项）        │  skeleton · slots · identity
+│  Prescient Layout Shell       组合根容器层（23 项）        │  skeleton · slots · identity
 ├──────────────────────────────────────────────────────────┤
 │  Controls / Behaviors         基础组件层                  │  buttons · lists · dialogs · forms
 ├──────────────────────────────────────────────────────────┤
@@ -89,11 +89,11 @@ Quasar, not a port or fork of it ([relationship & credit](https://github.com/eag
 
 | Module | Types | Responsibility |
 |---|---:|---|
-| `Nova.Controls` | 91 | Single-responsibility controls, layout primitives, form & data widgets |
+| `Nova.Controls` | 101 | Single-responsibility controls, layout primitives, form & data widgets |
 | `Nova.Behaviors` | 13 | Attached interaction behaviors (ripple, drag, hover, focus ring …) |
 | `Nova.Services` | 16 | Singletons: `NovaTheme`, `NovaScreen`, `NovaPlatform`, `NovaI18n` … |
 | `Nova.Design` | 4 | Design language: `NovaMotion` (transitions), a11y design variables |
-| `Nova.Composite.LayoutShell` | 20 | The 20 business-free composite root containers |
+| `Nova.Composite.LayoutShell` | 23 | The 23 business-free composite root containers (13 incubable shells + 10 layout primitives) |
 
 > Direction of dependency is strictly downward. A Layout Shell never imports business
 > code, never hard-codes a menu/route/copy, and can always be previewed standalone in
@@ -107,7 +107,7 @@ Quasar, not a port or fork of it ([relationship & credit](https://github.com/eag
   near-zero learning cost for Quasar developers.
 - 🧱 **Slot system** — Quasar slots mapped to QML: default slot → `default property alias`,
   named slots → composed sub-components, scoped slots → `Component` delegates.
-- 🏗️ **20 Prescient Layout Shells** — page skeletons with fixed slots, safe margins,
+- 🏗️ **23 Prescient Layout Shells** — page skeletons with fixed slots, safe margins,
   breakpoint collapse, theme wiring and *per-component visual identity*; no two look alike.
 - 🖥️ **Breakpoints** — `NovaScreen` ports Quasar's Screen plugin 1:1
   (xs/sm/md/lg/xl = 600/1024/1450/1920, `is*` / `lt*` / `gt*`).
@@ -116,15 +116,16 @@ Quasar, not a port or fork of it ([relationship & credit](https://github.com/eag
 - 🎬 **Unified motion** — every Shell animation reads `NovaMotion.duration()` and
   `NovaMotion.easingStandard`; `reducedMotion` short-circuits all transitions and
   `speedFactor` retimes the whole library at once.
-- ♿ **A11y by contract** — 146/146 types registered as interactive / semantic /
+- ♿ **A11y by contract** — 157/157 types registered as interactive / semantic /
   decorative; decorative containers deliberately carry no `Accessible.*` noise.
 - 📦 **pip-ready** — QML modules ship inside the wheel; one line to bootstrap.
-- ✅ **Verified, not promised** — static gate (a11y → API freeze → qmllint), 478 pytest
-  cases, 31/31 headless instantiation, qmllint 0 error on a real QML engine.
+- ✅ **Verified, not promised** — static gate (a11y → API freeze → qmllint) 3/3, qmllint
+  0 error, ceiling audit 23/23 instantiation + 69/69 illegal-input + RTL 23/23 on a real
+  QML engine; full-library pytest is sharded (Qt upstream crash boundary, see gates below).
 
-## The 20 Prescient Layout Shells
+## The 23 Prescient Layout Shells
 
-All 20 live in `Nova.Composite.LayoutShell`, are frozen public types, and each owns a
+All 23 live in `Nova.Composite.LayoutShell`, are frozen public types, and each owns a
 distinct structural identity element (pure decoration, zero business semantics).
 
 | Category | Component | Typical scenario | Identity element |
@@ -149,10 +150,39 @@ distinct structural identity element (pure decoration, zero business semantics).
 | AI workbench (3) | `NovaCopilot` | Collaborative copilot panel | Capsule suggestion rail + confirmation levels + undo arc |
 | Intent orbit (1) | `NovaOrbit` | Intent-orbit workbench | Tri-rail hairlines + bifurcation marks + topology dot-matrix |
 | Incubator (1) | `NovaIncubator` | Application incubator workbench | Four-stage wedge bar + seven-zone ring + certificate seal |
+| Intelligence (1) | `NovaAIReport` | AI report workbench | Benchmark band + attribution rail |
+| Intelligence (1) | `NovaKiosk` | Industrial kiosk terminal | Three-role band + manual gate overlay |
+| Intelligence (1) | `NovaSmart` | Excellent smart-factory cognitive foundation | Six threads + five questions + closed loop + L1–L5; zero HMI semantics |
 
 > Slots follow one semantic contract so a business page can migrate between shells.
 > The full property/signal/slot tables and dependency lists live in the
 > [module README](https://github.com/eagleye-china/pyside-nova/blob/main/src/pyside_nova/qml/Nova/Composite/LayoutShell/README.md).
+
+## Shell emblems & incubation matrix
+
+Every **incubable shell** (13 total: 12 `nova-forge prescript` recipes P1–P12 plus
+the `NovaIncubator` host) owns its own hue-derived emblem, application icon,
+signature dark theme and a Windows dark title bar. Emblems live in
+`src/pyside_nova/resources/images/`, generated from the `catalog.py` hue ledger —
+never hand-edited. The four-part contract (emblem / icon / signature dark /
+`prescript` registration) is documented in the
+[壳组件创建与孵化接入 SOP](https://github.com/eagleye-china/pyside-nova/blob/main/knowledge-base/%E5%A3%B3%E7%BB%84%E4%BB%B6%E5%88%9B%E5%BB%BA%E4%B8%8E%E5%AD%B5%E5%8C%96%E6%8E%A5%E5%85%A5SOP-v1.0.0.md).
+
+| Recipe | Shell | Hue | Emblem |
+|---|---|---:|---|
+| P1 | `NovaAgent` | 233° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-agent.svg" alt="NovaAgent" width="160" /> |
+| P2 | `NovaCopilot` | 266° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-copilot.svg" alt="NovaCopilot" width="160" /> |
+| P3 | `NovaDE` | 205° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-de.svg" alt="NovaDE" width="160" /> |
+| P4 | `NovaOrbit` | 243° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-orbit.svg" alt="NovaOrbit" width="160" /> |
+| P5 | `NovaDesktop` | 223° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-desktop.svg" alt="NovaDesktop" width="160" /> |
+| P6 | `NovaChat` | 216° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-chat.svg" alt="NovaChat" width="160" /> |
+| P7 | `NovaMobile` | 193° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-mobile.svg" alt="NovaMobile" width="160" /> |
+| P8 | `NovaFlexLayout` | 176° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-flex.svg" alt="NovaFlexLayout" width="160" /> |
+| P9 | `NovaSetupWizard` | 168° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-wizard.svg" alt="NovaSetupWizard" width="160" /> |
+| P10 | `NovaAIReport` | 258° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-aireport.svg" alt="NovaAIReport" width="160" /> |
+| P11 | `NovaKiosk` | 312° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-kiosk.svg" alt="NovaKiosk" width="160" /> |
+| P12 | `NovaSmart` | 40° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-smart.svg" alt="NovaSmart" width="160" /> |
+| Host | `NovaIncubator` | 283° | <img src="https://raw.githubusercontent.com/eagleye-china/pyside-nova/main/src/pyside_nova/resources/images/emblem-incubator.svg" alt="NovaIncubator" width="160" /> |
 
 ## Installation
 

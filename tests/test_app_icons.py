@@ -1,6 +1,6 @@
 # tests/test_app_icons.py
 # 迁移时间：星期五 2026-11-27 09:52
-"""11 枚专属主题组合根的应用图标资产回归（pyside-nova 归属）。
+"""13 枚专属主题组合根的应用图标资产回归（pyside-nova 归属）。
 
 图标从 nova-forge 迁入本仓库 ``src/pyside_nova/resources/icons/app-*.svg``，
 由 nova-forge 的 ``scripts/gen_app_icons.py`` 从 ``catalog.hue`` 单一事实源生成。
@@ -17,7 +17,11 @@ ROOT = Path(__file__).resolve().parents[1]
 ICONS_DIR = ROOT / "src" / "pyside_nova" / "resources" / "icons"
 
 # 单一事实源镜像：nova-forge/src/nova_forge/prescript/catalog.py 的 KINDS.hue
-# 与 INCUBATOR_HUE；升版或调色时须同步生成脚本与本表（账实相符）。
+# 与 INCUBATOR_HUE；12 个可孵化配方壳 + 1 个 NovaIncubator 宿主 = 13 枚。
+# 升版或调色时须同步生成脚本与本表（账实相符）；新增壳组件必须同时入
+# INCUBABLE_SHELLS / KINDS / STAGES / GLYPHS / 双 qrc，见
+# knowledge-base/壳组件创建与孵化接入SOP-v1.0.0.md 与
+# nova-forge/tests/test_shell_incubation.py 的双向机检。
 EXPECTED_HUES: dict[str, int] = {
     "app-agent.svg": 233,
     "app-copilot.svg": 266,
@@ -30,15 +34,18 @@ EXPECTED_HUES: dict[str, int] = {
     "app-wizard.svg": 168,
     "app-incubator.svg": 283,
     "app-aireport.svg": 258,
+    # 1.15.0 additive 第 22 组合根 NovaKiosk / 1.16.0 additive 第 23 组合根 NovaSmart
+    "app-kiosk.svg": 312,
+    "app-smart.svg": 40,
 }
 
 
-class TestElevenAppIcons(unittest.TestCase):
-    """11 枚图标实体：数量 / 可解析 / 色相单一事实源 / 纯几何。"""
+class TestThirteenAppIcons(unittest.TestCase):
+    """13 枚图标实体：数量 / 可解析 / 色相单一事实源 / 纯几何。"""
 
-    def test_eleven_icons_exist_and_parse(self) -> None:
-        self.assertEqual(len(EXPECTED_HUES), 11)
-        self.assertEqual(len(set(EXPECTED_HUES)), 11)
+    def test_thirteen_icons_exist_and_parse(self) -> None:
+        self.assertEqual(len(EXPECTED_HUES), 13)
+        self.assertEqual(len(set(EXPECTED_HUES)), 13)
         for name in EXPECTED_HUES:
             path = ICONS_DIR / name
             self.assertTrue(path.is_file(), name)
@@ -61,7 +68,7 @@ class TestElevenAppIcons(unittest.TestCase):
             self.assertIn(f"hue {hue}°", text, f"{name} 色相应为 {hue}°")
 
     def test_app_icon_set_is_exact(self) -> None:
-        """资产目录恰好这 11 枚 app 图标，不缺不多（其余为品牌徽标）。"""
+        """资产目录恰好这 13 枚 app 图标，不缺不多（其余为品牌徽标）。"""
         actual = {p.name for p in ICONS_DIR.glob("app-*.svg")}
         self.assertEqual(actual, set(EXPECTED_HUES))
 

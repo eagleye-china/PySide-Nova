@@ -1,0 +1,71 @@
+{
+  "schema": "nova-governance-baseline/1",
+  "task": "T44 / S4 治理链产品化",
+  "recorded_at": "2026-12-01T15:01:06+08:00",
+  "metrics": {
+    "name_coverage": 0.565271,
+    "usage_covered": 459,
+    "behavior_frozen_global": 0.058824,
+    "behavior_frozen_applicable": 1.0,
+    "behavior_explainability": 1.0,
+    "behavior_frozen_count": 6,
+    "test_frozen": 0.024945,
+    "p0_test_frozen": 0.080357,
+    "d1_explainability": 1.0,
+    "matrix_aligned": 45,
+    "matrix_mapped": 939,
+    "matrix_na": 237,
+    "zero_orphan_rate": 1.0,
+    "d1_semantic_equivalent": 115,
+    "d1_framework_exempt": 41,
+    "matrix_gap": 820,
+    "d1_true_gap": 109,
+    "behavior_no_render_target": 90,
+    "usage_true_gap_candidate": 14
+  },
+  "sets": {
+    "behavior_frozen_members": [
+      "borderlessMode",
+      "filledMode",
+      "loadingState",
+      "outlinedMode",
+      "squareBorders",
+      "standoutMode"
+    ]
+  },
+  "freeze": {
+    "version": "1.16.0",
+    "types": 157,
+    "fingerprint": "d7a35b44aabff803"
+  },
+  "signatures": {
+    "usage_matrix": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
+    "matrix": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
+    "behavior_matrix": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+    "d1_adjudication": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+    "usage_gaps": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307",
+    "breadth": "8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d"
+  },
+  "signature": "e13a0469aa0ccbb3db32911703eebeda88cc99aa0f78e8a8179af7ade3f4a12b",
+  "note": "棘轮基线本体：首轮 --apply 由现盘首轮现读值固化，此后不回改。口径变更须 CSA 明示 + calibration 注记，以独立议题更新；禁止为凑绿而改方向 / 删指标 / 改基线。",
+  "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 / T44 / T47 / T49 共 8 份历史基线，史料不回改。",
+  "calibration": {
+    "id": "T59-sealed-recalibration",
+    "authorized_by": "CSA 2026-12-01「接受你的建议，后面一气呵成」",
+    "supersedes": "parity/archive/governance-baseline-t49-f1.json（史料不回改）",
+    "reason": "T59 把 NovaSmart 从「工业 HMI 通用壳」重写为「卓越智慧工厂 · 认知底座舞台壳」，公共契约（槽名 / 意图信号 / 配置属性）整体变更，属 additive 重构 + 同版封版重签；冻结面 exact 锚因此必须随版重锚，否则 test_t45_members / test_t46_belonging / test_governance_baseline 三处会持续判红——那是账实不符，不是真实倒退。",
+    "items": [
+      {
+        "metric": "freeze_exact（archive / rules / snapshot 三方 exact 锚）",
+        "from": "1.14.0 / 155 / 35c0bf7d49e5929a",
+        "to": "1.16.0 / 157 / d7a35b44aabff803"
+      },
+      {
+        "metric": "signature_exact（生成物签名）",
+        "from": "T49-F1 签署的 6 份签名",
+        "to": "封版后重取（docs/components · docs/ai · nova-data.js 全链重生成）"
+      }
+    ],
+    "not_relaxed": "只重锚 exact 类锚点与归档基线；未改任何 monotone 指标方向、未删指标、未放宽容差。"
+  }
+}

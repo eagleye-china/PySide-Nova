@@ -3,6 +3,8 @@
 All notable changes to this project will be documented in this file.
 Format based on [Keep a Changelog](https://keepachangelog.com/).
 
+> **🆕 12-01 13:15 T58 · 1.16.0 additive 第 23 组合根 `NovaSmart` + 壳组件四件套（现行；下方 T50-C 及更早为史料，逐字不回改）**：新增 `Composite/LayoutShell/NovaSmart.qml`（面向智慧工厂的工业 HMI 通用壳，七槽+6 意图信号+色相 40°），qmldir 22→23，__about__ 1.15.0→1.16.0，冻结面 `1.16.0`/157/`c08fac3babdcf539`（LayoutShell 23）重签。双 README 计数校准 + 13 枚壳组件徽标矩阵；`sync_brand_version.py` 徽标 v1.14.0→v1.16.0；`test_app_icons.py` 11→13。门禁静态 3/3、qmllint 0 error、audit_ceiling 23/23+69/69+RTL23/23、针对性 pytest 43 passed。零 commit/push/tag/PyPI。明细 `docs/SESSION_HANDOFF.md` T58 段 + `knowledge-base/壳组件创建与孵化接入SOP-v1.0.0.md` + `.workbuddy/memory/2026-12-01.md`。
+>
 > **🆕 11-30 19:xx T50-C · 坑位 49 系统收口（门禁工程 · 非版本变更 · 零 QML / 零 `api/` / 零重签 / 零发布；现行；下方 `[1.14.0]` 及更早为史料，逐字不回改）**：
 > CSA「彻底解决坑位 49」。系统复现 + 反证 + 最小探针后**如实定量**：坑位 49 = **Qt 6.12 / PySide6 在 Windows offscreen 下的上游概率性堆损坏 `0xC0000374` / SIGSEGV，代码层无法彻底消除**；本轮交付**工程闭环**而非上游补丁，不宣称「根治」。
 > **工程闭环**：`scripts/check_perf.py` 改为无 Qt 分进程调度（每用例 / 每分片独立子进程 + `_run_with_retry()` 崩溃自动重试，与 `rc=1` 断言失败严格区分）；`tests/test_perf.py` 收窄为 2 个各 1 次 `create()` 用例 + `_dispose()` 即时释放；`tests/conftest.py` 报告输出后 `os._exit()` 跳过 Qt 析构链（覆盖全库 QML 会话），并修掉 `pytest_sessionfinish` 主动 `processEvents()` 触发析构链、自我绕过闭环的最后一处矛盾；`tests/perf_shard.py` 分片载体；新增 `scripts/check_pytest_sharded.py` **两级分片**（26 文件各独立进程，重文件按 `NOVA_SHARD="i/k"` 切 8 片，切片由 `conftest::pytest_collection_modifyitems` 实现、默认零影响）。

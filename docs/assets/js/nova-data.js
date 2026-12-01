@@ -1,19 +1,19 @@
 /* 生成物：scripts/gen_apidocs.py 产出，禁止手工编辑。
    事实源：__about__.py + api/nova-api-<v>.json（自动探测） + QML + 60 张三态图 */
 window.NOVA_SITE = {
-  "version": "1.14.0",
-  "fingerprint": "35c0bf7d49e5929a",
-  "typesTotal": 155,
+  "version": "1.16.0",
+  "fingerprint": "d7a35b44aabff803",
+  "typesTotal": 157,
   "repo": "https://github.com/eagleye-china/pyside-nova",
   "pypi": "https://pypi.org/project/pyside-nova/",
   "versions": [
     {
-      "label": "1.14.0 · 当前站点（GA）",
+      "label": "1.16.0 · 当前站点（GA）",
       "url": ""
     },
     {
-      "label": "1.14.0 · PyPI 发布页",
-      "url": "https://pypi.org/project/pyside-nova/1.14.0/"
+      "label": "1.16.0 · PyPI 发布页",
+      "url": "https://pypi.org/project/pyside-nova/1.16.0/"
     },
     {
       "label": "main · 开发分支",
@@ -1823,6 +1823,297 @@ window.NOVA_SITE = {
         "queryToggled"
       ],
       "file": "Nova/Composite/LayoutShell/NovaAIReport.qml"
+    },
+    {
+      "name": "NovaKiosk",
+      "category": "未分类",
+      "title": "",
+      "description": "NovaKiosk 通用 Kiosk 一体机壳：品牌区 + 角色栏 + 页面舞台 + 告警区 + 状态栏 + 人工闸门 + 浮层 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明唯一组合上下文，全槽共享； 相邻边界只有一条 NovaSeparator；身份装饰一律抽象几何（递进角色楔 / 三态联锁点 / 告警刻线 / 页轨刻度 / 方章折角 / 单色系发丝），不仿交互控件、不同屏撞色；折叠锚链恒定。",
+      "prefix": null,
+      "props": [
+        {
+          "name": "alarmCollapsed",
+          "type": "bool",
+          "default": "false",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "alarmSize",
+          "type": "real",
+          "default": "300",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "bordered",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "brandHeight",
+          "type": "real",
+          "default": "64",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "breakpoint",
+          "type": "int",
+          "default": "1100",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "defaultPage",
+          "type": "string",
+          "default": "\"overview\"",
+          "readonly": false,
+          "kind": "string"
+        },
+        {
+          "name": "kioskMode",
+          "type": "string",
+          "default": "\"kiosk\"",
+          "readonly": false,
+          "kind": "string"
+        },
+        {
+          "name": "belowBreakpoint",
+          "type": "bool",
+          "default": "width > 0 && width < root.breakpoint",
+          "readonly": true,
+          "kind": "bool"
+        },
+        {
+          "name": "roleList",
+          "type": "var",
+          "default": "[\"operator\", \"supervisor\", \"maintainer\"]",
+          "readonly": false,
+          "kind": "other"
+        },
+        {
+          "name": "safeArea",
+          "type": "int",
+          "default": "0",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "showAlarm",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "showBrand",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "showRoleBar",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "showStatus",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "statusHeight",
+          "type": "real",
+          "default": "56",
+          "readonly": false,
+          "kind": "number"
+        }
+      ],
+      "slots": [
+        "alarmSlot",
+        "brandSlot",
+        "gateSlot",
+        "overlaySlot",
+        "pageSlot",
+        "roleBarSlot",
+        "statusSlot"
+      ],
+      "signals": [
+        "ackRequested",
+        "commandIntent",
+        "freezeRequested",
+        "pageRequested",
+        "roleRequested"
+      ],
+      "file": "Nova/Composite/LayoutShell/NovaKiosk.qml"
+    },
+    {
+      "name": "NovaSmart",
+      "category": "未分类",
+      "title": "",
+      "description": "NovaSmart 卓越智慧工厂 · 认知底座舞台壳：愿景区 + 全局视界带 + 能力域导航 + 主舞台 + 证据带 + 基座带 + 人在回路闸门 法源《智慧工厂：从自动化孤岛到自主运行》（小诺著 · 旗舰版 v1.0.0）：卷首六条主线 / 五个问题 / 闭环主线 （感知—诊断—预测—决策—受控执行）/ L1–L5 成熟度 / 自主运行与人机共生 / 可证伪·可降级·可审计。 壳只托管中性几何与意图转发：七槽内容、能力域、视图、指标、证据、状态、闸门判定全由宿主注入；",
+      "prefix": null,
+      "props": [
+        {
+          "name": "bordered",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "brandHeight",
+          "type": "real",
+          "default": "64",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "breakpoint",
+          "type": "int",
+          "default": "1180",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "defaultLane",
+          "type": "string",
+          "default": "\"overview\"",
+          "readonly": false,
+          "kind": "string"
+        },
+        {
+          "name": "detailWidth",
+          "type": "real",
+          "default": "320",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "domains",
+          "type": "var",
+          "default": "[]",
+          "readonly": false,
+          "kind": "other"
+        },
+        {
+          "name": "horizonCollapsed",
+          "type": "bool",
+          "default": "false",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "horizonHeight",
+          "type": "real",
+          "default": "88",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "layoutMode",
+          "type": "string",
+          "default": "\"balanced\"",
+          "readonly": false,
+          "kind": "string"
+        },
+        {
+          "name": "navWidth",
+          "type": "real",
+          "default": "200",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "belowBreakpoint",
+          "type": "bool",
+          "default": "width > 0 && width < root.breakpoint",
+          "readonly": true,
+          "kind": "bool"
+        },
+        {
+          "name": "safeArea",
+          "type": "int",
+          "default": "0",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "showBrand",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "showDetail",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "showHorizon",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "showNav",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "showStatus",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "signatureDark",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "statusHeight",
+          "type": "real",
+          "default": "56",
+          "readonly": false,
+          "kind": "number"
+        }
+      ],
+      "slots": [
+        "brandSlot",
+        "detailSlot",
+        "gateSlot",
+        "horizonSlot",
+        "navSlot",
+        "stageSlot",
+        "statusSlot"
+      ],
+      "signals": [
+        "actionIntent",
+        "exportRequested",
+        "laneRequested",
+        "reviewRequested",
+        "suspendRequested",
+        "viewRequested"
+      ],
+      "file": "Nova/Composite/LayoutShell/NovaSmart.qml"
     }
   ],
   "gallery": [

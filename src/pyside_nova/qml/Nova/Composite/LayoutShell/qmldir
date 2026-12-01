@@ -52,3 +52,13 @@ NovaIncubator 1.0 NovaIncubator.qml
 
 # 智能报表工作台（1） · 文档层分类 Intelligence/（AI 报表数据呈现，1.5.0 additive 第 21 组合根）
 NovaAIReport 1.0 NovaAIReport.qml
+
+# 通用 Kiosk 一体机壳（1） · 文档层分类 Intelligence/（1.15.0 additive 第 22 组合根）
+# 七槽 brand/roleBar/page/alarm/status/gate/overlay + 5 意图信号；只托管布局与意图，安全闸门/数据面/审计全由业务注入
+NovaKiosk 1.0 NovaKiosk.qml
+
+# 卓越智慧工厂 · 认知底座舞台壳（1） · 文档层分类 Intelligence/（1.16.0 封版第 23 组合根）
+# 七槽 brand/horizon/nav/stage/detail/status/gate + 6 意图信号；中性几何 + 只 emit 意图，零具体 HMI 信息；
+# 法源《智慧工厂：从自动化孤岛到自主运行》：六主线 / 五问 / 闭环五环 / L1–L5 成熟度 / 自主运行 / 可证伪·可降级·可审计；
+# 能力域、视图、指标、证据、状态、闸门判定全由业务槽位注入，壳不预设告警/角色/写操作/联锁/断连/工艺/行业语义。
+NovaSmart 1.0 NovaSmart.qml
