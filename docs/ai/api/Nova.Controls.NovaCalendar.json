@@ -1,0 +1,228 @@
+{
+ "name": "Nova.Controls.NovaCalendar",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaCalendar.qml",
+ "description": "NovaCalendar —— 可配置日历/调度器/议程/资源/任务视图（对标 Quasar QCalendar 官方应用扩展） 上游：Configurable calendars, schedulers, agendas, resources and task views。 Nova 以 42 格月视图网格 + 事件委托 + viewMode（月/周/日/议程）+ 资源维度实现。 工业 HMI 增强：设备维护排班 / 点检计划 / 交接班记录，事件带 severity 与执行人。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 17
+  },
+  {
+   "name": "viewModeMonth",
+   "type": "int",
+   "readonly": true,
+   "default": ": 0",
+   "doc": null,
+   "line": 29
+  },
+  {
+   "name": "viewModeWeek",
+   "type": "int",
+   "readonly": true,
+   "default": ": 1",
+   "doc": null,
+   "line": 30
+  },
+  {
+   "name": "viewModeDay",
+   "type": "int",
+   "readonly": true,
+   "default": ": 2",
+   "doc": null,
+   "line": 31
+  },
+  {
+   "name": "viewModeAgenda",
+   "type": "int",
+   "readonly": true,
+   "default": ": 3",
+   "doc": null,
+   "line": 32
+  },
+  {
+   "name": "viewMode",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 视图模式（见上枚举）",
+   "line": 34
+  },
+  {
+   "name": "selectedDate",
+   "type": "date",
+   "readonly": false,
+   "default": ": new Date()",
+   "doc": "· 当前选中日期",
+   "line": 35
+  },
+  {
+   "name": "events",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": "· 事件数组 [{ date: \"YYYY/MM/DD\", title, severity, owner }]",
+   "line": 36
+  },
+  {
+   "name": "resources",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": "· 资源维度（设备/班组/产线）",
+   "line": 37
+  },
+  {
+   "name": "firstDayOfWeek",
+   "type": "int",
+   "readonly": false,
+   "default": ": 1",
+   "doc": "· 0=周日…6=周六（默认周一）",
+   "line": 38
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 禁用",
+   "line": 39
+  },
+  {
+   "name": "showEventDots",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 网格事件标记",
+   "line": 40
+  },
+  {
+   "name": "_year",
+   "type": "int",
+   "readonly": true,
+   "default": ": root.selectedDate.getFullYear()",
+   "doc": null,
+   "line": 46
+  },
+  {
+   "name": "_month",
+   "type": "int",
+   "readonly": true,
+   "default": ": root.selectedDate.getMonth()",
+   "doc": null,
+   "line": 47
+  },
+  {
+   "name": "_title",
+   "type": "string",
+   "readonly": true,
+   "default": ": root._year + \" / \" + (root._month + 1)",
+   "doc": null,
+   "line": 48
+  },
+  {
+   "name": "_weekNames",
+   "type": "var",
+   "readonly": true,
+   "default": ": [\"日\", \"一\", \"二\", \"三\", \"四\", \"五\", \"六\"]",
+   "doc": null,
+   "line": 49
+  },
+  {
+   "name": "_grid",
+   "type": "var",
+   "readonly": true,
+   "default": ": root._buildGrid()",
+   "doc": null,
+   "line": 50
+  },
+  {
+   "name": "_severityColor",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 51
+  },
+  {
+   "name": "t49CapsNovaCalendar",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 59
+  },
+  {
+   "name": "_dots",
+   "type": "var",
+   "readonly": true,
+   "default": ": root._dotsFor(modelData.events)",
+   "doc": null,
+   "line": 231
+  }
+ ],
+ "signals": [
+  {
+   "name": "dateSelected",
+   "params": "date d"
+  },
+  {
+   "name": "eventClicked",
+   "params": "var e"
+  },
+  {
+   "name": "viewModeChangedByUser",
+   "params": "int mode"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_key",
+   "params": "d"
+  },
+  {
+   "name": "_sameDay",
+   "params": "a, b"
+  },
+  {
+   "name": "_eventsOn",
+   "params": "key"
+  },
+  {
+   "name": "_dotsFor",
+   "params": "evts"
+  },
+  {
+   "name": "_buildGrid",
+   "params": ""
+  },
+  {
+   "name": "shiftDay",
+   "params": "delta"
+  },
+  {
+   "name": "selectDate",
+   "params": "d"
+  },
+  {
+   "name": "setViewMode",
+   "params": "m"
+  },
+  {
+   "name": "nextMonth",
+   "params": ""
+  },
+  {
+   "name": "prevMonth",
+   "params": ""
+  },
+  {
+   "name": "_shiftMonth",
+   "params": "delta"
+  }
+ ]
+}

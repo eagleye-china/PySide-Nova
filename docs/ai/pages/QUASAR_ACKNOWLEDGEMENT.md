@@ -239,3 +239,39 @@ PySide-Nova is the Quasar of the QML world — an enterprise-grade Qt Quick comp
 - **R 打磨**：法源以**追加覆盖章节**处理而非回改史料；§1 / §4 加效力指针，§5 / §6 / §7 原文保留；
   顺带校准 `playground.js` 面板提示的旧冻结面口径 `1.0.0 → 1.2.0`（账实不符必校准）。
 - **F 封版**：文案与代码事实分离，冻结面零漂移；**已随 1.2.4 发布 PyPI，发布归 CSA**。
+
+---
+
+## 9. 设计灵感来源 · Quasar 官方应用扩展（9 项对标 · 1.18.0 追加）
+
+> **效力**：本节为 2026-12-02「对标 Quasar 官方应用扩展 9 项」的**设计灵感署名追加**；
+> §0~§8 全部为史料，按「史料不圆场」逐字不回改。本节只登记「受哪些上游能力启发」，
+> **不改动 §0 关系声明口径**——依旧 `Inspired by Quasar · not derived from it`，禁用 `fork` / `port` / `移植`。
+
+### 9.1 署名清单（上游 → Nova 自研实体）
+
+| # | Quasar 官方应用扩展 | 设计灵感（能力对标） | Nova 自研实体 | 域 | 形态 |
+| :- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `@quasar/qoverlay` | 全屏 / 组件级叠加层 | `NovaOverlayHost` + `NovaModal` | Services + LayoutShell | 组合覆盖 |
+| 2 | `@quasar/qactivity` | 紧凑活动列表与时间线 | `NovaTimeline` + `NovaList` | Controls | 组合覆盖 |
+| 3 | `@quasar/qflashcard` | 揭示附加内容的过渡闪卡 | `NovaFlashcard` | Controls | 自研封装 |
+| 4 | `@quasar/qscroller` | 字符串/时间/日期/范围滚轮 | `NovaScroller` | Controls | 自研封装 |
+| 5 | `@quasar/qwindow` | 浮动 / 可移动 / 可缩放窗口面板 | `NovaWindow` | LayoutShell | 自研封装（EGLFS 伪窗口面板） |
+| 6 | `@quasar/qiconpicker` | 图标选择器 | `NovaIconPicker` | Controls | 自研封装 |
+| 7 | `@quasar/qmediaplayer` | HTML5 音视频播放控制 | `NovaMediaPlayer` | LayoutShell | 自研封装（复用 NovaVideo/NovaAudio） |
+| 8 | `@quasar/qcalendar` | 日历 / 调度 / 议程 / 资源视图 | `NovaCalendar` | Controls | 自研封装 |
+| 9 | `@quasar/qpdfviewer` | 应用内 PDF 文档查看 | `NovaPdfViewer` | Controls | 自研新建（QtQuick.Pdf） |
+| — | `@quasar/qmarkdown` | 渲染并定制 Markdown 内容 | `NovaMarkdown` | Controls | **已封版超越项**（单列、非待办） |
+
+### 9.2 边界声明
+
+- **功能对标 ≠ 代码复制**：以上全部为 PySide6 / Qt Quick **独立自研实现**，未移植任何 Vue / JS 源码；
+  上游各包许可以其各自 LICENSE 为准，本库不主张、不暗示兼容其商业授权。
+- **Qt 模块合规**：`NovaPdfViewer` 基于 `QtQuick.Pdf`（QtPdf）、`NovaMediaPlayer` 复用现盘
+  `QtMultimedia` 语义，商业分发遵守 Qt LGPLv3 例外；不随本库附带任何上游资源文件。
+- **不得对外宣称**「包含 Quasar 扩展」或「兼容 Quasar 商业授权」——Nova 是独立实现，仅能力对标。
+- **工业 HMI 增强**（断线冻结遮罩 / 告警分级 / 二次确认揭示 / 声光报警优先级 / 维护排班视图 /
+  SOP 离线查阅）均为 Nova 自有设计，非上游能力，不受本节署名约束。
+
+> 组合覆盖两项的范式文档见 [`prescript/GUIDE_OVERLAY.md`](../../prescript/GUIDE_OVERLAY.md)；
+> 7 个新增公共类型的签名以 `api/nova-api-1.18.0.json` 冻结面为准。

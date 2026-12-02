@@ -157,6 +157,12 @@ CONTROLS: dict[str, tuple[str, str, str]] = {
     "NovaFile":           (INTERACTIVE, "Button", "a11yLabel → label（文件选择触发器）"),
     "NovaUploader":       (INTERACTIVE, "Button", "a11yLabel → label（上传触发器）"),
     "NovaGrid":           (DECORATIVE, "-", "栅格容器，语义由内部 NovaRow/NovaCol 承担"),
+    # ── Quasar 官方应用扩展对标补齐（1.18.0 · 5 项 Controls 新类型）───────
+    "NovaFlashcard":     (INTERACTIVE, "Button", "a11yLabel → 揭示卡翻转触发器"),
+    "NovaScroller":      (INTERACTIVE, "EditableText", "a11yLabel → 滚轮当前值"),
+    "NovaIconPicker":    (INTERACTIVE, "Button", "a11yLabel → 图标选择触发器"),
+    "NovaCalendar":      (INTERACTIVE, "EditableText", "a11yLabel → 日期网格选择"),
+    "NovaPdfViewer":     (SEMANTIC, "Grouping", "a11yLabel（PDF 文档查看，页码经 description 播报）"),
 }
 
 # 组合组件专属模块（宪法 0.4.0）：15 项组合根容器（去 Shell 后缀 + NovaChat）
@@ -184,6 +190,9 @@ LAYOUTSHELL: dict[str, tuple[str, str, str]] = {
     "NovaAIReport":    (DECORATIVE, "-", "智能报表工作台骨架，对标/诊断/预测/问数/审批语义由注入槽位承担"),
     "NovaKiosk":       (DECORATIVE, "-", "通用 Kiosk 一体机壳骨架，角色分权/告警/联锁/安全闸门语义由注入槽位承担"),
     "NovaSmart":       (DECORATIVE, "-", "卓越智慧工厂认知底座舞台壳骨架，六主线/五问/闭环/成熟度/人在回路语义全由注入槽位承担，壳零具体 HMI 信息"),
+    # ── Quasar 官方应用扩展对标补齐（1.18.0 · 2 项 Composite 组合面板）───────
+    "NovaWindow":      (DECORATIVE, "-", "内嵌伪窗口面板骨架（EGLFS 单窗口约束），标题/内容语义由注入槽位承担"),
+    "NovaMediaPlayer": (DECORATIVE, "-", "统一播放控制条骨架，播放语义由内部按钮承担，壳只发意图"),
 }
 
 BEHAVIORS: dict[str, tuple[str, str, str]] = {

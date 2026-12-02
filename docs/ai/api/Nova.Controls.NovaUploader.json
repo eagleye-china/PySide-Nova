@@ -10,7 +10,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 17
+   "line": 18
   },
   {
    "name": "name",
@@ -18,7 +18,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "· 表单标识",
-   "line": 25
+   "line": 40
   },
   {
    "name": "url",
@@ -26,7 +26,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "url · CAPABILITY · 上传端点",
-   "line": 26
+   "line": 41
   },
   {
    "name": "method",
@@ -34,7 +34,7 @@
    "readonly": false,
    "default": ": \"POST\"",
    "doc": "method · CAPABILITY",
-   "line": 27
+   "line": 42
   },
   {
    "name": "fieldName",
@@ -42,7 +42,7 @@
    "readonly": false,
    "default": ": \"file\"",
    "doc": "field-name · CAPABILITY",
-   "line": 28
+   "line": 43
   },
   {
    "name": "headers",
@@ -50,7 +50,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": "headers · CAPABILITY",
-   "line": 29
+   "line": 44
   },
   {
    "name": "formFields",
@@ -58,7 +58,7 @@
    "readonly": false,
    "default": ": ({})",
    "doc": "form-fields · CAPABILITY",
-   "line": 30
+   "line": 45
   },
   {
    "name": "withCredentials",
@@ -66,7 +66,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "with-credentials · CAPABILITY",
-   "line": 31
+   "line": 46
   },
   {
    "name": "multiple",
@@ -74,7 +74,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "multiple · CAPABILITY",
-   "line": 32
+   "line": 47
   },
   {
    "name": "accept",
@@ -82,7 +82,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "accept · CAPABILITY",
-   "line": 33
+   "line": 48
   },
   {
    "name": "maxFiles",
@@ -90,7 +90,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "max-files · CAPABILITY",
-   "line": 34
+   "line": 49
   },
   {
    "name": "maxFileSize",
@@ -98,7 +98,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "max-file-size · CAPABILITY · 字节",
-   "line": 35
+   "line": 50
   },
   {
    "name": "autoUpload",
@@ -106,7 +106,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "auto-upload · CAPABILITY",
-   "line": 36
+   "line": 51
   },
   {
    "name": "hideUploadBtn",
@@ -114,7 +114,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "hide-upload-btn · CAPABILITY",
-   "line": 37
+   "line": 52
   },
   {
    "name": "disable",
@@ -122,7 +122,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "disable · CAPABILITY",
-   "line": 38
+   "line": 53
   },
   {
    "name": "readonly",
@@ -130,7 +130,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "readonly · CAPABILITY",
-   "line": 39
+   "line": 54
   },
   {
    "name": "label",
@@ -138,7 +138,7 @@
    "readonly": false,
    "default": ": \"选择文件上传\"",
    "doc": "label · CAPABILITY",
-   "line": 40
+   "line": 55
   },
   {
    "name": "square",
@@ -146,7 +146,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "square · CAPABILITY",
-   "line": 41
+   "line": 56
   },
   {
    "name": "flat",
@@ -154,7 +154,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "flat · CAPABILITY",
-   "line": 42
+   "line": 57
   },
   {
    "name": "bordered",
@@ -162,7 +162,7 @@
    "readonly": false,
    "default": ": true",
    "doc": "bordered · CAPABILITY",
-   "line": 43
+   "line": 58
   },
   {
    "name": "color",
@@ -170,7 +170,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "color · CAPABILITY",
-   "line": 44
+   "line": 59
   },
   {
    "name": "files",
@@ -178,7 +178,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "已选文件（路径数组）",
-   "line": 47
+   "line": 62
   },
   {
    "name": "progress",
@@ -186,7 +186,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "上传进度 0–1（宿主回填）",
-   "line": 48
+   "line": 63
   },
   {
    "name": "status",
@@ -194,7 +194,7 @@
    "readonly": false,
    "default": ": \"idle\"",
    "doc": "idle/uploading/done/error（宿主回填）",
-   "line": 49
+   "line": 64
   },
   {
    "name": "uploading",
@@ -202,7 +202,7 @@
    "readonly": true,
    "default": ": root.status === \"uploading\"",
    "doc": null,
-   "line": 50
+   "line": 65
   },
   {
    "name": "t49CapsNovaUploader",
@@ -210,7 +210,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 60
+   "line": 75
   }
  ],
  "signals": [

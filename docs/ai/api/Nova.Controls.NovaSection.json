@@ -2,7 +2,7 @@
  "name": "Nova.Controls.NovaSection",
  "kind": "component",
  "source": "src/pyside_nova/qml/Nova/Controls/NovaSection.qml",
- "description": "NovaSection —— 语义分区容器（对标 Quasar QSection） 内容区块/语义化分区，用于把表单、卡片、报表切分为带标题的独立区块； 与 NovaCardSection 分工：CardSection 隶属卡片内部，Section 是页面级通用分区。 零依赖纯容器 + 可选标题栏 + 几何钳制；a11y decorative（语义由内部内容承担）。",
+ "description": "NovaSection —— 语义分区容器（对标 Quasar QSection） 内容区块/语义化分区，用于把表单、卡片、报表切分为带标题的独立区块； 与 NovaCardSection 分工：CardSection 隶属卡片内部，Section 是页面级通用分区。 a11y: decorative —— 语义分区容器，故意不挂 Accessible.*（语义由内部内容承担）。",
  "properties": [
   {
    "name": "title",

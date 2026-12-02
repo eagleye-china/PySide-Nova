@@ -62,3 +62,10 @@ NovaKiosk 1.0 NovaKiosk.qml
 # 法源《智慧工厂：从自动化孤岛到自主运行》：六主线 / 五问 / 闭环五环 / L1–L5 成熟度 / 自主运行 / 可证伪·可降级·可审计；
 # 能力域、视图、指标、证据、状态、闸门判定全由业务槽位注入，壳不预设告警/角色/写操作/联锁/断连/工艺/行业语义。
 NovaSmart 1.0 NovaSmart.qml
+
+# Quasar 官方应用扩展对标补齐（1.18.0 · 2 项 Composite 组合面板）────────────
+# NovaWindow（对标 QWindow）：EGLFS 单窗口约束下实现为内嵌伪窗口面板，非真多 Window；
+# NovaMediaPlayer（对标 QMediaPlayer）：统一播放控制层，复用 NovaVideo/NovaAudio 语义、只发意图不实例化解码实体。
+# 二者沿用组合壳「decorative + 只 emit 意图」惯例，与 23 组合根同模块 URI Nova.Composite.LayoutShell。
+NovaWindow 1.0 NovaWindow.qml
+NovaMediaPlayer 1.0 NovaMediaPlayer.qml

@@ -1,0 +1,204 @@
+{
+ "name": "Nova.Composite.LayoutShell.NovaMediaPlayer",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Composite/LayoutShell/NovaMediaPlayer.qml",
+ "description": "NovaMediaPlayer —— 统一音视频播放控制层（对标 Quasar QMediaPlayer 官方应用扩展） 上游：Refined HTML5 audio and video controls；Nova 以统一控制条组合，复用现盘 NovaVideo/NovaAudio 语义 （T84 已补齐），共用 QtMultimedia 解码管线，不重复造播放实体、不实例化 MediaPlayer（坑位 49）。 工业 HMI 增强：声光报警的\"声音\"载体，支持优先级队列 / 静音策略 / 断线本地音源兜底（全部意图化）。",
+ "properties": [
+  {
+   "name": "src",
+   "type": "url",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 媒体源（宿主驱动 NovaVideo/NovaAudio）",
+   "line": 17
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 媒体标题",
+   "line": 18
+  },
+  {
+   "name": "playing",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 播放态（宿主回写）",
+   "line": 19
+  },
+  {
+   "name": "volume",
+   "type": "real",
+   "readonly": false,
+   "default": ": 1.0",
+   "doc": "· 音量 0.0–1.0",
+   "line": 20
+  },
+  {
+   "name": "position",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 进度 0.0–1.0",
+   "line": 21
+  },
+  {
+   "name": "duration",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 时长（秒）",
+   "line": 22
+  },
+  {
+   "name": "mute",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 静音",
+   "line": 23
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 禁用",
+   "line": 24
+  },
+  {
+   "name": "showFullscreen",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 显示全屏按钮",
+   "line": 25
+  },
+  {
+   "name": "alarmPriority",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "工业 HMI：告警优先级（0 普通 / 1 重要 / 2 严重）",
+   "line": 26
+  },
+  {
+   "name": "offlineFallback",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "工业 HMI：断线本地音源兜底位",
+   "line": 27
+  },
+  {
+   "name": "hasSource",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.src.toString() !== \"\"",
+   "doc": null,
+   "line": 38
+  },
+  {
+   "name": "_clampedVolume",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(1, Number(root.volume)))",
+   "doc": null,
+   "line": 39
+  },
+  {
+   "name": "_clampedPosition",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(1, Number(root.position)))",
+   "doc": null,
+   "line": 40
+  },
+  {
+   "name": "timeLabel",
+   "type": "string",
+   "readonly": true,
+   "default": ": root._fmt(root._clampedPosition * root.duration) + \" / \" + root._fmt(root.duration)",
+   "doc": null,
+   "line": 41
+  },
+  {
+   "name": "t49CapsNovaMediaPlayer",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 44
+  }
+ ],
+ "signals": [
+  {
+   "name": "playRequested",
+   "params": ""
+  },
+  {
+   "name": "pauseRequested",
+   "params": ""
+  },
+  {
+   "name": "stopRequested",
+   "params": ""
+  },
+  {
+   "name": "seekIntent",
+   "params": "real ratio"
+  },
+  {
+   "name": "volumeIntent",
+   "params": "real v"
+  },
+  {
+   "name": "muteIntent",
+   "params": "bool m"
+  },
+  {
+   "name": "fullscreenRequested",
+   "params": ""
+  },
+  {
+   "name": "alarmRaised",
+   "params": "int priority"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_fmt",
+   "params": "sec"
+  },
+  {
+   "name": "play",
+   "params": ""
+  },
+  {
+   "name": "pause",
+   "params": ""
+  },
+  {
+   "name": "stop",
+   "params": ""
+  },
+  {
+   "name": "seek",
+   "params": "ratio"
+  },
+  {
+   "name": "setVolume",
+   "params": "v"
+  },
+  {
+   "name": "setMute",
+   "params": "m"
+  },
+  {
+   "name": "raiseAlarm",
+   "params": ""
+  }
+ ]
+}

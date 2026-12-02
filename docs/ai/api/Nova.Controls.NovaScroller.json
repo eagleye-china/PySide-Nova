@@ -1,0 +1,204 @@
+{
+ "name": "Nova.Controls.NovaScroller",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaScroller.qml",
+ "description": "NovaScroller —— 字符串/时间/日期/日期时间/范围滚轮选择器（对标 Quasar QScroller 官方应用扩展） 上游：String, time, date, date-time and range scrollers；Nova 以 PathView 轮盘 + contentType 切换。 复用现盘 NovaDate/NovaTime/NovaRange 数据语义，不重复造轮子（T84 已补齐 NovaDateTime）。 工业 HMI 增强：触控热区 ≥48dp、惯性阻尼、班次时间快速定位（alignToStep）。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 16
+  },
+  {
+   "name": "contentTypeString",
+   "type": "int",
+   "readonly": true,
+   "default": ": 0",
+   "doc": null,
+   "line": 27
+  },
+  {
+   "name": "contentTypeTime",
+   "type": "int",
+   "readonly": true,
+   "default": ": 1",
+   "doc": null,
+   "line": 28
+  },
+  {
+   "name": "contentTypeDate",
+   "type": "int",
+   "readonly": true,
+   "default": ": 2",
+   "doc": null,
+   "line": 29
+  },
+  {
+   "name": "contentTypeDateTime",
+   "type": "int",
+   "readonly": true,
+   "default": ": 3",
+   "doc": null,
+   "line": 30
+  },
+  {
+   "name": "contentTypeRange",
+   "type": "int",
+   "readonly": true,
+   "default": ": 4",
+   "doc": null,
+   "line": 31
+  },
+  {
+   "name": "contentType",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 滚轮数据类型（见上枚举）",
+   "line": 33
+  },
+  {
+   "name": "model",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": "· 候选项列表（字符串或数值）",
+   "line": 34
+  },
+  {
+   "name": "currentIndex",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 当前项索引",
+   "line": 35
+  },
+  {
+   "name": "visibleCount",
+   "type": "int",
+   "readonly": false,
+   "default": ": 5",
+   "doc": "· 可见行数（奇数）",
+   "line": 36
+  },
+  {
+   "name": "itemHeight",
+   "type": "real",
+   "readonly": false,
+   "default": ": 48",
+   "doc": "· 单行高度 ≥48dp 触控热区",
+   "line": 37
+  },
+  {
+   "name": "wrap",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 循环滚动",
+   "line": 38
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 禁用",
+   "line": 39
+  },
+  {
+   "name": "step",
+   "type": "int",
+   "readonly": false,
+   "default": ": 1",
+   "doc": "· 班次快速定位步长",
+   "line": 40
+  },
+  {
+   "name": "hasModel",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.model && root.model.length > 0",
+   "doc": null,
+   "line": 45
+  },
+  {
+   "name": "currentValue",
+   "type": "var",
+   "readonly": true,
+   "default": ": root.hasModel",
+   "doc": null,
+   "line": 46
+  },
+  {
+   "name": "displayText",
+   "type": "string",
+   "readonly": true,
+   "default": ": root.currentValue === null ? \"\" : String(root.currentValue)",
+   "doc": null,
+   "line": 49
+  },
+  {
+   "name": "_clampedItemHeight",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(48, root.itemHeight)",
+   "doc": null,
+   "line": 50
+  },
+  {
+   "name": "_oddVisible",
+   "type": "int",
+   "readonly": true,
+   "default": ": Math.max(3, root.visibleCount % 2 === 1 ? root.visibleCount : root.visibleCount + 1)",
+   "doc": null,
+   "line": 51
+  },
+  {
+   "name": "t49CapsNovaScroller",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 54
+  },
+  {
+   "name": "isCurrent",
+   "type": "bool",
+   "readonly": false,
+   "default": ": del.PathView.isCurrentItem",
+   "doc": null,
+   "line": 132
+  }
+ ],
+ "signals": [
+  {
+   "name": "valueChangedByUser",
+   "params": "var value"
+  },
+  {
+   "name": "indexChangedByUser",
+   "params": "int index"
+  }
+ ],
+ "methods": [
+  {
+   "name": "stepBy",
+   "params": "delta"
+  },
+  {
+   "name": "setCurrentIndex",
+   "params": "i"
+  },
+  {
+   "name": "alignToStep",
+   "params": "target"
+  },
+  {
+   "name": "clearValue",
+   "params": ""
+  }
+ ]
+}

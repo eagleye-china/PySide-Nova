@@ -10,7 +10,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 18
+   "line": 19
   },
   {
    "name": "name",
@@ -18,7 +18,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "name · 表单标识",
-   "line": 26
+   "line": 35
   },
   {
    "name": "label",
@@ -26,7 +26,7 @@
    "readonly": false,
    "default": ": \"选择文件\"",
    "doc": "label · CAPABILITY · 触发器文本",
-   "line": 27
+   "line": 36
   },
   {
    "name": "modelValue",
@@ -34,7 +34,7 @@
    "readonly": false,
    "default": ": []",
    "doc": "model-value · CAPABILITY · 已选文件路径数组",
-   "line": 28
+   "line": 37
   },
   {
    "name": "multiple",
@@ -42,7 +42,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "multiple · CAPABILITY",
-   "line": 29
+   "line": 38
   },
   {
    "name": "accept",
@@ -50,7 +50,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": "accept · CAPABILITY · 过滤串（如 \"*.json *.csv\"）",
-   "line": 30
+   "line": 39
   },
   {
    "name": "maxFiles",
@@ -58,7 +58,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "max-files · CAPABILITY · 0=不限",
-   "line": 31
+   "line": 40
   },
   {
    "name": "maxFileSize",
@@ -66,7 +66,7 @@
    "readonly": false,
    "default": ": 0",
    "doc": "max-file-size · CAPABILITY · 字节，0=不限",
-   "line": 32
+   "line": 41
   },
   {
    "name": "disable",
@@ -74,7 +74,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "disable · CAPABILITY",
-   "line": 33
+   "line": 42
   },
   {
    "name": "readonly",
@@ -82,7 +82,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "readonly · CAPABILITY",
-   "line": 34
+   "line": 43
   },
   {
    "name": "dense",
@@ -90,7 +90,7 @@
    "readonly": false,
    "default": ": false",
    "doc": "dense · CAPABILITY",
-   "line": 35
+   "line": 44
   },
   {
    "name": "hint",
@@ -98,7 +98,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 36
+   "line": 45
   },
   {
    "name": "error",
@@ -106,7 +106,7 @@
    "readonly": false,
    "default": ": false",
    "doc": null,
-   "line": 37
+   "line": 46
   },
   {
    "name": "errorMessage",
@@ -114,7 +114,7 @@
    "readonly": false,
    "default": ": \"\"",
    "doc": null,
-   "line": 38
+   "line": 47
   },
   {
    "name": "tintColor",
@@ -122,7 +122,7 @@
    "readonly": false,
    "default": ": NovaTheme.primary",
    "doc": "· 强调色（令牌）",
-   "line": 39
+   "line": 48
   },
   {
    "name": "hasError",
@@ -130,7 +130,7 @@
    "readonly": true,
    "default": ": root.error || root.errorMessage !== \"\"",
    "doc": null,
-   "line": 40
+   "line": 49
   },
   {
    "name": "fileCount",
@@ -138,7 +138,7 @@
    "readonly": true,
    "default": ": root.modelValue ? root.modelValue.length : 0",
    "doc": null,
-   "line": 41
+   "line": 50
   },
   {
    "name": "t49CapsNovaFile",
@@ -146,7 +146,7 @@
    "readonly": true,
    "default": ": ({",
    "doc": null,
-   "line": 48
+   "line": 57
   }
  ],
  "signals": [

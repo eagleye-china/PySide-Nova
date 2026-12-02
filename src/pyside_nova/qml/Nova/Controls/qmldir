@@ -117,3 +117,9 @@ NovaPanel 1.0 NovaPanel.qml
 NovaFile 1.0 NovaFile.qml
 NovaUploader 1.0 NovaUploader.qml
 NovaGrid 1.0 NovaGrid.qml
+# ── Quasar 官方应用扩展对标补齐（1.18.0 · 5 项 Controls 新类型）──
+NovaFlashcard 1.0 NovaFlashcard.qml
+NovaScroller 1.0 NovaScroller.qml
+NovaIconPicker 1.0 NovaIconPicker.qml
+NovaCalendar 1.0 NovaCalendar.qml
+NovaPdfViewer 1.0 NovaPdfViewer.qml

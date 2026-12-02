@@ -19,6 +19,7 @@
 |   ├─ nova-api-1.14.0.json
 |   ├─ nova-api-1.15.0.json
 |   ├─ nova-api-1.16.0.json
+|   ├─ nova-api-1.17.0.json
 |   ├─ nova-api-1.2.0.json
 |   ├─ nova-api-1.3.0.json
 |   ├─ nova-api-1.4.0.json
@@ -67,6 +68,7 @@
 |   |   |   ├─ Nova.Composite.LayoutShell.NovaThreeColumn.json
 |   |   |   ├─ Nova.Composite.LayoutShell.NovaTopNavigation.json
 |   |   |   ├─ Nova.Controls.NovaAjaxBar.json
+|   |   |   ├─ Nova.Controls.NovaAudio.json
 |   |   |   ├─ Nova.Controls.NovaAvatar.json
 |   |   |   ├─ Nova.Controls.NovaBadge.json
 |   |   |   ├─ Nova.Controls.NovaBanner.json
@@ -87,10 +89,13 @@
 |   |   |   ├─ Nova.Controls.NovaChatMessage.json
 |   |   |   ├─ Nova.Controls.NovaCheckbox.json
 |   |   |   ├─ Nova.Controls.NovaChip.json
+|   |   |   ├─ Nova.Controls.NovaCircularProgress.json
 |   |   |   ├─ Nova.Controls.NovaCol.json
 |   |   |   ├─ Nova.Controls.NovaColorPicker.json
+|   |   |   ├─ Nova.Controls.NovaContextMenu.json
 |   |   |   ├─ Nova.Controls.NovaDataGrid.json
 |   |   |   ├─ Nova.Controls.NovaDate.json
+|   |   |   ├─ Nova.Controls.NovaDateTime.json
 |   |   |   ├─ Nova.Controls.NovaDialogShell.json
 |   |   |   ├─ Nova.Controls.NovaDrawer.json
 |   |   |   ├─ Nova.Controls.NovaEditor.json
@@ -98,8 +103,10 @@
 |   |   |   ├─ Nova.Controls.NovaFab.json
 |   |   |   ├─ Nova.Controls.NovaFabAction.json
 |   |   |   ├─ Nova.Controls.NovaField.json
+|   |   |   ├─ Nova.Controls.NovaFile.json
 |   |   |   ├─ Nova.Controls.NovaFooter.json
 |   |   |   ├─ Nova.Controls.NovaForm.json
+|   |   |   ├─ Nova.Controls.NovaGrid.json
 |   |   |   ├─ Nova.Controls.NovaHeader.json
 |   |   |   ├─ Nova.Controls.NovaIcon.json
 |   |   |   ├─ Nova.Controls.NovaImg.json
@@ -119,10 +126,13 @@
 |   |   |   ├─ Nova.Controls.NovaNoSsr.json
 |   |   |   ├─ Nova.Controls.NovaOptionGroup.json
 |   |   |   ├─ Nova.Controls.NovaPage.json
+|   |   |   ├─ Nova.Controls.NovaPageContainer.json
 |   |   |   ├─ Nova.Controls.NovaPageScroller.json
 |   |   |   ├─ Nova.Controls.NovaPageSticky.json
 |   |   |   ├─ Nova.Controls.NovaPagination.json
+|   |   |   ├─ Nova.Controls.NovaPanel.json
 |   |   |   ├─ Nova.Controls.NovaParallax.json
+|   |   |   ├─ Nova.Controls.NovaPopover.json
 |   |   |   ├─ Nova.Controls.NovaPopupEdit.json
 |   |   |   ├─ Nova.Controls.NovaPopupProxy.json
 |   |   |   ├─ Nova.Controls.NovaPullToRefresh.json
@@ -134,6 +144,7 @@
 |   |   |   ├─ Nova.Controls.NovaRouteTab.json
 |   |   |   ├─ Nova.Controls.NovaRow.json
 |   |   |   ├─ Nova.Controls.NovaScrollArea.json
+|   |   |   ├─ Nova.Controls.NovaSection.json
 |   |   |   ├─ Nova.Controls.NovaSelect.json
 |   |   |   ├─ Nova.Controls.NovaSeparator.json
 |   |   |   ├─ Nova.Controls.NovaSkeleton.json
@@ -164,6 +175,7 @@
 |   |   |   ├─ Nova.Controls.NovaTr.json
 |   |   |   ├─ Nova.Controls.NovaTransition.json
 |   |   |   ├─ Nova.Controls.NovaTree.json
+|   |   |   ├─ Nova.Controls.NovaUploader.json
 |   |   |   ├─ Nova.Controls.NovaVideo.json
 |   |   |   ├─ Nova.Controls.NovaVirtualScroll.json
 |   |   |   ├─ Nova.Controls.NovaVisible.json
@@ -302,6 +314,7 @@
 |   ├─ COMPOSITION_CONSTITUTION.md
 |   ├─ CONSTITUTION.md
 |   ├─ DESIGN_TOKENS.md
+|   ├─ ECOSYSTEM_BASELINE.md
 |   ├─ ECOSYSTEM_PARITY.md
 |   ├─ GALLERY.md
 |   ├─ I18N.md
@@ -414,6 +427,9 @@
 |   |       ├─ main.qml
 |   |       └─ run.py
 |   └─ gallery_launch.py
+├─ lacks/
+|   ├─ PySide-Nova-对标Quasar官方应用扩展9项-企业级旗舰版封版方案-v1.1.0.md
+|   └─ pyside-nova-缺失组件清单-vs-Quasar2.36.0.md
 ├─ parity/
 |   ├─ archive/
 |   |   ├─ behavior-baseline-t41.json
@@ -428,6 +444,7 @@
 |   |   ├─ governance-baseline-t49-f1.json
 |   |   ├─ governance-baseline-t49.json
 |   |   ├─ governance-baseline-t59.json
+|   |   ├─ governance-baseline-t84.json
 |   |   ├─ matrix-baseline-pre-t49.json
 |   |   ├─ t45-members-baseline-t45.json
 |   |   ├─ t46-belonging-baseline-t46.json
@@ -440,6 +457,7 @@
 |   ├─ breadth_taxonomy.json
 |   ├─ d1_adjudication.json
 |   ├─ d1_adjudication_rules.json
+|   ├─ ecosystem_baseline.json
 |   ├─ gap_review_rules.json
 |   ├─ governance_rules.json
 |   ├─ matrix.json
@@ -487,6 +505,7 @@
 |   ├─ check_coverage_ratchet.py
 |   ├─ check_cve.py
 |   ├─ check_d1_adjudication.py
+|   ├─ check_ecosystem_baseline.py
 |   ├─ check_parity.py
 |   ├─ check_parity_ops.py
 |   ├─ check_perf.py
@@ -505,6 +524,7 @@
 |   ├─ gen_behavior_matrix.py
 |   ├─ gen_component_list.py
 |   ├─ gen_d1_adjudication.py
+|   ├─ gen_ecosystem_baseline.py
 |   ├─ gen_governance_baseline.py
 |   ├─ gen_icons.py
 |   ├─ gen_iconsets.py
@@ -529,7 +549,18 @@
 |   ├─ spike_v2_compat.py
 |   └─ sync_brand_version.py
 ├─ site/
+|   ├─ A11Y/
+|   |   └─ index.html
+|   ├─ A11Y_MATRIX/
+|   |   └─ index.html
+|   ├─ API_FREEZE/
+|   |   └─ index.html
+|   ├─ ARCHITECTURE/
+|   |   └─ index.html
 |   ├─ assets/
+|   |   ├─ brand/
+|   |   ├─ css/
+|   |   |   └─ extra.css
 |   |   ├─ gallery/
 |   |   ├─ images/
 |   |   ├─ javascripts/
@@ -574,14 +605,39 @@
 |   |   |   |   └─ search.a7633da7.min.js.map
 |   |   |   ├─ bundle.a5f9d56c.min.js
 |   |   |   └─ bundle.a5f9d56c.min.js.map
+|   |   ├─ js/
+|   |   |   ├─ examples.js
+|   |   |   ├─ layout-builder.js
+|   |   |   ├─ nova-common.js
+|   |   |   ├─ nova-data.js
+|   |   |   ├─ playground.js
+|   |   |   └─ version-switcher.js
 |   |   └─ stylesheets/
 |   |       ├─ main.57a0d79d.min.css
 |   |       ├─ main.57a0d79d.min.css.map
 |   |       ├─ palette.fb2fffe2.min.css
 |   |       └─ palette.fb2fffe2.min.css.map
+|   ├─ CEILING_AUDIT_FOUNDATIONS/
+|   |   └─ index.html
+|   ├─ community/
+|   |   ├─ blog/
+|   |   |   └─ index.html
+|   |   ├─ code-of-conduct/
+|   |   |   └─ index.html
+|   |   ├─ contributing/
+|   |   |   └─ index.html
+|   |   ├─ security/
+|   |   |   └─ index.html
+|   |   ├─ sponsors/
+|   |   |   └─ index.html
+|   |   └─ index.html
 |   ├─ COMPONENT_LIST/
 |   |   └─ index.html
 |   ├─ COMPONENTS/
+|   |   ├─ NovaAgent/
+|   |   |   └─ index.html
+|   |   ├─ NovaAIReport/
+|   |   |   └─ index.html
 |   |   ├─ NovaBlankPage/
 |   |   |   └─ index.html
 |   |   ├─ NovaCardGrid/
@@ -589,6 +645,10 @@
 |   |   ├─ NovaChat/
 |   |   |   └─ index.html
 |   |   ├─ NovaCompare/
+|   |   |   └─ index.html
+|   |   ├─ NovaCopilot/
+|   |   |   └─ index.html
+|   |   ├─ NovaDE/
 |   |   |   └─ index.html
 |   |   ├─ NovaDesktop/
 |   |   |   └─ index.html
@@ -598,13 +658,21 @@
 |   |   |   └─ index.html
 |   |   ├─ NovaFlexLayout/
 |   |   |   └─ index.html
+|   |   ├─ NovaIncubator/
+|   |   |   └─ index.html
+|   |   ├─ NovaKiosk/
+|   |   |   └─ index.html
 |   |   ├─ NovaMobile/
 |   |   |   └─ index.html
 |   |   ├─ NovaModal/
 |   |   |   └─ index.html
+|   |   ├─ NovaOrbit/
+|   |   |   └─ index.html
 |   |   ├─ NovaSetupWizard/
 |   |   |   └─ index.html
 |   |   ├─ NovaSidebar/
+|   |   |   └─ index.html
+|   |   ├─ NovaSmart/
 |   |   |   └─ index.html
 |   |   ├─ NovaTabShell/
 |   |   |   └─ index.html
@@ -619,53 +687,112 @@
 |   |   └─ index.html
 |   ├─ CONSTITUTION/
 |   |   └─ index.html
+|   ├─ controls/
+|   |   ├─ NovaAIReport/
+|   |   |   └─ index.html
+|   |   ├─ NovaDataGrid/
+|   |   |   └─ index.html
+|   |   ├─ NovaMarkdown/
+|   |   |   └─ index.html
+|   |   └─ NovaTable.current/
+|   |       └─ index.html
 |   ├─ DESIGN_TOKENS/
 |   |   └─ index.html
+|   ├─ ECOSYSTEM_BASELINE/
+|   |   └─ index.html
 |   ├─ ECOSYSTEM_PARITY/
+|   |   └─ index.html
+|   ├─ en/
+|   |   ├─ community/
+|   |   |   └─ index.html
+|   |   ├─ components/
+|   |   |   └─ index.html
+|   |   ├─ layout-builder/
+|   |   |   └─ index.html
+|   |   ├─ playground/
+|   |   |   └─ index.html
 |   |   └─ index.html
 |   ├─ GALLERY/
 |   |   └─ index.html
 |   ├─ I18N/
 |   |   └─ index.html
-|   ├─ layout_shell/
-|   |   ├─ CEILING_AUDIT/
-|   |   |   └─ index.html
-|   |   ├─ LayoutShell/
-|   |   |   └─ index.html
-|   |   ├─ LayoutShellPlan/
-|   |   |   └─ index.html
-|   |   ├─ LayoutShellPrompt/
-|   |   |   └─ index.html
-|   |   └─ PrescientLayoutShell/
-|   |       └─ index.html
 |   ├─ MASTER_PLAN/
 |   |   └─ index.html
 |   ├─ PARITY/
 |   |   └─ index.html
+|   ├─ PARITY_BREADTH/
+|   |   └─ index.html
+|   ├─ PARITY_CADENCE/
+|   |   └─ index.html
+|   ├─ PARITY_MATRIX/
+|   |   └─ index.html
+|   ├─ prescript/
+|   |   ├─ ARCHIVE_NovaIncubator_Naming/
+|   |   |   └─ index.html
+|   |   ├─ AUDIT_CEILING/
+|   |   |   └─ index.html
+|   |   ├─ GUIDE_BRAND_MARK/
+|   |   |   └─ index.html
+|   |   ├─ GUIDE_CLASSIFICATION/
+|   |   |   └─ index.html
+|   |   ├─ GUIDE_COMPONENT_DOMAINS/
+|   |   |   └─ index.html
+|   |   ├─ GUIDE_COMPONENT_THEMES/
+|   |   |   └─ index.html
+|   |   ├─ GUIDE_LAYOUTSHELL_TAXONOMY/
+|   |   |   └─ index.html
+|   |   ├─ GUIDE_QUASAR_ALIGNMENT/
+|   |   |   └─ index.html
+|   |   ├─ LAW_NovaAgent/
+|   |   |   └─ index.html
+|   |   ├─ LAW_NovaCopilot/
+|   |   |   └─ index.html
+|   |   ├─ LAW_NovaDE/
+|   |   |   └─ index.html
+|   |   ├─ LAW_NovaIncubator/
+|   |   |   └─ index.html
+|   |   ├─ LAW_NovaOrbit/
+|   |   |   └─ index.html
+|   |   ├─ SPEC_FREEZE/
+|   |   |   └─ index.html
+|   |   ├─ SPEC_PRESCRIPT/
+|   |   |   └─ index.html
+|   |   ├─ SPEC_PRESCRIPT_ZH/
+|   |   |   └─ index.html
+|   |   ├─ SPEC_T29_LAYOUTSHELL_SPLIT/
+|   |   |   └─ index.html
+|   |   ├─ SPEC_V2_COMPAT/
+|   |   |   └─ index.html
+|   |   └─ WHITEPAPER/
+|   |       └─ index.html
+|   ├─ QUASAR_ACKNOWLEDGEMENT/
+|   |   └─ index.html
 |   ├─ ROADMAP/
 |   |   └─ index.html
 |   ├─ screenshots/
+|   |   ├─ branding/
+|   |   ├─ demo/
+|   |   └─ theme_modes/
 |   ├─ search/
 |   |   └─ search_index.json
 |   ├─ SESSION_HANDOFF/
 |   |   └─ index.html
-|   ├─ white_paper/
-|   |   ├─ Prescient-LayoutShell-封版规范/
+|   ├─ tools/
+|   |   ├─ examples/
 |   |   |   └─ index.html
-|   |   ├─ PRESCRIPT/
+|   |   ├─ layout-builder/
 |   |   |   └─ index.html
-|   |   ├─ PRESCRIPT1/
-|   |   |   └─ index.html
-|   |   ├─ PRESCRIPT2/
-|   |   |   └─ index.html
-|   |   ├─ pyside-nova-logo/
-|   |   |   └─ index.html
-|   |   ├─ pyside-nova-README/
-|   |   |   └─ index.html
-|   |   ├─ pyside-nova-旗舰组件库白皮书/
-|   |   |   └─ index.html
-|   |   └─ PySide‑Nova-Quasar/
+|   |   └─ playground/
 |   |       └─ index.html
+|   ├─ TRANSCEND_QUASAR/
+|   |   └─ index.html
+|   ├─ USAGE_GAP_REVIEW/
+|   |   └─ index.html
+|   ├─ USAGE_PARITY/
+|   |   └─ index.html
+|   ├─ USAGE_POLISH/
+|   |   └─ index.html
+|   ├─ 404.html
 |   ├─ index.html
 |   ├─ sitemap.xml
 |   └─ sitemap.xml.gz
@@ -723,6 +850,7 @@
 |       |       ├─ Controls/
 |       |       |   ├─ ExpansionGroups.js
 |       |       |   ├─ NovaAjaxBar.qml
+|       |       |   ├─ NovaAudio.qml
 |       |       |   ├─ NovaAvatar.qml
 |       |       |   ├─ NovaBadge.qml
 |       |       |   ├─ NovaBanner.qml
@@ -743,10 +871,13 @@
 |       |       |   ├─ NovaChatMessage.qml
 |       |       |   ├─ NovaCheckbox.qml
 |       |       |   ├─ NovaChip.qml
+|       |       |   ├─ NovaCircularProgress.qml
 |       |       |   ├─ NovaCol.qml
 |       |       |   ├─ NovaColorPicker.qml
+|       |       |   ├─ NovaContextMenu.qml
 |       |       |   ├─ NovaDataGrid.qml
 |       |       |   ├─ NovaDate.qml
+|       |       |   ├─ NovaDateTime.qml
 |       |       |   ├─ NovaDialogShell.qml
 |       |       |   ├─ NovaDrawer.qml
 |       |       |   ├─ NovaEditor.qml
@@ -754,8 +885,10 @@
 |       |       |   ├─ NovaFab.qml
 |       |       |   ├─ NovaFabAction.qml
 |       |       |   ├─ NovaField.qml
+|       |       |   ├─ NovaFile.qml
 |       |       |   ├─ NovaFooter.qml
 |       |       |   ├─ NovaForm.qml
+|       |       |   ├─ NovaGrid.qml
 |       |       |   ├─ NovaHeader.qml
 |       |       |   ├─ NovaIcon.qml
 |       |       |   ├─ NovaImg.qml
@@ -775,10 +908,13 @@
 |       |       |   ├─ NovaNoSsr.qml
 |       |       |   ├─ NovaOptionGroup.qml
 |       |       |   ├─ NovaPage.qml
+|       |       |   ├─ NovaPageContainer.qml
 |       |       |   ├─ NovaPageScroller.qml
 |       |       |   ├─ NovaPageSticky.qml
 |       |       |   ├─ NovaPagination.qml
+|       |       |   ├─ NovaPanel.qml
 |       |       |   ├─ NovaParallax.qml
+|       |       |   ├─ NovaPopover.qml
 |       |       |   ├─ NovaPopupEdit.qml
 |       |       |   ├─ NovaPopupProxy.qml
 |       |       |   ├─ NovaPullToRefresh.qml
@@ -790,6 +926,7 @@
 |       |       |   ├─ NovaRouteTab.qml
 |       |       |   ├─ NovaRow.qml
 |       |       |   ├─ NovaScrollArea.qml
+|       |       |   ├─ NovaSection.qml
 |       |       |   ├─ NovaSelect.qml
 |       |       |   ├─ NovaSeparator.qml
 |       |       |   ├─ NovaSkeleton.qml
@@ -820,6 +957,7 @@
 |       |       |   ├─ NovaTr.qml
 |       |       |   ├─ NovaTransition.qml
 |       |       |   ├─ NovaTree.qml
+|       |       |   ├─ NovaUploader.qml
 |       |       |   ├─ NovaVideo.qml
 |       |       |   ├─ NovaVirtualScroll.qml
 |       |       |   ├─ NovaVisible.qml

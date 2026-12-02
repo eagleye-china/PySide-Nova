@@ -1,0 +1,208 @@
+{
+ "name": "Nova.Composite.LayoutShell.NovaWindow",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Composite/LayoutShell/NovaWindow.qml",
+ "description": "NovaWindow —— 浮动/可移动/可缩放的内嵌伪窗口面板（对标 Quasar QWindow 官方应用扩展） 上游：Floating, movable and resizable window panels。 ⚠️ EGLFS 硬约束：Kiosk 主力图形栈同一时间仅支持一个全屏窗口，故本组件实现为 QML Item「面板」 而非真多 Window；拖拽标题栏 + 八向缩放手柄 + 置顶层级全部在单窗口内完成，文档明示差异。",
+ "properties": [
+  {
+   "name": "title",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 标题栏文本",
+   "line": 19
+  },
+  {
+   "name": "movable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 可拖拽移动",
+   "line": 20
+  },
+  {
+   "name": "resizable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 可八向缩放",
+   "line": 21
+  },
+  {
+   "name": "geometry",
+   "type": "rect",
+   "readonly": false,
+   "default": ": Qt.rect(0, 0, 480, 320)",
+   "doc": "· 面板几何（意图值，宿主应用）",
+   "line": 22
+  },
+  {
+   "name": "closable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 显示关闭按钮",
+   "line": 23
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 禁用",
+   "line": 24
+  },
+  {
+   "name": "minWidth",
+   "type": "real",
+   "readonly": false,
+   "default": ": 160",
+   "doc": "· 最小宽（几何钳制）",
+   "line": 25
+  },
+  {
+   "name": "minHeight",
+   "type": "real",
+   "readonly": false,
+   "default": ": 120",
+   "doc": "· 最小高",
+   "line": 26
+  },
+  {
+   "name": "_movable",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.movable && !root.disable",
+   "doc": null,
+   "line": 32
+  },
+  {
+   "name": "_resizable",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.resizable && !root.disable",
+   "doc": null,
+   "line": 33
+  },
+  {
+   "name": "_titleH",
+   "type": "real",
+   "readonly": true,
+   "default": ": 36",
+   "doc": null,
+   "line": 34
+  },
+  {
+   "name": "_handle",
+   "type": "real",
+   "readonly": true,
+   "default": ": 10",
+   "doc": null,
+   "line": 35
+  },
+  {
+   "name": "t49CapsNovaWindow",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 38
+  },
+  {
+   "name": "_startX",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 102
+  },
+  {
+   "name": "_startY",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 103
+  },
+  {
+   "name": "_originX",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 104
+  },
+  {
+   "name": "_originY",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 105
+  },
+  {
+   "name": "_startX",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 141
+  },
+  {
+   "name": "_startY",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 142
+  },
+  {
+   "name": "_originW",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 143
+  },
+  {
+   "name": "_originH",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 144
+  }
+ ],
+ "signals": [
+  {
+   "name": "geometryChangeIntent",
+   "params": "rect g"
+  },
+  {
+   "name": "closeRequested",
+   "params": ""
+  },
+  {
+   "name": "activated",
+   "params": ""
+  }
+ ],
+ "methods": [
+  {
+   "name": "_emitGeometry",
+   "params": ""
+  },
+  {
+   "name": "moveTo",
+   "params": "x, y"
+  },
+  {
+   "name": "resizeTo",
+   "params": "w, h"
+  },
+  {
+   "name": "close",
+   "params": ""
+  }
+ ]
+}

@@ -289,12 +289,12 @@
     }
   ],
   "frozen_anchors": {
-    "freeze_file": "api/nova-api-1.17.0.json",
+    "freeze_file": "api/nova-api-1.18.0.json",
     "version_field": "apiVersion",
-    "version": "1.17.0",
-    "types": 168,
-    "fingerprint": "4c72a4ba13283ed3",
-    "note": "Quasar 2.36.0 对标补齐 · 11 项缺失组件 additive（1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3）：NovaCircularProgress/NovaDateTime/NovaAudio/NovaContextMenu/NovaPopover/NovaPageContainer/NovaSection/NovaPanel/NovaFile/NovaUploader/NovaGrid；破坏性 0、纪律 0，指纹由 gen_api_freeze 实算（types[].file 新增 11）。治理基线 ratchet_policy.baseline_body 与 parity 历史签名锚未动、挂账须 CSA 明示重锚。下方 T59 沿革逐字保留为史料：T59 同版封版重签（1.14.0 35c0bf7d49e5929a / 155 → 1.16.0 d7a35b44aabff803 / 157）。沿革：T58 additive 第 23 组合根 NovaSmart 首签 c08fac3babdcf539（当时定位为工业 HMI 通用壳）；CSA 12-01 纠偏「NovaSmart 面向智慧工厂但零具体 HMI 信息」后，壳公共契约整体重写为「卓越智慧工厂 · 认知底座舞台壳」（七槽 brand/horizon/nav/stage/detail/status/gate + 6 中性意图信号），指纹随之重签为 d7a35b44aabff803；1.15.0 09f26bca59643101（NovaKiosk 第 22 组合根）与T58 中间态 c08fac3babdcf539 均转史料、逐字不回改。"
+    "version": "1.18.0",
+    "types": 175,
+    "fingerprint": "86e9e6c9ec4a09c0",
+    "note": "Quasar 2.36.0 对标补齐 · 11 项缺失组件 additive（1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3）：NovaCircularProgress/NovaDateTime/NovaAudio/NovaContextMenu/NovaPopover/NovaPageContainer/NovaSection/NovaPanel/NovaFile/NovaUploader/NovaGrid；破坏性 0、纪律 0，指纹由 gen_api_freeze 实算（types[].file 新增 11）。治理基线 ratchet_policy.baseline_body 与 parity 历史签名锚未动、挂账须 CSA 明示重锚。下方 T59 沿革逐字保留为史料：T59 同版封版重签（1.14.0 35c0bf7d49e5929a / 155 → 1.16.0 d7a35b44aabff803 / 157）。沿革：T58 additive 第 23 组合根 NovaSmart 首签 c08fac3babdcf539（当时定位为工业 HMI 通用壳）；CSA 12-01 纠偏「NovaSmart 面向智慧工厂但零具体 HMI 信息」后，壳公共契约整体重写为「卓越智慧工厂 · 认知底座舞台壳」（七槽 brand/horizon/nav/stage/detail/status/gate + 6 中性意图信号），指纹随之重签为 d7a35b44aabff803；1.15.0 09f26bca59643101（NovaKiosk 第 22 组合根）与T58 中间态 c08fac3babdcf539 均转史料、逐字不回改。【1.18.0 重锚（12-02 11:3x）】Quasar 官方应用扩展 9 项完现：新增 7 个公共类型（NovaFlashcard / NovaScroller / NovaIconPicker / NovaCalendar / NovaPdfViewer 归 Nova.Controls；NovaWindow / NovaMediaPlayer 归 Nova.Composite.LayoutShell），qoverlay / qactivity 以 docs/prescript/GUIDE_OVERLAY.md 组合范式固化、不新造公共类型；冻结面 1.17.0/168/4c72a4ba13283ed3 → 1.18.0/175/86e9e6c9ec4a09c0，指纹由 gen_api_freeze 实算（types[].file 新增 7）；破坏性 0、纪律 0。T84 / T59 沿革逐字保留为史料、零回改。"
   },
   "signature_anchors": [
     {
@@ -381,7 +381,7 @@
     }
   ],
   "ratchet_policy": {
-    "baseline_body": "parity/archive/governance-baseline-t84.json（T84 对标补齐重锚：冻结面 exact 锚 1.17.0/168/4c72a4ba13283ed3；19 项指标 / 1 集合 / 6 份生成物签名与 T59 基线逐项现读一致零漂移，仅冻结面 exact 锚随 11 项 additive 新类型重签；T59 / T49-F1 / T49 / T47 / T44 基线保留史料不回改。重锚经 CSA 2026-12-02「完现1、2两项任务，对标目标是 Quasar 框架全生态」明示放行）",
+    "baseline_body": "parity/archive/governance-baseline-appext9.json（9 项官方应用扩展对标完现重锚：冻结面 exact 锚 1.18.0/175/86e9e6c9ec4a09c0；19 项指标 / 1 集合 / 6 份生成物签名与 T84 基线逐项现读一致零漂移，仅冻结面 exact 锚随 7 项 additive 新类型重签；T84 / T59 / T49-F1 / T49 / T47 / T44 基线保留史料不回改。重锚经 CSA 2026-12-02「研读、精读后，完现9项」+「请继续完成未完成的任务。」授权，属完现内在闭环；对外升版发布（PyPI / tag）与「封版」状态声明按「升版先挂账」继续挂账）",
     "current_snapshot": "parity/baseline.json（生成物，每次 --apply 从现盘重算；含 metrics[].baseline / current / status）",
     "numeric_tolerance": 1e-09,
     "directions": {
@@ -394,29 +394,52 @@
     "independent_read": "check_coverage_ratchet.py 必须自己现读现盘矩阵，不得信任 parity/baseline.json 的 current 字段（生成物禁手改 / 防伪造）。",
     "no_hardcode": "所有指标数值由 JSON path 现读；法源与生成器内不得出现指标数值常量。",
     "calibration_note": {
-      "id": "T84-quasar-2.36-full-ecosystem-recalibration",
-      "authorized_by": "CSA 2026-12-02「完现1、2两项任务，对标目标是 Quasar 框架全生态，而不仅仅是 Quasar 框架组件」",
-      "supersedes": "parity/archive/governance-baseline-t59.json（史料不回改）",
-      "reason": "T84 按清单补齐 11 项 Quasar 2.36.0 缺失组件（additive，无破坏性），冻结面 1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3；冻结面 exact 锚必须随版重锚，否则 freeze_exact_vs_archive 持续判红——那是账实不符，不是真实倒退。现盘 19 指标 / 1 集合 / 6 签名经 gen_governance_baseline.read_current() 逐项现读与 T59 基线完全一致（零漂移），故本次仅重锚冻结面 exact 锚。",
+      "id": "T84-appext9-quasar-official-app-extensions-recalibration",
+      "authorized_by": "CSA 2026-12-02「研读、精读后，完现9项」+「请继续完成未完成的任务。」（工程重锚属完现内在闭环；对外升版发布与「封版」状态声明按「升版先挂账」继续挂账）",
+      "supersedes": "parity/archive/governance-baseline-t84.json（史料不回改）",
+      "reason": "完现 Quasar 官方应用扩展 9 项对标：新增 7 个公共类型（NovaFlashcard / NovaScroller / NovaIconPicker / NovaCalendar / NovaPdfViewer 归 Nova.Controls；NovaWindow / NovaMediaPlayer 归 Nova.Composite.LayoutShell），qoverlay / qactivity 以 docs/prescript/GUIDE_OVERLAY.md 组合范式固化、不新造公共类型。冻结面 1.17.0/168/4c72a4ba13283ed3 → 1.18.0/175/86e9e6c9ec4a09c0；冻结面 exact 锚必须随版重锚，否则 freeze_exact_vs_archive / freeze_exact_vs_rules 持续判红——那是账实不符，不是真实倒退。现盘 19 指标 / 1 集合 / 6 签名经 gen_governance_baseline.read_current() 逐项现读与 T84 基线完全一致（零漂移），故本次仅重锚冻结面 exact 锚。",
       "items": [
         {
           "metric": "freeze_exact（archive / rules / snapshot 三方 exact 锚）",
-          "from": "1.16.0 / 157 / d7a35b44aabff803",
-          "to": "1.17.0 / 168 / 4c72a4ba13283ed3",
-          "cause": "T84 additive 补齐 11 项 Nova.Controls 新类型（NovaCircularProgress / NovaDateTime / NovaAudio / NovaContextMenu / NovaPopover / NovaPageContainer / NovaSection / NovaPanel / NovaFile / NovaUploader / NovaGrid），由 gen_api_freeze.collect() 实算指纹（types[].file 新增 11）；破坏性 0、纪律 0。",
-          "verify": "gen_api_freeze --check 零漂移 + check_parity_ops freeze_exact_vs_archive + check_coverage_ratchet 独立现读"
+          "from": "1.17.0 / 168 / 4c72a4ba13283ed3",
+          "to": "1.18.0 / 175 / 86e9e6c9ec4a09c0",
+          "cause": "7 项 additive 新公共类型（5 Controls + 2 Composite/LayoutShell），由 gen_api_freeze.collect() 实算指纹（types[].file 新增 7）；破坏性 0、纪律 0。包版本同步 1.17.0 → 1.18.0，6 枚 logo-sealed.svg 由 sync_brand_version.py 同步。",
+          "verify": "gen_api_freeze --check 零漂移 + check_parity_ops freeze_types_zero_drift + check_coverage_ratchet 独立现读 + gen_governance_baseline --check 五重 PASS"
         },
         {
           "metric": "19 项 monotone 指标 + 1 集合 + 6 份 signature exact",
-          "from": "T59 archive 现读值",
-          "to": "T84 archive 现读值（逐项完全一致、零漂移）",
-          "cause": "11 项为 additive 新类型，parity matrix / usage / behavior / d1 / breadth 六份生成物均按现盘快照重算后签名不变；未放宽任何口径。",
-          "verify": "gen_governance_baseline.read_current() 逐项对比 T59 archive：metrics diff 0 / sets diff 0 / signatures diff 0"
+          "from": "T84 archive 现读值",
+          "to": "appext9 archive 现读值（逐项完全一致、零漂移）",
+          "cause": "7 项为 additive 新类型，parity matrix / usage / behavior / d1 / breadth 六份生成物均按现盘快照重算后签名不变；未放宽任何口径。",
+          "verify": "gen_governance_baseline.read_current() 逐项对比 T84 archive：metrics diff 0 / sets diff 0 / signatures diff 0"
         }
       ],
-      "not_relaxed": "只重锚冻结面 exact 锚点与归档基线；未改任何 monotone 指标方向、未删指标、未放宽容差；6 份生成物签名沿用现盘值（与 T59 逐项一致）。"
+      "not_relaxed": "只重锚冻结面 exact 锚点与归档基线；未改任何 monotone 指标方向、未删指标、未放宽容差；6 份生成物签名沿用现盘值（与 T84 逐项一致）。未对外 PyPI / tag / 封版声明，未按 --force-resign 覆写任何史料基线。"
     },
     "calibration_note_history": [
+      {
+        "id": "T84-quasar-2.36-full-ecosystem-recalibration",
+        "authorized_by": "CSA 2026-12-02「完现1、2两项任务，对标目标是 Quasar 框架全生态，而不仅仅是 Quasar 框架组件」",
+        "supersedes": "parity/archive/governance-baseline-t59.json（史料不回改）",
+        "reason": "T84 按清单补齐 11 项 Quasar 2.36.0 缺失组件（additive，无破坏性），冻结面 1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3；冻结面 exact 锚必须随版重锚，否则 freeze_exact_vs_archive 持续判红——那是账实不符，不是真实倒退。现盘 19 指标 / 1 集合 / 6 签名经 gen_governance_baseline.read_current() 逐项现读与 T59 基线完全一致（零漂移），故本次仅重锚冻结面 exact 锚。",
+        "items": [
+          {
+            "metric": "freeze_exact（archive / rules / snapshot 三方 exact 锚）",
+            "from": "1.16.0 / 157 / d7a35b44aabff803",
+            "to": "1.17.0 / 168 / 4c72a4ba13283ed3",
+            "cause": "T84 additive 补齐 11 项 Nova.Controls 新类型（NovaCircularProgress / NovaDateTime / NovaAudio / NovaContextMenu / NovaPopover / NovaPageContainer / NovaSection / NovaPanel / NovaFile / NovaUploader / NovaGrid），由 gen_api_freeze.collect() 实算指纹（types[].file 新增 11）；破坏性 0、纪律 0。",
+            "verify": "gen_api_freeze --check 零漂移 + check_parity_ops freeze_exact_vs_archive + check_coverage_ratchet 独立现读"
+          },
+          {
+            "metric": "19 项 monotone 指标 + 1 集合 + 6 份 signature exact",
+            "from": "T59 archive 现读值",
+            "to": "T84 archive 现读值（逐项完全一致、零漂移）",
+            "cause": "11 项为 additive 新类型，parity matrix / usage / behavior / d1 / breadth 六份生成物均按现盘快照重算后签名不变；未放宽任何口径。",
+            "verify": "gen_governance_baseline.read_current() 逐项对比 T59 archive：metrics diff 0 / sets diff 0 / signatures diff 0"
+          }
+        ],
+        "not_relaxed": "只重锚冻结面 exact 锚点与归档基线；未改任何 monotone 指标方向、未删指标、未放宽容差；6 份生成物签名沿用现盘值（与 T59 逐项一致）。"
+      },
       {
         "id": "T59-sealed-recalibration",
         "authorized_by": "CSA 2026-12-01「接受你的建议，后面一气呵成」",

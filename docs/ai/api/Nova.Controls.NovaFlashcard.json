@@ -1,0 +1,124 @@
+{
+ "name": "Nova.Controls.NovaFlashcard",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaFlashcard.qml",
+ "description": "NovaFlashcard —— 揭示附加内容的翻转闪卡（对标 Quasar QFlashcard 官方应用扩展） 上游：CSS transition flashcards for revealing additional content；Nova 以 QML Rotation + 正/背委托实现。 工业 HMI 增强：点检/培训引导卡，翻转需二次确认（requireConfirm）防误触揭示关键步骤。 契约：frontDelegate / backDelegate 双委托、revealed 状态、revealRequested 意图（壳不含确认逻辑，由宿主注入）。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 15
+  },
+  {
+   "name": "frontDelegate",
+   "type": "Component",
+   "readonly": false,
+   "default": ": null",
+   "doc": "· 正面委托（宿主注入）",
+   "line": 24
+  },
+  {
+   "name": "backDelegate",
+   "type": "Component",
+   "readonly": false,
+   "default": ": null",
+   "doc": "· 背面委托（宿主注入）",
+   "line": 25
+  },
+  {
+   "name": "revealed",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 是否已揭示背面",
+   "line": 26
+  },
+  {
+   "name": "requireConfirm",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "工业 HMI：揭示需二次确认",
+   "line": 27
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 禁用",
+   "line": 28
+  },
+  {
+   "name": "duration",
+   "type": "int",
+   "readonly": false,
+   "default": ": 260",
+   "doc": "· 翻转时长 ms（Theme 无动效时长令牌，暴露可配）",
+   "line": 29
+  },
+  {
+   "name": "perspective",
+   "type": "real",
+   "readonly": false,
+   "default": ": 900",
+   "doc": "· 3D 透视深度",
+   "line": 30
+  },
+  {
+   "name": "hasFront",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.frontDelegate !== null",
+   "doc": null,
+   "line": 35
+  },
+  {
+   "name": "hasBack",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.backDelegate !== null",
+   "doc": null,
+   "line": 36
+  },
+  {
+   "name": "t49CapsNovaFlashcard",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 39
+  }
+ ],
+ "signals": [
+  {
+   "name": "revealRequested",
+   "params": ""
+  },
+  {
+   "name": "revealedChangedByUser",
+   "params": "bool value"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_requestReveal",
+   "params": ""
+  },
+  {
+   "name": "reveal",
+   "params": ""
+  },
+  {
+   "name": "conceal",
+   "params": ""
+  },
+  {
+   "name": "toggle",
+   "params": ""
+  }
+ ]
+}

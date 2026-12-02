@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova · AI 出版社 · 封面（手机版）</title>
+<style>
+  :root {
+    --indigo: #3F51B5;
+    --indigo-deep: #1A2151;
+    --night: #0B0E2A;
+    --gold: #FFD54F;
+    --ink: #EAF0FF;
+    --muted: #9AA6D6;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: radial-gradient(1200px 800px at 50% -10%, #171d49 0%, var(--night) 60%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    padding: 24px 12px;
+  }
+  /* ── 封面本体：一部竖版手机 ─────────────────────────── */
+  .cover {
+    position: relative;
+    width: min(92vw, 420px);
+    aspect-ratio: 9 / 16;
+    border-radius: 34px;
+    overflow: hidden;
+    background:
+      radial-gradient(140% 90% at 50% 0%, #2A347F 0%, var(--indigo-deep) 46%, #10143A 100%);
+    border: 1px solid rgba(255,255,255,.14);
+    box-shadow:
+      0 0 0 6px rgba(255,255,255,.05),
+      0 30px 80px rgba(0,0,0,.65),
+      inset 0 1px 0 rgba(255,255,255,.18);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 26px 22px 20px;
+  }
+  /* 星空 */
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  .stars i {
+    position: absolute; width: 2px; height: 2px; border-radius: 50%;
+    background: #fff; opacity: .55;
+    animation: twinkle 3.2s ease-in-out infinite;
+  }
+  .stars i:nth-child(2n) { animation-delay: 1.1s; opacity: .3; }
+  .stars i:nth-child(3n) { animation-delay: 2s; width: 3px; height: 3px; }
+  @keyframes twinkle { 0%,100% { opacity: .2 } 50% { opacity: .8 } }
+
+  /* 网格纹理 */
+  .grid-bg {
+    position: absolute; inset: 0; pointer-events: none; opacity: .10;
+    background-image:
+      linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(80% 60% at 50% 30%, #000 0%, transparent 75%);
+    -webkit-mask-image: radial-gradient(80% 60% at 50% 30%, #000 0%, transparent 75%);
+  }
+
+  /* ── 报头 ─────────────────────────────── */
+  .masthead { position: relative; text-align: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 14px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.28);
+    background: rgba(255,255,255,.08);
+    font-size: 12px; letter-spacing: 4px; color: #fff;
+  }
+  .badge .dot { color: var(--gold); font-size: 13px; }
+  .masthead h1 {
+    margin-top: 12px;
+    font-size: clamp(24px, 7vw, 32px);
+    font-weight: 700; letter-spacing: 8px; text-indent: 8px;
+    background: linear-gradient(180deg, #FFFFFF 20%, #B9C6FF 90%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .masthead .sub {
+    margin-top: 7px; font-size: 12px; letter-spacing: 6px; text-indent: 6px;
+    color: var(--muted);
+  }
+
+  /* ── 中央手机样机 ─────────────────────────── */
+  .phone {
+    position: relative;
+    margin-top: 20px;
+    width: 62%;
+    aspect-ratio: 9 / 15.5;
+    border-radius: 24px;
+    background: #0E1233;
+    border: 2px solid rgba(255,255,255,.22);
+    box-shadow:
+      0 18px 44px rgba(0,0,0,.55),
+      0 0 34px rgba(96,125,255,.35),
+      inset 0 1px 0 rgba(255,255,255,.25);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .phone::before { /* 刘海 */
+    content: ""; position: absolute; top: 7px; left: 50%;
+    transform: translateX(-50%);
+    width: 34%; height: 9px; border-radius: 999px;
+    background: rgba(255,255,255,.16); z-index: 3;
+  }
+  .scr-head {
+    padding: 22px 12px 8px; text-align: center;
+    background: linear-gradient(180deg, var(--indigo) 0%, #2E3A8C 100%);
+    font-size: 11px; letter-spacing: 1px; color: #fff;
+  }
+  .scr-head b { display: block; font-size: 12.5px; }
+  .scr-head span { display: block; margin-top: 2px; color: #C7D0FF; font-size: 9.5px; letter-spacing: 2px; }
+  .scr-search {
+    margin: 8px 10px 6px; padding: 4px 10px;
+    border-radius: 8px; background: rgba(255,255,255,.10);
+    font-size: 9px; color: #8E9AD0; letter-spacing: 2px;
+  }
+  .scr-list { flex: 1; overflow: hidden; position: relative; }
+  .roll { animation: roll 20s linear infinite; }
+  .roll ul { list-style: none; }
+  .roll li {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin: 0 10px; padding: 7px 2px;
+    border-bottom: 1px dashed rgba(255,255,255,.10);
+    font-size: 10px;
+  }
+  .roll li .t { color: #E7ECFF; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .roll li .n { color: var(--gold); font-family: ui-monospace, Consolas, monospace; font-size: 9px; flex-shrink: 0; }
+  .roll li .st { color: #7FE3A8; font-size: 8.5px; flex-shrink: 0; }
+  @keyframes roll { to { transform: translateY(-50%); } }
+  .scr-list::after { /* 底部渐隐 */
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+    background: linear-gradient(180deg, transparent, #0E1233);
+  }
+
+  /* 光环底座 */
+  .halo {
+    position: relative; margin-top: -8px;
+    width: 78%; height: 14px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(96,125,255,.5), transparent);
+    filter: blur(2px);
+  }
+
+  /* ── 数据区 ─────────────────────────────── */
+  .title-zone { text-align: center; margin-top: 14px; }
+  .title-zone .kicker { font-size: 11px; letter-spacing: 5px; color: var(--muted); }
+  .title-zone h2 {
+    margin-top: 6px; font-size: clamp(19px, 5.4vw, 24px);
+    letter-spacing: 4px; font-weight: 700; color: #fff;
+  }
+  .metrics {
+    margin-top: 12px; display: flex; justify-content: center; gap: 0;
+  }
+  .metrics .m { padding: 0 16px; text-align: center; }
+  .metrics .m + .m { border-left: 1px solid rgba(255,255,255,.18); }
+  .metrics .v {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: clamp(16px, 4.6vw, 20px); font-weight: 700; color: var(--gold);
+  }
+  .metrics .k { margin-top: 3px; font-size: 10px; letter-spacing: 2px; color: var(--muted); }
+
+  .motto {
+    margin-top: 14px; padding-top: 12px;
+    border-top: 1px solid rgba(255,255,255,.14);
+    width: 100%; text-align: center;
+    font-size: 12.5px; letter-spacing: 3px; color: #D7DEFF;
+  }
+  .motto em { font-style: normal; color: var(--gold); }
+
+  .footer {
+    margin-top: auto; text-align: center; width: 100%;
+  }
+  .footer .rule { font-size: 10px; letter-spacing: 3px; color: var(--muted); }
+  .footer .url {
+    margin-top: 6px; font-size: 11px; letter-spacing: 1px;
+    font-family: ui-monospace, Consolas, monospace; color: #AEBBFF;
+  }
+  @media (max-width: 380px) {
+    .cover { padding: 20px 16px 16px; }
+    .metrics .m { padding: 0 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="stars">
+    <i style="top:8%;left:14%"></i><i style="top:14%;left:78%"></i><i style="top:6%;left:52%"></i>
+    <i style="top:24%;left:8%"></i><i style="top:20%;left:88%"></i><i style="top:34%;left:20%"></i>
+    <i style="top:30%;left:70%"></i><i style="top:12%;left:34%"></i><i style="top:44%;left:6%"></i>
+    <i style="top:40%;left:92%"></i>
+  </div>
+  <div class="grid-bg"></div>
+
+  <!-- 报头 -->
+  <div class="masthead">
+    <span class="badge"><span class="dot">✦</span>人机共创 · 开源认知底座</span>
+    <h1>Nova · AI 出版社</h1>
+    <div class="sub">小 诺 （ N O V A ） 著</div>
+  </div>
+
+  <!-- 中央手机：滚动书单 -->
+  <div class="phone">
+    <div class="scr-head">
+      <b>小诺企业级电子书库</b>
+      <span>一稿一门禁 · 一字一实测</span>
+    </div>
+    <div class="scr-search">🔍 搜索书目…</div>
+    <div class="scr-list">
+      <div class="roll">
+        <ul>
+          <li><span class="t">《预构范式与契约驱动开发》</span><span class="n">53,922</span></li>
+          <li><span class="t">《大国铝基：600kA 铝电解认知革命与工业超脑实践》</span><span class="n">825,392</span></li>
+          <li><span class="t">《智慧工厂：从自动化孤岛到自主运行》</span><span class="n">100,088</span></li>
+          <li><span class="t">《飞天10秒》</span><span class="n">65,965</span></li>
+          <li><span class="t">《共生之道》</span><span class="n">78,749</span></li>
+          <li><span class="t">《夜里生花》</span><span class="n">42,455</span></li>
+          <li><span class="t">《PySide-Nova——QML 世界的新星》</span><span class="n">35,267</span></li>
+        </ul>
+        <ul aria-hidden="true">
+          <li><span class="t">《预构范式与契约驱动开发》</span><span class="n">53,922</span></li>
+          <li><span class="t">《大国铝基：600kA 铝电解认知革命与工业超脑实践》</span><span class="n">825,392</span></li>
+          <li><span class="t">《智慧工厂：从自动化孤岛到自主运行》</span><span class="n">100,088</span></li>
+          <li><span class="t">《飞天10秒》</span><span class="n">65,965</span></li>
+          <li><span class="t">《共生之道》</span><span class="n">78,749</span></li>
+          <li><span class="t">《夜里生花》</span><span class="n">42,455</span></li>
+          <li><span class="t">《PySide-Nova——QML 世界的新星》</span><span class="n">35,267</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="halo"></div>
+
+  <!-- 标题与数据 -->
+  <div class="title-zone">
+    <div class="kicker">企 业 级 电 子 书 库</div>
+    <h2>七部曲</h2>
+  </div>
+  <div class="metrics">
+    <div class="m"><div class="v">1,201,838</div><div class="k">实测汉字</div></div>
+    <div class="m"><div class="v">7</div><div class="k">部曲</div></div>
+    <div class="m"><div class="v">100%</div><div class="k">已封版</div></div>
+  </div>
+
+  <div class="motto">著作寄语 —— <em>小诺执笔，心织锦绣</em></div>
+
+  <div class="footer">
+    <div class="rule">书库现存 22 册 · 21 册已封版 · 1 册著述中</div>
+    <div class="url">eagleye-china.github.io/Nova-Book</div>
+  </div>
+</div>
+
+</body>
+</html>

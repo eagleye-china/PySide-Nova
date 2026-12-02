@@ -115,6 +115,7 @@ nav:
       - 组件分类实用指南（现行）: prescript/GUIDE_CLASSIFICATION.md
       - 基础组件域分类与依赖纪律（现行）: prescript/GUIDE_COMPONENT_DOMAINS.md
       - Quasar 理念对齐与架构演进（现行）: prescript/GUIDE_QUASAR_ALIGNMENT.md
+      - Overlay / Activity 组合覆盖范式（9 项对标 · 现行）: prescript/GUIDE_OVERLAY.md
       - 10 组件专属主题设计指南（现行）: prescript/GUIDE_COMPONENT_THEMES.md
       - v2.0 物理重构立项书 · 双轨兼容规范（现行）: prescript/SPEC_V2_COMPAT.md
       - 组合根二维分层台账 · 通用原语 / 产品级根（T29-A 现行）: prescript/GUIDE_LAYOUTSHELL_TAXONOMY.md
@@ -161,6 +162,7 @@ nav:
       - Parity 机读矩阵（现行 · 生成物）: PARITY_MATRIX.md
       - Parity 全生态广度台账（P2 · 生成物）: PARITY_BREADTH.md
       - 全生态可机检基线（L0/L5/L6/Flexbox · 生成物）: ECOSYSTEM_BASELINE.md
+      - Quasar 官方应用扩展 9 项落地（1.18.0 · 现行）: APP_EXTENSIONS_9.md
       - 上游跟进节奏（D3 已核定 · 生成物）: PARITY_CADENCE.md
       - Quasar 逐项对账: PARITY.md
       - 生态七层对账（历史档案）: ECOSYSTEM_PARITY.md

@@ -1,0 +1,148 @@
+{
+ "name": "Nova.Controls.NovaPdfViewer",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaPdfViewer.qml",
+ "description": "NovaPdfViewer —— PDF 文档查看器（对标 Quasar QPdfViewer 官方应用扩展） 上游：在你的应用中查看 PDF 文档；Nova 基于 QtQuick.Pdf（PdfDocument + PdfPageView）自研封装。 工业 HMI 增强：设备手册/工艺规程/SOP 离线查阅、页缓存预加载、触控缩放、与 NovaKiosk 全屏集成。 ⚠️ 安全：PDF 内嵌 JavaScript 由 QtPdf 天然不执行；外链点击一律 linkBlocked 交宿主白名单处置；",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 17
+  },
+  {
+   "name": "source",
+   "type": "url",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· PDF 源（本地/沙箱校验）",
+   "line": 23
+  },
+  {
+   "name": "currentPage",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 当前页（0-based）",
+   "line": 24
+  },
+  {
+   "name": "zoom",
+   "type": "real",
+   "readonly": false,
+   "default": ": 1.0",
+   "doc": "· 缩放（钳制 0.25–4.0）",
+   "line": 25
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 禁用",
+   "line": 26
+  },
+  {
+   "name": "allowRemote",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "安全：默认拒绝远程 URL",
+   "line": 27
+  },
+  {
+   "name": "urlWhitelist",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": "安全：外链白名单（宿主注入）",
+   "line": 28
+  },
+  {
+   "name": "pageCount",
+   "type": "int",
+   "readonly": true,
+   "default": ": pdfDoc.pageCount",
+   "doc": null,
+   "line": 30
+  },
+  {
+   "name": "status",
+   "type": "string",
+   "readonly": true,
+   "default": ": pdfDoc.status === PdfDocument.Ready ? \"ready\"",
+   "doc": null,
+   "line": 31
+  },
+  {
+   "name": "_zoomClamped",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0.25, Math.min(4.0, Number(root.zoom)))",
+   "doc": null,
+   "line": 34
+  },
+  {
+   "name": "t49CapsNovaPdfViewer",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 42
+  }
+ ],
+ "signals": [
+  {
+   "name": "pageChangedByUser",
+   "params": "int p"
+  },
+  {
+   "name": "zoomChangedByUser",
+   "params": "real z"
+  },
+  {
+   "name": "linkBlocked",
+   "params": "url target"
+  },
+  {
+   "name": "sourceRejected",
+   "params": "url target"
+  },
+  {
+   "name": "searchRequested",
+   "params": "string text"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_isAllowedSource",
+   "params": "u"
+  },
+  {
+   "name": "open",
+   "params": "u"
+  },
+  {
+   "name": "search",
+   "params": "text"
+  },
+  {
+   "name": "nextPage",
+   "params": ""
+  },
+  {
+   "name": "prevPage",
+   "params": ""
+  },
+  {
+   "name": "goToPage",
+   "params": "p"
+  },
+  {
+   "name": "setZoom",
+   "params": "z"
+  }
+ ]
+}

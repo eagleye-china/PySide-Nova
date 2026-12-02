@@ -1,19 +1,19 @@
 /* 生成物：scripts/gen_apidocs.py 产出，禁止手工编辑。
    事实源：__about__.py + api/nova-api-<v>.json（自动探测） + QML + 60 张三态图 */
 window.NOVA_SITE = {
-  "version": "1.17.0",
-  "fingerprint": "4c72a4ba13283ed3",
-  "typesTotal": 168,
+  "version": "1.18.0",
+  "fingerprint": "86e9e6c9ec4a09c0",
+  "typesTotal": 175,
   "repo": "https://github.com/eagleye-china/pyside-nova",
   "pypi": "https://pypi.org/project/pyside-nova/",
   "versions": [
     {
-      "label": "1.17.0 · 当前站点（GA）",
+      "label": "1.18.0 · 当前站点（GA）",
       "url": ""
     },
     {
-      "label": "1.17.0 · PyPI 发布页",
-      "url": "https://pypi.org/project/pyside-nova/1.17.0/"
+      "label": "1.18.0 · PyPI 发布页",
+      "url": "https://pypi.org/project/pyside-nova/1.18.0/"
     },
     {
       "label": "main · 开发分支",
@@ -1956,6 +1956,125 @@ window.NOVA_SITE = {
       "file": "Nova/Composite/LayoutShell/NovaKiosk.qml"
     },
     {
+      "name": "NovaMediaPlayer",
+      "category": "未分类",
+      "title": "",
+      "description": "NovaMediaPlayer —— 统一音视频播放控制层（对标 Quasar QMediaPlayer 官方应用扩展） 上游：Refined HTML5 audio and video controls；Nova 以统一控制条组合，复用现盘 NovaVideo/NovaAudio 语义 （T84 已补齐），共用 QtMultimedia 解码管线，不重复造播放实体、不实例化 MediaPlayer（坑位 49）。 工业 HMI 增强：声光报警的\"声音\"载体，支持优先级队列 / 静音策略 / 断线本地音源兜底（全部意图化）。",
+      "prefix": null,
+      "props": [
+        {
+          "name": "alarmPriority",
+          "type": "int",
+          "default": "0",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "disable",
+          "type": "bool",
+          "default": "false",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "duration",
+          "type": "real",
+          "default": "0",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "mute",
+          "type": "bool",
+          "default": "false",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "offlineFallback",
+          "type": "bool",
+          "default": "false",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "playing",
+          "type": "bool",
+          "default": "false",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "position",
+          "type": "real",
+          "default": "0",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "hasSource",
+          "type": "bool",
+          "default": "root.src.toString() !== \"\"",
+          "readonly": true,
+          "kind": "bool"
+        },
+        {
+          "name": "t49CapsNovaMediaPlayer",
+          "type": "var",
+          "default": "({",
+          "readonly": true,
+          "kind": "other"
+        },
+        {
+          "name": "timeLabel",
+          "type": "string",
+          "default": "root._fmt(root._clampedPosition * root.duration) + \" / \" + root._fmt(root.duration)",
+          "readonly": true,
+          "kind": "string"
+        },
+        {
+          "name": "showFullscreen",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "src",
+          "type": "url",
+          "default": "\"\"",
+          "readonly": false,
+          "kind": "other"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"\"",
+          "readonly": false,
+          "kind": "string"
+        },
+        {
+          "name": "volume",
+          "type": "real",
+          "default": "1.0",
+          "readonly": false,
+          "kind": "number"
+        }
+      ],
+      "slots": [],
+      "signals": [
+        "alarmRaised",
+        "fullscreenRequested",
+        "muteIntent",
+        "pauseRequested",
+        "playRequested",
+        "seekIntent",
+        "stopRequested",
+        "volumeIntent"
+      ],
+      "file": "Nova/Composite/LayoutShell/NovaMediaPlayer.qml"
+    },
+    {
       "name": "NovaSmart",
       "category": "未分类",
       "title": "",
@@ -2114,6 +2233,85 @@ window.NOVA_SITE = {
         "viewRequested"
       ],
       "file": "Nova/Composite/LayoutShell/NovaSmart.qml"
+    },
+    {
+      "name": "NovaWindow",
+      "category": "未分类",
+      "title": "",
+      "description": "NovaWindow —— 浮动/可移动/可缩放的内嵌伪窗口面板（对标 Quasar QWindow 官方应用扩展） 上游：Floating, movable and resizable window panels。 ⚠️ EGLFS 硬约束：Kiosk 主力图形栈同一时间仅支持一个全屏窗口，故本组件实现为 QML Item「面板」 而非真多 Window；拖拽标题栏 + 八向缩放手柄 + 置顶层级全部在单窗口内完成，文档明示差异。",
+      "prefix": null,
+      "props": [
+        {
+          "name": "closable",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "disable",
+          "type": "bool",
+          "default": "false",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "geometry",
+          "type": "rect",
+          "default": "Qt.rect(0, 0, 480, 320)",
+          "readonly": false,
+          "kind": "other"
+        },
+        {
+          "name": "minHeight",
+          "type": "real",
+          "default": "120",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "minWidth",
+          "type": "real",
+          "default": "160",
+          "readonly": false,
+          "kind": "number"
+        },
+        {
+          "name": "movable",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "resizable",
+          "type": "bool",
+          "default": "true",
+          "readonly": false,
+          "kind": "bool"
+        },
+        {
+          "name": "t49CapsNovaWindow",
+          "type": "var",
+          "default": "({",
+          "readonly": true,
+          "kind": "other"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "\"\"",
+          "readonly": false,
+          "kind": "string"
+        }
+      ],
+      "slots": [],
+      "signals": [
+        "activated",
+        "closeRequested",
+        "geometryChangeIntent"
+      ],
+      "file": "Nova/Composite/LayoutShell/NovaWindow.qml"
     }
   ],
   "gallery": [

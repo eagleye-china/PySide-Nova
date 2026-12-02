@@ -1,0 +1,160 @@
+{
+ "name": "Nova.Controls.NovaIconPicker",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaIconPicker.qml",
+ "description": "NovaIconPicker —— 图标选择器（对标 Quasar QIconPicker 官方应用扩展） 上游：An icon picker；Nova 以搜索框 + 分类网格 + 选中回调实现。 数据源：iconPaths 由宿主注入（可从 Nova.Design/IconSets.js 的 paths() 喂全量语义键）； 组件壳不含脑、只发意图，避免跨目录 JS 导入引入 lint [import] 欠债（预算已用满）。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 18
+  },
+  {
+   "name": "iconSet",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"material-icons\"",
+   "doc": "· 图标集名（宿主与 IconSets.names() 对齐）",
+   "line": 27
+  },
+  {
+   "name": "selectedIcon",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 当前选中图标名",
+   "line": 28
+  },
+  {
+   "name": "searchText",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 搜索关键字",
+   "line": 29
+  },
+  {
+   "name": "category",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "工业 HMI：语义分类过滤（type/arrow/field/...）",
+   "line": 30
+  },
+  {
+   "name": "columns",
+   "type": "int",
+   "readonly": false,
+   "default": ": 8",
+   "doc": "· 网格列数",
+   "line": 31
+  },
+  {
+   "name": "cellSize",
+   "type": "real",
+   "readonly": false,
+   "default": ": 48",
+   "doc": "· 单元格 ≥48dp 触控热区",
+   "line": 32
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 禁用",
+   "line": 33
+  },
+  {
+   "name": "iconPaths",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": null,
+   "line": 35
+  },
+  {
+   "name": "_fallback",
+   "type": "var",
+   "readonly": true,
+   "default": ": [",
+   "doc": null,
+   "line": 39
+  },
+  {
+   "name": "_paths",
+   "type": "var",
+   "readonly": true,
+   "default": ": root.iconPaths && root.iconPaths.length > 0 ? root.iconPaths : root._fallback",
+   "doc": null,
+   "line": 46
+  },
+  {
+   "name": "_filtered",
+   "type": "var",
+   "readonly": true,
+   "default": ": root._filter()",
+   "doc": null,
+   "line": 47
+  },
+  {
+   "name": "_cols",
+   "type": "int",
+   "readonly": true,
+   "default": ": Math.max(1, root.columns)",
+   "doc": null,
+   "line": 48
+  },
+  {
+   "name": "_cell",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(48, root.cellSize)",
+   "doc": null,
+   "line": 49
+  },
+  {
+   "name": "t49CapsNovaIconPicker",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 52
+  },
+  {
+   "name": "picked",
+   "type": "bool",
+   "readonly": false,
+   "default": ": root.selectedIcon === cell.modelData",
+   "doc": null,
+   "line": 139
+  }
+ ],
+ "signals": [
+  {
+   "name": "iconSelected",
+   "params": "string name"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_filter",
+   "params": ""
+  },
+  {
+   "name": "_pickFirst",
+   "params": ""
+  },
+  {
+   "name": "selectIcon",
+   "params": "name"
+  },
+  {
+   "name": "clearSelection",
+   "params": ""
+  }
+ ]
+}
