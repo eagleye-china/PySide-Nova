@@ -76,7 +76,7 @@ NovaTimeline {
 }
 ```
 
-**组合宪法对位**（[COMPOSITION_CONSTITUTION.md](COMPOSITION_CONSTITUTION.md)）：活动流是
+**组合宪法对位**（[COMPOSITION_CONSTITUTION.md](../COMPOSITION_CONSTITUTION.md)）：活动流是
 「内容由槽位注入、壳只托管布局与意图」的范例——`NovaTimeline`/`NovaList` 不预设告警、
 角色、写操作语义；`severity`、执行人、时间戳本地化全部由业务 delegate 注入。
 

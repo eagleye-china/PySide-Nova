@@ -33,7 +33,7 @@
 | 11 | **NovaBtnDropdown** | 下拉按钮：NovaBtn 主钮 + 内嵌 NovaMenu、split 分体、cover/persistent/auto-close 受控契约：modelValue（菜单开合，坑位 22） | QBtnDropdown | interactive（交互） | 20/6/5 | `Nova/Controls/NovaBtnDropdown.qml` |
 | 12 | **NovaBtnGroup** | 按钮组样式壳：spread/vertical、outline/flat/push 形态统一下发 子项为 NovaBtn；组内间距归零（并接）；vertical 切换时槽内容 reparent 到对应布局容器 | QBtnGroup | semantic（语义） | 6/0/0 | `Nova/Controls/NovaBtnGroup.qml` |
 | 13 | **NovaBtnToggle** | 按钮组切换：options 单/多值、clearable、active 着色、spread/vertical 对标 Quasar QBtnToggle（31 props；Nova 收口核心 22 项，glossy/s… | Quasar QBtnToggle | interactive（交互） | 28/1/2 | `Nova/Controls/NovaBtnToggle.qml` |
-| 14 | **NovaCalendar** | — | Nova 增强 / 无对应 | interactive（交互） | 13/3/5 | `Nova/Controls/NovaCalendar.qml` |
+| 14 | **NovaCalendar** | —— 可配置日历/调度器/议程/资源/任务视图 上游：Configurable calendars, schedulers, agendas, resources and task views | Quasar QCalendar 官方应用扩展 | interactive（交互） | 13/3/5 | `Nova/Controls/NovaCalendar.qml` |
 | 15 | **NovaCard** | 卡片容器：flat/elevated/bordered、elevation 0~5 级描边色阶层级 | QCard | decorative（装饰） | 10/0/0 | `Nova/Controls/NovaCard.qml` |
 | 16 | **NovaCardActions** | 卡片操作区：align 左/中/右对齐 | QCardActions | decorative（装饰） | 1/0/0 | `Nova/Controls/NovaCardActions.qml` |
 | 17 | **NovaCardSection** | 卡片内容区：默认内容槽，padding 取 NovaTheme.spacingL | QCardSection | decorative（装饰） | 1/0/0 | `Nova/Controls/NovaCardSection.qml` |
@@ -58,13 +58,13 @@
 | 36 | **NovaFabAction** | 悬浮按钮动作：圆钮 + 外置 label；revealed/_delay 由宿主 NovaFab 级联下发（stagger 节拍），本组件只做渐显/缩放响应 | QFabAction | interactive（交互） | 11/1/1 | `Nova/Controls/NovaFabAction.qml` |
 | 37 | **NovaField** | 表单容器壳：浮动 label + hint/error/counter 底行 + 样式四型 + 校验引擎 对标 Quasar QField（use-field 29 props + use-validate 7 pr… | Quasar QField | semantic（语义） | 45/2/4 | `Nova/Controls/NovaField.qml` |
 | 38 | **NovaFile** | —— 文件选择器 遵循 Nova 架构「只发意图不写盘」：本组件不直接弹 Qt Quick Dialogs FileDialog（避免 QML 侧 独占原生对话框与路径落盘），而是发出 selectRequested… | Quasar QFile | interactive（交互） | 18/3/3 | `Nova/Controls/NovaFile.qml` |
-| 39 | **NovaFlashcard** | — | Nova 增强 / 无对应 | interactive（交互） | 11/2/3 | `Nova/Controls/NovaFlashcard.qml` |
+| 39 | **NovaFlashcard** | —— 揭示附加内容的翻转闪卡 上游：CSS transition flashcards for revealing additional content；Nova 以 QML Rotation + 正/背委托实现 | Quasar QFlashcard 官方应用扩展 | interactive（交互） | 11/2/3 | `Nova/Controls/NovaFlashcard.qml` |
 | 40 | **NovaFooter** | 底部应用栏：NovaLayout 四象限之底栏，tint 基调色 + 默认槽，高度隐式 48 | QFooter | decorative（装饰） | 6/0/0 | `Nova/Controls/NovaFooter.qml` |
 | 41 | **NovaForm** | 表单容器：聚合子组件校验（递归发现 validate() 能力）、greedy 全量校验、 提交聚合、错误焦点 | Quasar QForm 5 props 1:1 | semantic（语义） | 5/3/3 | `Nova/Controls/NovaForm.qml` |
 | 42 | **NovaGrid** | —— 栅格容器 清单 §1 #3：Nova 已有 NovaRow/NovaCol（行列层），缺栅格容器本体；gutter 在容器层配置 | Quasar QGrid | decorative（装饰） | 4/0/0 | `Nova/Controls/NovaGrid.qml` |
 | 43 | **NovaHeader** | 顶部应用栏：NovaLayout 四象限之顶栏，tint 基调色 + 默认槽，高度隐式 56 | QHeader | decorative（装饰） | 2/0/0 | `Nova/Controls/NovaHeader.qml` |
 | 44 | **NovaIcon** | —— 图标：八通道归一化解析 + provider 注册表 + 本地图标包优先/CDN 回落 + MultiEffect 单色化 支持写法（NovaIconSet.resolve 归一化）： home / o_hom… | QIcon | semantic（语义） | 16/0/0 | `Nova/Controls/NovaIcon.qml` |
-| 45 | **NovaIconPicker** | — | Nova 增强 / 无对应 | interactive（交互） | 11/1/2 | `Nova/Controls/NovaIconPicker.qml` |
+| 45 | **NovaIconPicker** | —— 图标选择器 上游：An icon picker；Nova 以搜索框 + 分类网格 + 选中回调实现 | Quasar QIconPicker 官方应用扩展 | interactive（交互） | 11/1/2 | `Nova/Controls/NovaIconPicker.qml` |
 | 46 | **NovaImg** | 图片组件：占位/错误图 + 加载转圈（延时防闪）+ ratio 宽高比 + fit/position， slots：default 覆盖内容 / loadingSlot / errorSlot | QImg | semantic（语义） | 21/2/1 | `Nova/Controls/NovaImg.qml` |
 | 47 | **NovaInfiniteScroll** | 无限滚动 滚动近底 emit load(index, done)：宿主追加内容后 done(false) 继续；done(true) 停止 | QInfiniteScroll | decorative（装饰） | 4/1/1 | `Nova/Controls/NovaInfiniteScroll.qml` |
 | 48 | **NovaInnerLoading** | 局部加载遮罩：半透明蒙层 + Spinner（或 default 槽替换）+ label | QInnerLoading | semantic（语义） | 7/0/0 | `Nova/Controls/NovaInnerLoading.qml` |
@@ -88,7 +88,7 @@
 | 66 | **NovaPagination** | 页码器 受控模式（坑位 22）：不自写 page —— pageRequested(next) 上报，宿主写回 | QPagination | interactive（交互） | 13/1/5 | `Nova/Controls/NovaPagination.qml` |
 | 67 | **NovaPanel** | —— 通用面板容器 轻量面板：带可选标题栏、边框、圆角、可折叠的通用内容容器 | Quasar QPanel | decorative（装饰） | 9/1/1 | `Nova/Controls/NovaPanel.qml` |
 | 68 | **NovaParallax** | 视差滚动容器：媒体层随宿主滚动慢速位移（speed 因子）， scroll-target 缺省向上遍历找最近 Flickable（坑位 14：默认属性转交内部容器 parent 失真） | QParallax | decorative（装饰） | 9/1/1 | `Nova/Controls/NovaParallax.qml` |
-| 69 | **NovaPdfViewer** | — | Nova 增强 / 无对应 | semantic（语义） | 10/5/6 | `Nova/Controls/NovaPdfViewer.qml` |
+| 69 | **NovaPdfViewer** | —— PDF 文档查看器 上游：在你的应用中查看 PDF 文档；Nova 基于 QtQuick.Pdf（PdfDocument + PdfPageView）自研封装 | Quasar QPdfViewer 官方应用扩展 | semantic（语义） | 10/5/6 | `Nova/Controls/NovaPdfViewer.qml` |
 | 70 | **NovaPopover** | —— 锚定气泡浮层 基于 NovaPopupProxy（受控 modelValue + 定位/动画/键盘全委托）的轻量封装： 以 anchor 目标 + content 槽直接声明气泡内容，适配信息卡/快捷操作/校验提示 | Quasar QPopover | semantic（语义） | 11/5/3 | `Nova/Controls/NovaPopover.qml` |
 | 71 | **NovaPopupEdit** | 就地编辑弹层：点击目标弹编辑器、autoSave、设置/取消按钮、校验 对标 Quasar QPopupEdit（13 props；Nova 收口核心 11 项，cover 覆盖定位留痕见 PARITY） | Quasar QPopupEdit | interactive（交互） | 18/6/4 | `Nova/Controls/NovaPopupEdit.qml` |
 | 72 | **NovaPopupProxy** | 弹层路由：窗口宽/高较小者 < breakpoint → Dialog 形态（全屏卡片），否则 Menu 形态 内容槽共享：default 槽内容按当前形态 reparent 到对应形态容器；关闭后归还 受控契约：m… | QPopupProxy | decorative（装饰） | 19/6/7 | `Nova/Controls/NovaPopupProxy.qml` |
@@ -101,7 +101,7 @@
 | 79 | **NovaRouteTab** | 带激活匹配的标签项：route/exact 参与 isActive 计算 + href 外链 + ripple | QRouteTab | interactive（交互） | 21/1/1 | `Nova/Controls/NovaRouteTab.qml` |
 | 80 | **NovaRow** | 栅格行：12 栅格水平排布 + wrap 换行 + justify/align 对齐，与 NovaCol 配合使用 | Quasar Flex row | decorative（装饰） | 4/0/1 | `Nova/Controls/NovaRow.qml` |
 | 81 | **NovaScrollArea** | 滚动区域：内容超界出主题化滚动条 | QScrollArea | decorative（装饰） | 5/0/0 | `Nova/Controls/NovaScrollArea.qml` |
-| 82 | **NovaScroller** | — | Nova 增强 / 无对应 | interactive（交互） | 19/2/4 | `Nova/Controls/NovaScroller.qml` |
+| 82 | **NovaScroller** | —— 字符串/时间/日期/日期时间/范围滚轮选择器 上游：String, time, date, date-time and range scrollers；Nova 以 PathView 轮盘 + contentT… | Quasar QScroller 官方应用扩展 | interactive（交互） | 19/2/4 | `Nova/Controls/NovaScroller.qml` |
 | 83 | **NovaSection** | —— 语义分区容器 内容区块/语义化分区，用于把表单、卡片、报表切分为带标题的独立区块 | Quasar QSection | decorative（装饰） | 5/0/0 | `Nova/Controls/NovaSection.qml` |
 | 84 | **NovaSelect** | 下拉选择：options 归一化 / single+multiple / emitValue / useInput 过滤 / 下拉弹层 对标 Quasar QSelect（47 props；Nova 收口核心 24 … | Quasar QSelect | interactive（交互） | 43/3/3 | `Nova/Controls/NovaSelect.qml` |
 | 85 | **NovaSeparator** | 分隔线：vertical 属性切换方向，颜色取 outline 令牌 | QSeparator | semantic（语义） | 5/0/0 | `Nova/Controls/NovaSeparator.qml` |
@@ -204,7 +204,7 @@
 | 162 | **NovaFlexLayout** | 企业大屏弹性布局壳：columns 驱动的浮起面板网格 + 自适应分栏（HMI / 工控大屏），组合态一致性契约（CC）落地 组合态（宪法 0.9.0）：_ 私有组合上下文统一网格密度/层级/动效；header/fo… | Nova 增强 / 无对应 | decorative（装饰） | 11/1/0 | `Nova/Composite/LayoutShell/NovaFlexLayout.qml` |
 | 163 | **NovaIncubator** | 应用孵化器工作台壳：全局栏 + 配方库 + 孵化舞台 + CARF 四阶段条 + 三重校验 + 封版证书 + 浮层 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明唯一组合上下文，… | Nova 增强 / 无对应 | decorative（装饰） | 24/4/3 | `Nova/Composite/LayoutShell/NovaIncubator.qml` |
 | 164 | **NovaKiosk** | 通用 Kiosk 一体机壳：品牌区 + 角色栏 + 页面舞台 + 告警区 + 状态栏 + 人工闸门 + 浮层 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明唯一组合上下文，全槽共享 | Nova 增强 / 无对应 | decorative（装饰） | 22/5/5 | `Nova/Composite/LayoutShell/NovaKiosk.qml` |
-| 165 | **NovaMediaPlayer** | — | Nova 增强 / 无对应 | decorative（装饰） | 14/8/7 | `Nova/Composite/LayoutShell/NovaMediaPlayer.qml` |
+| 165 | **NovaMediaPlayer** | —— 统一音视频播放控制层 上游：Refined HTML5 audio and video controls；Nova 以统一控制条组合，复用现盘 NovaVideo/NovaAudio 语义 （T84 已补齐），… | Quasar QMediaPlayer 官方应用扩展 | decorative（装饰） | 14/8/7 | `Nova/Composite/LayoutShell/NovaMediaPlayer.qml` |
 | 166 | **NovaMobile** | 移动应用根壳：安全区 + 灵动岛 + 内容 + 底部导航 + home indicator，组合态一致性契约（CC）落地 组合态（宪法 0.9.0）：_ 私有组合上下文统一安全区/头/底栏密度与动效；栏高归零 + 恒… | Quasar QLayout mobile | decorative（装饰） | 11/1/0 | `Nova/Composite/LayoutShell/NovaMobile.qml` |
 | 167 | **NovaModal** | 模态弹窗壳：单色系顶条 + 抽象短条 + 浮起卡片 + 遮罩，ESC / 点遮罩关闭 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QDialog | decorative（装饰） | 11/1/1 | `Nova/Composite/LayoutShell/../NovaModal.qml` |
 | 168 | **NovaOrbit** | 意图轨道工作台壳：全局栏 + 轨道态势栏 + 意图场 + 活产物画布（NovaChat 天花板形态） 组合态（宪法第 9 章 CC-1~CC-8）：根内 _ 私有 readonly 声明唯一组合上下文，全轨共享 | Nova 增强 / 无对应 | decorative（装饰） | 22/3/3 | `Nova/Composite/LayoutShell/NovaOrbit.qml` |
@@ -214,7 +214,7 @@
 | 172 | **NovaTabShell** | 标签页工作台壳：下划线激活指示条 + 标签栏 + 内容容器 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QTabs | decorative（装饰） | 8/3/0 | `Nova/Composite/LayoutShell/../NovaTabShell.qml` |
 | 173 | **NovaThreeColumn** | 三栏工作台壳：目录树 / 中列表 / 详情，三级深度色阶 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | 资源管理器布局 | decorative（装饰） | 13/1/0 | `Nova/Composite/LayoutShell/../NovaThreeColumn.qml` |
 | 174 | **NovaTopNavigation** | 顶部导航工作台壳：胶囊导航台 + 悬浮下拉 + 主内容 + 状态栏 组合态（宪法 1.0.0 CARF-R）：_ 私有组合上下文统一密度/层级/动效；栏高归零 + 恒定锚链（CC-5） | Quasar QLayout header 导航 | decorative（装饰） | 11/1/1 | `Nova/Composite/LayoutShell/../NovaTopNavigation.qml` |
-| 175 | **NovaWindow** | — | Nova 增强 / 无对应 | decorative（装饰） | 9/3/3 | `Nova/Composite/LayoutShell/NovaWindow.qml` |
+| 175 | **NovaWindow** | —— 浮动/可移动/可缩放的内嵌伪窗口面板 上游：Floating, movable and resizable window panels | Quasar QWindow 官方应用扩展 | decorative（装饰） | 9/3/3 | `Nova/Composite/LayoutShell/NovaWindow.qml` |
 
 ---
 

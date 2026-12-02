@@ -1,9 +1,9 @@
 # 全生态可机检基线（L0 / L5 / L6 / Flexbox patterns）
 
-<!-- ecosystem-signature: 8ef09fbc1e4773b3413762171ff7b39080fba9190b18a90494311a7f0bf3bd6a -->
+<!-- ecosystem-signature: 0405f0d8747f3f03122c6591da3d06270ce6733ede835e20d8e7a47eec8ae1a8 -->
 
 > **生成物 · 禁手改**：由 `scripts/gen_ecosystem_baseline.py` 从唯一手写法源 `parity/ecosystem_baseline.json` 现读磁盘校验渲染；`--check` 五重幂等。
-> **断言**：19/19 PASS · 冻结面 `1.17.0` / 168 类型 / `4c72a4ba13283ed3`。
+> **断言**：19/19 PASS · 冻结面 `1.18.0` / 175 类型 / `86e9e6c9ec4a09c0`。
 
 把 Quasar 全生态对标从「仅 156 条 dist/api 组件/插件/指令」扩展到七层模型 L0~L6。面外层 L0（设计语言）/ L5（工具层）/ L6（工程化）与 Flexbox patterns（CSS 类系统）不在 dist/api 面内，单列可机检基线，不计入任何组件覆盖率分子（宪法第 10 章反向纪律）。
 
@@ -54,4 +54,4 @@
 
 ---
 
-*签名 `8ef09fbc1e4773b3413762171ff7b39080fba9190b18a90494311a7f0bf3bd6a` · `gen_ecosystem_baseline.py` 生成，`--check` 校验。*
+*签名 `0405f0d8747f3f03122c6591da3d06270ce6733ede835e20d8e7a47eec8ae1a8` · `gen_ecosystem_baseline.py` 生成，`--check` 校验。*

@@ -14,10 +14,10 @@
     "cadence": "upstream/cadence.json::triggers.T2（每周在线周巡，只登记不阻断）"
   },
   "freeze_anchor": {
-    "version": "1.17.0",
-    "types": 168,
-    "fingerprint": "4c72a4ba13283ed3",
-    "note": "冻结面 exact 锚，现读 api/nova-api-1.17.0.json；与 governance_rules.json::frozen_anchors 同源，禁硬编码旧指纹。"
+    "version": "1.18.0",
+    "types": 175,
+    "fingerprint": "86e9e6c9ec4a09c0",
+    "note": "冻结面 exact 锚，现读 api/nova-api-1.18.0.json；与 governance_rules.json::frozen_anchors 同源，禁硬编码旧指纹。【沿革】T84 时点锚 1.17.0/168/4c72a4ba13283ed3 转史料、逐字不回改；9 项官方应用扩展完现新增 7 公共类型，冻结面 additive 重签为 1.18.0/175/86e9e6c9ec4a09c0，本锚随 governance_rules.json::frozen_anchors 同步重锚。"
   },
   "layers": [
     {

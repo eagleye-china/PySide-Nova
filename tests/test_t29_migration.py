@@ -39,6 +39,10 @@ KEPT = {
     "NovaSmart",  # 1.16.0 additive 第 23 组合根，专属色相派生命中 hsvHue
 }
 
+# 1.18.0 additive：Quasar 官方应用扩展 9 项完现新增 2 个组合面板，
+# 落 Composite/LayoutShell/ 原位导出、不参与 T29-B 的 ../ 转发，也不派生专属色相。
+APPEXT9_LAYOUTSHELL = {"NovaWindow", "NovaMediaPlayer"}
+
 
 def _fp(surface: dict) -> str:
     """与 scripts/gen_api_freeze.py::fingerprint 完全同口径。"""
@@ -130,11 +134,14 @@ def test_qmldir_forwarding():
         parts = l.split()
         if len(parts) >= 3 and parts[1].startswith("1."):
             entries[parts[0]] = parts[2]
-    assert len(entries) == 23, f"导出行应为 23（含 1.16.0 additive 第 23 组合根 NovaSmart），实得 {len(entries)}"
+    expected = 23 + len(APPEXT9_LAYOUTSHELL)
+    assert len(entries) == expected, (
+        f"导出行应为 {expected}（T29-B 23 组合根 + 1.18.0 additive 2 组合面板），实得 {len(entries)}"
+    )
     assert f"module {MODULE_URI}" in text
     fwd = {k for k, v in entries.items() if v.startswith("../")}
     assert fwd == MOVED, f"../ 转发集不符：{fwd ^ MOVED}"
-    for k in KEPT:
+    for k in KEPT | APPEXT9_LAYOUTSHELL:
         assert entries[k] == f"{k}.qml", f"{k} 应保持原位平铺导出"
     # 现行校准注释已登记，史料注释保留（不圆场）
     assert "T29-B 现行校准" in text
@@ -157,12 +164,13 @@ def test_physical_layout():
 
 # ── 6. 判别锚与 URI 引用未变 ──────────────────────────────────
 def test_hue_discriminant_unchanged():
-    """11 保留 = 命中 hsvHue；10 移出 = 未命中；零例外。"""
+    """KEPT 集 = 命中 hsvHue；MOVED + 1.18.0 additive 2 组合面板 = 未命中；零例外。"""
     hue, plain = set(), set()
     for p in list(LAY.glob("*.qml")) + list(COM.glob("*.qml")):
         (hue if "hsvHue" in p.read_text(encoding="utf-8") else plain).add(p.stem)
     assert hue == KEPT, f"hsvHue 命中集不符：{hue ^ KEPT}"
-    assert plain == MOVED, f"hsvHue 未命中集不符：{plain ^ MOVED}"
+    expected_plain = MOVED | APPEXT9_LAYOUTSHELL
+    assert plain == expected_plain, f"hsvHue 未命中集不符：{plain ^ expected_plain}"
 
 
 def test_module_uri_import_intact():

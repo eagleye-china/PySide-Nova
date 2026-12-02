@@ -6,6 +6,10 @@
 
 以下快照即全部必要上下文（按「最后更新」时间由上至下，现行段在最上、下方均为史料），读完按第二步汇报；**未汇报前不得动手写代码**。
 
+### 🆕 12-02 12:2x · Quasar 官方应用扩展 9 项完现（CSA「研读、精读后，完现9项」+「请继续完成未完成的任务。」；下方 T84 及更早为史料、逐字不回改）
+
+**🆕 更新于 2026-12-02 12:2x · Quasar 官方应用扩展 9 项完现（CSA「研读、精读后，完现9项」+「请继续完成未完成的任务。」；下方 12-01 T61 及更早为史料、逐字不回改）**：按 v1.1.0 方案账实校准（复用 T84 已补 NovaAudio / NovaDateTime / NovaGrid / NovaVideo，不重造轮子），新增 **7 个公共类型**（`Controls`：NovaFlashcard / NovaScroller / NovaIconPicker / NovaCalendar / NovaPdfViewer；`Composite/LayoutShell`：NovaWindow / NovaMediaPlayer）+ **2 个组合覆盖范式**（qoverlay / qactivity → `docs/prescript/GUIDE_OVERLAY.md`，不新造类型）+ `docs/APP_EXTENSIONS_9.md` + `QUASAR_ACKNOWLEDGEMENT.md §9` + `examples/controls/appext9_demo/` + `tests/test_appext9.py` + nav / PAGES 登记。**冻结面** `1.17.0`/168/`4c72a4ba13283ed3` → **`1.18.0`/175/`86e9e6c9ec4a09c0`**（additive 7 类型；`__about__.py` + 6 枚 logo-sealed.svg 同步）。**治理重锚**：`governance_rules.json::frozen_anchors` + `baseline_body` → 新建 `parity/archive/governance-baseline-appext9.json`（首次写入、t84 archive 零回改）+ calibration `T84-appext9-quasar-official-app-extensions-recalibration`，旧 T84 calibration 降 history 首位；19 指标 / 1 集合 / 6 签名与 T84 逐项零漂移，仅 freeze exact 锚随版重签；`ecosystem_baseline.json::freeze_anchor` 同步 + 视图重渲；`tests/test_t29_migration.py` 两处现盘断言账实校准（LayoutShell 23→25、hsvHue 未命中集 +2，史料 1.10.0/1.11.0 零漂移断言不动）；`GUIDE_OVERLAY.md` 组合宪法链接改 `../` 修 strict warning。**门禁全绿**：棘轮 **80/80** · parity_ops PASS · eco-gate **5/5** · static **3/3**（a11y **175/175**）· gen_governance_baseline **29/29** + 五重 PASS · gen_ecosystem_baseline **19/19** + 五重全过 · gen_api_freeze 175 零漂移 · mkdocs --strict rc=0 · 静态子集 pytest **197 passed** · ruff 新增/改动 py 全净（存量 28+2 零新增）。**如实边界**：全库 pytest 单进程在 `test_a11y.py` 触发坑位 49 `0xC0000374`，按「静态 + 子集」口径验收、**不称全绿**；G 档 14 个生成器 `--check` 10 PASS / **4 存量挂账**（gen_behavior_matrix 硬编码 147 旧锚、usage_gaps / usage_matrix / usage_polish 视图签名漂移；HEAD 干净快照对照同样 FAIL，非本轮引入），禁 `--apply` 覆写史料、挂账须 CSA 明示。**入库**：pyside-nova **`3f92ed3`**（`chore(release): v1.18.0`，82 文件，tag `v1.18.0`、`origin/main` 同步，既定 release 流程 12:12:47 产物）+ 本轮收口补 commit；**PyPI 是否上传未核实、不以 tag 推断；对外发布 / 封版声明与升 pin 2.35.5→2.36.0 按「升版先挂账」继续挂账，须 CSA 确认**。明细根 `PROMPT.md` + `NOVA_WORKSPACE.md §0` + `MEMORY.md` + 当日日志 + `pyside-nova/{CHANGELOG,PROMPT}.md`。
+
 ### 🆕 T84 续入库 · 治理资产 git 收口（2026-12-02 10:5x · CSA「1、2按节奏完现」明示 · 本段为现行；下方 10:3x 及更早全部为史料，逐字不回改）
 
 - **授权与边界**：CSA「1、2按节奏完现」→ T81 发布权移交仍在现行层、按节奏自主闭环收口。前置门禁复核全绿（棘轮 80/80 · check_ecosystem_baseline 5/5 · check_parity_ops PASS · static 3/3 · 五条生成器 `--check` 全通过）后才入库；**零虚报**。
@@ -31,6 +35,7 @@
 - **如实边界（不称全绿）**：① 棘轮 78/80，2 FAIL=`freeze_exact_vs_archive`（archive t59 仍 1.16.0/157）+ `ratchet_summary_all_pass` 连锁——**治理基线重锚须 CSA 明示 + new archive + calibration 注记（铁律），本轮挂账不擅改**；② audit 结论 FAIL 1 项=`NovaSmart placeholder=1`（T59 存量，与本次 Controls 组件无关，不修）；③ ruff check_a11y.py 2 项（PIE810:238 / ISC004:349）经 `git show HEAD` 实证为存量、本次零新增；④ 坑位 49 概率性崩溃，pytest 经 PowerShell 原生分片 EXIT=0，不称根治；⑤ `baseline_body`/`matrix.json` 历史签名锚未动。
 - **现状评估（应 CSA 追加截图要求）**：本次 11 项属**Vue 组件层**对标；截图所示的 Flexbox 是 Quasar **CSS 类系统**（Grid Row/Column/Gutter + Flexbox patterns），与 NovaGrid/NovaRow/NovaCol 分属不同抽象层——详见当日日志评估节。
 - **零发布**：零 commit/push/tag/PyPI，其余三仓未动；发布归 CSA。
+
 
 ### 🆕 T61 · 存量硬锚清理专项 + 画廊 B 档（2026-12-01 16:xx · 本段为现行；下方 T58 及更早全部为史料，逐字不回改）
 
@@ -1120,8 +1125,8 @@ pyside-nova：面向 PySide6 的企业级 QML 组件库，QML 元素 Quasar 生�
 
 ## 快照指纹
 
-- 快照版本：unknown（2026-12-01）
-- 内容指纹：`52de934f99d2`
-- git HEAD：11583f1
-- 生成时间：2026-12-01 16:57（星期二）
+- 快照版本：unknown（2026-12-02）
+- 内容指纹：`e9d148bea647`
+- git HEAD：3f92ed3
+- 生成时间：2026-12-02 12:27（星期三）
 - 生成器：`scripts/gen_prompt.py`（PROMPT.md 勿手改，改快照后重新生成）
