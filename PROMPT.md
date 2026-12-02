@@ -6,7 +6,23 @@
 
 以下快照即全部必要上下文（按「最后更新」时间由上至下，现行段在最上、下方均为史料），读完按第二步汇报；**未汇报前不得动手写代码**。
 
-### 🆕 T84 · Quasar 2.36.0 对标补齐 · 11 项缺失组件全落地（2026-12-02 09:0x · 本段为现行；下方 T61 及更早全部为史料，逐字不回改）
+### 🆕 T84 续入库 · 治理资产 git 收口（2026-12-02 10:5x · CSA「1、2按节奏完现」明示 · 本段为现行；下方 10:3x 及更早全部为史料，逐字不回改）
+
+- **授权与边界**：CSA「1、2按节奏完现」→ T81 发布权移交仍在现行层、按节奏自主闭环收口。前置门禁复核全绿（棘轮 80/80 · check_ecosystem_baseline 5/5 · check_parity_ops PASS · static 3/3 · 五条生成器 `--check` 全通过）后才入库；**零虚报**。
+- **入库判定（账实校准）**：pyside-nova 版本 `1.17.0`、tag `v1.17.0`、PyPI simple index 均已是发布基线（HEAD=`55dd53e`）；本轮改动为**治理/文档资产**——2 法源 JSON + 3 生成物 + mkdocs.yml + 5 新增文件（eco 法源/生成器/门禁/视图/t84 archive）+ `COMPONENT_LIST.md` 11 行描述投影校准（QML 头注释法源，重跑生成器回写、零冻结面漂移）。`pyproject.toml` 的 wheel 只含 `src/pyside_nova`、sdist 白名单不含 parity/docs/upstream → **本轮改动不进运行时包、冻结面指纹零漂移** → **不升版、不重发 PyPI、不重打 tag**（升 pin 2.35.5→2.36.0 属独立议题须 CSA 明示，不搭车）。
+- **COMPONENT_LIST 投影校准**：`docs/COMPONENT_LIST.md` 原 11 项新增组件描述列为 `— / Nova 增强无对应`（T84 补齐时未重跑生成器的遗留投影），按 QML 头注释唯一法源重跑 `gen_component_list.py` 回写 11 行真实描述/对标项，属账实校准非改冻结面。
+- **入库**：由 `nova-forge git` 一次性 commit/push（T81 授权），commit hash 与 HEAD/origin 对齐由仓外账本承载（当日日志 10:5x 段 / 根 PROMPT）。零 tag 重打、零 PyPI 动作、零残影。明细当日日志 10:5x 段。
+
+### 🆕 T84 续 · 治理基线重锚 80/80 + 全生态面外层可机检（2026-12-02 10:3x · 本段为现行；下方 09:0x T84 补齐及 T61 更早全部为史料，逐字不回改）
+
+- **授权**：CSA「完现1、2两项任务，对标目标是 Quasar 框架全生态，而不仅仅是 Quasar 框架组件」。任务①治理基线重锚、②全生态对标（超越组件层）。
+- **账实校准**：pyside-nova 已发布 **v1.17.0**（commit `55dd53e` = 上轮补齐发布，PyPI simple index 含 1.17.0，工作树发布后为 0）；上轮「零发布、66 项改动留工作树」记录按磁盘事实校准为已发布。本轮 10 项改动全在工作树、零 commit/push/tag/PyPI。
+- **① 治理基线重锚（棘轮 78/80→80/80）**：新建 `parity/archive/governance-baseline-t84.json`（冻结面 exact 锚 1.17.0/168/`4c72a4ba13283ed3`；19 指标/1 集合/6 签名经 `gen_governance_baseline.read_current()` 现读与 T59 逐项一致、零漂移）。`governance_rules.json::ratchet_policy.baseline_body` 指向新 archive；T84 calibration 注记 authorized_by=CSA 10:3x 明示、逐项 from→to/cause/verify；旧 T59 calibration 降入 `calibration_note_history` 首位逐字不回改。`gen_governance_baseline --apply`（新 archive 首次写入）+ `--check` 五重 PASS；`check_coverage_ratchet` **80/80**；t59 archive 零回改。
+- **② 全生态对标（L0/L5/L6/Flexbox 面外层）**：新增法源 `parity/ecosystem_baseline.json`（唯一手写法源，只列口径/阈值/事实源路径/变更 id，禁写实测值）+ 生成器 `scripts/gen_ecosystem_baseline.py`（磁盘现读断言 + `--check` 五重幂等）+ 视图 `docs/ECOSYSTEM_BASELINE.md`（挂 mkdocs nav）+ 独立门禁 `scripts/check_ecosystem_baseline.py`（遵循 `check_parity_ops.py` 先例、不挂 check_all、static 3/3 不动）。覆盖：L0（NovaTheme 65 令牌 / 14 套图标集 / NovaMotion / Design 4 类型 / lang tg C3）、L5（NovaUtils 26 函数 / humanStorageSize 三条 C1 欠账登记）、L6（47 工具链脚本 / check_cve / 治理链）、Flexbox patterns（NovaRow spacing/justify/align/wrap + NovaGrid columns/gutter/autoFlow）。**19/19 断言 PASS**（磁盘事实校准：NovaRow 实为 spacing/justify/align/wrap，非初稿 layoutDirection/anchors）。诚实边界：面外层不计入 156 条组件覆盖率分子；Flexbox 7 模式化封装缺口如实挂账。`upstream/cadence.json::T2` 纳入面外层登记命令（只登记不阻断）+ 重跑 `gen_parity_cadence.py` 同步视图（signature `8baa808d66a745d2`）。
+- **D4**：pinned 2.35.5 / observed 2.36.0 登记完现；升 pin 属独立议题 + CSA 明示，不搭车、本轮不动。
+- **门禁（如实）**：棘轮 80/80 · parity_ops PASS · eco-gate 5/5 · eco 生成器 19/19 + 五重幂等 · static 3/3 · a11y 168/168 · mkdocs --strict EXIT=0（89 HTML，新页挂载）· ruff 新脚本全净（修 PLW1510/FURB167/ISC004×2）· pytest 18 passed · 生成链 3/3。存量挂账不修（audit `NovaSmart placeholder=1` / ruff check_a11y 2 项 HEAD / 坑位 49）。
+
+### 🆕 T84 · Quasar 2.36.0 对标补齐 · 11 项缺失组件全落地（2026-12-02 09:0x · 本段为史料；下方 T61 及更早全部为史料，逐字不回改）
 
 - **授权**：CSA「研读缺失组件清单，按建议落地顺序补齐 pyside-nova 组件库，对标 Quasar 全生态」+ 追加截图（Flexbox: Grid Row/Column/Gutter/Flexbox patterns）要求任务完成后评估现状。零 commit/push/tag/PyPI，改动全在工作树。
 - **11 项落地**（清单 §1 真正缺失全补，83.1%→100%）：`NovaCircularProgress`（Canvas 环图，P0）· `NovaDateTime`（NovaDate+NovaTime 组合，P0）· `NovaAudio`（QtMultimedia 惰性 Loader，P1）· `NovaContextMenu`/`NovaPopover`（NovaMenu/NovaPopupProxy 封装，P1）· `NovaPageContainer`/`NovaSection`/`NovaPanel`（布局层，P0/P2）· `NovaFile`/`NovaUploader`（意图派发，P1）· `NovaGrid`（栅格容器，P2）。全部 Controls 域 qmldir 注册 + check_a11y 契约表登记（interactive 3 / semantic 4 / decorative 4）。

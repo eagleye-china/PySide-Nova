@@ -381,7 +381,7 @@
     }
   ],
   "ratchet_policy": {
-    "baseline_body": "parity/archive/governance-baseline-t59.json（T59 封版重锚：冻结面 exact 锚 1.16.0/157/d7a35b44aabff803；6 份生成物签名随封版重签后再取；T44 / T47 / T49 / T49-F1 基线保留为史料不回改。重锚经 CSA 2026-12-01「接受你的建议，后面一气呵成」明示放行）",
+    "baseline_body": "parity/archive/governance-baseline-t84.json（T84 对标补齐重锚：冻结面 exact 锚 1.17.0/168/4c72a4ba13283ed3；19 项指标 / 1 集合 / 6 份生成物签名与 T59 基线逐项现读一致零漂移，仅冻结面 exact 锚随 11 项 additive 新类型重签；T59 / T49-F1 / T49 / T47 / T44 基线保留史料不回改。重锚经 CSA 2026-12-02「完现1、2两项任务，对标目标是 Quasar 框架全生态」明示放行）",
     "current_snapshot": "parity/baseline.json（生成物，每次 --apply 从现盘重算；含 metrics[].baseline / current / status）",
     "numeric_tolerance": 1e-09,
     "directions": {
@@ -394,25 +394,48 @@
     "independent_read": "check_coverage_ratchet.py 必须自己现读现盘矩阵，不得信任 parity/baseline.json 的 current 字段（生成物禁手改 / 防伪造）。",
     "no_hardcode": "所有指标数值由 JSON path 现读；法源与生成器内不得出现指标数值常量。",
     "calibration_note": {
-      "id": "T59-sealed-recalibration",
-      "authorized_by": "CSA 2026-12-01「接受你的建议，后面一气呵成」",
-      "supersedes": "parity/archive/governance-baseline-t49-f1.json（史料不回改）",
-      "reason": "T59 把 NovaSmart 从「工业 HMI 通用壳」重写为「卓越智慧工厂 · 认知底座舞台壳」，公共契约（槽名 / 意图信号 / 配置属性）整体变更，属 additive 重构 + 同版封版重签；冻结面 exact 锚因此必须随版重锚，否则 test_t45_members / test_t46_belonging / test_governance_baseline 三处会持续判红——那是账实不符，不是真实倒退。",
+      "id": "T84-quasar-2.36-full-ecosystem-recalibration",
+      "authorized_by": "CSA 2026-12-02「完现1、2两项任务，对标目标是 Quasar 框架全生态，而不仅仅是 Quasar 框架组件」",
+      "supersedes": "parity/archive/governance-baseline-t59.json（史料不回改）",
+      "reason": "T84 按清单补齐 11 项 Quasar 2.36.0 缺失组件（additive，无破坏性），冻结面 1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3；冻结面 exact 锚必须随版重锚，否则 freeze_exact_vs_archive 持续判红——那是账实不符，不是真实倒退。现盘 19 指标 / 1 集合 / 6 签名经 gen_governance_baseline.read_current() 逐项现读与 T59 基线完全一致（零漂移），故本次仅重锚冻结面 exact 锚。",
       "items": [
         {
           "metric": "freeze_exact（archive / rules / snapshot 三方 exact 锚）",
-          "from": "1.14.0 / 155 / 35c0bf7d49e5929a",
-          "to": "1.16.0 / 157 / d7a35b44aabff803"
+          "from": "1.16.0 / 157 / d7a35b44aabff803",
+          "to": "1.17.0 / 168 / 4c72a4ba13283ed3",
+          "cause": "T84 additive 补齐 11 项 Nova.Controls 新类型（NovaCircularProgress / NovaDateTime / NovaAudio / NovaContextMenu / NovaPopover / NovaPageContainer / NovaSection / NovaPanel / NovaFile / NovaUploader / NovaGrid），由 gen_api_freeze.collect() 实算指纹（types[].file 新增 11）；破坏性 0、纪律 0。",
+          "verify": "gen_api_freeze --check 零漂移 + check_parity_ops freeze_exact_vs_archive + check_coverage_ratchet 独立现读"
         },
         {
-          "metric": "signature_exact（生成物签名）",
-          "from": "T49-F1 签署的 6 份签名",
-          "to": "封版后重取（docs/components · docs/ai · nova-data.js 全链重生成）"
+          "metric": "19 项 monotone 指标 + 1 集合 + 6 份 signature exact",
+          "from": "T59 archive 现读值",
+          "to": "T84 archive 现读值（逐项完全一致、零漂移）",
+          "cause": "11 项为 additive 新类型，parity matrix / usage / behavior / d1 / breadth 六份生成物均按现盘快照重算后签名不变；未放宽任何口径。",
+          "verify": "gen_governance_baseline.read_current() 逐项对比 T59 archive：metrics diff 0 / sets diff 0 / signatures diff 0"
         }
       ],
-      "not_relaxed": "只重锚 exact 类锚点与归档基线；未改任何 monotone 指标方向、未删指标、未放宽容差。"
+      "not_relaxed": "只重锚冻结面 exact 锚点与归档基线；未改任何 monotone 指标方向、未删指标、未放宽容差；6 份生成物签名沿用现盘值（与 T59 逐项一致）。"
     },
     "calibration_note_history": [
+      {
+        "id": "T59-sealed-recalibration",
+        "authorized_by": "CSA 2026-12-01「接受你的建议，后面一气呵成」",
+        "supersedes": "parity/archive/governance-baseline-t49-f1.json（史料不回改）",
+        "reason": "T59 把 NovaSmart 从「工业 HMI 通用壳」重写为「卓越智慧工厂 · 认知底座舞台壳」，公共契约（槽名 / 意图信号 / 配置属性）整体变更，属 additive 重构 + 同版封版重签；冻结面 exact 锚因此必须随版重锚，否则 test_t45_members / test_t46_belonging / test_governance_baseline 三处会持续判红——那是账实不符，不是真实倒退。",
+        "items": [
+          {
+            "metric": "freeze_exact（archive / rules / snapshot 三方 exact 锚）",
+            "from": "1.14.0 / 155 / 35c0bf7d49e5929a",
+            "to": "1.16.0 / 157 / d7a35b44aabff803"
+          },
+          {
+            "metric": "signature_exact（生成物签名）",
+            "from": "T49-F1 签署的 6 份签名",
+            "to": "封版后重取（docs/components · docs/ai · nova-data.js 全链重生成）"
+          }
+        ],
+        "not_relaxed": "只重锚 exact 类锚点与归档基线；未改任何 monotone 指标方向、未删指标、未放宽容差。"
+      },
       {
         "id": "T49-F1-recalibration",
         "authorized_by": "CSA 2026-11-30「8 项都按小诺建议来，进 A 阶段」+「重锚并逐项公示」",

@@ -1,6 +1,6 @@
 # 上游跟进节奏（D3 · 2026-11-28 09:37 已核定）
 
-<!-- cadence-signature: 705d09e50e671df98a0bbdd95360d39515fefbb0ab51599e72186311cb6bb1d9 -->
+<!-- cadence-signature: 8baa808d66a745d2dde31000f51a0da50dc3872cafe770c9710e2c67d63eda94 -->
 
 > **生成物 · 禁手改**：由 `scripts/gen_parity_cadence.py` 从唯一法源 `upstream/cadence.json` 渲染；`check_parity_ops.py` 用此签名做双向核对。
 > **版本事实源**：`upstream/quasar-pin.json`（本页刻意不复制 pinned / observed 版本号，避免口径散落）。**关系口径**：Inspired by Quasar (MIT) · 只用公开 API 元数据与发布说明。
@@ -50,9 +50,9 @@
 **T2 · 每周在线周巡**
 
 - 数据源：GitHub Releases（changelog）+ npm registry（dist/api 实体）双源交叉，不依赖单一聚合站
-- 命令：`python scripts/check_upstream_drift.py --online  # P3 实现，当前 rc 2（前置缺失，非产品红）`
-- 产出：upstream/changes/<from>-<to>.json（逐条变更 + C0~C6 分类 + test_ids 绑定） · upstream/reports/<from>-<to>.md（实证报告 + 欠账清单） · quasar-pin.json::observed_version 更新（pinned 不动，D4）
-- 说明：只登记、不改代码 / 不升 pin / 不重签 / 不发布。C2 命中进 P2 广度台账；C3/C4/C6 仅登记，严禁触发全库重跑（误报率 0 红线）。
+- 命令：`python scripts/check_upstream_drift.py --online  # P3 实现，当前 rc 2（前置缺失，非产品红）` / `python scripts/check_ecosystem_baseline.py --quiet  # T84 面外层 L0/L5/L6/Flexbox 可机检门禁，只登记不阻断`
+- 产出：upstream/changes/<from>-<to>.json（逐条变更 + C0~C6 分类 + test_ids 绑定） · upstream/reports/<from>-<to>.md（实证报告 + 欠账清单） · quasar-pin.json::observed_version 更新（pinned 不动，D4） · 面外层登记：L0 设计令牌/图标集/lang（C3）、L5 utils（C1/C2）、Flexbox patterns 纳入 docs/ECOSYSTEM_BASELINE.md 可机检基线（T84）
+- 说明：只登记、不改代码 / 不升 pin / 不重签 / 不发布。C2 命中进 P2 广度台账；C3/C4/C6 仅登记，严禁触发全库重跑（误报率 0 红线）。T84 面外层经 check_ecosystem_baseline.py 现读校验，不计入 156 条组件覆盖率分子。
 
 **T3 · 阻断类事件即时响应**
 
@@ -103,4 +103,4 @@
 
 ---
 
-*签名 `705d09e50e671df98a0bbdd95360d39515fefbb0ab51599e72186311cb6bb1d9` · 由 `gen_parity_cadence.py` 生成，`check_parity_ops.py` 校验。*
+*签名 `8baa808d66a745d2dde31000f51a0da50dc3872cafe770c9710e2c67d63eda94` · 由 `gen_parity_cadence.py` 生成，`check_parity_ops.py` 校验。*

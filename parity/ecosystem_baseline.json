@@ -1,0 +1,218 @@
+{
+  "schema": "nova-ecosystem-baseline/1",
+  "authored_at": "2026-12-02",
+  "authored_by": "CSA 2026-12-02「完现1、2两项任务，对标目标是 Quasar 框架全生态，而不仅仅是 Quasar 框架组件」明示；小诺依磁盘事实现读核定。",
+  "status": "ratified",
+  "relationship": "Inspired by Quasar (MIT). Public API metadata + 公开设计令牌口径 only. No source code reuse; no fork / port claim. 见 docs/QUASAR_ACKNOWLEDGEMENT.md",
+  "purpose": "把 Quasar 全生态对标从「仅 156 条 dist/api 组件/插件/指令」扩展到七层模型 L0~L6。面外层 L0（设计语言）/ L5（工具层）/ L6（工程化）与 Flexbox patterns（CSS 类系统）不在 dist/api 面内，单列可机检基线，不计入任何组件覆盖率分子（宪法第 10 章反向纪律）。",
+  "legal_sources": {
+    "charter": "docs/TRANSCEND_QUASAR.md §5 P1「全生态 ≠ 156 条」",
+    "taxonomy": "parity/breadth_taxonomy.json::out_of_scope_facets",
+    "breadth_view": "docs/PARITY_BREADTH.md §5 面外未纳入层",
+    "pin": "upstream/quasar-pin.json（D4 pinned/observed 唯一事实源）",
+    "changes": "upstream/changes/2.35.5-2.36.0.json（5 条真实变更，含 C3 lang/tg）",
+    "cadence": "upstream/cadence.json::triggers.T2（每周在线周巡，只登记不阻断）"
+  },
+  "freeze_anchor": {
+    "version": "1.17.0",
+    "types": 168,
+    "fingerprint": "4c72a4ba13283ed3",
+    "note": "冻结面 exact 锚，现读 api/nova-api-1.17.0.json；与 governance_rules.json::frozen_anchors 同源，禁硬编码旧指纹。"
+  },
+  "layers": [
+    {
+      "id": "L0",
+      "name": "设计语言",
+      "in_dist_api": false,
+      "facets": [
+        {
+          "id": "L0-theme-tokens",
+          "name": "设计令牌 / 明暗双主题 / 类型字阶 / 高程",
+          "quasar_surface": "ui/src/css/core/* (brand / dark / typography / elevation)",
+          "nova_source": "src/pyside_nova/qml/Nova/Services/NovaTheme.qml",
+          "assert": {
+            "kind": "min_properties",
+            "threshold": 60,
+            "why": "NovaTheme 公共令牌单例（primary/secondary/accent/positive/negative/warning/info + typeScale/shadow/elevation）。阈值取保守下界，只升不降。"
+          },
+          "extra_asserts": [
+            {"kind": "contains", "needle": "typeScale", "why": "12 级字阶令牌在位"},
+            {"kind": "contains", "needle": "elevation", "why": "高程令牌在位"},
+            {"kind": "contains", "needle": "toggleDark", "why": "对标 $q.dark.set() 的明暗切换在位"}
+          ]
+        },
+        {
+          "id": "L0-icon-sets",
+          "name": "图标集（14 套 Quasar 官方 icon-set 全键移植）",
+          "quasar_surface": "ui/icon-set/*",
+          "nova_source": "src/pyside_nova/qml/Nova/Design/IconSets.js",
+          "generated_by": "scripts/gen_iconsets.py",
+          "assert": {
+            "kind": "regex_count_min",
+            "pattern": "\"name\":\"[a-z0-9-]+\"",
+            "threshold": 14,
+            "why": "14 套官方图标集（material-icons 4 变体 / material-symbols 3 / mdi-v7 / ionicons-v4 / eva-icons / fontawesome-v6 / themify / bootstrap-icons / line-awesome）。"
+          }
+        },
+        {
+          "id": "L0-motion",
+          "name": "动效令牌（NovaMotion 预设）",
+          "quasar_surface": "ui/src/css/core/motion",
+          "nova_source": "src/pyside_nova/qml/Nova/Design/NovaMotion.qml",
+          "assert": {
+            "kind": "min_properties",
+            "threshold": 18,
+            "why": "NovaMotion 公共动效令牌（20 属性 / 3 函数），阈值取保守下界。"
+          }
+        },
+        {
+          "id": "L0-design-types",
+          "name": "L0 公共类型（Nova.Design 域导出）",
+          "quasar_surface": "dist/api 面外（设计语言层）",
+          "nova_source": "src/pyside_nova/qml/Nova/Design/qmldir",
+          "assert": {
+            "kind": "qmldir_export_min",
+            "threshold": 4,
+            "why": "Nova.Design 导出 NovaIconSet / NovaMotion / NovaUtils / NovaA11y 四单例。"
+          }
+        },
+        {
+          "id": "L0-i18n-tg",
+          "name": "语言包（2.36.0 新增 Tajik tg）",
+          "quasar_surface": "ui/lang/tg",
+          "nova_source": "upstream/changes/2.35.5-2.36.0.json",
+          "assert": {
+            "kind": "change_registered",
+            "change_id": "2.36.0-lang-tg",
+            "why": "C3 变更：上游新增 tg 语言包；QML 侧无内置语言包层，仅登记不阻断（cadence C3 = 仅登记）。"
+          },
+          "classification": "C3-登记不阻断"
+        }
+      ]
+    },
+    {
+      "id": "L5",
+      "name": "工具层",
+      "in_dist_api": false,
+      "facets": [
+        {
+          "id": "L5-utils",
+          "name": "NovaUtils（format / date / is / color / debounce 等）",
+          "quasar_surface": "ui/src/utils/* + ui/src/composables/*",
+          "nova_source": "src/pyside_nova/qml/Nova/Design/NovaUtils.qml",
+          "assert": {
+            "kind": "min_functions",
+            "threshold": 24,
+            "why": "NovaUtils 公共函数 26 个（含 humanStorageSize），阈值保守下界。T30 实证：只比 dist/api 会漏此层。"
+          },
+          "extra_asserts": [
+            {"kind": "contains", "needle": "humanStorageSize", "why": "2.35.6 三条边界欠账的目标函数必须在位"}
+          ]
+        },
+        {
+          "id": "L5-hss-drift",
+          "name": "humanStorageSize 上游 2.35.6 三条边界变更登记",
+          "quasar_surface": "ui/src/utils/format.humanStorageSize",
+          "nova_source": "upstream/changes/2.35.5-2.36.0.json",
+          "assert": {
+            "kind": "changes_registered",
+            "change_ids": [
+              "2.35.6-format-hss-boundary",
+              "2.35.6-format-hss-negative",
+              "2.35.6-format-hss-input"
+            ],
+            "why": "C1 behavior 三条：边界取整 / 负值量级 / 数字字符串入参；登记为周巡欠账，不因 dist/api 零漂移而漏。"
+          },
+          "classification": "C1-登记进 P2 广度台账"
+        }
+      ]
+    },
+    {
+      "id": "L6",
+      "name": "工程化",
+      "in_dist_api": false,
+      "facets": [
+        {
+          "id": "L6-toolchain",
+          "name": "CLI / 打包 / 文档站 / 测试 / 发布 / 治理 / SBOM·CVE 工具链",
+          "quasar_surface": "Quasar CLI / Vite / 文档站 / CI（Web 工程化，形态不同不强求 1:1）",
+          "nova_source": "scripts/",
+          "assert": {
+            "kind": "scripts_min",
+            "threshold": 40,
+            "why": "check_*/gen_*/audit_*/run_* 生成器与门禁链（47 个），阈值保守下界。"
+          },
+          "extra_asserts": [
+            {"kind": "file_exists", "needle": "scripts/check_cve.py", "why": "SBOM/CVE 门禁在位"},
+            {"kind": "file_exists", "needle": "scripts/check_all.py", "why": "交付前门禁编排在位"},
+            {"kind": "file_exists", "needle": "scripts/gen_api_freeze.py", "why": "冻结面生成器在位"}
+          ]
+        },
+        {
+          "id": "L6-governance",
+          "name": "治理链产品化（棘轮 / archive / --check 幂等）",
+          "quasar_surface": "面外 · Quasar 上游无对等元治理层",
+          "nova_source": "parity/governance_rules.json",
+          "assert": {
+            "kind": "json_key_exists",
+            "needle": "ratchet_policy",
+            "why": "可机检治理链（本轮超越生态位之一）。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "L0-flexbox",
+      "name": "Flexbox / 栅格 CSS 类系统",
+      "in_dist_api": false,
+      "facets": [
+        {
+          "id": "L0-flexbox-grid",
+          "name": "Grid Row / Column / Gutter（对标 Quasar flex grid）",
+          "quasar_surface": "ui/src/css/core/flex (row / col / gutter)",
+          "nova_source": "src/pyside_nova/qml/Nova/Controls/",
+          "assert": {
+            "kind": "files_exist",
+            "needles": ["NovaRow.qml", "NovaCol.qml", "NovaGrid.qml"],
+            "why": "行/列/栅格容器三件套 + NovaGrid 的 columns/gutter/autoFlow 覆盖栅格能力语义。"
+          }
+        },
+        {
+          "id": "L0-flexbox-patterns",
+          "name": "Flexbox patterns（direction / wrap / justify / align / order / self-align / responsive）",
+          "quasar_surface": "Introduction to Flexbox · Flexbox patterns（CSS 类系统，非 Vue 组件，不在 156 条内）",
+          "nova_source": "src/pyside_nova/qml/Nova/Controls/NovaRow.qml",
+          "assert": {
+            "kind": "all_contains",
+            "needles": ["spacing", "justify", "align", "wrap"],
+            "why": "NovaRow 以属性化方式承接 gutter/justify-content/align-items/flex-wrap 语义（spacing/justify/align/wrap）；QML 无 CSS class，采用属性等价而非类名复刻。"
+          },
+          "extra_asserts": [
+            {
+              "kind": "all_contains",
+              "needles": ["columns", "gutter", "autoFlow"],
+              "source_override": "src/pyside_nova/qml/Nova/Controls/NovaGrid.qml",
+              "why": "NovaGrid 承接 Grid Row/Column/Gutter 的 columns/gutter/autoFlow 语义。"
+            }
+          ],
+          "honest_boundary": "Flexbox patterns 7 大模式尚无一等组件或专门文档系统化承接，仅散落在 NovaRow/NovaCol/NovaGrid 属性中；本基线如实登记为「能力语义已覆盖、模式化封装待补」，不计入组件覆盖率分子。",
+          "classification": "登记-缺口如实挂账"
+        }
+      ]
+    }
+  ],
+  "d4": {
+    "pinned_version": "2.35.5",
+    "observed_version": "2.36.0",
+    "source": "upstream/quasar-pin.json",
+    "pin_policy": "CSA D4：pinned 保持 2.35.5 直到 P0 欠账清零；升 pin = 独立议题 + CSA 拍板，不搭车组件打磨。本轮只把面外层与 5 条变更纳入可机检登记，不升 pin、不重签。",
+    "status": "登记完现 · 升 pin 仍挂账须 CSA 明示"
+  },
+  "coverage_discipline": {
+    "honest_boundary": "本基线是面外层登记，不是覆盖率提升；L0/L5/L6/Flexbox 一律不计入 156 条组件覆盖率分子。",
+    "gap_is_lower_bound": "Flexbox patterns 模式化封装缺口为保守下界，提升只能靠补组件/补文档 + 机检，不改判放宽。",
+    "no_hardcode": "所有数值由生成器从磁盘现读，法源只列口径/阈值/事实源路径，禁写实测值常量。",
+    "not_relaxed": "未改任何 monotone 指标方向、未删指标、未放宽容差；governance 80/80 与 static 3/3 口径不动。"
+  },
+  "signature_note": "signature 由 gen_ecosystem_baseline.py 对手写法源正文稳定计算；法源改动须同步重跑生成器与 --check。"
+}

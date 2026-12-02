@@ -1,0 +1,75 @@
+{
+  "schema": "nova-governance-baseline/1",
+  "task": "T44 / S4 治理链产品化",
+  "recorded_at": "2026-12-02T10:36:25+08:00",
+  "metrics": {
+    "name_coverage": 0.565271,
+    "usage_covered": 459,
+    "behavior_frozen_global": 0.058824,
+    "behavior_frozen_applicable": 1.0,
+    "behavior_explainability": 1.0,
+    "behavior_frozen_count": 6,
+    "test_frozen": 0.024945,
+    "p0_test_frozen": 0.080357,
+    "d1_explainability": 1.0,
+    "matrix_aligned": 45,
+    "matrix_mapped": 939,
+    "matrix_na": 237,
+    "zero_orphan_rate": 1.0,
+    "d1_semantic_equivalent": 115,
+    "d1_framework_exempt": 41,
+    "matrix_gap": 820,
+    "d1_true_gap": 109,
+    "behavior_no_render_target": 90,
+    "usage_true_gap_candidate": 14
+  },
+  "sets": {
+    "behavior_frozen_members": [
+      "borderlessMode",
+      "filledMode",
+      "loadingState",
+      "outlinedMode",
+      "squareBorders",
+      "standoutMode"
+    ]
+  },
+  "freeze": {
+    "version": "1.17.0",
+    "types": 168,
+    "fingerprint": "4c72a4ba13283ed3"
+  },
+  "signatures": {
+    "usage_matrix": "7f54c230e1ccea3d050236222d78035b9d61f59fa3b207650200f673860dbe7b",
+    "matrix": "b2f9ef5880099e045dda04e5f76ebfe35c86b5088adad649b39bdc24ee4daa47",
+    "behavior_matrix": "c3b04143c82568995a069f73a2d563e08dfe388ad4ee5299d98fd527d3ddb70f",
+    "d1_adjudication": "d21b85c8340fdbcca95c6ab534e7991a297cf929cbfda0089f10143b9324d45c",
+    "usage_gaps": "470cb728612f1f16094f22a2c854e2a503ba4d82f909cb8fb1d6e90c7de38307",
+    "breadth": "8ceb1263a76e47b9f598ebfefb88c11eb80f04a5cd84212239180b280fbd283d"
+  },
+  "signature": "e2fd0583f648ea15f3df84462d84b69356af161e6171eb937b2538b8689f4e02",
+  "note": "棘轮基线本体：首轮 --apply 由现盘首轮现读值固化，此后不回改。口径变更须 CSA 明示 + calibration 注记，以独立议题更新；禁止为凑绿而改方向 / 删指标 / 改基线。",
+  "predecessor_baselines": "parity/archive/ 下 T37 / T41 / T42 / T43 / T44 / T47 / T49 共 8 份历史基线，史料不回改。",
+  "calibration": {
+    "id": "T84-quasar-2.36-full-ecosystem-recalibration",
+    "authorized_by": "CSA 2026-12-02「完现1、2两项任务，对标目标是 Quasar 框架全生态，而不仅仅是 Quasar 框架组件」",
+    "supersedes": "parity/archive/governance-baseline-t59.json（史料不回改）",
+    "reason": "T84 按清单补齐 11 项 Quasar 2.36.0 缺失组件（additive，无破坏性），冻结面 1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3；冻结面 exact 锚必须随版重锚，否则 freeze_exact_vs_archive 持续判红——那是账实不符，不是真实倒退。现盘 19 指标 / 1 集合 / 6 签名经 gen_governance_baseline.read_current() 逐项现读与 T59 基线完全一致（零漂移），故本次仅重锚冻结面 exact 锚。",
+    "items": [
+      {
+        "metric": "freeze_exact（archive / rules / snapshot 三方 exact 锚）",
+        "from": "1.16.0 / 157 / d7a35b44aabff803",
+        "to": "1.17.0 / 168 / 4c72a4ba13283ed3",
+        "cause": "T84 additive 补齐 11 项 Nova.Controls 新类型（NovaCircularProgress / NovaDateTime / NovaAudio / NovaContextMenu / NovaPopover / NovaPageContainer / NovaSection / NovaPanel / NovaFile / NovaUploader / NovaGrid），由 gen_api_freeze.collect() 实算指纹（types[].file 新增 11）；破坏性 0、纪律 0。",
+        "verify": "gen_api_freeze --check 零漂移 + check_parity_ops freeze_exact_vs_archive + check_coverage_ratchet 独立现读"
+      },
+      {
+        "metric": "19 项 monotone 指标 + 1 集合 + 6 份 signature exact",
+        "from": "T59 archive 现读值",
+        "to": "T84 archive 现读值（逐项完全一致、零漂移）",
+        "cause": "11 项为 additive 新类型，parity matrix / usage / behavior / d1 / breadth 六份生成物均按现盘快照重算后签名不变；未放宽任何口径。",
+        "verify": "gen_governance_baseline.read_current() 逐项对比 T59 archive：metrics diff 0 / sets diff 0 / signatures diff 0"
+      }
+    ],
+    "not_relaxed": "只重锚冻结面 exact 锚点与归档基线；未改任何 monotone 指标方向、未删指标、未放宽容差；6 份生成物签名沿用现盘值（与 T59 逐项一致）。"
+  }
+}
