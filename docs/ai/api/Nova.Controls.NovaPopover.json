@@ -1,0 +1,132 @@
+{
+ "name": "Nova.Controls.NovaPopover",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaPopover.qml",
+ "description": "NovaPopover —— 锚定气泡浮层（对标 Quasar QPopover） 基于 NovaPopupProxy（受控 modelValue + 定位/动画/键盘全委托）的轻量封装： 以 anchor 目标 + content 槽直接声明气泡内容，适配信息卡/快捷操作/校验提示。 与 NovaContextMenu 分工：Popover 走普通点击锚定，ContextMenu 走右键；二者共用 NovaPopupProxy/NovaMenu 底座。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 16
+  },
+  {
+   "name": "target",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "target · CAPABILITY · 锚定元素",
+   "line": 21
+  },
+  {
+   "name": "modelValue",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "model-value · CAPABILITY · 受控展开态",
+   "line": 22
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY",
+   "line": 23
+  },
+  {
+   "name": "anchor",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"bottom\"",
+   "doc": "anchor · CAPABILITY · bottom/top/left/right",
+   "line": 24
+  },
+  {
+   "name": "noBackdropDismiss",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "no-backdrop-dismiss · 点遮罩不关闭",
+   "line": 25
+  },
+  {
+   "name": "noEscDismiss",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "no-esc-dismiss · Esc 不关闭",
+   "line": 26
+  },
+  {
+   "name": "offset",
+   "type": "real",
+   "readonly": false,
+   "default": ": 4",
+   "doc": "offset · 锚定偏移",
+   "line": 27
+  },
+  {
+   "name": "tint",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": "tint · 边框强调色",
+   "line": 28
+  },
+  {
+   "name": "opened",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.modelValue",
+   "doc": null,
+   "line": 29
+  },
+  {
+   "name": "t49CapsNovaPopover",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 41
+  }
+ ],
+ "signals": [
+  {
+   "name": "updateModelValue",
+   "params": "bool v"
+  },
+  {
+   "name": "beforeShow",
+   "params": ""
+  },
+  {
+   "name": "shown",
+   "params": ""
+  },
+  {
+   "name": "beforeHide",
+   "params": ""
+  },
+  {
+   "name": "hidden",
+   "params": ""
+  }
+ ],
+ "methods": [
+  {
+   "name": "show",
+   "params": ""
+  },
+  {
+   "name": "hide",
+   "params": ""
+  },
+  {
+   "name": "toggle",
+   "params": ""
+  }
+ ]
+}

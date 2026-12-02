@@ -1,0 +1,184 @@
+{
+ "name": "Nova.Controls.NovaFile",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaFile.qml",
+ "description": "NovaFile —— 文件选择器（对标 Quasar QFile） 遵循 Nova 架构「只发意图不写盘」：本组件不直接弹 Qt Quick Dialogs FileDialog（避免 QML 侧 独占原生对话框与路径落盘），而是发出 selectRequested(filters) 意图，由宿主 Python 侧接 QFileDialog 并回填 selectedFiles；本组件只管展示已选文件列表、校验（大小/数量/类型）与状态契约。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 18
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "name · 表单标识",
+   "line": 26
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"选择文件\"",
+   "doc": "label · CAPABILITY · 触发器文本",
+   "line": 27
+  },
+  {
+   "name": "modelValue",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": "model-value · CAPABILITY · 已选文件路径数组",
+   "line": 28
+  },
+  {
+   "name": "multiple",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "multiple · CAPABILITY",
+   "line": 29
+  },
+  {
+   "name": "accept",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "accept · CAPABILITY · 过滤串（如 \"*.json *.csv\"）",
+   "line": 30
+  },
+  {
+   "name": "maxFiles",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "max-files · CAPABILITY · 0=不限",
+   "line": 31
+  },
+  {
+   "name": "maxFileSize",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "max-file-size · CAPABILITY · 字节，0=不限",
+   "line": 32
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY",
+   "line": 33
+  },
+  {
+   "name": "readonly",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "readonly · CAPABILITY",
+   "line": 34
+  },
+  {
+   "name": "dense",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "dense · CAPABILITY",
+   "line": 35
+  },
+  {
+   "name": "hint",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 36
+  },
+  {
+   "name": "error",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 37
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 38
+  },
+  {
+   "name": "tintColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": "· 强调色（令牌）",
+   "line": 39
+  },
+  {
+   "name": "hasError",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.error || root.errorMessage !== \"\"",
+   "doc": null,
+   "line": 40
+  },
+  {
+   "name": "fileCount",
+   "type": "int",
+   "readonly": true,
+   "default": ": root.modelValue ? root.modelValue.length : 0",
+   "doc": null,
+   "line": 41
+  },
+  {
+   "name": "t49CapsNovaFile",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 48
+  }
+ ],
+ "signals": [
+  {
+   "name": "selectRequested",
+   "params": "var filters"
+  },
+  {
+   "name": "valueChanged",
+   "params": "var value"
+  },
+  {
+   "name": "rejected",
+   "params": "var reason"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_validate",
+   "params": "candidates"
+  },
+  {
+   "name": "setFiles",
+   "params": "paths"
+  },
+  {
+   "name": "clear",
+   "params": ""
+  },
+  {
+   "name": "open",
+   "params": ""
+  }
+ ]
+}

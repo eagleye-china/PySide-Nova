@@ -1,6 +1,6 @@
 # 组合根容器（23 项）
 
-> **Nova.Composite.LayoutShell** · pyside-nova **1.16.0** · **157 个导出类型** · API 冻结指纹 `d7a35b44aabff803` · **23/23 六维天花板全部销号**（CARF-R）
+> **Nova.Composite.LayoutShell** · pyside-nova **1.17.0** · **168 个导出类型** · API 冻结指纹 `4c72a4ba13283ed3` · **23/23 六维天花板全部销号**（CARF-R）
 > 本页由 `scripts/gen_apidocs.py` 自动生成，**禁止手工编辑**。
 
 23 个组合根容器按语义分为 11 类；每个容器都由 ≥2 个已导出公共类型组合、一律 `property alias` 槽位、只 emit 不自写宿主状态。
@@ -88,11 +88,11 @@
 - **CC-1~CC-8** 组合态一致性契约（组合宪法 1.0.0 第 9 章）
 - **NovaTheme** 唯一令牌源 · **NovaMotion** 唯一动效门面（CC-3）
 - `property alias` 槽位 + 注入顶层 `anchors.fill: parent`（CC-6）
-- `_` 私有成员不进冻结面；公共 API 逐字不变（157 类型）
+- `_` 私有成员不进冻结面；公共 API 逐字不变（168 类型）
 
 ## 相关
 
 - [69 张三态装配图索引](showcase.md)
 - [CARF-R 23/23 销号台账](../prescript/AUDIT_CEILING.md)
-- [组件清单（157 项）](../COMPONENT_LIST.md)
+- [组件清单（168 项）](../COMPONENT_LIST.md)
 - [API 冻结清单](../API_FREEZE.md)

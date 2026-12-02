@@ -1,6 +1,6 @@
 # NovaFlexLayout · 企业大屏弹性布局壳
 
-> **模块** `Nova.Composite.LayoutShell` · **分类** 多端根壳 · **pyside-nova 1.16.0** · API 冻结指纹 `d7a35b44aabff803` · **23/23 天花板销号** · a11y `decorative`
+> **模块** `Nova.Composite.LayoutShell` · **分类** 多端根壳 · **pyside-nova 1.17.0** · API 冻结指纹 `4c72a4ba13283ed3` · **23/23 天花板销号** · a11y `decorative`
 > 本页由 `scripts/gen_apidocs.py` 从冻结事实源自动生成，**禁止手工编辑**；重跑生成器即可同步。
 
 ## 概览
@@ -73,5 +73,5 @@ NovaFlexLayout {
 - [23 项组合根容器总览](index.md)
 - [69 张三态装配图索引](showcase.md)
 - [CARF-R 23/23 销号台账](../prescript/AUDIT_CEILING.md)
-- [组件清单（157 项）](../COMPONENT_LIST.md)
+- [组件清单（168 项）](../COMPONENT_LIST.md)
 - [API 冻结清单](../API_FREEZE.md)

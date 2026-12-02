@@ -1,0 +1,116 @@
+{
+ "name": "Nova.Controls.NovaPanel",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaPanel.qml",
+ "description": "NovaPanel —— 通用面板容器（对标 Quasar QPanel） 轻量面板：带可选标题栏、边框、圆角、可折叠的通用内容容器； 与 NovaDrawerPanel（LayoutShell 抽屉面板）分工：Panel 是内联通用面板，DrawerPanel 是侧滑骨架。 与 NovaCard 分工：Card 强调卡片阴影层级，Panel 强调折叠与标题栏工具区。",
+ "properties": [
+  {
+   "name": "title",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 面板标题",
+   "line": 16
+  },
+  {
+   "name": "subtitle",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 副标题",
+   "line": 17
+  },
+  {
+   "name": "collapsible",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 可折叠",
+   "line": 18
+  },
+  {
+   "name": "collapsed",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 折叠态（受控）",
+   "line": 19
+  },
+  {
+   "name": "padding",
+   "type": "int",
+   "readonly": false,
+   "default": ": NovaTheme.spacingM",
+   "doc": "· 内边距",
+   "line": 20
+  },
+  {
+   "name": "borderColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.outline",
+   "doc": "· 边框色",
+   "line": 21
+  },
+  {
+   "name": "bordered",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 显示边框",
+   "line": 22
+  },
+  {
+   "name": "radius",
+   "type": "int",
+   "readonly": false,
+   "default": ": NovaTheme.radiusM",
+   "doc": "· 圆角",
+   "line": 23
+  },
+  {
+   "name": "_pad",
+   "type": "int",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(root.padding,",
+   "doc": null,
+   "line": 27
+  },
+  {
+   "name": "_expanded",
+   "type": "bool",
+   "readonly": true,
+   "default": ": !(root.collapsible && root.collapsed)",
+   "doc": null,
+   "line": 30
+  },
+  {
+   "name": "_hasHeader",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.title !== \"\" || root.subtitle !== \"\" || root.collapsible",
+   "doc": null,
+   "line": 31
+  },
+  {
+   "name": "t49CapsNovaPanel",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 110
+  }
+ ],
+ "signals": [
+  {
+   "name": "collapseRequested",
+   "params": "bool collapsed"
+  }
+ ],
+ "methods": [
+  {
+   "name": "toggleCollapse",
+   "params": ""
+  }
+ ]
+}

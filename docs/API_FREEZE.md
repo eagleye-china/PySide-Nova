@@ -1,8 +1,8 @@
 # Nova 1.0 API 冻结清单（RC1 签署件）
 
-> **冻结日期**：2026-12-01　**包版本**：`1.16.0`　
-> **API 版本**：`1.16.0`　**对标基线**：Quasar 2.35.5
-> **内容指纹**：`d7a35b44aabff803`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
+> **冻结日期**：2026-12-02　**包版本**：`1.17.0`　
+> **API 版本**：`1.17.0`　**对标基线**：Quasar 2.35.5
+> **内容指纹**：`4c72a4ba13283ed3`　**签署人**：小伙（产品/验收）· 小诺（架构/实现）
 
 ## 1. 冻结口径
 
@@ -18,23 +18,23 @@
 | 公共 `function` 的名字与参数签名 | 文件内部拆分、委托组件命名 |
 | a11y 分类（interactive / semantic / decorative） | 内部性能优化与重绘策略 |
 
-机器可校验副本：`api/nova-api-1.16.0.json`（schema `nova-api-freeze/1`）。
+机器可校验副本：`api/nova-api-1.17.0.json`（schema `nova-api-freeze/1`）。
 其 `types` 里每个公共成员都是 `名字:类型` / `名字(参数)` 的签名串，任何增删改都会让
 `scripts/check_api_freeze.py` 变红。
 
-## 2. 冻结统计（157 类型）
+## 2. 冻结统计（168 类型）
 
 | 模块 | 组件 | 单例 | 合计 |
 |---|---|---|---|
-| Nova.Controls | 101 | 0 | 101 |
+| Nova.Controls | 112 | 0 | 112 |
 | Nova.Behaviors | 12 | 1 | 13 |
 | Nova.Services | 4 | 12 | 16 |
 | Nova.Design | 0 | 4 | 4 |
 | Nova.Composite.LayoutShell | 23 | 0 | 23 |
-| **合计** | **140** | **17** | **157** |
+| **合计** | **151** | **17** | **168** |
 
-a11y 分类：interactive **38** / semantic **30** /
-decorative **89**（与 `scripts/check_a11y.py` 同一契约表，双通道一致才放行）。
+a11y 分类：interactive **41** / semantic **34** /
+decorative **93**（与 `scripts/check_a11y.py` 同一契约表，双通道一致才放行）。
 
 ## 3. 冻结后的变更政策（语义化版本）
 
@@ -51,7 +51,7 @@ console.warn（不污染绑定、不刷屏）。1.0 封版时清单内**无废�
 
 ## 4. 签署
 
-- [x] 导出清单清点完毕（157 类型，五模块）
+- [x] 导出清单清点完毕（168 类型，五模块）
 - [x] 每类型文件存在、文件名与类型名一致、qmldir 版本 `1.0`
 - [x] a11y 分类 100% 登记（三分类制，见 `docs/A11Y.md`）
 - [x] 无跨模块重名（同名类型必须全库唯一，否则 QML 侧歧义）
@@ -59,8 +59,8 @@ console.warn（不污染绑定、不刷屏）。1.0 封版时清单内**无废�
 - [x] 命名红线扫描通过（无 `on*` 前缀属性 / 无 `color` 撞名 / 无 `palette`·`show`·`hide`）
 - [ ] RC2：24 条验收清单（`docs/ECOSYSTEM_PARITY.md` §6）全勾后随 1.0.0 正式生效
 
-**签署结论**：自 2026-12-01 起，上表 157 个类型的公共面视为
-**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `d7a35b44aabff803` → 新指纹）。
+**签署结论**：自 2026-12-02 起，上表 168 个类型的公共面视为
+**冻结**；后续任何公共面变化都必须走第 3 节流程并重签本文件（指纹 `4c72a4ba13283ed3` → 新指纹）。
 
 ## 5. 已知偏差与例外（冻结保留，2.0 再谈）
 
@@ -118,6 +118,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaThreeColumn` | Nova.Composite.LayoutShell | 组件 | decorative | 13 | 1 | 0 |
 | `NovaTopNavigation` | Nova.Composite.LayoutShell | 组件 | decorative | 11 | 1 | 1 |
 | `NovaAjaxBar` | Nova.Controls | 组件 | semantic | 10 | 2 | 3 |
+| `NovaAudio` | Nova.Controls | 组件 | semantic | 11 | 4 | 3 |
 | `NovaAvatar` | Nova.Controls | 组件 | semantic | 8 | 0 | 0 |
 | `NovaBadge` | Nova.Controls | 组件 | semantic | 8 | 0 | 0 |
 | `NovaBanner` | Nova.Controls | 组件 | semantic | 7 | 0 | 0 |
@@ -138,10 +139,13 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaChatMessage` | Nova.Controls | 组件 | semantic | 17 | 0 | 0 |
 | `NovaCheckbox` | Nova.Controls | 组件 | interactive | 32 | 2 | 2 |
 | `NovaChip` | Nova.Controls | 组件 | interactive | 11 | 2 | 0 |
+| `NovaCircularProgress` | Nova.Controls | 组件 | semantic | 33 | 1 | 0 |
 | `NovaCol` | Nova.Controls | 组件 | decorative | 3 | 0 | 0 |
 | `NovaColorPicker` | Nova.Controls | 组件 | interactive | 15 | 1 | 7 |
+| `NovaContextMenu` | Nova.Controls | 组件 | semantic | 10 | 5 | 3 |
 | `NovaDataGrid` | Nova.Controls | 组件 | interactive | 80 | 17 | 23 |
 | `NovaDate` | Nova.Controls | 组件 | interactive | 39 | 2 | 9 |
+| `NovaDateTime` | Nova.Controls | 组件 | interactive | 26 | 3 | 3 |
 | `NovaDialogShell` | Nova.Controls | 组件 | interactive | 22 | 10 | 9 |
 | `NovaDrawer` | Nova.Controls | 组件 | decorative | 20 | 0 | 0 |
 | `NovaEditor` | Nova.Controls | 组件 | interactive | 18 | 3 | 6 |
@@ -149,8 +153,10 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaFab` | Nova.Controls | 组件 | interactive | 29 | 5 | 4 |
 | `NovaFabAction` | Nova.Controls | 组件 | interactive | 11 | 1 | 1 |
 | `NovaField` | Nova.Controls | 组件 | semantic | 45 | 2 | 4 |
+| `NovaFile` | Nova.Controls | 组件 | interactive | 18 | 3 | 3 |
 | `NovaFooter` | Nova.Controls | 组件 | decorative | 6 | 0 | 0 |
 | `NovaForm` | Nova.Controls | 组件 | semantic | 5 | 3 | 3 |
+| `NovaGrid` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
 | `NovaHeader` | Nova.Controls | 组件 | decorative | 2 | 0 | 0 |
 | `NovaIcon` | Nova.Controls | 组件 | semantic | 16 | 0 | 0 |
 | `NovaImg` | Nova.Controls | 组件 | semantic | 21 | 2 | 1 |
@@ -170,10 +176,13 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaNoSsr` | Nova.Controls | 组件 | decorative | 7 | 0 | 0 |
 | `NovaOptionGroup` | Nova.Controls | 组件 | semantic | 25 | 1 | 2 |
 | `NovaPage` | Nova.Controls | 组件 | decorative | 1 | 0 | 0 |
+| `NovaPageContainer` | Nova.Controls | 组件 | decorative | 3 | 0 | 0 |
 | `NovaPageScroller` | Nova.Controls | 组件 | interactive | 10 | 0 | 3 |
 | `NovaPageSticky` | Nova.Controls | 组件 | decorative | 4 | 0 | 0 |
 | `NovaPagination` | Nova.Controls | 组件 | interactive | 13 | 1 | 5 |
+| `NovaPanel` | Nova.Controls | 组件 | decorative | 9 | 1 | 1 |
 | `NovaParallax` | Nova.Controls | 组件 | decorative | 9 | 1 | 1 |
+| `NovaPopover` | Nova.Controls | 组件 | semantic | 11 | 5 | 3 |
 | `NovaPopupEdit` | Nova.Controls | 组件 | interactive | 18 | 6 | 4 |
 | `NovaPopupProxy` | Nova.Controls | 组件 | decorative | 19 | 6 | 7 |
 | `NovaPullToRefresh` | Nova.Controls | 组件 | semantic | 10 | 1 | 1 |
@@ -185,6 +194,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaRouteTab` | Nova.Controls | 组件 | interactive | 21 | 1 | 1 |
 | `NovaRow` | Nova.Controls | 组件 | decorative | 4 | 0 | 1 |
 | `NovaScrollArea` | Nova.Controls | 组件 | decorative | 5 | 0 | 0 |
+| `NovaSection` | Nova.Controls | 组件 | decorative | 5 | 0 | 0 |
 | `NovaSelect` | Nova.Controls | 组件 | interactive | 43 | 3 | 3 |
 | `NovaSeparator` | Nova.Controls | 组件 | semantic | 5 | 0 | 0 |
 | `NovaSkeleton` | Nova.Controls | 组件 | decorative | 8 | 0 | 0 |
@@ -215,6 +225,7 @@ RC2 仍欠的四项（与 API 面解耦，不阻断冻结）：24h 内存长跑�
 | `NovaTr` | Nova.Controls | 组件 | decorative | 3 | 3 | 0 |
 | `NovaTransition` | Nova.Controls | 组件 | decorative | 7 | 2 | 0 |
 | `NovaTree` | Nova.Controls | 组件 | interactive | 34 | 5 | 11 |
+| `NovaUploader` | Nova.Controls | 组件 | interactive | 26 | 6 | 4 |
 | `NovaVideo` | Nova.Controls | 组件 | semantic | 5 | 0 | 0 |
 | `NovaVirtualScroll` | Nova.Controls | 组件 | decorative | 9 | 0 | 1 |
 | `NovaVisible` | Nova.Controls | 组件 | decorative | 3 | 0 | 2 |

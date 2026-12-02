@@ -1,0 +1,335 @@
+{
+ "name": "Nova.Controls.NovaCircularProgress",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaCircularProgress.qml",
+ "description": "NovaCircularProgress —— 环形进度（对标 Quasar QCircularProgress） Canvas 零依赖弧绘制：值驱动进度弧 + 底轨道 + 中心值/自定义内容槽 + indeterminate 无限旋转。 工业 HMI 高频：KPI 环图、电流效率达成率、能耗占比（清单 §1 标注为 11 项缺失中业务价值最高）。 数值管道为纯函数（_pct / _arcSpan），可脱离 Canvas 机检；绘制细节不在离屏机检范围（坑位 49）。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 18
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 表单标识（Nova 统一）",
+   "line": 29
+  },
+  {
+   "name": "size",
+   "type": "real",
+   "readonly": false,
+   "default": ": 100",
+   "doc": "size · CAPABILITY · 直径（px）",
+   "line": 30
+  },
+  {
+   "name": "modelValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "value · CAPABILITY · 当前进度",
+   "line": 31
+  },
+  {
+   "name": "min",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "min · CAPABILITY",
+   "line": 32
+  },
+  {
+   "name": "max",
+   "type": "real",
+   "readonly": false,
+   "default": ": 100",
+   "doc": "max · CAPABILITY",
+   "line": 33
+  },
+  {
+   "name": "tint",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": "color · CAPABILITY · 进度弧色",
+   "line": 34
+  },
+  {
+   "name": "centerColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": \"transparent\"",
+   "doc": "center-color · CAPABILITY · 中心圆填充",
+   "line": 35
+  },
+  {
+   "name": "trackColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.outline",
+   "doc": "track-color · CAPABILITY · 底轨道色",
+   "line": 36
+  },
+  {
+   "name": "fontSize",
+   "type": "real",
+   "readonly": false,
+   "default": ": 20",
+   "doc": "font-size · CAPABILITY · 中心值字号",
+   "line": 37
+  },
+  {
+   "name": "rounded",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "rounded · CAPABILITY · 弧端圆头",
+   "line": 38
+  },
+  {
+   "name": "thickness",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0.2",
+   "doc": "thickness · CAPABILITY · 弧厚比例（0–1）",
+   "line": 39
+  },
+  {
+   "name": "angle",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "angle · CAPABILITY · 起始角偏移（度）",
+   "line": 40
+  },
+  {
+   "name": "indeterminate",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "indeterminate · CAPABILITY · 无限旋转",
+   "line": 41
+  },
+  {
+   "name": "showValue",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "show-value · CAPABILITY · 中心值显隐",
+   "line": 42
+  },
+  {
+   "name": "reverse",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "reverse · CAPABILITY · 进度弧反向",
+   "line": 43
+  },
+  {
+   "name": "instantFeedback",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "instant-feedback · CAPABILITY · 关补间",
+   "line": 44
+  },
+  {
+   "name": "animationSpeed",
+   "type": "int",
+   "readonly": false,
+   "default": ": 300",
+   "doc": "animation-speed · CAPABILITY · 补间时长",
+   "line": 45
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 48
+  },
+  {
+   "name": "readonly",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 49
+  },
+  {
+   "name": "hint",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 50
+  },
+  {
+   "name": "error",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 51
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 52
+  },
+  {
+   "name": "hasError",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.error || root.errorMessage !== \"\"",
+   "doc": null,
+   "line": 53
+  },
+  {
+   "name": "t49CapsNovaCircularProgress",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 61
+  },
+  {
+   "name": "_lo",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.min(root.min, root.max)",
+   "doc": null,
+   "line": 91
+  },
+  {
+   "name": "_hi",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(root.min, root.max)",
+   "doc": null,
+   "line": 92
+  },
+  {
+   "name": "_span",
+   "type": "real",
+   "readonly": true,
+   "default": ": root._hi - root._lo",
+   "doc": null,
+   "line": 93
+  },
+  {
+   "name": "_pct",
+   "type": "real",
+   "readonly": true,
+   "default": ": {",
+   "doc": null,
+   "line": 94
+  },
+  {
+   "name": "_lineWidth",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(1, Math.min(root.width, root.height)",
+   "doc": null,
+   "line": 99
+  },
+  {
+   "name": "_valueText",
+   "type": "string",
+   "readonly": true,
+   "default": ": String(Math.round(root._pct * 100)) + \"%\"",
+   "doc": null,
+   "line": 101
+  },
+  {
+   "name": "_animPct",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 112
+  },
+  {
+   "name": "pctValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": root._animPct",
+   "doc": null,
+   "line": 154
+  },
+  {
+   "name": "startValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": root.angle",
+   "doc": null,
+   "line": 155
+  },
+  {
+   "name": "tintValue",
+   "type": "color",
+   "readonly": false,
+   "default": ": root.tint",
+   "doc": null,
+   "line": 156
+  },
+  {
+   "name": "trackValue",
+   "type": "color",
+   "readonly": false,
+   "default": ": root.trackColor",
+   "doc": null,
+   "line": 157
+  },
+  {
+   "name": "thickValue",
+   "type": "real",
+   "readonly": false,
+   "default": ": root._lineWidth",
+   "doc": null,
+   "line": 158
+  },
+  {
+   "name": "roundValue",
+   "type": "bool",
+   "readonly": false,
+   "default": ": root.rounded",
+   "doc": null,
+   "line": 159
+  },
+  {
+   "name": "reverseValue",
+   "type": "bool",
+   "readonly": false,
+   "default": ": root.reverse",
+   "doc": null,
+   "line": 160
+  },
+  {
+   "name": "busyValue",
+   "type": "bool",
+   "readonly": false,
+   "default": ": root.indeterminate",
+   "doc": null,
+   "line": 161
+  }
+ ],
+ "signals": [
+  {
+   "name": "valueChanged",
+   "params": "real value"
+  }
+ ],
+ "methods": []
+}

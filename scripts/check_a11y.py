@@ -145,6 +145,18 @@ CONTROLS: dict[str, tuple[str, str, str]] = {
     "NovaRouteTab":       (INTERACTIVE, "PageTab", "a11yLabel → label"),
     "NovaSlideTransition": (DECORATIVE, "-", "过渡容器"),
     "NovaSplitter":       (INTERACTIVE, "Splitter", "a11yLabel（分离条另挂 separatorAriaLabel）"),
+    # ── Quasar 2.36.0 对标补齐（1.17.0 · 11 项）───────────────────
+    "NovaCircularProgress": (SEMANTIC, "ProgressBar", "a11yLabel（i18n 后默认「加载中」）"),
+    "NovaDateTime":       (INTERACTIVE, "EditableText", "a11yLabel → 格式化日期时间"),
+    "NovaAudio":          (SEMANTIC, "Grouping", "a11yLabel（播放器控制语义由内部按钮承担）"),
+    "NovaContextMenu":    (SEMANTIC, "Menu", "a11yLabel（右键上下文菜单）"),
+    "NovaPopover":        (SEMANTIC, "Grouping", "a11yLabel（锚定气泡浮层）"),
+    "NovaPageContainer":  (DECORATIVE, "-", "页面根容器，语义由内部 NovaPage 承担"),
+    "NovaSection":        (DECORATIVE, "-", "语义分区容器，语义由内部内容承担"),
+    "NovaPanel":          (DECORATIVE, "-", "通用面板容器，语义由内部内容承担"),
+    "NovaFile":           (INTERACTIVE, "Button", "a11yLabel → label（文件选择触发器）"),
+    "NovaUploader":       (INTERACTIVE, "Button", "a11yLabel → label（上传触发器）"),
+    "NovaGrid":           (DECORATIVE, "-", "栅格容器，语义由内部 NovaRow/NovaCol 承担"),
 }
 
 # 组合组件专属模块（宪法 0.4.0）：15 项组合根容器（去 Shell 后缀 + NovaChat）

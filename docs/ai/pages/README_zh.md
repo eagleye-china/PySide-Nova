@@ -30,11 +30,11 @@
 
 | 项目 | 内容 |
 |---|---|
-| **版本** | **1.16.0** —— additive minor：第 23 组合根 `NovaSmart`（卓越智慧工厂 · 认知底座舞台壳）落地，157 类型 / 指纹 `c08fac3babdcf539` 重签；**1.15.0**（`NovaKiosk` 第 22 组合根）、**1.14.0** 及更早为史料，沿革见 `CHANGELOG.md` |
+| **版本** | **1.16.0** —— additive minor：第 23 组合根 `NovaSmart`（卓越智慧工厂 · 认知底座舞台壳）落地，157 类型 / 指纹 `d7a35b44aabff803` 重签；**1.15.0**（`NovaKiosk` 第 22 组合根）、**1.14.0** 及更早为史料，沿革见 `CHANGELOG.md` |
 | **对标基线（pinned）** | Quasar **2.35.5**（已核实官方 releases；pinned 保持至 P0 欠账清零 · D4） |
 | **上游已观察（observed）** | Quasar **2.36.0**（GitHub Releases + npm registry 双源登记；pinned 保持 2.35.5 至 P0 欠账清零 · D4） |
 | **公共 QML 类型** | **157** —— Controls 101 · Behaviors 13 · Services 16 · Design 4 · Composite.LayoutShell **23** |
-| **API 冻结** | 157 类型 · 指纹 `c08fac3babdcf539`（1.16.0 `NovaSmart` additive；1.15.0 `09f26bca59643101` additive `NovaKiosk`；1.14.0 / `35c0bf7d49e5929a` 及更早为史料，零回改） |
+| **API 冻结** | 157 类型 · 指纹 `d7a35b44aabff803`（1.16.0 `NovaSmart` additive，T59 同版未发布封版重签；T58 中间态 `c08fac3babdcf539` 转史料；1.15.0 `09f26bca59643101` additive `NovaKiosk`；1.14.0 / `35c0bf7d49e5929a` 及更早为史料，零回改） |
 | **运行环境** | Python ≥ 3.10 · PySide6 ≥ 6.8（**6.12.0** 实测）· Windows / macOS / Linux |
 | **质量门禁** | 静态 3/3 PASS · qmllint 0 error · 天花板机检 23/23 实例化 + 69/69 极端非法入参 + RTL 23/23 · 全库 pytest 分片运行（15 PASS / 9 存量挂账 FAIL / 2 Qt 上游 CRASH） |
 

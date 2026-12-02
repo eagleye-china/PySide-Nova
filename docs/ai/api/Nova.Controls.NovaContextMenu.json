@@ -1,0 +1,124 @@
+{
+ "name": "Nova.Controls.NovaContextMenu",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaContextMenu.qml",
+ "description": "NovaContextMenu —— 右键上下文菜单（对标 Quasar QContextMenu） 基于 NovaMenu（contextMenu 内建右键挂接）的便捷封装：省去宿主每处手配 contextMenu/target， 以 items 槽直接声明菜单项；列表/表格行右键操作的标准件（清单 P1）。 委托原则：菜单定位/动画/键盘/auto-close 全由 NovaMenu 承担，本组件只做默认值收口与意图转发。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 16
+  },
+  {
+   "name": "target",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "target · CAPABILITY · 右键挂接目标（Item 或坐标点）",
+   "line": 21
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY",
+   "line": 22
+  },
+  {
+   "name": "persistent",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "persistent · 点击菜单项后不自动关闭",
+   "line": 23
+  },
+  {
+   "name": "noEscDismiss",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "no-esc-dismiss · Esc 不关闭",
+   "line": 24
+  },
+  {
+   "name": "fit",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "fit · 菜单适配目标宽度",
+   "line": 25
+  },
+  {
+   "name": "offsetX",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 水平偏移",
+   "line": 26
+  },
+  {
+   "name": "offsetY",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 垂直偏移",
+   "line": 27
+  },
+  {
+   "name": "opened",
+   "type": "bool",
+   "readonly": true,
+   "default": ": menu.modelValue",
+   "doc": "只读：当前展开态",
+   "line": 28
+  },
+  {
+   "name": "t49CapsNovaContextMenu",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 40
+  }
+ ],
+ "signals": [
+  {
+   "name": "beforeShow",
+   "params": ""
+  },
+  {
+   "name": "shown",
+   "params": ""
+  },
+  {
+   "name": "beforeHide",
+   "params": ""
+  },
+  {
+   "name": "hidden",
+   "params": ""
+  },
+  {
+   "name": "itemTriggered",
+   "params": "var item"
+  }
+ ],
+ "methods": [
+  {
+   "name": "show",
+   "params": ""
+  },
+  {
+   "name": "hide",
+   "params": ""
+  },
+  {
+   "name": "toggle",
+   "params": ""
+  }
+ ]
+}

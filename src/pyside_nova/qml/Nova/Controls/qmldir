@@ -105,3 +105,15 @@ NovaRating 1.0 NovaRating.qml
 NovaRouteTab 1.0 NovaRouteTab.qml
 NovaSlideTransition 1.0 NovaSlideTransition.qml
 NovaSplitter 1.0 NovaSplitter.qml
+# ── Quasar 2.36.0 对标补齐（1.17.0 · 11 项缺失组件）──
+NovaCircularProgress 1.0 NovaCircularProgress.qml
+NovaDateTime 1.0 NovaDateTime.qml
+NovaAudio 1.0 NovaAudio.qml
+NovaContextMenu 1.0 NovaContextMenu.qml
+NovaPopover 1.0 NovaPopover.qml
+NovaPageContainer 1.0 NovaPageContainer.qml
+NovaSection 1.0 NovaSection.qml
+NovaPanel 1.0 NovaPanel.qml
+NovaFile 1.0 NovaFile.qml
+NovaUploader 1.0 NovaUploader.qml
+NovaGrid 1.0 NovaGrid.qml

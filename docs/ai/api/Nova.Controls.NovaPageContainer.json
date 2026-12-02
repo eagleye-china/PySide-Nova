@@ -1,0 +1,42 @@
+{
+ "name": "Nova.Controls.NovaPageContainer",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaPageContainer.qml",
+ "description": "NovaPageContainer —— 页面根容器（对标 Quasar QPageContainer） QLayout 内包裹 QPage 的根容器；NovaLayout 象限体系中的页面区显式包装器， 供需要独立于 NovaLayout 自行管理页面栈的宿主使用（多页面切换 / StackView 根）。 与 NovaPage 分工：Page 是单页内容包装（含 padding），PageContainer 是页面栈的根容器（可容纳多 Page）。",
+ "properties": [
+  {
+   "name": "padding",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "· 内边距（容器级，传给页面栈）",
+   "line": 15
+  },
+  {
+   "name": "clipContent",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 越界裁剪",
+   "line": 16
+  },
+  {
+   "name": "_pad",
+   "type": "int",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(root.padding,",
+   "doc": null,
+   "line": 19
+  },
+  {
+   "name": "t49CapsNovaPageContainer",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 36
+  }
+ ],
+ "signals": [],
+ "methods": []
+}

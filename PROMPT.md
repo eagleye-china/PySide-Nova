@@ -6,6 +6,16 @@
 
 以下快照即全部必要上下文（按「最后更新」时间由上至下，现行段在最上、下方均为史料），读完按第二步汇报；**未汇报前不得动手写代码**。
 
+### 🆕 T84 · Quasar 2.36.0 对标补齐 · 11 项缺失组件全落地（2026-12-02 09:0x · 本段为现行；下方 T61 及更早全部为史料，逐字不回改）
+
+- **授权**：CSA「研读缺失组件清单，按建议落地顺序补齐 pyside-nova 组件库，对标 Quasar 全生态」+ 追加截图（Flexbox: Grid Row/Column/Gutter/Flexbox patterns）要求任务完成后评估现状。零 commit/push/tag/PyPI，改动全在工作树。
+- **11 项落地**（清单 §1 真正缺失全补，83.1%→100%）：`NovaCircularProgress`（Canvas 环图，P0）· `NovaDateTime`（NovaDate+NovaTime 组合，P0）· `NovaAudio`（QtMultimedia 惰性 Loader，P1）· `NovaContextMenu`/`NovaPopover`（NovaMenu/NovaPopupProxy 封装，P1）· `NovaPageContainer`/`NovaSection`/`NovaPanel`（布局层，P0/P2）· `NovaFile`/`NovaUploader`（意图派发，P1）· `NovaGrid`（栅格容器，P2）。全部 Controls 域 qmldir 注册 + check_a11y 契约表登记（interactive 3 / semantic 4 / decorative 4）。
+- **冻结面重签**：`__about__.py` 1.16.0→**1.17.0**，完整生成器链 `gen_api_freeze`（源头）→`gen_component_list`→`gen_apidocs` 全绿。**新冻结面 1.17.0 / 168 类型 / 指纹 `4c72a4ba13283ed3`**（工具实算，非预设；1.16.0/157/`d7a35b44aabff803` 转史料、逐字不回改）。治理锚 `governance_rules.json::frozen_anchors` 同步（升版必然后果，T58 先例），`gen_governance_baseline --apply` 同步 baseline.json（archive t59 零回改、--check 五重 PASS）。
+- **门禁**：static 3/3 全绿（a11y 168/168 · API 指纹零漂移 · qmllint 0 error / 576 warning 预算内）· check_parity_ops PASS · 生成链 3/3 PASS · 针对性 pytest（test_t29+test_layout_shells）EXIT=0 · 23 组合根 audit 动态项全绿（实例化 23/23 · 非法入参 69/69 · RTL 23/23 · 断链 0）。qmllint 首轮超预算 2 类（missing-property +1 / import +3）已修源码（Accessible.busy 在 Qt 6.12 不存在→移除；NovaFocusRing 补 `import Nova.Behaviors`），非加预算。
+- **如实边界（不称全绿）**：① 棘轮 78/80，2 FAIL=`freeze_exact_vs_archive`（archive t59 仍 1.16.0/157）+ `ratchet_summary_all_pass` 连锁——**治理基线重锚须 CSA 明示 + new archive + calibration 注记（铁律），本轮挂账不擅改**；② audit 结论 FAIL 1 项=`NovaSmart placeholder=1`（T59 存量，与本次 Controls 组件无关，不修）；③ ruff check_a11y.py 2 项（PIE810:238 / ISC004:349）经 `git show HEAD` 实证为存量、本次零新增；④ 坑位 49 概率性崩溃，pytest 经 PowerShell 原生分片 EXIT=0，不称根治；⑤ `baseline_body`/`matrix.json` 历史签名锚未动。
+- **现状评估（应 CSA 追加截图要求）**：本次 11 项属**Vue 组件层**对标；截图所示的 Flexbox 是 Quasar **CSS 类系统**（Grid Row/Column/Gutter + Flexbox patterns），与 NovaGrid/NovaRow/NovaCol 分属不同抽象层——详见当日日志评估节。
+- **零发布**：零 commit/push/tag/PyPI，其余三仓未动；发布归 CSA。
+
 ### 🆕 T61 · 存量硬锚清理专项 + 画廊 B 档（2026-12-01 16:xx · 本段为现行；下方 T58 及更早全部为史料，逐字不回改）
 
 - **授权**：CSA「你完成 1、2；我发布 3」→ 小诺做 ① 存量硬锚清理专项、② 画廊 B 档；③ 发布归 CSA。零 commit/push/tag/PyPI，改动全在工作树。

@@ -1,0 +1,144 @@
+{
+ "name": "Nova.Controls.NovaAudio",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaAudio.qml",
+ "description": "NovaAudio —— 音频播放（对标 Quasar QAudio）：QtMultimedia Audio 的意图化轻量包装。 工业 HMI 声光报警的“声音”承载（清单 §1 #11）：src 驱动、play/stop 意图、loop/volume 配置。 惰性创建对齐 NovaVideo：src 为空不实例化 Audio（无音频服务环境初始化会挂死/崩溃，坑位 49）， sourceComponent 默认 null，宿主需要真实播放时按需注入；本组件自身只发意图、不抢音频服务。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 16
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 表单标识",
+   "line": 23
+  },
+  {
+   "name": "src",
+   "type": "url",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "src · CAPABILITY · 音频源",
+   "line": 24
+  },
+  {
+   "name": "volume",
+   "type": "real",
+   "readonly": false,
+   "default": ": 1.0",
+   "doc": "volume · CAPABILITY · 0.0–1.0",
+   "line": 25
+  },
+  {
+   "name": "loop",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "loop · CAPABILITY · 循环播放（报警持续音）",
+   "line": 26
+  },
+  {
+   "name": "autoPlay",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "auto-play · CAPABILITY",
+   "line": 27
+  },
+  {
+   "name": "mute",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "mute · CAPABILITY",
+   "line": 28
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY",
+   "line": 29
+  },
+  {
+   "name": "playing",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root._playing",
+   "doc": "只读：播放态（由意图驱动）",
+   "line": 30
+  },
+  {
+   "name": "hasSource",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.src.toString() !== \"\"",
+   "doc": null,
+   "line": 31
+  },
+  {
+   "name": "_playing",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 39
+  },
+  {
+   "name": "_volumeClamped",
+   "type": "real",
+   "readonly": false,
+   "default": ": Math.max(0, Math.min(1, Number(root.volume)))",
+   "doc": null,
+   "line": 40
+  },
+  {
+   "name": "t49CapsNovaAudio",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 43
+  }
+ ],
+ "signals": [
+  {
+   "name": "playRequested",
+   "params": ""
+  },
+  {
+   "name": "pauseRequested",
+   "params": ""
+  },
+  {
+   "name": "stopRequested",
+   "params": ""
+  },
+  {
+   "name": "volumeIntent",
+   "params": "real volume"
+  }
+ ],
+ "methods": [
+  {
+   "name": "play",
+   "params": ""
+  },
+  {
+   "name": "pause",
+   "params": ""
+  },
+  {
+   "name": "stop",
+   "params": ""
+  }
+ ]
+}

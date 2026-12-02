@@ -1,0 +1,74 @@
+{
+ "name": "Nova.Controls.NovaSection",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaSection.qml",
+ "description": "NovaSection —— 语义分区容器（对标 Quasar QSection） 内容区块/语义化分区，用于把表单、卡片、报表切分为带标题的独立区块； 与 NovaCardSection 分工：CardSection 隶属卡片内部，Section 是页面级通用分区。 零依赖纯容器 + 可选标题栏 + 几何钳制；a11y decorative（语义由内部内容承担）。",
+ "properties": [
+  {
+   "name": "title",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 分区标题（空则不显示标题栏）",
+   "line": 15
+  },
+  {
+   "name": "padding",
+   "type": "int",
+   "readonly": false,
+   "default": ": NovaTheme.spacingL",
+   "doc": "· 内边距",
+   "line": 16
+  },
+  {
+   "name": "spacing",
+   "type": "int",
+   "readonly": false,
+   "default": ": NovaTheme.spacingS",
+   "doc": "· 标题与内容间距",
+   "line": 17
+  },
+  {
+   "name": "dividerColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.outline",
+   "doc": "· 标题下划线色",
+   "line": 18
+  },
+  {
+   "name": "_pad",
+   "type": "int",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(root.padding,",
+   "doc": null,
+   "line": 20
+  },
+  {
+   "name": "_hasTitle",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.title !== \"\"",
+   "doc": null,
+   "line": 23
+  },
+  {
+   "name": "_titleH",
+   "type": "real",
+   "readonly": true,
+   "default": ": NovaTheme.fontL + 8",
+   "doc": null,
+   "line": 59
+  },
+  {
+   "name": "t49CapsNovaSection",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 62
+  }
+ ],
+ "signals": [],
+ "methods": []
+}

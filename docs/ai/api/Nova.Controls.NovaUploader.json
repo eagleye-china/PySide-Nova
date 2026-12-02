@@ -1,0 +1,264 @@
+{
+ "name": "Nova.Controls.NovaUploader",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaUploader.qml",
+ "description": "NovaUploader —— 文件上传器（对标 Quasar QUploader） QML 无原生上传组件（清单 §1 #6）：本组件遵循 Nova「只发意图不写盘」—— 选文件发 selectRequested → 宿主回填 files → upload(files) 发 uploadRequested(files) 意图， 真实 HTTP 上传由宿主 Python（requests/urllib）执行，进度经 progress 属性回填、状态经 status 派生。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 17
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 表单标识",
+   "line": 25
+  },
+  {
+   "name": "url",
+   "type": "url",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "url · CAPABILITY · 上传端点",
+   "line": 26
+  },
+  {
+   "name": "method",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"POST\"",
+   "doc": "method · CAPABILITY",
+   "line": 27
+  },
+  {
+   "name": "fieldName",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"file\"",
+   "doc": "field-name · CAPABILITY",
+   "line": 28
+  },
+  {
+   "name": "headers",
+   "type": "var",
+   "readonly": false,
+   "default": ": ({})",
+   "doc": "headers · CAPABILITY",
+   "line": 29
+  },
+  {
+   "name": "formFields",
+   "type": "var",
+   "readonly": false,
+   "default": ": ({})",
+   "doc": "form-fields · CAPABILITY",
+   "line": 30
+  },
+  {
+   "name": "withCredentials",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "with-credentials · CAPABILITY",
+   "line": 31
+  },
+  {
+   "name": "multiple",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "multiple · CAPABILITY",
+   "line": 32
+  },
+  {
+   "name": "accept",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "accept · CAPABILITY",
+   "line": 33
+  },
+  {
+   "name": "maxFiles",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "max-files · CAPABILITY",
+   "line": 34
+  },
+  {
+   "name": "maxFileSize",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "max-file-size · CAPABILITY · 字节",
+   "line": 35
+  },
+  {
+   "name": "autoUpload",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "auto-upload · CAPABILITY",
+   "line": 36
+  },
+  {
+   "name": "hideUploadBtn",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "hide-upload-btn · CAPABILITY",
+   "line": 37
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "disable · CAPABILITY",
+   "line": 38
+  },
+  {
+   "name": "readonly",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "readonly · CAPABILITY",
+   "line": 39
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"选择文件上传\"",
+   "doc": "label · CAPABILITY",
+   "line": 40
+  },
+  {
+   "name": "square",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "square · CAPABILITY",
+   "line": 41
+  },
+  {
+   "name": "flat",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "flat · CAPABILITY",
+   "line": 42
+  },
+  {
+   "name": "bordered",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "bordered · CAPABILITY",
+   "line": 43
+  },
+  {
+   "name": "color",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": "color · CAPABILITY",
+   "line": 44
+  },
+  {
+   "name": "files",
+   "type": "var",
+   "readonly": false,
+   "default": ": []",
+   "doc": "已选文件（路径数组）",
+   "line": 47
+  },
+  {
+   "name": "progress",
+   "type": "real",
+   "readonly": false,
+   "default": ": 0",
+   "doc": "上传进度 0–1（宿主回填）",
+   "line": 48
+  },
+  {
+   "name": "status",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"idle\"",
+   "doc": "idle/uploading/done/error（宿主回填）",
+   "line": 49
+  },
+  {
+   "name": "uploading",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.status === \"uploading\"",
+   "doc": null,
+   "line": 50
+  },
+  {
+   "name": "t49CapsNovaUploader",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 60
+  }
+ ],
+ "signals": [
+  {
+   "name": "selectRequested",
+   "params": "var filters"
+  },
+  {
+   "name": "uploadRequested",
+   "params": "var files, var cfg"
+  },
+  {
+   "name": "abortRequested",
+   "params": ""
+  },
+  {
+   "name": "uploaded",
+   "params": "var result"
+  },
+  {
+   "name": "failed",
+   "params": "var reason"
+  },
+  {
+   "name": "rejected",
+   "params": "var reason"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_validate",
+   "params": "candidates"
+  },
+  {
+   "name": "setFiles",
+   "params": "paths"
+  },
+  {
+   "name": "open",
+   "params": ""
+  },
+  {
+   "name": "upload",
+   "params": ""
+  },
+  {
+   "name": "abort",
+   "params": ""
+  }
+ ]
+}

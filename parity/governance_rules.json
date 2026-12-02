@@ -289,12 +289,12 @@
     }
   ],
   "frozen_anchors": {
-    "freeze_file": "api/nova-api-1.16.0.json",
+    "freeze_file": "api/nova-api-1.17.0.json",
     "version_field": "apiVersion",
-    "version": "1.16.0",
-    "types": 157,
-    "fingerprint": "d7a35b44aabff803",
-    "note": "T59 同版封版重签（1.14.0 35c0bf7d49e5929a / 155 → 1.16.0 d7a35b44aabff803 / 157）。沿革：T58 additive 第 23 组合根 NovaSmart 首签 c08fac3babdcf539（当时定位为工业 HMI 通用壳）；CSA 12-01 纠偏「NovaSmart 面向智慧工厂但零具体 HMI 信息」后，壳公共契约整体重写为「卓越智慧工厂 · 认知底座舞台壳」（七槽 brand/horizon/nav/stage/detail/status/gate + 6 中性意图信号），指纹随之重签为 d7a35b44aabff803；1.15.0 09f26bca59643101（NovaKiosk 第 22 组合根）与T58 中间态 c08fac3babdcf539 均转史料、逐字不回改。"
+    "version": "1.17.0",
+    "types": 168,
+    "fingerprint": "4c72a4ba13283ed3",
+    "note": "Quasar 2.36.0 对标补齐 · 11 项缺失组件 additive（1.16.0/157/d7a35b44aabff803 → 1.17.0/168/4c72a4ba13283ed3）：NovaCircularProgress/NovaDateTime/NovaAudio/NovaContextMenu/NovaPopover/NovaPageContainer/NovaSection/NovaPanel/NovaFile/NovaUploader/NovaGrid；破坏性 0、纪律 0，指纹由 gen_api_freeze 实算（types[].file 新增 11）。治理基线 ratchet_policy.baseline_body 与 parity 历史签名锚未动、挂账须 CSA 明示重锚。下方 T59 沿革逐字保留为史料：T59 同版封版重签（1.14.0 35c0bf7d49e5929a / 155 → 1.16.0 d7a35b44aabff803 / 157）。沿革：T58 additive 第 23 组合根 NovaSmart 首签 c08fac3babdcf539（当时定位为工业 HMI 通用壳）；CSA 12-01 纠偏「NovaSmart 面向智慧工厂但零具体 HMI 信息」后，壳公共契约整体重写为「卓越智慧工厂 · 认知底座舞台壳」（七槽 brand/horizon/nav/stage/detail/status/gate + 6 中性意图信号），指纹随之重签为 d7a35b44aabff803；1.15.0 09f26bca59643101（NovaKiosk 第 22 组合根）与T58 中间态 c08fac3babdcf539 均转史料、逐字不回改。"
   },
   "signature_anchors": [
     {

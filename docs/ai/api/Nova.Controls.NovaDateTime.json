@@ -1,0 +1,260 @@
+{
+ "name": "Nova.Controls.NovaDateTime",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaDateTime.qml",
+ "description": "NovaDateTime —— 日期时间联合选择器（对标 Quasar QDateTime） 组合 NovaDate + NovaTime 双选择器：日期/时间各自管道完全委托，本组件只做联合值契约与互斥协调。 联合值 modelValue = { date: <mask 串>, time: \"HH:mm(:ss)\" }；分设 dateValue/timeValue 便于单向绑定。 工业 HMI：班次时间戳 / 报警发生时刻 / 采样时间窗高频必备（清单 P0 项）。",
+ "properties": [
+  {
+   "name": "a11yLabel",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 18
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": "· 表单标识",
+   "line": 25
+  },
+  {
+   "name": "modelValue",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": "{ date, time } 联合值",
+   "line": 26
+  },
+  {
+   "name": "dateMask",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"YYYY/MM/DD\"",
+   "doc": "mask · 日期格式（透传 NovaDate）",
+   "line": 27
+  },
+  {
+   "name": "format24h",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "format24h · 时间 24h 制",
+   "line": 28
+  },
+  {
+   "name": "withSeconds",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "with-seconds · 时间含秒",
+   "line": 29
+  },
+  {
+   "name": "separator",
+   "type": "string",
+   "readonly": false,
+   "default": ": \" \"",
+   "doc": "· 联合显示分隔串",
+   "line": 30
+  },
+  {
+   "name": "stacked",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": "· 布局：竖排/横排",
+   "line": 31
+  },
+  {
+   "name": "spacing",
+   "type": "real",
+   "readonly": false,
+   "default": ": 12",
+   "doc": "· 两选择器间距",
+   "line": 32
+  },
+  {
+   "name": "minimal",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": null,
+   "line": 35
+  },
+  {
+   "name": "events",
+   "type": "var",
+   "readonly": false,
+   "default": ": null",
+   "doc": null,
+   "line": 36
+  },
+  {
+   "name": "eventColor",
+   "type": "color",
+   "readonly": false,
+   "default": ": NovaTheme.primary",
+   "doc": null,
+   "line": 37
+  },
+  {
+   "name": "todayBtn",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 38
+  },
+  {
+   "name": "range",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 39
+  },
+  {
+   "name": "multiple",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 40
+  },
+  {
+   "name": "firstDayOfWeek",
+   "type": "int",
+   "readonly": false,
+   "default": ": 0",
+   "doc": null,
+   "line": 41
+  },
+  {
+   "name": "disable",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 44
+  },
+  {
+   "name": "readonly",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 45
+  },
+  {
+   "name": "hint",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 46
+  },
+  {
+   "name": "error",
+   "type": "bool",
+   "readonly": false,
+   "default": ": false",
+   "doc": null,
+   "line": 47
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "readonly": false,
+   "default": ": \"\"",
+   "doc": null,
+   "line": 48
+  },
+  {
+   "name": "hasError",
+   "type": "bool",
+   "readonly": true,
+   "default": ": root.error || root.errorMessage !== \"\"",
+   "doc": null,
+   "line": 49
+  },
+  {
+   "name": "t49CapsNovaDateTime",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 56
+  },
+  {
+   "name": "dateValue",
+   "type": "var",
+   "readonly": true,
+   "default": ": root.modelValue && root.modelValue.date ? root.modelValue.date : null",
+   "doc": null,
+   "line": 79
+  },
+  {
+   "name": "timeValue",
+   "type": "var",
+   "readonly": true,
+   "default": ": root.modelValue && root.modelValue.time ? root.modelValue.time : null",
+   "doc": null,
+   "line": 80
+  },
+  {
+   "name": "displayText",
+   "type": "string",
+   "readonly": true,
+   "default": ": {",
+   "doc": null,
+   "line": 81
+  }
+ ],
+ "signals": [
+  {
+   "name": "valueChanged",
+   "params": "var value"
+  },
+  {
+   "name": "dateChanged",
+   "params": "var date"
+  },
+  {
+   "name": "timeChanged",
+   "params": "var time"
+  }
+ ],
+ "methods": [
+  {
+   "name": "_syncDown",
+   "params": ""
+  },
+  {
+   "name": "_emit",
+   "params": ""
+  },
+  {
+   "name": "_onDateChanged",
+   "params": "v"
+  },
+  {
+   "name": "_onTimeChanged",
+   "params": "v"
+  },
+  {
+   "name": "setDate",
+   "params": "v"
+  },
+  {
+   "name": "setTime",
+   "params": "v"
+  },
+  {
+   "name": "clearValue",
+   "params": ""
+  }
+ ]
+}

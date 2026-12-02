@@ -1,0 +1,58 @@
+{
+ "name": "Nova.Controls.NovaGrid",
+ "kind": "component",
+ "source": "src/pyside_nova/qml/Nova/Controls/NovaGrid.qml",
+ "description": "NovaGrid —— 栅格容器（对标 Quasar QGrid） 清单 §1 #3：Nova 已有 NovaRow/NovaCol（行列层），缺栅格容器本体；gutter 在容器层配置。 NovaGrid = 固定列数栅格容器，子项按列均分、gutter 走 Theme Token（spacingL）， 与 NovaRow/NovaCol 分工：Row/Col 走 12 栅格比例系统，Grid 走等分列 + 自动换行。",
+ "properties": [
+  {
+   "name": "columns",
+   "type": "int",
+   "readonly": false,
+   "default": ": 3",
+   "doc": "columns · CAPABILITY · 列数（≥1）",
+   "line": 16
+  },
+  {
+   "name": "gutter",
+   "type": "real",
+   "readonly": false,
+   "default": ": NovaTheme.spacingL",
+   "doc": "gutter · CAPABILITY · 间距（Theme Token）",
+   "line": 17
+  },
+  {
+   "name": "autoFlow",
+   "type": "bool",
+   "readonly": false,
+   "default": ": true",
+   "doc": "· 自动流式布局（false 时按固定行列）",
+   "line": 18
+  },
+  {
+   "name": "_cols",
+   "type": "int",
+   "readonly": true,
+   "default": ": Math.max(1, root.columns)",
+   "doc": null,
+   "line": 21
+  },
+  {
+   "name": "_gutter",
+   "type": "real",
+   "readonly": true,
+   "default": ": Math.max(0, Math.min(root.gutter,",
+   "doc": null,
+   "line": 22
+  },
+  {
+   "name": "t49CapsNovaGrid",
+   "type": "var",
+   "readonly": true,
+   "default": ": ({",
+   "doc": null,
+   "line": 39
+  }
+ ],
+ "signals": [],
+ "methods": []
+}
